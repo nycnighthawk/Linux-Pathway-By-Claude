@@ -1,5 +1,5 @@
 ---
-{"title": "Simplified Administration Appendix", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/simplified-administration-appendix", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Simplified Administration Appendix", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/simplified-administration-appendix", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Simplified Administration Appendix

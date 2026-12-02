@@ -1,20 +1,12 @@
 ---
-{"title": "Port publishing and mapping", "url": "https://docs.docker.com/engine/network/port-publishing/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Port publishing and mapping", "url": "https://docs.docker.com/engine/network/port-publishing/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Port publishing and mapping {#port-publishing-and-mapping pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 By default, for both IPv4 and IPv6, the Docker daemon blocks access to ports that have not been published. Published container ports are mapped to host IP addresses. To do this, it uses firewall rules to perform Network Address Translation (NAT), Port Address Translation (PAT), and masquerading.
 
 For example, `docker run -p 8080:80 [...]` creates a mapping between port 8080 on any address on the Docker host, and the container\'s port 80. Outgoing connections from the container will masquerade, using the Docker host\'s IP address.
 
-## [Publishing ports](#publishing-ports) {#publishing-ports .scroll-mt-20 .flex .items-center .gap-2}
+## [Publishing ports](#publishing-ports) {#publishing-ports .flex .items-center .gap-2}
 
 When you create or run a container using `docker create` or `docker run`, all ports of containers on bridge networks are accessible from the Docker host and other containers connected to the same network. Ports are not accessible from outside the host or, with the default configuration, from containers in other networks.
 
@@ -45,7 +37,7 @@ This creates a firewall rule in the host, mapping a container port to a port on 
 
 Ports on the host\'s IPv6 addresses will map to the container\'s IPv4 address if no host IP is given in a port mapping, the bridge network is IPv4-only, and `--userland-proxy=true` (default).
 
-## [Direct routing](#direct-routing) {#direct-routing .scroll-mt-20 .flex .items-center .gap-2}
+## [Direct routing](#direct-routing) {#direct-routing .flex .items-center .gap-2}
 
 Port mapping ensures that published ports are accessible on the host\'s network addresses, which are likely to be routable for any external clients. No routes are normally set up in the host\'s network for container addresses that exist within a host.
 
@@ -53,19 +45,19 @@ But, particularly with IPv6 you may prefer to avoid using NAT and instead arrang
 
 To access containers on a bridge network from outside the Docker host, you must first set up routing to the bridge network via an address on the Docker host. This can be achieved using static routes, Border Gateway Protocol (BGP), or any other means appropriate for your network. For example, within a local layer 2 network, remote hosts can set up static routes to a container network via the Docker daemon host\'s address on the local network.
 
-### [Direct routing to containers in bridge networks](#direct-routing-to-containers-in-bridge-networks) {#direct-routing-to-containers-in-bridge-networks .scroll-mt-20 .flex .items-center .gap-2}
+### [Direct routing to containers in bridge networks](#direct-routing-to-containers-in-bridge-networks) {#direct-routing-to-containers-in-bridge-networks .flex .items-center .gap-2}
 
 By default, remote hosts are not allowed direct access to container IP addresses in Docker\'s Linux bridge networks. They can only access ports published to host IP addresses.
 
 To allow direct access to any published port, on any container, in any Linux bridge network, use daemon option `"allow-direct-routing": true` in `/etc/docker/daemon.json` or the equivalent `--allow-direct-routing`.
 
-To allow direct routing from anywhere to containers in a specific bridge network, see [Gateway modes](#gateway-modes).
+To allow direct routing from anywhere to containers in a specific bridge network, see [Gateway modes](#gateway-modes) .
 
 Or, to allow direct routing via specific host interfaces, to a specific bridge network, use the following option when creating the network:
 
 -   `com.docker.network.bridge.trusted_host_interfaces`
 
-#### [Example](#example) {#example .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example](#example) {#example .flex .items-center .gap-2}
 
 Create a network where published ports on container IP addresses can be accessed directly from interfaces `vxlan.1` and `eth3`:
 
@@ -81,7 +73,7 @@ $ docker run -d --ip 192.0.2.100 -p 127.0.0.1:8080:80 nginx
 
 The web server running on the container\'s port 80 can now be accessed from the Docker host at `http://127.0.0.1:8080`, or directly at `http://192.0.2.100:80`. If remote hosts on networks connected to interfaces `vxlan.1` and `eth3` have a route to the `192.0.2.0/24` network inside the Docker host, they can also access the web server via `http://192.0.2.100:80`.
 
-## [Gateway modes](#gateway-modes) {#gateway-modes .scroll-mt-20 .flex .items-center .gap-2}
+## [Gateway modes](#gateway-modes) {#gateway-modes .flex .items-center .gap-2}
 
 The bridge network driver has the following options:
 
@@ -120,7 +112,7 @@ In `routed` mode, a host port in a `-p` or `--publish` port mapping is not used,
 
 Mode `isolated` can only be used when the network is also created with CLI flag `--internal`, or equivalent. An address is normally assigned to the bridge device in an `internal` network. So, processes on the Docker host can access the network, and containers in the network can access host services listening on that bridge address (including services listening on \"any\" host address, `0.0.0.0` or `::`). No address is assigned to the bridge when the network is created with gateway mode `isolated`.
 
-### [Example](#example-1) {#example-1 .scroll-mt-20 .flex .items-center .gap-2}
+### [Example](#example-1) {#example-1 .flex .items-center .gap-2}
 
 Create a network suitable for direct routing for IPv6, with NAT enabled for IPv4:
 
@@ -153,7 +145,7 @@ Alternatively, to make the mapping IPv6-only, disabling IPv4 access to the conta
 $ docker run --network mynet -p '[::]::80'
 ```
 
-## [Setting the default bind address for containers](#setting-the-default-bind-address-for-containers) {#setting-the-default-bind-address-for-containers .scroll-mt-20 .flex .items-center .gap-2}
+## [Setting the default bind address for containers](#setting-the-default-bind-address-for-containers) {#setting-the-default-bind-address-for-containers .flex .items-center .gap-2}
 
 By default, when a container\'s ports are mapped without any specific host address, the Docker daemon publishes ports to all host addresses (`0.0.0.0` and `[::]`).
 
@@ -194,7 +186,7 @@ Or, to set the default binding address for containers in all user-defined bridge
 >
 > Changing the default bind address doesn\'t have any effect on Swarm services. Swarm services are always exposed on the `0.0.0.0` network interface.
 
-### [Masquerade or SNAT for outgoing packets](#masquerade-or-snat-for-outgoing-packets) {#masquerade-or-snat-for-outgoing-packets .scroll-mt-20 .flex .items-center .gap-2}
+### [Masquerade or SNAT for outgoing packets](#masquerade-or-snat-for-outgoing-packets) {#masquerade-or-snat-for-outgoing-packets .flex .items-center .gap-2}
 
 NAT is enabled by default for bridge networks, meaning outgoing packets from containers are masqueraded. The source address of packets leaving the Docker host is changed to an address on the host interface the packet is sent on.
 
@@ -207,7 +199,7 @@ $ docker network create mybridge \
 
 To use a specific source address for outgoing packets for a user-defined network, instead of letting masquerading select an address, use options `com.docker.network.host_ipv4` and `com.docker.network.host_ipv6` to specify the Source NAT (SNAT) address to use. The `com.docker.network.bridge.enable_ip_masquerade` option must be `true`, the default, for these options to have any effect.
 
-### [Default bridge](#default-bridge) {#default-bridge .scroll-mt-20 .flex .items-center .gap-2}
+### [Default bridge](#default-bridge) {#default-bridge .flex .items-center .gap-2}
 
 To set the default binding for the default bridge network, configure the `"ip"` key in the `daemon.json` configuration file:
 

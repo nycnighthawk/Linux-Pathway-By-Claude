@@ -1,14 +1,6 @@
 ---
-{"title": "Trust model for Compose files", "url": "https://docs.docker.com/compose/trust-model/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Trust model for Compose files", "url": "https://docs.docker.com/compose/trust-model/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Trust model for Compose files {#trust-model-for-compose-files pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Docker Compose treats every Compose file as trusted input. When a Compose file requests elevated privileges, host filesystem access, or any other configuration, Compose applies it as written. This is the same behavior as passing flags directly to `docker run`.
 
@@ -16,7 +8,7 @@ This means that any Compose file you run, whether it lives on your local filesys
 
 Evaluating trust means asking: Who authored this file? Has it changed since you last reviewed it? Do you understand every privilege it requests?
 
-## [The dependency chain](#the-dependency-chain) {#the-dependency-chain .scroll-mt-20 .flex .items-center .gap-2}
+## [The dependency chain](#the-dependency-chain) {#the-dependency-chain .flex .items-center .gap-2}
 
 A Compose application can be assembled from multiple sources. The [`include`](https://docs.docker.com/reference/compose-file/include/) directive imports entire Compose files, while [`extends`](https://docs.docker.com/reference/compose-file/services/#extends) inherits configuration from a specific service in another file. Both support remote references and can be chained:
 
@@ -40,9 +32,9 @@ Each level has the same capabilities. The top-level file you inspect may appear 
 >
 > Compose warns you when a configuration references remote sources. Do not accept this without understanding every reference in the chain.
 
-## [Best practices](#best-practices) {#best-practices .scroll-mt-20 .flex .items-center .gap-2}
+## [Best practices](#best-practices) {#best-practices .flex .items-center .gap-2}
 
-### [Inspect the full configuration](#inspect-the-full-configuration) {#inspect-the-full-configuration .scroll-mt-20 .flex .items-center .gap-2}
+### [Inspect the full configuration](#inspect-the-full-configuration) {#inspect-the-full-configuration .flex .items-center .gap-2}
 
 To see exactly what Compose applies, including all resolved `includes`, `extends`, merged overrides, and interpolated variables, use:
 
@@ -58,7 +50,7 @@ $ docker compose -f oci://registry.example.com/myapp:latest config
 
 Review this output before running `up` or `create`, especially when the configuration comes from a source you have not audited.
 
-#### [Fields to look out for](#fields-to-look-out-for) {#fields-to-look-out-for .scroll-mt-20 .flex .items-center .gap-2}
+#### [Fields to look out for](#fields-to-look-out-for) {#fields-to-look-out-for .flex .items-center .gap-2}
 
 A Compose configuration has broad control over how containers interact with the host. The following is a non-exhaustive list of fields that carry security implications when set by an untrusted author:
 
@@ -79,7 +71,7 @@ When in doubt, look up the effect of any unfamiliar field before running the con
 
 Like `volumes`, the file-reference fields read any file the user running Compose can access, including through symlinks resolved from a remote checkout, and their contents can appear in `docker compose config` output before any container starts. Compose does not confine reads to the project directory. Treat a Compose project as code you run, not data you inspect.
 
-### [CI/CD environments](#cicd-environments) {#cicd-environments .scroll-mt-20 .flex .items-center .gap-2}
+### [CI/CD environments](#cicd-environments) {#cicd-environments .flex .items-center .gap-2}
 
 Automated pipelines are particularly sensitive because they often run with access to credentials, cloud provider tokens, or Docker sockets.
 
@@ -87,7 +79,7 @@ Automated pipelines are particularly sensitive because they often run with acces
 -   Gate updates behind your normal code review process.
 -   Use read-only Docker socket mounts where possible to limit your risk.
 
-### [Pin remote references to digests](#pin-remote-references-to-digests) {#pin-remote-references-to-digests .scroll-mt-20 .flex .items-center .gap-2}
+### [Pin remote references to digests](#pin-remote-references-to-digests) {#pin-remote-references-to-digests .flex .items-center .gap-2}
 
 Tags are mutable, meaning anyone with push access to a registry can overwrite a tag silently, so a reference you reviewed last week may point to different content today.
 
@@ -100,13 +92,13 @@ include:
 
 Treat any update to a pinned digest as a code change. Make sure you review the new content before updating the reference.
 
-### [Other](#other) {#other .scroll-mt-20 .flex .items-center .gap-2}
+### [Other](#other) {#other .flex .items-center .gap-2}
 
 -   Use a private registry: Host OCI artifacts on a registry your organization controls. Restrict who can push to it.
 -   Audit transitive dependencies: Check every remote `include` and `extends` reference in the chain, not just the top-level file.
 -   Review all Compose confirmation prompts: When loading remote Compose files, Compose displays confirmation prompts for interpolation variables, environment values, and remote includes. Review these before accepting.
 
-## [Further reading](#further-reading) {#further-reading .scroll-mt-20 .flex .items-center .gap-2}
+## [Further reading](#further-reading) {#further-reading .flex .items-center .gap-2}
 
 -   [OCI artifact applications](https://docs.docker.com/compose/how-tos/oci-artifact/)
 -   [Use Compose in production](https://docs.docker.com/compose/how-tos/production/)

@@ -1,5 +1,5 @@
 ---
-{"title": "Using ETW to troubleshoot LDAP connections", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/troubleshoot/troubleshoot-ldap-using-etw", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Using ETW to troubleshoot LDAP connections", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/troubleshoot/troubleshoot-ldap-using-etw", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Using ETW to troubleshoot LDAP connections
@@ -185,6 +185,8 @@ Consider an application, App1.exe, that sets passwords for user accounts. Suppos
     Note
 
     In this command, **tracerpt.exe** is a [trace consumer](/en-us/windows-hardware/drivers/devtest/trace-consumer) tool.
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

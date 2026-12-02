@@ -1,18 +1,10 @@
 ---
-{"title": "Device Mapper storage driver (deprecated)", "url": "https://docs.docker.com/engine/storage/drivers/device-mapper-driver/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Device Mapper storage driver (deprecated)", "url": "https://docs.docker.com/engine/storage/drivers/device-mapper-driver/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Device Mapper storage driver (deprecated) {#device-mapper-storage-driver-deprecated pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 > **Deprecated**
 >
-> The Device Mapper driver [has been deprecated](https://docs.docker.com/engine/deprecated/#device-mapper-storage-driver), and is removed in Docker Engine v25.0. If you are using Device Mapper, you must migrate to a supported storage driver before upgrading to Docker Engine v25.0. Read the [Docker storage drivers](https://docs.docker.com/engine/storage/drivers/select-storage-driver/) page for supported storage drivers.
+> The Device Mapper driver [has been deprecated](https://docs.docker.com/engine/deprecated/#device-mapper-storage-driver) , and is removed in Docker Engine v25.0. If you are using Device Mapper, you must migrate to a supported storage driver before upgrading to Docker Engine v25.0. Read the [Docker storage drivers](https://docs.docker.com/engine/storage/drivers/select-storage-driver/) page for supported storage drivers.
 
 Device Mapper is a kernel-based framework that underpins many advanced volume management technologies on Linux. Docker\'s `devicemapper` storage driver leverages the thin provisioning and snapshotting capabilities of this framework for image and container management. This article refers to the Device Mapper storage driver as `devicemapper`, and the kernel framework as *Device Mapper*.
 
@@ -20,21 +12,21 @@ For the systems where it is supported, `devicemapper` support is included in the
 
 The `devicemapper` driver uses block devices dedicated to Docker and operates at the block level, rather than the file level. These devices can be extended by adding physical storage to your Docker host, and they perform better than using a filesystem at the operating system (OS) level.
 
-## [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
+## [Prerequisites](#prerequisites) {#prerequisites .flex .items-center .gap-2}
 
 -   `devicemapper` is supported on Docker Engine - Community running on CentOS, Fedora, SLES 15, Ubuntu, Debian, or RHEL.
 -   `devicemapper` requires the `lvm2` and `device-mapper-persistent-data` packages to be installed.
 -   Changing the storage driver makes any containers you have already created inaccessible on the local system. Use `docker save` to save containers, and push existing images to Docker Hub or a private repository, so you do not need to recreate them later.
 
-## [Configure Docker with the `devicemapper` storage driver](#configure-docker-with-the-devicemapper-storage-driver) {#configure-docker-with-the-devicemapper-storage-driver .scroll-mt-20 .flex .items-center .gap-2}
+## [Configure Docker with the `devicemapper` storage driver](#configure-docker-with-the-devicemapper-storage-driver) {#configure-docker-with-the-devicemapper-storage-driver .flex .items-center .gap-2}
 
-Before following these procedures, you must first meet all the [prerequisites](#prerequisites).
+Before following these procedures, you must first meet all the [prerequisites](#prerequisites) .
 
-### [Configure `loop-lvm` mode for testing](#configure-loop-lvm-mode-for-testing) {#configure-loop-lvm-mode-for-testing .scroll-mt-20 .flex .items-center .gap-2}
+### [Configure `loop-lvm` mode for testing](#configure-loop-lvm-mode-for-testing) {#configure-loop-lvm-mode-for-testing .flex .items-center .gap-2}
 
 This configuration is only appropriate for testing. The `loop-lvm` mode makes use of a \'loopback\' mechanism that allows files on the local disk to be read from and written to as if they were an actual physical disk or block device. However, the addition of the loopback mechanism, and interaction with the OS filesystem layer, means that IO operations can be slow and resource-intensive. Use of loopback devices can also introduce race conditions. However, setting up `loop-lvm` mode can help identify basic issues (such as missing user space packages, kernel drivers, etc.) ahead of attempting the more complex set up required to enable `direct-lvm` mode. `loop-lvm` mode should therefore only be used to perform rudimentary testing prior to configuring `direct-lvm`.
 
-For production systems, see [Configure direct-lvm mode for production](#configure-direct-lvm-mode-for-production).
+For production systems, see [Configure direct-lvm mode for production](#configure-direct-lvm-mode-for-production) .
 
 1.  Stop Docker.
 
@@ -95,19 +87,19 @@ For production systems, see [Configure direct-lvm mode for production](#configur
     <...>
     ```
 
-This host is running in `loop-lvm` mode, which is **not** supported on production systems. This is indicated by the fact that the `Data loop file` and a `Metadata loop file` are on files under `/var/lib/docker/devicemapper`. These are loopback-mounted sparse files. For production systems, see [Configure direct-lvm mode for production](#configure-direct-lvm-mode-for-production).
+This host is running in `loop-lvm` mode, which is **not** supported on production systems. This is indicated by the fact that the `Data loop file` and a `Metadata loop file` are on files under `/var/lib/docker/devicemapper`. These are loopback-mounted sparse files. For production systems, see [Configure direct-lvm mode for production](#configure-direct-lvm-mode-for-production) .
 
-### [Configure direct-lvm mode for production](#configure-direct-lvm-mode-for-production) {#configure-direct-lvm-mode-for-production .scroll-mt-20 .flex .items-center .gap-2}
+### [Configure direct-lvm mode for production](#configure-direct-lvm-mode-for-production) {#configure-direct-lvm-mode-for-production .flex .items-center .gap-2}
 
 Production hosts using the `devicemapper` storage driver must use `direct-lvm` mode. This mode uses block devices to create the thin pool. This is faster than using loopback devices, uses system resources more efficiently, and block devices can grow as needed. However, more setup is required than in `loop-lvm` mode.
 
-After you have satisfied the [prerequisites](#prerequisites), follow the steps below to configure Docker to use the `devicemapper` storage driver in `direct-lvm` mode.
+After you have satisfied the [prerequisites](#prerequisites) , follow the steps below to configure Docker to use the `devicemapper` storage driver in `direct-lvm` mode.
 
 > Warning
 >
 > Changing the storage driver makes any containers you have already created inaccessible on the local system. Use `docker save` to save containers, and push existing images to Docker Hub or a private repository, so you do not need to recreate them later.
 
-#### [Allow Docker to configure direct-lvm mode](#allow-docker-to-configure-direct-lvm-mode) {#allow-docker-to-configure-direct-lvm-mode .scroll-mt-20 .flex .items-center .gap-2}
+#### [Allow Docker to configure direct-lvm mode](#allow-docker-to-configure-direct-lvm-mode) {#allow-docker-to-configure-direct-lvm-mode .flex .items-center .gap-2}
 
 Docker can manage the block device for you, simplifying configuration of `direct-lvm` mode. **This is appropriate for fresh Docker setups only.** You can only use a single block device. If you need to use multiple block devices, [configure direct-lvm mode manually](#configure-direct-lvm-mode-manually) instead. The following new configuration options are available:
 
@@ -144,9 +136,9 @@ Restart Docker for the changes to take effect. Docker invokes the commands to co
 >
 > Changing these values after Docker has prepared the block device for you is not supported and causes an error.
 
-You still need to [perform periodic maintenance tasks](#manage-devicemapper).
+You still need to [perform periodic maintenance tasks](#manage-devicemapper) .
 
-#### [Configure direct-lvm mode manually](#configure-direct-lvm-mode-manually) {#configure-direct-lvm-mode-manually .scroll-mt-20 .flex .items-center .gap-2}
+#### [Configure direct-lvm mode manually](#configure-direct-lvm-mode-manually) {#configure-direct-lvm-mode-manually .flex .items-center .gap-2}
 
 The procedure below creates a logical volume configured as a thin pool to use as backing for the storage pool. It assumes that you have a spare block device at `/dev/xvdf` with enough free space to complete the task. The device identifier and volume sizes may be different in your environment and you should substitute your own values throughout the procedure. The procedure also assumes that the Docker daemon is in the `stopped` state.
 
@@ -338,9 +330,9 @@ The procedure below creates a logical volume configured as a thin pool to use as
     $ sudo rm -rf /var/lib/docker.bk
     ```
 
-## [Manage devicemapper](#manage-devicemapper) {#manage-devicemapper .scroll-mt-20 .flex .items-center .gap-2}
+## [Manage devicemapper](#manage-devicemapper) {#manage-devicemapper .flex .items-center .gap-2}
 
-### [Monitor the thin pool](#monitor-the-thin-pool) {#monitor-the-thin-pool .scroll-mt-20 .flex .items-center .gap-2}
+### [Monitor the thin pool](#monitor-the-thin-pool) {#monitor-the-thin-pool .flex .items-center .gap-2}
 
 Do not rely on LVM auto-extension alone. The volume group automatically extends, but the volume can still fill up. You can monitor free space on the volume using `lvs` or `lvs -a`. Consider using a monitoring tool at the OS level, such as Nagios.
 
@@ -350,17 +342,17 @@ To view the LVM logs, you can use `journalctl`:
 $ sudo journalctl -fu dm-event.service
 ```
 
-If you run into repeated problems with thin pool, you can set the storage option `dm.min_free_space` to a value (representing a percentage) in `/etc/docker/daemon.json`. For instance, setting it to `10` ensures that operations fail with a warning when the free space is at or near 10%. See the [storage driver options in the Engine daemon reference](/reference/cli/dockerd/#daemon-storage-driver).
+If you run into repeated problems with thin pool, you can set the storage option `dm.min_free_space` to a value (representing a percentage) in `/etc/docker/daemon.json`. For instance, setting it to `10` ensures that operations fail with a warning when the free space is at or near 10%. See the [storage driver options in the Engine daemon reference](/reference/cli/dockerd/#daemon-storage-driver) .
 
-### [Increase capacity on a running device](#increase-capacity-on-a-running-device) {#increase-capacity-on-a-running-device .scroll-mt-20 .flex .items-center .gap-2}
+### [Increase capacity on a running device](#increase-capacity-on-a-running-device) {#increase-capacity-on-a-running-device .flex .items-center .gap-2}
 
-You can increase the capacity of the pool on a running thin-pool device. This is useful if the data\'s logical volume is full and the volume group is at full capacity. The specific procedure depends on whether you are using a [loop-lvm thin pool](#resize-a-loop-lvm-thin-pool) or a [direct-lvm thin pool](#resize-a-direct-lvm-thin-pool).
+You can increase the capacity of the pool on a running thin-pool device. This is useful if the data\'s logical volume is full and the volume group is at full capacity. The specific procedure depends on whether you are using a [loop-lvm thin pool](#resize-a-loop-lvm-thin-pool) or a [direct-lvm thin pool](#resize-a-direct-lvm-thin-pool) .
 
-#### [Resize a loop-lvm thin pool](#resize-a-loop-lvm-thin-pool) {#resize-a-loop-lvm-thin-pool .scroll-mt-20 .flex .items-center .gap-2}
+#### [Resize a loop-lvm thin pool](#resize-a-loop-lvm-thin-pool) {#resize-a-loop-lvm-thin-pool .flex .items-center .gap-2}
 
-The easiest way to resize a `loop-lvm` thin pool is to [use the device_tool utility](#use-the-device_tool-utility), but you can [use operating system utilities](#use-operating-system-utilities) instead.
+The easiest way to resize a `loop-lvm` thin pool is to [use the device_tool utility](#use-the-device_tool-utility) , but you can [use operating system utilities](#use-operating-system-utilities) instead.
 
-##### [Use the device_tool utility](#use-the-device_tool-utility) {#use-the-device_tool-utility .scroll-mt-20 .flex .items-center .gap-2}
+##### [Use the device_tool utility](#use-the-device_tool-utility) {#use-the-device_tool-utility .flex .items-center .gap-2}
 
 A community-contributed script called `device_tool.go` is available in the [moby/moby](https://github.com/moby/moby/tree/master/contrib/docker-device-tool) Github repository. You can use this tool to resize a `loop-lvm` thin pool, avoiding the long process above. This tool is not guaranteed to work, but you should only be using `loop-lvm` on non-production systems.
 
@@ -374,9 +366,9 @@ If you do not want to use `device_tool`, you can [resize the thin pool manually]
     $ ./device_tool resize 200GB
     ```
 
-##### [Use operating system utilities](#use-operating-system-utilities) {#use-operating-system-utilities .scroll-mt-20 .flex .items-center .gap-2}
+##### [Use operating system utilities](#use-operating-system-utilities) {#use-operating-system-utilities .flex .items-center .gap-2}
 
-If you do not want to [use the device-tool utility](#use-the-device_tool-utility), you can resize a `loop-lvm` thin pool manually using the following procedure.
+If you do not want to [use the device-tool utility](#use-the-device_tool-utility) , you can resize a `loop-lvm` thin pool manually using the following procedure.
 
 In `loop-lvm` mode, a loopback device is used to store the data, and another to store the metadata. `loop-lvm` mode is only supported for testing, because it has significant performance and stability drawbacks.
 
@@ -457,7 +449,7 @@ Follow these steps to increase the size of the thin pool. In this example, the t
     $ sudo dmsetup resume docker-8:1-123141-pool
     ```
 
-#### [Resize a direct-lvm thin pool](#resize-a-direct-lvm-thin-pool) {#resize-a-direct-lvm-thin-pool .scroll-mt-20 .flex .items-center .gap-2}
+#### [Resize a direct-lvm thin pool](#resize-a-direct-lvm-thin-pool) {#resize-a-direct-lvm-thin-pool .flex .items-center .gap-2}
 
 To extend a `direct-lvm` thin pool, you need to first attach a new block device to the Docker host, and make note of the name assigned to it by the kernel. In this example, the new block device is `/dev/xvdg`.
 
@@ -513,7 +505,7 @@ Follow this procedure to extend a `direct-lvm` thin pool, substituting your bloc
     <...>
     ```
 
-### [Activate the `devicemapper` after reboot](#activate-the-devicemapper-after-reboot) {#activate-the-devicemapper-after-reboot .scroll-mt-20 .flex .items-center .gap-2}
+### [Activate the `devicemapper` after reboot](#activate-the-devicemapper-after-reboot) {#activate-the-devicemapper-after-reboot .flex .items-center .gap-2}
 
 If you reboot the host and find that the `docker` service failed to start, look for the error, \"Non existing device\". You need to re-activate the logical volumes with this command:
 
@@ -521,7 +513,7 @@ If you reboot the host and find that the `docker` service failed to start, look 
 $ sudo lvchange -ay docker/thinpool
 ```
 
-## [How the `devicemapper` storage driver works](#how-the-devicemapper-storage-driver-works) {#how-the-devicemapper-storage-driver-works .scroll-mt-20 .flex .items-center .gap-2}
+## [How the `devicemapper` storage driver works](#how-the-devicemapper-storage-driver-works) {#how-the-devicemapper-storage-driver-works .flex .items-center .gap-2}
 
 > Warning
 >
@@ -551,17 +543,17 @@ $ mount |grep devicemapper
 
 When you use `devicemapper`, Docker stores image and layer contents in the thinpool, and exposes them to containers by mounting them under subdirectories of `/var/lib/docker/devicemapper/`.
 
-### [Image and container layers on-disk](#image-and-container-layers-on-disk) {#image-and-container-layers-on-disk .scroll-mt-20 .flex .items-center .gap-2}
+### [Image and container layers on-disk](#image-and-container-layers-on-disk) {#image-and-container-layers-on-disk .flex .items-center .gap-2}
 
 The `/var/lib/docker/devicemapper/metadata/` directory contains metadata about the Devicemapper configuration itself and about each image and container layer that exist. The `devicemapper` storage driver uses snapshots, and this metadata include information about those snapshots. These files are in JSON format.
 
 The `/var/lib/docker/devicemapper/mnt/` directory contains a mount point for each image and container layer that exists. Image layer mount points are empty, but a container\'s mount point shows the container\'s filesystem as it appears from within the container.
 
-### [Image layering and sharing](#image-layering-and-sharing) {#image-layering-and-sharing .scroll-mt-20 .flex .items-center .gap-2}
+### [Image layering and sharing](#image-layering-and-sharing) {#image-layering-and-sharing .flex .items-center .gap-2}
 
 The `devicemapper` storage driver uses dedicated block devices rather than formatted filesystems, and operates on files at the block level for maximum performance during copy-on-write (CoW) operations.
 
-#### [Snapshots](#snapshots) {#snapshots .scroll-mt-20 .flex .items-center .gap-2}
+#### [Snapshots](#snapshots) {#snapshots .flex .items-center .gap-2}
 
 Another feature of `devicemapper` is its use of snapshots (also sometimes called *thin devices* or *virtual devices*), which store the differences introduced in each layer as very small, lightweight thin pools. Snapshots provide many benefits:
 
@@ -573,7 +565,7 @@ Another feature of `devicemapper` is its use of snapshots (also sometimes called
 
 -   Snapshots can be backed up using standard OS-level backup utilities. Just make a copy of `/var/lib/docker/devicemapper/`.
 
-#### [Devicemapper workflow](#devicemapper-workflow) {#devicemapper-workflow .scroll-mt-20 .flex .items-center .gap-2}
+#### [Devicemapper workflow](#devicemapper-workflow) {#devicemapper-workflow .flex .items-center .gap-2}
 
 When you start Docker with the `devicemapper` storage driver, all objects related to image and container layers are stored in `/var/lib/docker/devicemapper/`, which is backed by one or more block-level devices, either loopback devices (testing only) or physical disks.
 
@@ -585,23 +577,19 @@ When you start Docker with the `devicemapper` storage driver, all objects relate
 
 Each image layer is a snapshot of the layer below it. The lowest layer of each image is a snapshot of the base device that exists in the pool. When you run a container, it is a snapshot of the image the container is based on. The following example shows a Docker host with two running containers. The first is a `ubuntu` container and the second is a `busybox` container.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
+[](https://docs.docker.com/engine/storage/drivers/images/two_dm_container.webp?w=450&h=100)
 
-![Ubuntu and busybox image layers](https://docs.docker.com/engine/storage/drivers/images/two_dm_container.webp)
+## [How container reads and writes work with `devicemapper`](#how-container-reads-and-writes-work-with-devicemapper) {#how-container-reads-and-writes-work-with-devicemapper .flex .items-center .gap-2}
 
-## [How container reads and writes work with `devicemapper`](#how-container-reads-and-writes-work-with-devicemapper) {#how-container-reads-and-writes-work-with-devicemapper .scroll-mt-20 .flex .items-center .gap-2}
-
-### [Reading files](#reading-files) {#reading-files .scroll-mt-20 .flex .items-center .gap-2}
+### [Reading files](#reading-files) {#reading-files .flex .items-center .gap-2}
 
 With `devicemapper`, reads happen at the block level. The diagram below shows the high level process for reading a single block (`0x44f`) in an example container.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Reading a block with devicemapper](https://docs.docker.com/engine/storage/drivers/images/dm_container.webp)
+[](https://docs.docker.com/engine/storage/drivers/images/dm_container.webp?w=650)
 
 An application makes a read request for block `0x44f` in the container. Because the container is a thin snapshot of an image, it doesn\'t have the block, but it has a pointer to the block on the nearest parent image where it does exist, and it reads the block from there. The block now exists in the container\'s memory.
 
-### [Writing files](#writing-files) {#writing-files .scroll-mt-20 .flex .items-center .gap-2}
+### [Writing files](#writing-files) {#writing-files .flex .items-center .gap-2}
 
 **Writing a new file**: With the `devicemapper` driver, writing new data to a container is accomplished by an *allocate-on-demand* operation. Each block of the new file is allocated in the container\'s writable layer and the block is written there.
 
@@ -611,7 +599,7 @@ An application makes a read request for block `0x44f` in the container. Because 
 
 **Writing and then deleting a file**: If a container writes to a file and later deletes the file, all of those operations happen in the container\'s writable layer. In that case, if you are using `direct-lvm`, the blocks are freed. If you use `loop-lvm`, the blocks may not be freed. This is another reason not to use `loop-lvm` in production.
 
-## [Device Mapper and Docker performance](#device-mapper-and-docker-performance) {#device-mapper-and-docker-performance .scroll-mt-20 .flex .items-center .gap-2}
+## [Device Mapper and Docker performance](#device-mapper-and-docker-performance) {#device-mapper-and-docker-performance .flex .items-center .gap-2}
 
 -   **`allocate-on demand` performance impact**:
 
@@ -619,7 +607,7 @@ An application makes a read request for block `0x44f` in the container. Because 
 
 -   **Copy-on-write performance impact**: The first time a container modifies a specific block, that block is written to the container\'s writable layer. Because these writes happen at the level of the block rather than the file, performance impact is minimized. However, writing a large number of blocks can still negatively impact performance, and the `devicemapper` storage driver may actually perform worse than other storage drivers in this scenario. For write-heavy workloads, you should use data volumes, which bypass the storage driver completely.
 
-### [Performance best practices](#performance-best-practices) {#performance-best-practices .scroll-mt-20 .flex .items-center .gap-2}
+### [Performance best practices](#performance-best-practices) {#performance-best-practices .flex .items-center .gap-2}
 
 Keep these things in mind to maximize performance when using the `devicemapper` storage driver.
 
@@ -635,7 +623,7 @@ Keep these things in mind to maximize performance when using the `devicemapper` 
     >
     > When using `devicemapper` and the `json-file` log driver, the log files generated by a container are still stored in Docker\'s dataroot directory, by default `/var/lib/docker`. If your containers generate lots of log messages, this may lead to increased disk usage or the inability to manage your system due to a full disk. You can configure a [log driver](https://docs.docker.com/engine/logging/configure/) to store your container logs externally.
 
-## [Related Information](#related-information) {#related-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Related Information](#related-information) {#related-information .flex .items-center .gap-2}
 
 -   [Volumes](https://docs.docker.com/engine/storage/volumes/)
 -   [Understand images, containers, and storage drivers](https://docs.docker.com/engine/storage/drivers/)

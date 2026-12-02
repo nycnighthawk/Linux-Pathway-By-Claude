@@ -1,14 +1,6 @@
 ---
-{"title": "Select a storage driver", "url": "https://docs.docker.com/engine/storage/drivers/select-storage-driver/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Select a storage driver", "url": "https://docs.docker.com/engine/storage/drivers/select-storage-driver/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Select a storage driver {#select-a-storage-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Ideally, very little data is written to a container\'s writable layer, and you use Docker volumes to write data. However, some workloads require you to be able to write to the container\'s writable layer. This is where storage drivers come in.
 
@@ -16,11 +8,11 @@ Ideally, very little data is written to a container\'s writable layer, and you u
 >
 > Docker Engine 29.0 and later uses the [containerd image store](https://docs.docker.com/engine/storage/containerd/) by default for fresh installations. If you upgraded from an earlier version, your daemon continues using the classic storage drivers described on this page. You can migrate to the containerd image store following the instructions in the [containerd image store](https://docs.docker.com/engine/storage/containerd/) documentation.
 
-Docker supports several storage drivers, using a pluggable architecture. The storage driver controls how images and containers are stored and managed on your Docker host. After you have read the [storage driver overview](https://docs.docker.com/engine/storage/drivers/), the next step is to choose the best storage driver for your workloads. Use the storage driver with the best overall performance and stability in the most usual scenarios.
+Docker supports several storage drivers, using a pluggable architecture. The storage driver controls how images and containers are stored and managed on your Docker host. After you have read the [storage driver overview](https://docs.docker.com/engine/storage/drivers/) , the next step is to choose the best storage driver for your workloads. Use the storage driver with the best overall performance and stability in the most usual scenarios.
 
 > Note
 >
-> This page discusses storage drivers for Docker Engine on Linux. If you\'re running the Docker daemon with Windows as the host OS, the only supported storage driver is windowsfilter. For more information, see [windowsfilter](https://docs.docker.com/engine/storage/drivers/windowsfilter-driver/).
+> This page discusses storage drivers for Docker Engine on Linux. If you\'re running the Docker daemon with Windows as the host OS, the only supported storage driver is windowsfilter. For more information, see [windowsfilter](https://docs.docker.com/engine/storage/drivers/windowsfilter-driver/) .
 
 The Docker Engine provides the following storage backends on Linux:
 
@@ -32,17 +24,17 @@ The Docker Engine provides the following storage backends on Linux:
   `btrfs` and `zfs`             Allow for advanced options, such as creating snapshots, but require more maintenance and setup. Each relies on the backing filesystem being configured correctly.
   `vfs`                         Intended for testing purposes, and for situations where no copy-on-write filesystem can be used. Performance is poor, and not generally recommended for production use.
 
-The Docker Engine has a prioritized list of which storage driver to use if no storage driver is explicitly configured, assuming that the storage driver meets the prerequisites, and automatically selects a compatible storage driver. You can see the order in the [source code for Docker Engine 29.8.2](https://github.com/moby/moby/blob/docker-v29.8.2/daemon/graphdriver/driver_linux.go).
+The Docker Engine has a prioritized list of which storage driver to use if no storage driver is explicitly configured, assuming that the storage driver meets the prerequisites, and automatically selects a compatible storage driver. You can see the order in the [source code for Docker Engine 29.10.1](https://github.com/moby/moby/blob/docker-v29.10.1/daemon/graphdriver/driver_linux.go) .
 
-Some storage drivers require you to use a specific format for the backing filesystem. If you have external requirements to use a specific backing filesystem, this may limit your choices. See [Supported backing filesystems](#supported-backing-filesystems).
+Some storage drivers require you to use a specific format for the backing filesystem. If you have external requirements to use a specific backing filesystem, this may limit your choices. See [Supported backing filesystems](#supported-backing-filesystems) .
 
 After you have narrowed down which storage drivers you can choose from, your choice is determined by the characteristics of your workload and the level of stability you need. See [Other considerations](#other-considerations) for help in making the final decision.
 
-## [Supported storage drivers per Linux distribution](#supported-storage-drivers-per-linux-distribution) {#supported-storage-drivers-per-linux-distribution .scroll-mt-20 .flex .items-center .gap-2}
+## [Supported storage drivers per Linux distribution](#supported-storage-drivers-per-linux-distribution) {#supported-storage-drivers-per-linux-distribution .flex .items-center .gap-2}
 
 > Note
 >
-> Modifying the storage driver by editing the daemon configuration file isn\'t supported on Docker Desktop. Docker Desktop uses the [containerd image store](https://docs.docker.com/desktop/features/containerd/) by default (version 4.34 and later for clean installs). The following table is also not applicable for the Docker Engine in rootless mode. For the drivers available in rootless mode, see the [Rootless mode documentation](https://docs.docker.com/engine/security/rootless/).
+> Modifying the storage driver by editing the daemon configuration file isn\'t supported on Docker Desktop. Docker Desktop uses the [containerd image store](https://docs.docker.com/desktop/features/containerd/) by default (version 4.34 and later for clean installs). The following table is also not applicable for the Docker Engine in rootless mode. For the drivers available in rootless mode, see the [Rootless mode documentation](https://docs.docker.com/engine/security/rootless/) .
 
 This section applies to classic storage drivers only. If you\'re using the containerd image store (the default for Docker Engine 29.0+), see the [containerd image store documentation](https://docs.docker.com/engine/storage/containerd/) instead.
 
@@ -59,13 +51,13 @@ Your operating system and kernel may not support every classic storage driver. F
 
 For systems using classic storage drivers, `overlay2` provides broad compatibility across Linux distributions. Use Docker volumes for write-heavy workloads instead of relying on writing data to the container\'s writable layer.
 
-The `vfs` storage driver is usually not the best choice, and primarily intended for debugging purposes in situations where no other storage-driver is supported. Before using the `vfs` storage driver, be sure to read about [its performance and storage characteristics and limitations](https://docs.docker.com/engine/storage/drivers/vfs-driver/).
+The `vfs` storage driver is usually not the best choice, and primarily intended for debugging purposes in situations where no other storage-driver is supported. Before using the `vfs` storage driver, be sure to read about [its performance and storage characteristics and limitations](https://docs.docker.com/engine/storage/drivers/vfs-driver/) .
 
 The recommendations in the table above are known to work for a large number of users. If you use a recommended configuration and find a reproducible issue, it\'s likely to be fixed very quickly. If the driver that you want to use is not recommended according to this table, you can run it at your own risk. You can and should still report any issues you run into. However, such issues have a lower priority than issues encountered when using a recommended configuration.
 
 Depending on your Linux distribution, other storage-drivers, such as `btrfs` may be available. These storage drivers can have advantages for specific use-cases, but may require additional set-up or maintenance, which make them not recommended for common scenarios. Refer to the documentation for those storage drivers for details.
 
-## [Supported backing filesystems](#supported-backing-filesystems) {#supported-backing-filesystems .scroll-mt-20 .flex .items-center .gap-2}
+## [Supported backing filesystems](#supported-backing-filesystems) {#supported-backing-filesystems .flex .items-center .gap-2}
 
 With regard to Docker, the backing filesystem is the filesystem where `/var/lib/docker/` is located. Some storage drivers only work with specific backing filesystems.
 
@@ -81,9 +73,9 @@ With regard to Docker, the backing filesystem is the filesystem where `/var/lib/
 >
 > Most filesystems should work if they have the required features. Consult [OverlayFS](https://www.kernel.org/doc/html/latest/filesystems/overlayfs.html) for more information.
 
-## [Other considerations](#other-considerations) {#other-considerations .scroll-mt-20 .flex .items-center .gap-2}
+## [Other considerations](#other-considerations) {#other-considerations .flex .items-center .gap-2}
 
-### [Suitability for your workload](#suitability-for-your-workload) {#suitability-for-your-workload .scroll-mt-20 .flex .items-center .gap-2}
+### [Suitability for your workload](#suitability-for-your-workload) {#suitability-for-your-workload .flex .items-center .gap-2}
 
 Among other things, each storage driver has its own performance characteristics that make it more or less suitable for different workloads. Consider the following generalizations:
 
@@ -94,21 +86,21 @@ Among other things, each storage driver has its own performance characteristics 
 
 More information about performance, suitability, and best practices is available in the documentation for each storage driver.
 
-### [Shared storage systems and the storage driver](#shared-storage-systems-and-the-storage-driver) {#shared-storage-systems-and-the-storage-driver .scroll-mt-20 .flex .items-center .gap-2}
+### [Shared storage systems and the storage driver](#shared-storage-systems-and-the-storage-driver) {#shared-storage-systems-and-the-storage-driver .flex .items-center .gap-2}
 
 If you use SAN, NAS, hardware RAID, or other shared storage systems, those systems may provide high availability, increased performance, thin provisioning, deduplication, and compression. In many cases, Docker can work on top of these storage systems, but Docker doesn\'t closely integrate with them.
 
 Each Docker storage driver is based on a Linux filesystem or volume manager. Be sure to follow existing best practices for operating your storage driver (filesystem or volume manager) on top of your shared storage system. For example, if using the ZFS storage driver on top of a shared storage system, be sure to follow best practices for operating ZFS filesystems on top of that specific shared storage system.
 
-### [Stability](#stability) {#stability .scroll-mt-20 .flex .items-center .gap-2}
+### [Stability](#stability) {#stability .flex .items-center .gap-2}
 
 For some users, stability is more important than performance. Though Docker considers all of the storage drivers mentioned here to be stable, some are newer and are still under active development. In general, `overlay2` provides the highest stability.
 
-### [Test with your own workloads](#test-with-your-own-workloads) {#test-with-your-own-workloads .scroll-mt-20 .flex .items-center .gap-2}
+### [Test with your own workloads](#test-with-your-own-workloads) {#test-with-your-own-workloads .flex .items-center .gap-2}
 
 You can test Docker\'s performance when running your own workloads on different storage drivers. Make sure to use equivalent hardware and workloads to match production conditions, so you can see which storage driver offers the best overall performance.
 
-## [Check your current storage driver](#check-your-current-storage-driver) {#check-your-current-storage-driver .scroll-mt-20 .flex .items-center .gap-2}
+## [Check your current storage driver](#check-your-current-storage-driver) {#check-your-current-storage-driver .flex .items-center .gap-2}
 
 The detailed documentation for each individual storage driver details all of the set-up steps to use a given storage driver.
 
@@ -130,7 +122,7 @@ To change the storage driver, see the specific instructions for the new storage 
 >
 > When you change the storage driver, any existing images and containers become inaccessible. This is because their layers can\'t be used by the new storage driver. If you revert your changes, you can access the old images and containers again, but any that you pulled or created using the new driver are then inaccessible.
 
-## [Related information](#related-information) {#related-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Related information](#related-information) {#related-information .flex .items-center .gap-2}
 
 -   [Storage drivers](https://docs.docker.com/engine/storage/drivers/)
 -   [`overlay2` storage driver](https://docs.docker.com/engine/storage/drivers/overlayfs-driver/)

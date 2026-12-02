@@ -1,61 +1,7 @@
 ---
-{"title": "IPvlan network driver", "url": "https://docs.docker.com/engine/network/drivers/ipvlan/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "IPvlan network driver", "url": "https://docs.docker.com/engine/network/drivers/ipvlan/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# IPvlan network driver {#ipvlan-network-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-The IPvlan driver gives users total control over both IPv4 and IPv6 addressing. The VLAN driver builds on top of that in giving operators complete control of layer 2 VLAN tagging and even IPvlan L3 routing for users interested in underlay network integration. For overlay deployments that abstract away physical constraints see the [multi-host overlay](https://docs.docker.com/engine/network/drivers/overlay/) driver.
-
-IPvlan is a network virtualization technique that provides lightweight container networking. The Linux implementations are extremely lightweight because rather than using the traditional Linux bridge for isolation, they are associated to a Linux Ethernet interface or sub-interface to enforce separation between networks and connectivity to the physical network.
-
-IPvlan offers a number of unique features and plenty of room for further innovations with the various modes. Two high level advantages of these approaches are, the positive performance implications of bypassing the Linux bridge and the simplicity of having fewer moving parts. Removing the bridge that traditionally resides in between the Docker host NIC and container interface leaves a simple setup consisting of container interfaces, attached directly to the Docker host interface. This result is easy to access for external facing services as there is no need for port mappings in these scenarios.
-
-## [Options](#options) {#options .scroll-mt-20 .flex .items-center .gap-2}
-
-The following table describes the driver-specific options that you can pass to `--opt` when creating a network using the `ipvlan` driver.
-
-  Option          Default    Description
-  --------------- ---------- -----------------------------------------------------------------------
-  `ipvlan_mode`   `l2`       Sets the IPvlan operating mode. Can be one of: `l2`, `l3`, `l3s`
-  `ipvlan_flag`   `bridge`   Sets the IPvlan mode flag. Can be one of: `bridge`, `private`, `vepa`
-  `parent`                   Specifies the parent interface to use.
-
-## [Examples](#examples) {#examples .scroll-mt-20 .flex .items-center .gap-2}
-
-### [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
-
--   The examples on this page are all single host.
--   All examples can be performed on a single host running Docker. Any example using a sub-interface like `eth0.10` can be replaced with `eth0` or any other valid parent interface on the Docker host. Sub-interfaces with a `.` are created on the fly. `-o parent` interfaces can also be left out of the `docker network create` all together and the driver will create a `dummy` interface that will enable local host connectivity to perform the examples.
--   Kernel requirements:
-    -   IPvlan Linux kernel v4.2+ (support for earlier kernels exists but is buggy). To check your current kernel version, use `uname -r`
-
-### [IPvlan L2 mode example usage](#ipvlan-l2-mode-example-usage) {#ipvlan-l2-mode-example-usage .scroll-mt-20 .flex .items-center .gap-2}
-
-An example of the IPvlan `L2` mode topology is shown in the following image. The driver is specified with `-d driver_name` option. In this case `-d ipvlan`.
-
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Simple IPvlan L2 Mode Example](https://docs.docker.com/engine/network/drivers/images/ipvlan_l2_simple.png)
-
-The parent interface in the next example `-o parent=eth0` is configured as follows:
-
-``` {.chroma tabindex="0"}
-$ ip addr show eth0
-3: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
-    inet 192.168.1.250/24 brd 192.168.1.255 scope global eth0
-```
-
-Use the network from the host\'s interface as the `--subnet` in the `docker network create`. The container will be attached to the same network as the host interface as set via the `-o parent=` option.
-
-Create the IPvlan network and run a container attaching to it:
-
-``` {.chroma tabindex="0"}
 # IPvlan  (-o ipvlan_mode= Defaults to L2 mode if not specified)
 $ docker network create -d ipvlan \
     --subnet=192.168.1.0/24 \
@@ -74,9 +20,7 @@ The default mode for IPvlan is `l2`. If `-o ipvlan_mode=` is left unspecified, t
 
 To help understand how this mode interacts with other hosts, the following figure shows the same layer 2 segment between two Docker hosts that applies to and IPvlan L2 mode.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Multiple IPvlan hosts](https://docs.docker.com/engine/network/drivers/images/macvlan-bridge-ipvlan-l2.webp)
+[](https://docs.docker.com/engine/network/drivers/images/macvlan-bridge-ipvlan-l2.webp?w=700)
 
 The following will create the exact same network as the network `db_net` created earlier, with the driver defaults for `--gateway=192.168.1.1` and `-o ipvlan_mode=l2`.
 
@@ -125,15 +69,13 @@ $ docker exec -it cid2 /bin/sh
 $ docker exec -it cid3 /bin/sh
 ```
 
-### [IPvlan 802.1Q trunk L2 mode example usage](#ipvlan-8021q-trunk-l2-mode-example-usage) {#ipvlan-8021q-trunk-l2-mode-example-usage .scroll-mt-20 .flex .items-center .gap-2}
+### [IPvlan 802.1Q trunk L2 mode example usage](#ipvlan-8021q-trunk-l2-mode-example-usage) {#ipvlan-8021q-trunk-l2-mode-example-usage .flex .items-center .gap-2}
 
 Architecturally, IPvlan L2 mode trunking is the same as Macvlan with regard to gateways and L2 path isolation. There are nuances that can be advantageous for CAM table pressure in ToR switches, one MAC per port and MAC exhaustion on a host\'s parent NIC to name a few. The 802.1Q trunk scenario looks the same. Both modes adhere to tagging standards and have seamless integration with the physical network for underlay integration and hardware vendor plugin integrations.
 
 Hosts on the same VLAN are typically on the same subnet and almost always are grouped together based on their security policy. In most scenarios, a multi-tier application is tiered into different subnets because the security profile of each process requires some form of isolation. For example, hosting your credit card processing on the same virtual network as the frontend webserver would be a regulatory compliance issue, along with circumventing the long standing best practice of layered defense in depth architectures. VLANs or the equivocal VNI (Virtual Network Identifier) when using the Overlay driver, are the first step in isolating tenant traffic.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Docker VLANs in-depth](https://docs.docker.com/engine/network/drivers/images/vlans-deeper-look.webp)
+[](https://docs.docker.com/engine/network/drivers/images/vlans-deeper-look.webp)
 
 The Linux sub-interface tagged with a VLAN can either already exist or will be created when you call a `docker network create`. `docker network rm` will delete the sub-interface. Parent interfaces such as `eth0` are not deleted, only sub-interfaces with a netlink parent index \> 0.
 
@@ -145,7 +87,7 @@ For example: use `eth0.10` to denote a sub-interface of `eth0` tagged with the V
 
 The example creates the VLAN tagged networks and then starts two containers to test connectivity between containers. Different VLANs cannot ping one another without a router routing between the two networks. The default namespace is not reachable per IPvlan design in order to isolate container namespaces from the underlying host.
 
-#### [VLAN ID 20](#vlan-id-20) {#vlan-id-20 .scroll-mt-20 .flex .items-center .gap-2}
+#### [VLAN ID 20](#vlan-id-20) {#vlan-id-20 .flex .items-center .gap-2}
 
 In the first network tagged and isolated by the Docker host, `eth0.20` is the parent interface tagged with VLAN id `20` specified with `-o parent=eth0.20`. Other naming formats can be used, but the links need to be added and deleted manually using `ip link` or Linux configuration files. As long as the `-o parent` exists, anything can be used if it is compliant with Linux netlink.
 
@@ -161,7 +103,7 @@ $ docker run --net=ipvlan20 -it --name ivlan_test1 --rm alpine /bin/sh
 $ docker run --net=ipvlan20 -it --name ivlan_test2 --rm alpine /bin/sh
 ```
 
-#### [VLAN ID 30](#vlan-id-30) {#vlan-id-30 .scroll-mt-20 .flex .items-center .gap-2}
+#### [VLAN ID 30](#vlan-id-30) {#vlan-id-30 .flex .items-center .gap-2}
 
 In the second network, tagged and isolated by the Docker host, `eth0.30` is the parent interface tagged with VLAN id `30` specified with `-o parent=eth0.30`. The `ipvlan_mode=` defaults to l2 mode `ipvlan_mode=l2`. It can also be explicitly set with the same result as shown in the next example.
 
@@ -212,13 +154,11 @@ An example being, NetOps provides VLAN ID and the associated subnets for VLANs b
 -   VLAN: 30, Subnet: 10.1.100.0/16, Gateway: 10.1.100.1
     -   `--subnet=10.1.100.0/16 --gateway=10.1.100.1 -o parent=eth0.30`
 
-### [IPvlan L3 mode example](#ipvlan-l3-mode-example) {#ipvlan-l3-mode-example .scroll-mt-20 .flex .items-center .gap-2}
+### [IPvlan L3 mode example](#ipvlan-l3-mode-example) {#ipvlan-l3-mode-example .flex .items-center .gap-2}
 
 IPvlan will require routes to be distributed to each endpoint. The driver only builds the IPvlan L3 mode port and attaches the container to the interface. Route distribution throughout a cluster is beyond the initial implementation of this single host scoped driver. In L3 mode, the Docker host is very similar to a router starting new networks in the container. They are on networks that the upstream network will not know about without route distribution. For those curious how IPvlan L3 will fit into container networking, see the following examples.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Docker IPvlan L2 mode](https://docs.docker.com/engine/network/drivers/images/ipvlan-l3.webp)
+[](https://docs.docker.com/engine/network/drivers/images/ipvlan-l3.webp?w=500)
 
 IPvlan L3 mode drops all broadcast and multicast traffic. This reason alone makes IPvlan L3 mode a prime candidate for those looking for massive scale and predictable network integrations. It is predictable and in turn will lead to greater uptimes because there is no bridging involved. Bridging loops have been responsible for high profile outages that can be hard to pinpoint depending on the size of the failure domain. This is due to the cascading nature of BPDUs (Bridge Port Data Units) that are flooded throughout a broadcast domain (VLAN) to find and block topology loops. Eliminating bridging domains, or at the least, keeping them isolated to a pair of ToRs (top of rack switches) will reduce hard to troubleshoot bridging instabilities. IPvlan L2 modes is well suited for isolated VLANs only trunked into a pair of ToRs that can provide a loop-free non-blocking fabric. The next step further is to route at the edge via IPvlan L3 mode that reduces a failure domain to a local host only.
 
@@ -270,7 +210,7 @@ $ docker run --net=ipnet210 --ip=10.1.214.9 -it --rm alpine ping -c 2 192.168.21
 
 In order to ping the containers from a remote Docker host or the container be able to ping a remote host, the remote host or the physical network in between need to have a route pointing to the host IP address of the container\'s Docker host eth interface.
 
-### [Dual stack IPv4 IPv6 IPvlan L2 mode](#dual-stack-ipv4-ipv6-ipvlan-l2-mode) {#dual-stack-ipv4-ipv6-ipvlan-l2-mode .scroll-mt-20 .flex .items-center .gap-2}
+### [Dual stack IPv4 IPv6 IPvlan L2 mode](#dual-stack-ipv4-ipv6-ipvlan-l2-mode) {#dual-stack-ipv4-ipv6-ipvlan-l2-mode .flex .items-center .gap-2}
 
 -   Not only does Libnetwork give you complete control over IPv4 addressing, but it also gives you total control over IPv6 addressing as well as feature parity between the two address families.
 
@@ -380,7 +320,7 @@ $ docker run --net=ipvlan140 --ip=192.168.140.10 -it --rm alpine /bin/sh
 >
 > Different subnets on the same parent interface in IPvlan `L2` mode cannot ping one another. That requires a router to proxy-arp the requests with a secondary subnet. However, IPvlan `L3` will route the unicast traffic between disparate subnets as long as they share the same `-o parent` parent link.
 
-### [Use router-assigned IPv6 addresses](#use-router-assigned-ipv6-addresses) {#use-router-assigned-ipv6-addresses .scroll-mt-20 .flex .items-center .gap-2}
+### [Use router-assigned IPv6 addresses](#use-router-assigned-ipv6-addresses) {#use-router-assigned-ipv6-addresses .flex .items-center .gap-2}
 
 The previous examples assign IPv6 addresses from a subnet managed by Docker\'s IPAM. On an `ipvlan` network, you can instead let containers receive IPv6 addresses directly from a router on the parent network, using stateless address autoconfiguration (SLAAC).
 
@@ -392,9 +332,9 @@ $ docker network connect \
     my-ipvlan-net my-container
 ```
 
-Use the literal string `IFNAME` in the sysctl name. Docker replaces it with the name of the container\'s interface on this network. `disable_ipv6` is a per-interface sysctl, so it must be set with the `endpoint.sysctls` driver option rather than `docker run --sysctl`. For more details, see [`docker network connect`](/reference/cli/docker/network/connect/#sysctl).
+Use the literal string `IFNAME` in the sysctl name. Docker replaces it with the name of the container\'s interface on this network. `disable_ipv6` is a per-interface sysctl, so it must be set with the `endpoint.sysctls` driver option rather than `docker run --sysctl`. For more details, see [`docker network connect`](/reference/cli/docker/network/connect/#sysctl) .
 
-### [Dual stack IPv4 IPv6 IPvlan L3 mode](#dual-stack-ipv4-ipv6-ipvlan-l3-mode) {#dual-stack-ipv4-ipv6-ipvlan-l3-mode .scroll-mt-20 .flex .items-center .gap-2}
+### [Dual stack IPv4 IPv6 IPvlan L3 mode](#dual-stack-ipv4-ipv6-ipvlan-l3-mode) {#dual-stack-ipv4-ipv6-ipvlan-l3-mode .flex .items-center .gap-2}
 
 Example: IPvlan L3 Mode Dual Stack IPv4/IPv6, Multi-Subnet w/ 802.1Q VLAN Tag:118
 
@@ -455,9 +395,9 @@ default dev eth0  metric 1024
 docker: Error response from daemon: Address already in use.
 ```
 
-### [Manually create 802.1Q links](#manually-create-8021q-links) {#manually-create-8021q-links .scroll-mt-20 .flex .items-center .gap-2}
+### [Manually create 802.1Q links](#manually-create-8021q-links) {#manually-create-8021q-links .flex .items-center .gap-2}
 
-#### [VLAN ID 40](#vlan-id-40) {#vlan-id-40 .scroll-mt-20 .flex .items-center .gap-2}
+#### [VLAN ID 40](#vlan-id-40) {#vlan-id-40 .flex .items-center .gap-2}
 
 If a user does not want the driver to create the VLAN sub-interface, it needs to exist before running `docker network create`. If you have sub-interface naming that is not `interface.vlan_id` it is honored in the `-o parent=` option again as long as the interface exists and is up.
 

@@ -1,5 +1,5 @@
 ---
-{"title": "Create a Key Distribution Service (KDS) root key", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/create-the-key-distribution-services-kds-root-key", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Create a Key Distribution Service (KDS) root key", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/create-the-key-distribution-services-kds-root-key", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Create a Key Distribution Service (KDS) root key

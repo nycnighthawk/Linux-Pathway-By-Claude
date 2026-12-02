@@ -1,14 +1,6 @@
 ---
-{"title": "Registry authentication", "url": "https://docs.docker.com/build/building/registry-auth/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Registry authentication", "url": "https://docs.docker.com/build/building/registry-auth/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Registry authentication {#registry-authentication pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Buildx uses Docker\'s credential configuration to authenticate when pulling images for a build and pushing build results. Sign in to the registry before building:
 
@@ -18,11 +10,11 @@ $ docker login registry.example.com
 
 See the [`docker login` reference](/reference/cli/docker/login/) for credential stores and authentication methods.
 
-## [Select credentials by repository and scope](#select-credentials-by-repository-and-scope) {#select-credentials-by-repository-and-scope .scroll-mt-20 .flex .items-center .gap-2}
+## [Select credentials by repository and scope](#select-credentials-by-repository-and-scope) {#select-credentials-by-repository-and-scope .flex .items-center .gap-2}
 
 Buildx can load separate Docker credential configurations for specific registry repositories and token scopes. Use this when a build needs different credentials for repositories on the same registry, or for pull and push requests.
 
-Store each Docker `config.json` in a directory under `$BUILDX_CONFIG/config/<registry>[/<repository>][@<scope>[,<scope>...]]`. If `BUILDX_CONFIG` isn\'t set, use the [config directory lookup order](https://docs.docker.com/build/building/variables/#buildx_config). Repository paths must match the full repository name. Scopes are registry token actions, such as `pull` and `push`.
+Store each Docker `config.json` in a directory under `$BUILDX_CONFIG/config/<registry>[/<repository>][@<scope>[,<scope>...]]`. If `BUILDX_CONFIG` isn\'t set, use the [config directory lookup order](https://docs.docker.com/build/building/variables/#buildx_config) . Repository paths must match the full repository name. Scopes are registry token actions, such as `pull` and `push`.
 
 For example, the default config directory can contain:
 

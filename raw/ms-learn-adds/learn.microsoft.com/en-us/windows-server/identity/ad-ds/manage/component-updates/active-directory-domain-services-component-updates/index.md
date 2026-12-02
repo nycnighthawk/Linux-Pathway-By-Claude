@@ -1,5 +1,5 @@
 ---
-{"title": "Active Directory Domain Services Component Updates", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/active-directory-domain-services-component-updates", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Active Directory Domain Services Component Updates", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/active-directory-domain-services-component-updates", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Active Directory Domain Services Component Updates
@@ -67,7 +67,43 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
+
+Documentation
+
+-   [AD DS Operations](/en-us/windows-server/identity/ad-ds/manage/component-updates/ad-ds-operations?source=recommendations)
+
+    Learn more about: AD DS Operations
+
+-   [Active Directory Accounts](/en-us/windows-server/identity/ad-ds/manage/understand-default-user-accounts?source=recommendations)
+
+    This article discusses how to create default local Windows Server Active Directory accounts on a domain controller.
+
+-   [Active Directory Replication and Topology Management Using Windows PowerShell](/en-us/windows-server/identity/ad-ds/manage/powershell/active-directory-replication-and-topology-management-using-windows-powershell?source=recommendations)
+
+    Learn more about: Active Directory Replication and Topology Management Using Windows PowerShell
+
+-   [AD DS Troubleshooting](/en-us/windows-server/identity/ad-ds/manage/ad-ds-troubleshooting?source=recommendations)
+
+    Overview of the troubleshooting section for AD DS
+
+-   [Active Directory domain join permissions in Windows Server](/en-us/windows-server/identity/ad-ds/manage/active-directory-domain-join-permissions?source=recommendations)
+
+    This article describes the permissions required in Active Directory to successfully join computers to a Windows Server domain using a new computer account or an existing account.
+
+Training
+
+Module
+
+[Active Directory Domain Services migration - Training](/en-us/training/modules/active-directory-domain-services-migration/?source=recommendations)
+
+Determine the best approach to moving domain controllers to Windows Server 2025.
+
+Certification
+
+[Microsoft Certified: Identity and Access Administrator Associate - Certifications](/en-us/credentials/certifications/identity-and-access-administrator/?source=recommendations)
+
+Demonstrate the features of Microsoft Entra ID to modernize identity solutions, implement hybrid solutions, and implement identity governance.
 
 ------------------------------------------------------------------------
 

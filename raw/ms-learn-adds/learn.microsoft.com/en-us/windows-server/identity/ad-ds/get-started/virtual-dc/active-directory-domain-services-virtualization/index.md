@@ -1,5 +1,5 @@
 ---
-{"title": "Active Directory Domain Services Virtualization", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-virtualization", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Active Directory Domain Services Virtualization", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-virtualization", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Active Directory Domain Services Virtualization

@@ -1,32 +1,24 @@
 ---
-{"title": "Cache storage backends", "url": "https://docs.docker.com/build/cache/backends/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Cache storage backends", "url": "https://docs.docker.com/build/cache/backends/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Cache storage backends {#cache-storage-backends pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 To ensure fast builds, BuildKit automatically caches the build result in its own internal cache. Additionally, BuildKit also supports exporting build cache to an external location, making it possible to import in future builds.
 
 An external cache becomes almost essential in CI/CD build environments. Such environments usually have little-to-no persistence between runs, but it\'s still important to keep the runtime of image builds as low as possible.
 
-The default `docker` driver supports the `inline`, `local`, `registry`, and `gha` cache backends, but only if you have enabled the [containerd image store](https://docs.docker.com/desktop/features/containerd/). Other cache backends require you to select a different [driver](https://docs.docker.com/build/builders/drivers/).
+The default `docker` driver supports the `inline`, `local`, `registry`, and `gha` cache backends, but only if you have enabled the [containerd image store](https://docs.docker.com/desktop/features/containerd/) . Other cache backends require you to select a different [driver](https://docs.docker.com/build/builders/drivers/) .
 
 > Warning
 >
-> If you use secrets or credentials inside your build process, ensure you manipulate them using the dedicated [`--secret` option](/reference/cli/docker/buildx/build/#secret). Manually managing secrets using `COPY` or `ARG` could result in leaked credentials.
+> If you use secrets or credentials inside your build process, ensure you manipulate them using the dedicated [`--secret` option](/reference/cli/docker/buildx/build/#secret) . Manually managing secrets using `COPY` or `ARG` could result in leaked credentials.
 
-## [Backends](#backends) {#backends .scroll-mt-20 .flex .items-center .gap-2}
+## [Backends](#backends) {#backends .flex .items-center .gap-2}
 
 Buildx supports the following cache storage backends:
 
 -   `inline`: embeds the build cache into the image.
 
-    The inline cache gets pushed to the same location as the main output result. This only works with the [`image` exporter](https://docs.docker.com/build/exporters/image-registry/).
+    The inline cache gets pushed to the same location as the main output result. This only works with the [`image` exporter](https://docs.docker.com/build/exporters/image-registry/) .
 
 -   `registry`: embeds the build cache into a separate image, and pushes to a dedicated location separate from the main output.
 
@@ -34,11 +26,11 @@ Buildx supports the following cache storage backends:
 
 -   `gha`: uploads the build cache to [GitHub Actions cache](https://docs.github.com/en/rest/actions/cache) (beta).
 
--   `s3`: uploads the build cache to an [AWS S3 bucket](https://aws.amazon.com/s3/) (unreleased).
+-   `s3`: uploads the build cache to an [AWS S3 bucket](https://aws.amazon.com/s3/) (experimental).
 
--   `azblob`: uploads the build cache to [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/) (unreleased).
+-   `azblob`: uploads the build cache to [Azure Blob Storage](https://azure.microsoft.com/en-us/services/storage/blobs/) (experimental).
 
-## [Command syntax](#command-syntax) {#command-syntax .scroll-mt-20 .flex .items-center .gap-2}
+## [Command syntax](#command-syntax) {#command-syntax .flex .items-center .gap-2}
 
 To use any of the cache backends, you first need to specify it on build with the [`--cache-to` option](/reference/cli/docker/buildx/build/#cache-to) to export the cache to your storage backend of choice. Then, use the [`--cache-from` option](/reference/cli/docker/buildx/build/#cache-from) to import the cache from the storage backend into the current build. Unlike the local BuildKit cache (which is always enabled), all of the cache storage backends must be explicitly exported to, and explicitly imported from.
 
@@ -54,7 +46,7 @@ $ docker buildx build --push -t <registry>/<image> \
 >
 > As a general rule, each cache writes to some location. No location can be written to twice, without overwriting the previously cached data. If you want to maintain multiple scoped caches (for example, a cache per Git branch), then ensure that you use different locations for exported cache.
 
-## [Multiple caches](#multiple-caches) {#multiple-caches .scroll-mt-20 .flex .items-center .gap-2}
+## [Multiple caches](#multiple-caches) {#multiple-caches .flex .items-center .gap-2}
 
 BuildKit supports multiple cache exporters, allowing you to push cache to more than one destination. You can also import from as many remote caches as you\'d like. For example, a common pattern is to use the cache of both the current branch and the main branch. The following example shows importing cache from multiple locations using the registry cache backend:
 
@@ -65,7 +57,7 @@ $ docker buildx build --push -t <registry>/<image> \
   --cache-from type=registry,ref=<registry>/<cache-image>:main .
 ```
 
-## [Configuration options](#configuration-options) {#configuration-options .scroll-mt-20 .flex .items-center .gap-2}
+## [Configuration options](#configuration-options) {#configuration-options .flex .items-center .gap-2}
 
 This section describes some configuration options available when generating cache exports. The options described here are common for at least two or more backend types. Additionally, the different backend types support specific parameters as well. See the detailed page about each backend type for more information about which configuration parameters apply.
 
@@ -75,7 +67,7 @@ The common parameters described here are:
 -   [Cache compression](#cache-compression)
 -   [OCI media type](#oci-media-types)
 
-### [Cache mode](#cache-mode) {#cache-mode .scroll-mt-20 .flex .items-center .gap-2}
+### [Cache mode](#cache-mode) {#cache-mode .flex .items-center .gap-2}
 
 When generating a cache output, the `--cache-to` argument accepts a `mode` option for defining which layers to include in the exported cache. This is supported by all cache backends except for the `inline` cache.
 
@@ -93,9 +85,9 @@ In `min` cache mode (the default), only layers that are exported into the result
 
 While `min` cache is typically smaller (which speeds up import/export times, and reduces storage costs), `max` cache is more likely to get more cache hits. Depending on the complexity and location of your build, you should experiment with both parameters to find the results that work best for you.
 
-### [Cache compression](#cache-compression) {#cache-compression .scroll-mt-20 .flex .items-center .gap-2}
+### [Cache compression](#cache-compression) {#cache-compression .flex .items-center .gap-2}
 
-The cache compression options are the same as the [exporter compression options](https://docs.docker.com/build/exporters/#compression). This is supported by the `local` and `registry` cache backends.
+The cache compression options are the same as the [exporter compression options](https://docs.docker.com/build/exporters/#compression) . This is supported by the `local`, `registry`, and `s3` cache backends. Set these options on `--cache-to`; they do not apply to `--cache-from`. The `inline` cache uses the image exporter\'s compression settings.
 
 For example, to compress the `registry` cache with `zstd` compression:
 
@@ -105,9 +97,9 @@ $ docker buildx build --push -t <registry>/<image> \
   --cache-from type=registry,ref=<registry>/<cache-image> .
 ```
 
-### [OCI media types](#oci-media-types) {#oci-media-types .scroll-mt-20 .flex .items-center .gap-2}
+### [OCI media types](#oci-media-types) {#oci-media-types .flex .items-center .gap-2}
 
-The cache OCI options are the same as the [exporter OCI options](https://docs.docker.com/build/exporters/#oci-media-types). These are supported by the `local` and `registry` cache backends.
+The cache OCI options are the same as the [exporter OCI options](https://docs.docker.com/build/exporters/#oci-media-types) . These are supported by the `local` and `registry` cache backends.
 
 For example, to export OCI media type cache, use the `oci-mediatypes` property:
 

@@ -1,20 +1,12 @@
 ---
-{"title": "Alternative container runtimes", "url": "https://docs.docker.com/engine/daemon/alternative-runtimes/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Alternative container runtimes", "url": "https://docs.docker.com/engine/daemon/alternative-runtimes/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Alternative container runtimes {#alternative-container-runtimes pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Docker Engine uses containerd for managing the container lifecycle, which includes creating, starting, and stopping containers. By default, containerd uses runc as its container runtime.
 
-## [What runtimes can I use?](#what-runtimes-can-i-use) {#what-runtimes-can-i-use .scroll-mt-20 .flex .items-center .gap-2}
+## [What runtimes can I use?](#what-runtimes-can-i-use) {#what-runtimes-can-i-use .flex .items-center .gap-2}
 
-You can use any runtime that implements the containerd [shim API](https://github.com/containerd/containerd/blob/main/core/runtime/v2/README.md). Such runtimes ship with a containerd shim, and you can use them without any additional configuration. See [Use containerd shims](#use-containerd-shims).
+You can use any runtime that implements the containerd [shim API](https://github.com/containerd/containerd/blob/main/core/runtime/v2/README.md) . Such runtimes ship with a containerd shim, and you can use them without any additional configuration. See [Use containerd shims](#use-containerd-shims) .
 
 Examples of runtimes that implement their own containerd shims include:
 
@@ -26,7 +18,7 @@ You can also use runtimes designed as drop-in replacements for runc. Such runtim
 
 [youki](https://github.com/youki-dev/youki) is one example of a runtime that can function as a runc drop-in replacement. Refer to the [youki example](#youki) explaining the setup.
 
-## [Use containerd shims](#use-containerd-shims) {#use-containerd-shims .scroll-mt-20 .flex .items-center .gap-2}
+## [Use containerd shims](#use-containerd-shims) {#use-containerd-shims .flex .items-center .gap-2}
 
 containerd shims let you use alternative runtimes without having to change the configuration of the Docker daemon. To use a containerd shim, install the shim binary on `PATH` on the system where the Docker daemon is running.
 
@@ -36,7 +28,7 @@ To use a shim with `docker run`, specify the fully qualified name of the runtime
 $ docker run --runtime io.containerd.kata.v2 hello-world
 ```
 
-### [Use a containerd shim without installing on PATH](#use-a-containerd-shim-without-installing-on-path) {#use-a-containerd-shim-without-installing-on-path .scroll-mt-20 .flex .items-center .gap-2}
+### [Use a containerd shim without installing on PATH](#use-a-containerd-shim-without-installing-on-path) {#use-a-containerd-shim-without-installing-on-path .flex .items-center .gap-2}
 
 You can use a shim without installing it on `PATH`, in which case you need to register the shim in the daemon configuration as follows:
 
@@ -56,7 +48,7 @@ To use the shim, specify the name that you assigned to it:
 $ docker run --runtime foo hello-world
 ```
 
-### [Configure shims](#configure-shims) {#configure-shims .scroll-mt-20 .flex .items-center .gap-2}
+### [Configure shims](#configure-shims) {#configure-shims .flex .items-center .gap-2}
 
 If you need to pass additional configuration for a containerd shim, you can use the `runtimes` option in the daemon configuration file.
 
@@ -91,26 +83,26 @@ If you need to pass additional configuration for a containerd shim, you can use 
     $ docker run --runtime gvisor hello-world
     ```
 
-For more information about the configuration options for containerd shims, see [Configure containerd shims](https://docs.docker.com/reference/cli/dockerd/#configure-containerd-shims).
+For more information about the configuration options for containerd shims, see [Configure containerd shims](https://docs.docker.com/reference/cli/dockerd/#configure-containerd-shims) .
 
-## [Examples](#examples) {#examples .scroll-mt-20 .flex .items-center .gap-2}
+## [Examples](#examples) {#examples .flex .items-center .gap-2}
 
 The following examples show you how to set up and use alternative container runtimes with Docker Engine.
 
 -   [youki](#youki)
 -   [Wasmtime](#wasmtime)
 
-### [youki](#youki) {#youki .scroll-mt-20 .flex .items-center .gap-2}
+### [youki](#youki) {#youki .flex .items-center .gap-2}
 
 youki is a container runtime written in Rust. youki claims to be faster and use less memory than runc, making it a good choice for resource-constrained environments.
 
-youki functions as a drop-in replacement for runc, meaning it relies on the runc shim to invoke the runtime binary. When you register runtimes acting as runc replacements, you configure the path to the runtime executable, and optionally a set of runtime arguments. For more information, see [Configure runc drop-in replacements](https://docs.docker.com/reference/cli/dockerd/#configure-runc-drop-in-replacements).
+youki functions as a drop-in replacement for runc, meaning it relies on the runc shim to invoke the runtime binary. When you register runtimes acting as runc replacements, you configure the path to the runtime executable, and optionally a set of runtime arguments. For more information, see [Configure runc drop-in replacements](https://docs.docker.com/reference/cli/dockerd/#configure-runc-drop-in-replacements) .
 
 To add youki as a container runtime:
 
 1.  Install youki and its dependencies.
 
-    For instructions, refer to the [official setup guide](https://youki-dev.github.io/youki/user/basic_setup.html).
+    For instructions, refer to the [official setup guide](https://youki-dev.github.io/youki/user/basic_setup.html) .
 
 2.  Register youki as a runtime for Docker by editing the Docker daemon configuration file, located at `/etc/docker/daemon.json` by default.
 
@@ -140,7 +132,7 @@ Now you can run containers that use youki as a runtime.
 $ docker run --rm --runtime youki hello-world
 ```
 
-### [Wasmtime](#wasmtime) {#wasmtime .scroll-mt-20 .flex .items-center .gap-2}
+### [Wasmtime](#wasmtime) {#wasmtime .flex .items-center .gap-2}
 
 Availability: Experimental
 
@@ -196,7 +188,7 @@ $ docker run --rm \
  michaelirwin244/wasm-example
 ```
 
-## [Related information](#related-information) {#related-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Related information](#related-information) {#related-information .flex .items-center .gap-2}
 
--   To learn more about the configuration options for container runtimes, see [Configure container runtimes](https://docs.docker.com/reference/cli/dockerd/#configure-container-runtimes).
--   You can configure which runtime that the daemon should use as its default. Refer to [Configure the default container runtime](https://docs.docker.com/reference/cli/dockerd/#configure-the-default-container-runtime).
+-   To learn more about the configuration options for container runtimes, see [Configure container runtimes](https://docs.docker.com/reference/cli/dockerd/#configure-container-runtimes) .
+-   You can configure which runtime that the daemon should use as its default. Refer to [Configure the default container runtime](https://docs.docker.com/reference/cli/dockerd/#configure-the-default-container-runtime) .

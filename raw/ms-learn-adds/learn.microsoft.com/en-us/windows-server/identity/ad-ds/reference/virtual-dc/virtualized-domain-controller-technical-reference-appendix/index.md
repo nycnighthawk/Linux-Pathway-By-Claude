@@ -1,5 +1,5 @@
 ---
-{"title": "Virtualized Domain Controller Technical Reference Appendix", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/reference/virtual-dc/virtualized-domain-controller-technical-reference-appendix", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Virtualized Domain Controller Technical Reference Appendix", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/reference/virtual-dc/virtualized-domain-controller-technical-reference-appendix", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Virtualized Domain Controller Technical Reference Appendix
@@ -85,31 +85,7 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
-
-Documentation
-
--   [Safely virtualizing Active Directory Domain Services (AD DS)](/en-us/windows-server/identity/ad-ds/introduction-to-active-directory-domain-services-ad-ds-virtualization-level-100?source=recommendations)
-
-    USN Rollback and safe virtualization of Active Directory
-
--   [Virtualized Domain Controller Troubleshooting](/en-us/windows-server/identity/ad-ds/manage/virtual-dc/virtualized-domain-controller-troubleshooting?source=recommendations)
-
-    Learn more about: Virtualized Domain Controller Troubleshooting
-
-Training
-
-Module
-
-[Configure and manage Hyper-V virtual machines - Training](/en-us/training/modules/configure-manage-hyper-v-virtual-machines/?source=recommendations)
-
-Learn how to configure Hyper-V virtual machines in Windows Server, including VM generations, VHD and VHDX formats, storage options, shared virtual hard disks, VHD Sets, and guest clustering for high availability.
-
-Certification
-
-[Microsoft Certified: Azure Virtual Desktop Specialty - Certifications](/en-us/credentials/certifications/azure-virtual-desktop-specialty/?source=recommendations)
-
-Plan, deliver, manage, and monitor virtual desktop experiences and remote apps on Microsoft Azure for any device.
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
 
 ------------------------------------------------------------------------
 

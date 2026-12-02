@@ -1,14 +1,8 @@
 ---
-{"title": "Copy image between registries with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/copy-image-registries/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Copy image between registries with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/copy-image-registries/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Copy image between registries with GitHub Actions {#copy-image-between-registries-with-github-actions pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-[Multi-platform images](https://docs.docker.com/build/building/multi-platform/) built using Buildx can be copied from one registry to another using the [`buildx imagetools create` command](/reference/cli/docker/buildx/imagetools/create/):
+[Multi-platform images](https://docs.docker.com/build/building/multi-platform/) built using Buildx can be copied from one registry to another using the [`buildx imagetools create` command](/reference/cli/docker/buildx/imagetools/create/) :
 
 ``` {.chroma tabindex="0"}
 name: ci

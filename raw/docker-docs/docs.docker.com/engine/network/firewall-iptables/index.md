@@ -1,20 +1,12 @@
 ---
-{"title": "Docker with iptables", "url": "https://docs.docker.com/engine/network/firewall-iptables/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Docker with iptables", "url": "https://docs.docker.com/engine/network/firewall-iptables/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Docker with iptables {#docker-with-iptables pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Docker creates iptables rules in the host\'s network namespace for bridge networks. For bridge and other network types, iptables rules for DNS are also created in the container\'s network namespace.
 
-Creation of iptables rules can be disabled using daemon options `iptables` and `ip6tables`, see [Prevent Docker from manipulating firewall rules](https://docs.docker.com/engine/network/packet-filtering-firewalls/#prevent-docker-from-manipulating-firewall-rules). However, this is not recommended for most users as it will likely break container networking.
+Creation of iptables rules can be disabled using daemon options `iptables` and `ip6tables`, see [Prevent Docker from manipulating firewall rules](https://docs.docker.com/engine/network/packet-filtering-firewalls/#prevent-docker-from-manipulating-firewall-rules) . However, this is not recommended for most users as it will likely break container networking.
 
-### [Docker and iptables chains](#docker-and-iptables-chains) {#docker-and-iptables-chains .scroll-mt-20 .flex .items-center .gap-2}
+### [Docker and iptables chains](#docker-and-iptables-chains) {#docker-and-iptables-chains .flex .items-center .gap-2}
 
 To support bridge and overlay networks, Docker creates the following custom `iptables` chains in the `filter` table:
 
@@ -35,7 +27,7 @@ In the `nat` table, Docker creates chain `DOCKER` and adds rules to implement ma
 
 Docker requires IP Forwarding to be enabled on the host for its default bridge network configuration. If it enables IP Forwarding, it also sets the default policy of the iptables `FORWARD` chain in the `filter` table to `DROP`.
 
-### [Add iptables policies before Docker\'s rules](#add-iptables-policies-before-dockers-rules) {#add-iptables-policies-before-dockers-rules .scroll-mt-20 .flex .items-center .gap-2}
+### [Add iptables policies before Docker\'s rules](#add-iptables-policies-before-dockers-rules) {#add-iptables-policies-before-dockers-rules .flex .items-center .gap-2}
 
 Packets that get accepted or rejected by rules in these custom chains will not be seen by user-defined rules appended to the `FORWARD` chain. So, to add additional rules to filter these packets, use the `DOCKER-USER` chain.
 
@@ -49,13 +41,13 @@ Rules appended to the `FORWARD` chain will be processed after Docker\'s rules.
 >
 > Any packet that reaches the host\'s firewall rules already addressed to a container is treated this way. For example, a Kubernetes CNI plugin may translate a Service address to a container address before the packet reaches the host\'s `PREROUTING` rules. Docker cannot distinguish the result from a packet routed to the container by a remote host. Which host interface these packets arrive on depends on the plugin\'s data path --- for an overlay network it is normally the tunnel device.
 >
-> To allow direct routed access to a container\'s *published* ports, use network option `com.docker.network.bridge.trusted_host_interfaces`, or daemon option `allow-direct-routing`. Unpublished ports are still protected. See [Direct routing to containers in bridge networks](https://docs.docker.com/engine/network/port-publishing/#direct-routing-to-containers-in-bridge-networks). To allow direct routed access to all container ports, published or not, see [Gateway modes](https://docs.docker.com/engine/network/port-publishing/#gateway-modes).
+> To allow direct routed access to a container\'s *published* ports, use network option `com.docker.network.bridge.trusted_host_interfaces`, or daemon option `allow-direct-routing`. Unpublished ports are still protected. See [Direct routing to containers in bridge networks](https://docs.docker.com/engine/network/port-publishing/#direct-routing-to-containers-in-bridge-networks) . To allow direct routed access to all container ports, published or not, see [Gateway modes](https://docs.docker.com/engine/network/port-publishing/#gateway-modes) .
 
-### [Match the original IP and ports for requests](#match-the-original-ip-and-ports-for-requests) {#match-the-original-ip-and-ports-for-requests .scroll-mt-20 .flex .items-center .gap-2}
+### [Match the original IP and ports for requests](#match-the-original-ip-and-ports-for-requests) {#match-the-original-ip-and-ports-for-requests .flex .items-center .gap-2}
 
 When packets arrive to the `DOCKER-USER` chain, they have already passed through a Destination Network Address Translation (DNAT) filter. That means that the `iptables` flags you use can only match internal IP addresses and ports of containers.
 
-If you want to match traffic based on the original IP and port in the network request, you must use the [`conntrack` iptables extension](https://ipset.netfilter.org/iptables-extensions.man.html#lbAO). For example:
+If you want to match traffic based on the original IP and port in the network request, you must use the [`conntrack` iptables extension](https://ipset.netfilter.org/iptables-extensions.man.html#lbAO) . For example:
 
 ``` {.chroma tabindex="0"}
 $ sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
@@ -66,7 +58,7 @@ $ sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdst 198.51.100.2 --ct
 >
 > Using the `conntrack` extension may result in degraded performance.
 
-### [Allow forwarding between host interfaces](#allow-forwarding-between-host-interfaces) {#allow-forwarding-between-host-interfaces .scroll-mt-20 .flex .items-center .gap-2}
+### [Allow forwarding between host interfaces](#allow-forwarding-between-host-interfaces) {#allow-forwarding-between-host-interfaces .flex .items-center .gap-2}
 
 If Docker has set the default policy of the `FORWARD` chain in the `filter` table to `DROP`, a rule in `DOCKER-USER` can be used to allow forwarding between host interfaces. For example:
 
@@ -74,7 +66,7 @@ If Docker has set the default policy of the `FORWARD` chain in the `filter` tabl
 $ iptables -I DOCKER-USER -i src_if -o dst_if -j ACCEPT
 ```
 
-### [Restrict external connections to containers](#restrict-external-connections-to-containers) {#restrict-external-connections-to-containers .scroll-mt-20 .flex .items-center .gap-2}
+### [Restrict external connections to containers](#restrict-external-connections-to-containers) {#restrict-external-connections-to-containers .flex .items-center .gap-2}
 
 By default, all external source IPs are allowed to connect to ports that have been published to the Docker host\'s addresses.
 
@@ -104,4 +96,4 @@ You may need to allow responses from servers outside the permitted external addr
 $ iptables -I DOCKER-USER -m state --state RELATED,ESTABLISHED -j ACCEPT
 ```
 
-For more information about iptables configuration and advanced usage, refer to the [Netfilter.org HOWTO](https://www.netfilter.org/documentation/HOWTO/NAT-HOWTO.html).
+For more information about iptables configuration and advanced usage, refer to the [Netfilter.org HOWTO](https://www.netfilter.org/documentation/HOWTO/NAT-HOWTO.html) .

@@ -1,5 +1,5 @@
 ---
-{"title": "Install a new Active Directory forest using Azure CLI", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/virtual-dc/adds-on-azure-vm", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Install a new Active Directory forest using Azure CLI", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/virtual-dc/adds-on-azure-vm", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Install a new Active Directory forest using Azure CLI

@@ -1,26 +1,18 @@
 ---
-{"title": "Play in a content trust sandbox", "url": "https://docs.docker.com/engine/security/trust/trust_sandbox/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Play in a content trust sandbox", "url": "https://docs.docker.com/engine/security/trust/trust_sandbox/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Play in a content trust sandbox {#play-in-a-content-trust-sandbox pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 This page explains how to set up and use a sandbox for experimenting with trust. The sandbox allows you to configure and try trust operations locally without impacting your production images.
 
-Before working through this sandbox, you should have read through the [trust overview](https://docs.docker.com/engine/security/trust/).
+Before working through this sandbox, you should have read through the [trust overview](https://docs.docker.com/engine/security/trust/) .
 
-## [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
+## [Prerequisites](#prerequisites) {#prerequisites .flex .items-center .gap-2}
 
 These instructions assume you are running in Linux or macOS. You can run this sandbox on a local machine or on a virtual machine. You need to have privileges to run docker commands on your local machine or in the VM.
 
-This sandbox requires a current Docker Engine and Docker Compose install. To install Docker Engine, choose from the [list of supported platforms](https://docs.docker.com/engine/install/). To install Docker Compose, see the [Compose install instructions](https://docs.docker.com/compose/install/).
+This sandbox requires a current Docker Engine and Docker Compose install. To install Docker Engine, choose from the [list of supported platforms](https://docs.docker.com/engine/install/) . To install Docker Compose, see the [Compose install instructions](https://docs.docker.com/compose/install/) .
 
-## [What is in the sandbox?](#what-is-in-the-sandbox) {#what-is-in-the-sandbox .scroll-mt-20 .flex .items-center .gap-2}
+## [What is in the sandbox?](#what-is-in-the-sandbox) {#what-is-in-the-sandbox .flex .items-center .gap-2}
 
 If you are just using trust out-of-the-box you only need your Docker Engine client and access to the Docker Hub. The sandbox mimics a production trust environment, and sets up these additional components.
 
@@ -38,7 +30,7 @@ When you play in the sandbox, you also create root and repository keys. The sand
 
 By using a `docker-in-docker` image for the `trustsandbox` container, you also don\'t pollute your real Docker daemon cache with any images you push and pull. The images are stored in an anonymous volume attached to this container, and can be destroyed after you destroy the container.
 
-## [Build the sandbox](#build-the-sandbox) {#build-the-sandbox .scroll-mt-20 .flex .items-center .gap-2}
+## [Build the sandbox](#build-the-sandbox) {#build-the-sandbox .flex .items-center .gap-2}
 
 In this section, you use Docker Compose to specify how to set up and link together the `trustsandbox` container, the Notary server, and the Registry server.
 
@@ -107,7 +99,7 @@ In this section, you use Docker Compose to specify how to set up and link togeth
 
     The first time you run this, the `docker-in-docker`, Notary server, and registry images are downloaded from Docker Hub.
 
-## [Play in the sandbox](#play-in-the-sandbox) {#play-in-the-sandbox .scroll-mt-20 .flex .items-center .gap-2}
+## [Play in the sandbox](#play-in-the-sandbox) {#play-in-the-sandbox .flex .items-center .gap-2}
 
 Now that everything is setup, you can go into your `trustsandbox` container and start testing Docker content trust. From your host machine, obtain a shell in the `trustsandbox` container.
 
@@ -116,7 +108,7 @@ $ docker container exec -it trustsandbox sh
 / #
 ```
 
-### [Test some trust operations](#test-some-trust-operations) {#test-some-trust-operations .scroll-mt-20 .flex .items-center .gap-2}
+### [Test some trust operations](#test-some-trust-operations) {#test-some-trust-operations .flex .items-center .gap-2}
 
 Now, pull some images from within the `trustsandbox` container.
 
@@ -200,7 +192,7 @@ Now, pull some images from within the `trustsandbox` container.
     Tagging sandboxregistry:5000/test/trusttest@sha256:ebf59c538accdf160ef435f1a19938ab8c0d6bd96aef8d4ddd1b379edf15a926 as sandboxregistry:5000   test/trusttest:latest
     ```
 
-### [Test with malicious images](#test-with-malicious-images) {#test-with-malicious-images .scroll-mt-20 .flex .items-center .gap-2}
+### [Test with malicious images](#test-with-malicious-images) {#test-with-malicious-images .flex .items-center .gap-2}
 
 What happens when data is corrupted and you try to pull it when trust is enabled? In this section, you go into the `sandboxregistry` and tamper with some data. Then, you try and pull it.
 
@@ -276,11 +268,11 @@ What happens when data is corrupted and you try to pull it when trust is enabled
 
     The pull did not complete because the trust system couldn\'t verify the image.
 
-## [More play in the sandbox](#more-play-in-the-sandbox) {#more-play-in-the-sandbox .scroll-mt-20 .flex .items-center .gap-2}
+## [More play in the sandbox](#more-play-in-the-sandbox) {#more-play-in-the-sandbox .flex .items-center .gap-2}
 
-Now, you have a full Docker content trust sandbox on your local system, feel free to play with it and see how it behaves. If you find any security issues with Docker, feel free to send us an email at [security@docker.com](mailto:security@docker.com).
+Now, you have a full Docker content trust sandbox on your local system, feel free to play with it and see how it behaves. If you find any security issues with Docker, feel free to send us an email at [security@docker.com](mailto:security@docker.com) .
 
-## [Clean up your sandbox](#clean-up-your-sandbox) {#clean-up-your-sandbox .scroll-mt-20 .flex .items-center .gap-2}
+## [Clean up your sandbox](#clean-up-your-sandbox) {#clean-up-your-sandbox .flex .items-center .gap-2}
 
 When you are done, and want to clean up all the services you\'ve started and any anonymous volumes that have been created, just run the following command in the directory where you\'ve created your Docker Compose file:
 

@@ -1,127 +1,7 @@
 ---
-{"title": "Remote Bake file definition", "url": "https://docs.docker.com/build/bake/remote-definition/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Remote Bake file definition", "url": "https://docs.docker.com/build/bake/remote-definition/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Remote Bake file definition {#remote-bake-file-definition pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-You can build Bake files directly from a remote Git repository or HTTPS URL:
-
-``` {.chroma tabindex="0"}
-$ docker buildx bake "https://github.com/docker/cli.git#v20.10.11" --print
-#1 [internal] load git source https://github.com/docker/cli.git#v20.10.11
-#1 0.745 e8f1871b077b64bcb4a13334b7146492773769f7       refs/tags/v20.10.11
-#1 2.022 From https://github.com/docker/cli
-#1 2.022  * [new tag]         v20.10.11  -> v20.10.11
-#1 DONE 2.9s
-```
-
-This fetches the Bake definition from the specified remote location and executes the groups or targets defined in that file. If the remote Bake definition doesn\'t specify a build context, the context is automatically set to the Git remote. For example, [this case](https://github.com/docker/cli/blob/2776a6d694f988c0c1df61cad4bfac0f54e481c8/docker-bake.hcl#L17-L26) uses `https://github.com/docker/cli.git`:
-
-``` {.chroma tabindex="0"}
-{
-  "group": {
-    "default": {
-      "targets": ["binary"]
-    }
-  },
-  "target": {
-    "binary": {
-      "context": "https://github.com/docker/cli.git#v20.10.11",
-      "dockerfile": "Dockerfile",
-      "args": {
-        "BASE_VARIANT": "alpine",
-        "GO_STRIP": "",
-        "VERSION": ""
-      },
-      "target": "binary",
-      "platforms": ["local"],
-      "output": ["build"]
-    }
-  }
-}
-```
-
-## [Use the local context with a remote definition](#use-the-local-context-with-a-remote-definition) {#use-the-local-context-with-a-remote-definition .scroll-mt-20 .flex .items-center .gap-2}
-
-When building with a remote Bake definition, you may want to consume local files relative to the directory where the Bake command is executed. You can define contexts as relative to the command context using a `cwd://` prefix.
-
-https://github.com/dvdksn/buildx/blob/bake-remote-example/docker-bake.hcl
-
-``` {.chroma tabindex="0"}
-target "default" {
-  context = "cwd://"
-  dockerfile-inline = <<EOT
-FROM alpine
-WORKDIR /src
-COPY . .
-RUN ls -l && stop
-EOT
-}
-```
-
-``` {.chroma tabindex="0"}
-$ touch foo bar
-$ docker buildx bake "https://github.com/dvdksn/buildx.git#bake-remote-example"
-```
-
-``` {.chroma tabindex="0"}
-...
- > [4/4] RUN ls -l && stop:
-#8 0.101 total 0
-#8 0.102 -rw-r--r--    1 root     root             0 Jul 27 18:47 bar
-#8 0.102 -rw-r--r--    1 root     root             0 Jul 27 18:47 foo
-#8 0.102 /bin/sh: stop: not found
-```
-
-You can append a path to the `cwd://` prefix if you want to use a specific local directory as a context. Note that if you do specify a path, it must be within the working directory where the command gets executed. If you use an absolute path, or a relative path leading outside of the working directory, Bake will throw an error.
-
-### [Local named contexts](#local-named-contexts) {#local-named-contexts .scroll-mt-20 .flex .items-center .gap-2}
-
-You can also use the `cwd://` prefix to define local directories in the Bake execution context as named contexts.
-
-The following example defines the `docs` context as `./src/docs/content`, relative to the current working directory where Bake is run as a named context.
-
-docker-bake.hcl
-
-``` {.chroma tabindex="0"}
-target "default" {
-  contexts = {
-    docs = "cwd://src/docs/content"
-  }
-  dockerfile = "Dockerfile"
-}
-```
-
-By contrast, if you omit the `cwd://` prefix, the path would be resolved relative to the build context.
-
-## [Specify the Bake definition to use](#specify-the-bake-definition-to-use) {#specify-the-bake-definition-to-use .scroll-mt-20 .flex .items-center .gap-2}
-
-When loading a Bake file from a remote Git repository, if the repository contains more than one Bake file, you can specify which Bake definition to use with the `--file` or `-f` flag:
-
-``` {.chroma tabindex="0"}
-docker buildx bake -f bake.hcl "https://github.com/crazy-max/buildx.git#remote-with-local"
-```
-
-``` {.chroma tabindex="0"}
-...
-#4 [2/2] RUN echo "hello world"
-#4 0.270 hello world
-#4 DONE 0.3s
-```
-
-## [Combine local and remote Bake definitions](#combine-local-and-remote-bake-definitions) {#combine-local-and-remote-bake-definitions .scroll-mt-20 .flex .items-center .gap-2}
-
-You can also combine remote definitions with local ones using the `cwd://` prefix with `-f`.
-
-Given the following local Bake definition in the current working directory:
-
-``` {.chroma tabindex="0"}
 # local.hcl
 target "default" {
   args = {
@@ -171,7 +51,7 @@ One case where combining local and remote Bake definitions becomes necessary is 
           targets: build
 ```
 
-## [Remote definition in a private repository](#remote-definition-in-a-private-repository) {#remote-definition-in-a-private-repository .scroll-mt-20 .flex .items-center .gap-2}
+## [Remote definition in a private repository](#remote-definition-in-a-private-repository) {#remote-definition-in-a-private-repository .flex .items-center .gap-2}
 
 If you want to use a remote definition that lives in a private repository, you may need to specify credentials for Bake to use when fetching the definition.
 

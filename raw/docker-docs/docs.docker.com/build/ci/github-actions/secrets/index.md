@@ -1,33 +1,40 @@
 ---
-{"title": "Using secrets with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/secrets/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Using secrets with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/secrets/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Using secrets with GitHub Actions {#using-secrets-with-github-actions pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-A build secret is sensitive information, such as a password or API token, consumed as part of the build process. Docker Build supports two forms of secrets:
-
--   [Secret mounts](#secret-mounts) add secrets as files in the build container (under `/run/secrets` by default).
--   [SSH mounts](#ssh-mounts) add SSH agent sockets or keys into the build container.
-
-This page shows how to use secrets with GitHub Actions. For an introduction to secrets in general, see [Build secrets](https://docs.docker.com/build/building/secrets/).
-
-## [Secret mounts](#secret-mounts) {#secret-mounts .scroll-mt-20 .flex .items-center .gap-2}
-
-In the following example uses and exposes the [`GITHUB_TOKEN` secret](https://docs.github.com/en/actions/security-guides/automatic-token-authentication#about-the-github_token-secret) as provided by GitHub in your workflow.
-
-First, create a `Dockerfile` that uses the secret:
-
-``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
 FROM alpine
 RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN ...
 ```
+
+### [Pass secret values with GitHub Builder](#pass-secret-values-with-builder) {#pass-secret-values-with-builder .flex .items-center .gap-2}
+
+Pass secret values to [Docker GitHub Builder](https://docs.docker.com/build/ci/github-actions/build-workflow/) using the `build-secrets` workflow secret. Its value is a YAML mapping from secret IDs to values, rather than the action\'s `id=value` list:
+
+``` {.chroma tabindex="0"}
+name: ci
+
+on:
+  push:
+
+jobs:
+  build:
+    uses: docker/github-builder/.github/workflows/build.yml@v1
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      output: image
+      platforms: linux/amd64,linux/arm64
+      meta-images: user/app
+    secrets:
+      build-secrets: |
+        github_token: ${{ toJSON(secrets.GITHUB_TOKEN) }}
+```
+
+The Dockerfile consumes the `github_token` secret in the same way with either workflow. `toJSON` quotes the value for the YAML mapping. For files, environment variables, or SSH agents prepared by earlier steps, use the individual-action examples below. The reusable build runs in separate jobs and doesn\'t share the caller\'s filesystem or SSH agent.
+
+### [Pass secret values with individual actions](#pass-secret-values-with-individual-actions) {#pass-secret-values-with-individual-actions .flex .items-center .gap-2}
 
 In this example, the secret name is `github_token`. The following workflow exposes this secret using the `secrets` input:
 
@@ -58,9 +65,9 @@ jobs:
 
 > Note
 >
-> Secrets are mounted as files in the build container. By default, they\'re available at `/run/secrets/<id>`. You can also use the `env` option to load a secret into an environment variable, or the `target` option to customize the mount path. For details on secret mounts, see [Build secrets](https://docs.docker.com/build/building/secrets/).
+> Secrets are mounted as files in the build container. By default, they\'re available at `/run/secrets/<id>`. You can also use the `env` option to load a secret into an environment variable, or the `target` option to customize the mount path. For details on secret mounts, see [Build secrets](https://docs.docker.com/build/building/secrets/) .
 
-### [Secret sources](#secret-sources) {#secret-sources .scroll-mt-20 .flex .items-center .gap-2}
+### [Secret sources](#secret-sources) {#secret-sources .flex .items-center .gap-2}
 
 The `docker/build-push-action` inputs for secret mounts define where the secret value comes from. The Dockerfile `RUN --mount=type=secret` options define how the build step consumes the secret.
 
@@ -72,7 +79,7 @@ The `docker/build-push-action` inputs for secret mounts define where the secret 
 
 For example, `RUN --mount=type=secret,id=MY_SECRET` mounts the secret as a file at `/run/secrets/MY_SECRET`. To expose the same secret as an environment variable for a `RUN` instruction, use the `env` option in the Dockerfile: `RUN --mount=type=secret,id=MY_SECRET,env=MY_SECRET`.
 
-### [Using environment variables as secret sources](#using-environment-variables-as-secret-sources) {#using-environment-variables-as-secret-sources .scroll-mt-20 .flex .items-center .gap-2}
+### [Using environment variables as secret sources](#using-environment-variables-as-secret-sources) {#using-environment-variables-as-secret-sources .flex .items-center .gap-2}
 
 The `secret-envs` input reads secrets from environment variables on the GitHub Actions runner. Use it when a previous workflow step sets an environment variable, or when you want to map a runner environment variable to a different secret ID for the build.
 
@@ -120,7 +127,7 @@ RUN --mount=type=secret,id=sentry_token,env=SENTRY_AUTH_TOKEN \
     npm run build
 ```
 
-### [Using secret files](#using-secret-files) {#using-secret-files .scroll-mt-20 .flex .items-center .gap-2}
+### [Using secret files](#using-secret-files) {#using-secret-files .flex .items-center .gap-2}
 
 The `secret-files` input lets you mount existing files as secrets in your build. This is useful when you need to use credential files that are generated during your workflow, or when you need to mount configuration files like `.npmrc` or `.pypirc` that are already in the expected format.
 
@@ -130,7 +137,7 @@ The key difference between `secrets`, `secret-envs`, and `secret-files`:
 -   `secret-envs`: Read secret values from environment variables on the runner.
 -   `secret-files`: Mount existing files from the runner\'s filesystem.
 
-#### [Example: Using .npmrc for private npm packages](#example-using-npmrc-for-private-npm-packages) {#example-using-npmrc-for-private-npm-packages .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example: Using .npmrc for private npm packages](#example-using-npmrc-for-private-npm-packages) {#example-using-npmrc-for-private-npm-packages .flex .items-center .gap-2}
 
 If your build needs to install packages from a private npm registry, you can create an `.npmrc` file and mount it as a secret:
 
@@ -188,7 +195,7 @@ RUN --mount=type=secret,id=npmrc,target=/home/node/.npmrc,uid=1000,gid=1000 \
     npm ci
 ```
 
-#### [Example: Using dynamically generated credentials](#example-using-dynamically-generated-credentials) {#example-using-dynamically-generated-credentials .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example: Using dynamically generated credentials](#example-using-dynamically-generated-credentials) {#example-using-dynamically-generated-credentials .flex .items-center .gap-2}
 
 You can generate credential files from multiple secrets and mount them:
 
@@ -237,9 +244,9 @@ RUN --mount=type=secret,id=aws,target=/root/.aws/credentials \
     aws s3 cp s3://my-private-bucket/data.tar.gz /tmp/
 ```
 
-### [Multi-line secrets](#multi-line-secrets) {#multi-line-secrets .scroll-mt-20 .flex .items-center .gap-2}
+### [Multi-line secrets](#multi-line-secrets) {#multi-line-secrets .flex .items-center .gap-2}
 
-If you\'re using [GitHub secrets](https://docs.github.com/en/actions/security-guides/encrypted-secrets) and need to handle multi-line value, you will need to place the key-value pair between quotes:
+If you\'re using [GitHub secrets](https://docs.github.com/en/actions/security-guides/encrypted-secrets) with individual actions, place multi-line key-value pairs between quotes:
 
 ``` {.chroma tabindex="0"}
 secrets: |
@@ -269,7 +276,7 @@ secrets: |
 >
 > Double escapes are needed for quote signs.
 
-## [SSH mounts](#ssh-mounts) {#ssh-mounts .scroll-mt-20 .flex .items-center .gap-2}
+## [SSH mounts](#ssh-mounts) {#ssh-mounts .flex .items-center .gap-2}
 
 SSH mounts let you authenticate with SSH servers. For example to perform a `git clone`, or to fetch application packages from a private repository.
 

@@ -1,5 +1,5 @@
 ---
-{"title": "How to configure SPN", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/how-to-configure-spn", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "How to configure SPN", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/how-to-configure-spn", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # How to configure SPN
@@ -182,6 +182,12 @@ Documentation
     Provides guidance to troubleshoot Kerberos authentication issues.
 
 Training
+
+Module
+
+[Manage security in Active Directory - Training](/en-us/training/modules/manage-security-active-directory/?source=recommendations)
+
+Learn how to manage security in Active Directory, including configuring user rights with least privilege, delegating permissions, using the Protected Users group and Credential Guard, blocking NTLM authentication, and finding problematic accounts.
 
 Certification
 

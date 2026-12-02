@@ -1,32 +1,24 @@
 ---
-{"title": "Image attestation storage", "url": "https://docs.docker.com/build/metadata/attestations/attestation-storage/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Image attestation storage", "url": "https://docs.docker.com/build/metadata/attestations/attestation-storage/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Image attestation storage {#image-attestation-storage pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-Buildkit supports creating and attaching attestations to build artifacts. These attestations can provide valuable information from the build process, including, but not limited to: [SBOMs](https://en.wikipedia.org/wiki/Software_supply_chain), [SLSA Provenance](https://slsa.dev/provenance), build logs, etc.
+Buildkit supports creating and attaching attestations to build artifacts. These attestations can provide valuable information from the build process, including, but not limited to: [SBOMs](https://en.wikipedia.org/wiki/Software_supply_chain) , [SLSA Provenance](https://slsa.dev/provenance) , build logs, etc.
 
 This document describes the formats used to store attestations. BuildKit stores attestations as OCI artifacts when OCI media types are enabled. Set the image exporter option `oci-artifact=false` to use the legacy attestation image manifest format.
 
 Attestations are stored as manifest objects in the image index.
 
-## [Properties](#properties) {#properties .scroll-mt-20 .flex .items-center .gap-2}
+## [Properties](#properties) {#properties .flex .items-center .gap-2}
 
-### [Attestation Manifest](#attestation-manifest) {#attestation-manifest .scroll-mt-20 .flex .items-center .gap-2}
+### [Attestation Manifest](#attestation-manifest) {#attestation-manifest .flex .items-center .gap-2}
 
-Attestation manifests are attached to the root image index object, under a separate [OCI image manifest](https://github.com/opencontainers/image-spec/blob/main/manifest.md). Each attestation manifest can contain multiple [attestation blobs](#attestation-blob), with all of the attestations in a manifest applying to a single platform manifest. All properties of standard OCI and Docker manifests continue to apply.
+Attestation manifests are attached to the root image index object, under a separate [OCI image manifest](https://github.com/opencontainers/image-spec/blob/main/manifest.md) . Each attestation manifest can contain multiple [attestation blobs](#attestation-blob) , with all of the attestations in a manifest applying to a single platform manifest. All properties of standard OCI and Docker manifests continue to apply.
 
 When OCI artifact storage is enabled, the manifest `artifactType` is set to `application/vnd.docker.attestation.manifest.v1+json`, the `subject` descriptor points to the target image manifest, and the `config` descriptor uses the OCI empty JSON descriptor.
 
-When `oci-artifact=false` is set, the image `config` descriptor will point to a valid [image config](https://github.com/opencontainers/image-spec/blob/main/config.md). The image config will not contain attestation-specific details, and should be ignored as it is only included for compatibility purposes.
+When `oci-artifact=false` is set, the image `config` descriptor will point to a valid [image config](https://github.com/opencontainers/image-spec/blob/main/config.md) . The image config will not contain attestation-specific details, and should be ignored as it is only included for compatibility purposes.
 
-Each image layer in `layers` will contain a descriptor for a single [attestation blob](#attestation-blob). The `mediaType` of each layer will be set in accordance to its contents, one of:
+Each image layer in `layers` will contain a descriptor for a single [attestation blob](#attestation-blob) . The `mediaType` of each layer will be set in accordance to its contents, one of:
 
 -   `application/vnd.in-toto+json` (currently, the only supported option)
 
@@ -42,13 +34,13 @@ To assist attestation traversal, the following annotations may be set on each la
 
     When present, this annotation may be used to find the specific attestation(s) they are looking for to avoid pulling the contents of the others.
 
-### [Attestation Blob](#attestation-blob) {#attestation-blob .scroll-mt-20 .flex .items-center .gap-2}
+### [Attestation Blob](#attestation-blob) {#attestation-blob .flex .items-center .gap-2}
 
 The contents of each layer will be a blob dependent on its `mediaType`.
 
 -   `application/vnd.in-toto+json`
 
-    The blob contents will contain a full [in-toto attestation statement](https://github.com/in-toto/attestation/blob/main/spec/README.md#statement):
+    The blob contents will contain a full [in-toto attestation statement](https://github.com/in-toto/attestation/blob/main/spec/README.md#statement) :
 
     ``` {.chroma tabindex="0"}
     {
@@ -65,13 +57,13 @@ The contents of each layer will be a blob dependent on its `mediaType`.
     }
     ```
 
-    The subject of the attestation should be set to be the same digest as the target manifest described in the [Attestation Manifest Descriptor](#attestation-manifest-descriptor), or some object within.
+    The subject of the attestation should be set to be the same digest as the target manifest described in the [Attestation Manifest Descriptor](#attestation-manifest-descriptor) , or some object within.
 
 BuildKit limits each attestation file read from a build result to 80 MiB before wrapping it as an in-toto statement. This protects exporters from unbounded reads of frontend-provided attestation files.
 
-### [Attestation Manifest Descriptor](#attestation-manifest-descriptor) {#attestation-manifest-descriptor .scroll-mt-20 .flex .items-center .gap-2}
+### [Attestation Manifest Descriptor](#attestation-manifest-descriptor) {#attestation-manifest-descriptor .flex .items-center .gap-2}
 
-Attestation manifests are attached to the root [image index](https://github.com/opencontainers/image-spec/blob/main/image-index.md), in the `manifests` key, after all the original runnable manifests. All properties of standard OCI and Docker manifest descriptors continue to apply.
+Attestation manifests are attached to the root [image index](https://github.com/opencontainers/image-spec/blob/main/image-index.md) , in the `manifests` key, after all the original runnable manifests. All properties of standard OCI and Docker manifest descriptors continue to apply.
 
 To prevent container runtimes from accidentally pulling or running the image described in the manifest, the `platform` property of the attestation manifest will be set to `unknown/unknown`, as follows:
 
@@ -94,11 +86,11 @@ To assist index traversal, the following annotations will be set on the manifest
 
     When present, this annotation can be used to find the matching attestation manifest for a selected image manifest.
 
-## [Examples](#examples) {#examples .scroll-mt-20 .flex .items-center .gap-2}
+## [Examples](#examples) {#examples .flex .items-center .gap-2}
 
 *Example showing an SBOM attestation attached to a `linux/amd64` image*
 
-#### [Image index (`sha256:94acc2ca70c40f3f6291681f37ce9c767e3d251ce01c7e4e9b98ccf148c26260`):](#image-index-sha25694acc2ca70c40f3f6291681f37ce9c767e3d251ce01c7e4e9b98ccf148c26260) {#image-index-sha25694acc2ca70c40f3f6291681f37ce9c767e3d251ce01c7e4e9b98ccf148c26260 .scroll-mt-20 .flex .items-center .gap-2}
+#### [Image index (`sha256:94acc2ca70c40f3f6291681f37ce9c767e3d251ce01c7e4e9b98ccf148c26260`):](#image-index-sha25694acc2ca70c40f3f6291681f37ce9c767e3d251ce01c7e4e9b98ccf148c26260) {#image-index-sha25694acc2ca70c40f3f6291681f37ce9c767e3d251ce01c7e4e9b98ccf148c26260 .flex .items-center .gap-2}
 
 This image index defines two descriptors: an AMD64 image `sha256:23678f31..` and an attestation manifest `sha256:02cb9aa7..` for that image.
 
@@ -133,7 +125,7 @@ This image index defines two descriptors: an AMD64 image `sha256:23678f31..` and
 }
 ```
 
-#### [Attestation manifest (`sha256:02cb9aa7600e73fcf41ee9f0f19cc03122b2d8be43d41ce4b21335118f5dd943`):](#attestation-manifest-sha25602cb9aa7600e73fcf41ee9f0f19cc03122b2d8be43d41ce4b21335118f5dd943) {#attestation-manifest-sha25602cb9aa7600e73fcf41ee9f0f19cc03122b2d8be43d41ce4b21335118f5dd943 .scroll-mt-20 .flex .items-center .gap-2}
+#### [Attestation manifest (`sha256:02cb9aa7600e73fcf41ee9f0f19cc03122b2d8be43d41ce4b21335118f5dd943`):](#attestation-manifest-sha25602cb9aa7600e73fcf41ee9f0f19cc03122b2d8be43d41ce4b21335118f5dd943) {#attestation-manifest-sha25602cb9aa7600e73fcf41ee9f0f19cc03122b2d8be43d41ce4b21335118f5dd943 .flex .items-center .gap-2}
 
 This attestation manifest contains one attestation that is an in-toto attestation that contains a \"https://spdx.dev/Document\" predicate, signifying that it is defining a SBOM for the image.
 
@@ -166,7 +158,7 @@ This attestation manifest contains one attestation that is an in-toto attestatio
 }
 ```
 
-#### [Layer content (`sha256:1ea07d5e55eb47ad0e6bbfa2ec180fb580974411e623814e519064c88f022f5c`):](#layer-content-sha2561ea07d5e55eb47ad0e6bbfa2ec180fb580974411e623814e519064c88f022f5c) {#layer-content-sha2561ea07d5e55eb47ad0e6bbfa2ec180fb580974411e623814e519064c88f022f5c .scroll-mt-20 .flex .items-center .gap-2}
+#### [Layer content (`sha256:1ea07d5e55eb47ad0e6bbfa2ec180fb580974411e623814e519064c88f022f5c`):](#layer-content-sha2561ea07d5e55eb47ad0e6bbfa2ec180fb580974411e623814e519064c88f022f5c) {#layer-content-sha2561ea07d5e55eb47ad0e6bbfa2ec180fb580974411e623814e519064c88f022f5c .flex .items-center .gap-2}
 
 Attestation body containing the SBOM data listing the packages used during the build in SPDX format.
 

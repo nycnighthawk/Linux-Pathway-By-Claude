@@ -1,26 +1,18 @@
 ---
-{"title": "Deploy a stack to a swarm", "url": "https://docs.docker.com/engine/swarm/stack-deploy/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Deploy a stack to a swarm", "url": "https://docs.docker.com/engine/swarm/stack-deploy/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Deploy a stack to a swarm {#deploy-a-stack-to-a-swarm pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-When running Docker Engine in swarm mode, you can use `docker stack deploy` to deploy a complete application stack to the swarm. The `deploy` command accepts a stack description in the form of a [Compose file](https://docs.docker.com/reference/compose-file/legacy-versions/).
+When running Docker Engine in swarm mode, you can use `docker stack deploy` to deploy a complete application stack to the swarm. The `deploy` command accepts a stack description in the form of a [Compose file](https://docs.docker.com/reference/compose-file/legacy-versions/) .
 
 > Note
 >
 > The `docker stack deploy` command uses the legacy [Compose file version 3](/reference/compose-file/legacy-versions/) format, used by Compose V1. The latest format, defined by the [Compose specification](/reference/compose-file/) isn\'t compatible with the `docker stack deploy` command.
 >
-> For more information about the evolution of Compose, see [History of Compose](/compose/history/).
+> For more information about the evolution of Compose, see [History of Compose](/compose/history/) .
 
 To run through this tutorial, you need:
 
-1.  A Docker Engine running in [Swarm mode](https://docs.docker.com/engine/swarm/swarm-mode/). If you\'re not familiar with Swarm mode, you might want to read [Swarm mode key concepts](https://docs.docker.com/engine/swarm/key-concepts/) and [How services work](https://docs.docker.com/engine/swarm/how-swarm-mode-works/services/).
+1.  A Docker Engine running in [Swarm mode](https://docs.docker.com/engine/swarm/swarm-mode/) . If you\'re not familiar with Swarm mode, you might want to read [Swarm mode key concepts](https://docs.docker.com/engine/swarm/key-concepts/) and [How services work](https://docs.docker.com/engine/swarm/how-swarm-mode-works/services/) .
 
     > Note
     >
@@ -28,9 +20,9 @@ To run through this tutorial, you need:
     >
     > If you\'ve already got a multi-node swarm running, keep in mind that all `docker stack` and `docker service` commands must be run from a manager node.
 
-2.  A current version of [Docker Compose](https://docs.docker.com/compose/install/).
+2.  A current version of [Docker Compose](https://docs.docker.com/compose/install/) .
 
-## [Set up a Docker registry](#set-up-a-docker-registry) {#set-up-a-docker-registry .scroll-mt-20 .flex .items-center .gap-2}
+## [Set up a Docker registry](#set-up-a-docker-registry) {#set-up-a-docker-registry .flex .items-center .gap-2}
 
 Because a swarm consists of multiple Docker Engines, a registry is required to distribute images to all of them. You can use the [Docker Hub](https://hub.docker.com) or maintain your own. Here\'s how to create a throwaway registry, which you can discard afterward.
 
@@ -59,7 +51,7 @@ Because a swarm consists of multiple Docker Engines, a registry is required to d
     {}
     ```
 
-## [Create the example application](#create-the-example-application) {#create-the-example-application .scroll-mt-20 .flex .items-center .gap-2}
+## [Create the example application](#create-the-example-application) {#create-the-example-application .flex .items-center .gap-2}
 
 The app used in this guide is based on the hit counter app in the [Get started with Docker Compose](https://docs.docker.com/compose/gettingstarted/) guide. It consists of a Python app which maintains a counter in a Redis instance and increments the counter whenever you visit it.
 
@@ -121,7 +113,7 @@ The app used in this guide is based on the hit counter app in the [Get started w
 
     The image for the web app is built using the Dockerfile defined above. It\'s also tagged with `127.0.0.1:5000` - the address of the registry created earlier. This is important when distributing the app to the swarm.
 
-## [Test the app with Compose](#test-the-app-with-compose) {#test-the-app-with-compose .scroll-mt-20 .flex .items-center .gap-2}
+## [Test the app with Compose](#test-the-app-with-compose) {#test-the-app-with-compose .flex .items-center .gap-2}
 
 1.  Start the app with `docker compose up`. This builds the web app image, pulls the Redis image if you don\'t already have it, and creates two containers.
 
@@ -180,7 +172,7 @@ The app used in this guide is based on the hit counter app in the [Get started w
     Removing network stackdemo_default
     ```
 
-## [Push the generated image to the registry](#push-the-generated-image-to-the-registry) {#push-the-generated-image-to-the-registry .scroll-mt-20 .flex .items-center .gap-2}
+## [Push the generated image to the registry](#push-the-generated-image-to-the-registry) {#push-the-generated-image-to-the-registry .flex .items-center .gap-2}
 
 To distribute the web app\'s image across the swarm, it needs to be pushed to the registry you set up earlier. With Compose, this is very simple:
 
@@ -199,7 +191,7 @@ latest: digest: sha256:a81840ebf5ac24b42c1c676cbda3b2cb144580ee347c07e1bc80e35e5
 
 The stack is now ready to be deployed.
 
-## [Deploy the stack to the swarm](#deploy-the-stack-to-the-swarm) {#deploy-the-stack-to-the-swarm .scroll-mt-20 .flex .items-center .gap-2}
+## [Deploy the stack to the swarm](#deploy-the-stack-to-the-swarm) {#deploy-the-stack-to-the-swarm .flex .items-center .gap-2}
 
 1.  Create the stack with `docker stack deploy`:
 

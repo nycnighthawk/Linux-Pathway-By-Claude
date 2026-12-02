@@ -1,5 +1,5 @@
 ---
-{"title": "Deploying AD DS in a Windows Server 2003 Organization", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/deploying-ad-ds-in-a-windows-server-2003-organization", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Deploying AD DS in a Windows Server 2003 Organization", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/deploying-ad-ds-in-a-windows-server-2003-organization", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Deploying AD DS in a Windows Server 2003 Organization
@@ -36,47 +36,7 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
-
-Documentation
-
--   [Deploying AD DS in a Windows 2000 Organization](/en-us/windows-server/identity/ad-ds/plan/deploying-ad-ds-in-a-windows-2000-organization?source=recommendations)
-
-    Learn more about: Deploying AD DS in a Windows 2000 Organization
-
--   [Deploying AD DS in a New Organization](/en-us/windows-server/identity/ad-ds/plan/deploying-ad-ds-in-a-new-organization?source=recommendations)
-
-    Learn more about: Deploying AD DS in a New Organization
-
--   [Evaluating AD DS Deployment Strategy Examples](/en-us/windows-server/identity/ad-ds/plan/evaluating-ad-ds-deployment-strategy-examples?source=recommendations)
-
-    Learn more about: Evaluating AD DS Deployment Strategy Examples
-
--   [Mapping Your Requirements to an AD DS Deployment Strategy](/en-us/windows-server/identity/ad-ds/plan/mapping-your-requirements-to-an-ad-ds-deployment-strategy?source=recommendations)
-
-    Learn more about: Mapping Your Requirements to an AD DS Deployment Strategy
-
--   [Appendix A - Reviewing Key AD DS Terms](/en-us/windows-server/identity/ad-ds/plan/appendix-a--reviewing-key-ad-ds-terms?source=recommendations)
-
-    Learn more about: Appendix A: Reviewing Key AD DS Terms
-
--   [Identifying the Deployment Project Participants](/en-us/windows-server/identity/ad-ds/plan/identifying-the-deployment-project-participants?source=recommendations)
-
-    Learn more about: Identifying the Deployment Project Participants
-
-Training
-
-Module
-
-[Active Directory Domain Services migration - Training](/en-us/training/modules/active-directory-domain-services-migration/?source=recommendations)
-
-Determine the best approach to moving domain controllers to Windows Server 2025.
-
-Certification
-
-[Microsoft Certified: Windows Server Administrator Associate - Certifications](/en-us/credentials/certifications/windows-server-hybrid-administrator/?source=recommendations)
-
-As a Windows Server administrator, you integrate Windows Server environments with Azure services and manage Windows Server in on-premises networks.
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
 
 ------------------------------------------------------------------------
 

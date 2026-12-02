@@ -1,52 +1,7 @@
 ---
-{"title": "Collect Docker metrics with Prometheus", "url": "https://docs.docker.com/engine/daemon/prometheus/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Collect Docker metrics with Prometheus", "url": "https://docs.docker.com/engine/daemon/prometheus/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Collect Docker metrics with Prometheus {#collect-docker-metrics-with-prometheus pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-[Prometheus](https://prometheus.io/) is an open-source systems monitoring and alerting toolkit. You can configure Docker as a Prometheus target.
-
-> Warning
->
-> The available metrics and the names of those metrics are in active development and may change at any time.
-
-Currently, you can only monitor Docker itself. You can\'t currently monitor your application using the Docker target.
-
-## [Example](#example) {#example .scroll-mt-20 .flex .items-center .gap-2}
-
-The following example shows you how to configure your Docker daemon, set up Prometheus to run as a container on your local machine, and monitor your Docker instance using Prometheus.
-
-### [Configure the daemon](#configure-the-daemon) {#configure-the-daemon .scroll-mt-20 .flex .items-center .gap-2}
-
-To configure the Docker daemon as a Prometheus target, you need to specify the `metrics-address` in the `daemon.json` configuration file. This daemon expects the file to be located at one of the following locations by default. If the file doesn\'t exist, create it.
-
--   **Linux**: `/etc/docker/daemon.json`
--   **Windows Server**: `C:\ProgramData\docker\config\daemon.json`
--   **Docker Desktop**: Open the Docker Desktop settings and select **Docker Engine** to edit the file.
-
-Add the following configuration:
-
-``` {.chroma tabindex="0"}
-{
-  "metrics-addr": "127.0.0.1:9323"
-}
-```
-
-Save the file, or in the case of Docker Desktop for Mac or Docker Desktop for Windows, save the configuration. Restart Docker.
-
-Docker now exposes Prometheus-compatible metrics on port 9323 via the loopback interface. You can configure it to use the wildcard address `0.0.0.0` instead, but this will expose the Prometheus port to the wider network. Consider your threat model carefully when deciding which option best suits your environment.
-
-### [Create a Prometheus configuration](#create-a-prometheus-configuration) {#create-a-prometheus-configuration .scroll-mt-20 .flex .items-center .gap-2}
-
-Copy the following configuration file and save it to a location of your choice, for example `/tmp/prometheus.yml`. This is a stock Prometheus configuration file, except for the addition of the Docker job definition at the bottom of the file.
-
-``` {.chroma tabindex="0"}
 # my global config
 global:
   scrape_interval: 15s # Set the scrape interval to every 15 seconds. Default is every 1 minute.
@@ -83,7 +38,7 @@ scrape_configs:
       - targets: ["host.docker.internal:9323"]
 ```
 
-### [Run Prometheus in a container](#run-prometheus-in-a-container) {#run-prometheus-in-a-container .scroll-mt-20 .flex .items-center .gap-2}
+### [Run Prometheus in a container](#run-prometheus-in-a-container) {#run-prometheus-in-a-container .flex .items-center .gap-2}
 
 Next, start a Prometheus container using this configuration.
 
@@ -97,25 +52,21 @@ $ docker run --name my-prometheus \
 
 If you\'re using Docker Desktop, the `--add-host` flag is optional. This flag makes sure that the host\'s internal IP gets exposed to the Prometheus container. Docker Desktop does this by default. The host IP is exposed as the `host.docker.internal` hostname. This matches the configuration defined in `prometheus.yml` in the previous step.
 
-### [Open the Prometheus Dashboard](#open-the-prometheus-dashboard) {#open-the-prometheus-dashboard .scroll-mt-20 .flex .items-center .gap-2}
+### [Open the Prometheus Dashboard](#open-the-prometheus-dashboard) {#open-the-prometheus-dashboard .flex .items-center .gap-2}
 
 Verify that the Docker target is listed at `http://localhost:9090/targets/`.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Prometheus targets page](https://docs.docker.com/engine/daemon/images/prometheus-targets.webp)
+[](https://docs.docker.com/engine/daemon/images/prometheus-targets.webp)
 
 > Note
 >
 > You can\'t access the endpoint URLs on this page directly if you use Docker Desktop.
 
-### [Use Prometheus](#use-prometheus) {#use-prometheus .scroll-mt-20 .flex .items-center .gap-2}
+### [Use Prometheus](#use-prometheus) {#use-prometheus .flex .items-center .gap-2}
 
 Create a graph. Select the **Graphs** link in the Prometheus UI. Choose a metric from the combo box to the right of the **Execute** button, and click **Execute**. The screenshot below shows the graph for `engine_daemon_network_actions_seconds_count`.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Idle Prometheus report](https://docs.docker.com/engine/daemon/images/prometheus-graph_idle.webp)
+[](https://docs.docker.com/engine/daemon/images/prometheus-graph_idle.webp)
 
 The graph shows a pretty idle Docker instance, unless you\'re already running active workloads on your system.
 
@@ -127,11 +78,9 @@ $ docker run --rm alpine apk add git make musl-dev go
 
 Wait a few seconds (the default scrape interval is 15 seconds) and reload your graph. You should see an uptick in the graph, showing the increased network traffic caused by the container you just ran.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
+[](https://docs.docker.com/engine/daemon/images/prometheus-graph_load.webp)
 
-![Prometheus report showing traffic](https://docs.docker.com/engine/daemon/images/prometheus-graph_load.webp)
-
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 The example provided here shows how to run Prometheus as a container on your local system. In practice, you\'ll probably be running Prometheus on another system or as a cloud service somewhere. You can set up the Docker daemon as a Prometheus target in such contexts too. Configure the `metrics-addr` of the daemon and add the address of the daemon as a scrape endpoint in your Prometheus configuration.
 

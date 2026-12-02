@@ -1,28 +1,7 @@
 ---
-{"title": "Validating image inputs", "url": "https://docs.docker.com/build/policies/validate-images/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Validating image inputs", "url": "https://docs.docker.com/build/policies/validate-images/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Validating image inputs {#validating-image-inputs pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-Container images are the most common build inputs. Every `FROM` instruction pulls an image, and `COPY --from` references pull additional images. Validating these images protects your build supply chain from compromised registries, unexpected updates, and unauthorized base images.
-
-This guide teaches you to write policies that validate image inputs, progressing from basic allowlisting to advanced attestation checks.
-
-## [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
-
-You should understand the policy basics from the [Introduction](https://docs.docker.com/build/policies/intro/): creating policy files, basic Rego syntax, and how policies evaluate during builds.
-
-## [What are image inputs?](#what-are-image-inputs) {#what-are-image-inputs .scroll-mt-20 .flex .items-center .gap-2}
-
-Image inputs come from two Dockerfile instructions:
-
-``` {.chroma tabindex="0"}
 # FROM instructions
 FROM alpine:3.22
 FROM golang:1.25-alpine AS builder
@@ -34,7 +13,7 @@ COPY --from=nginx:latest /etc/nginx/nginx.conf /nginx.conf
 
 Each of these references triggers a policy evaluation. Your policy can inspect image metadata, verify attestations, and enforce constraints before the build proceeds.
 
-## [Allowlist specific repositories](#allowlist-specific-repositories) {#allowlist-specific-repositories .scroll-mt-20 .flex .items-center .gap-2}
+## [Allowlist specific repositories](#allowlist-specific-repositories) {#allowlist-specific-repositories .flex .items-center .gap-2}
 
 The simplest image policy restricts which repositories can be used. This prevents developers from using arbitrary images that haven\'t been vetted.
 
@@ -83,7 +62,7 @@ $ docker build .
 
 The build fails because `ubuntu` doesn\'t match the allowed repository.
 
-## [Compare semantic versions](#compare-semantic-versions) {#compare-semantic-versions .scroll-mt-20 .flex .items-center .gap-2}
+## [Compare semantic versions](#compare-semantic-versions) {#compare-semantic-versions .flex .items-center .gap-2}
 
 Restrict images to specific version ranges using Rego\'s `semver` functions:
 
@@ -126,13 +105,13 @@ allow if {
 
 This allows only Node.js 20.x versions. The pattern works for any image using semantic versioning.
 
-These `semver` functions are standard Rego built-ins documented in the [OPA policy reference](https://www.openpolicyagent.org/docs/latest/policy-reference/#semver).
+These `semver` functions are standard Rego built-ins documented in the [OPA policy reference](https://www.openpolicyagent.org/docs/latest/policy-reference/#semver) .
 
-## [Require digest references](#require-digest-references) {#require-digest-references .scroll-mt-20 .flex .items-center .gap-2}
+## [Require digest references](#require-digest-references) {#require-digest-references .flex .items-center .gap-2}
 
 Tags like `alpine:3.22` can change - someone could push a new image with the same tag. Digests like `alpine@sha256:abc123...` are immutable.
 
-### [Requiring users to provide digests](#requiring-users-to-provide-digests) {#requiring-users-to-provide-digests .scroll-mt-20 .flex .items-center .gap-2}
+### [Requiring users to provide digests](#requiring-users-to-provide-digests) {#requiring-users-to-provide-digests .flex .items-center .gap-2}
 
 You can require that users always specify digests in their Dockerfiles:
 
@@ -158,7 +137,7 @@ FROM alpine@sha256:4b7ce07002c69e8f3d704a9c5d6fd3053be500b7f1c69fc0d80990c2ad8dd
 
 But reject tag-only references like `FROM alpine:3.22`.
 
-### [Pinning to specific digests](#pinning-to-specific-digests) {#pinning-to-specific-digests .scroll-mt-20 .flex .items-center .gap-2}
+### [Pinning to specific digests](#pinning-to-specific-digests) {#pinning-to-specific-digests .flex .items-center .gap-2}
 
 Alternatively (or additionally), you can validate that an image\'s actual digest matches a specific value, regardless of how the user wrote the reference:
 
@@ -180,7 +159,7 @@ FROM alpine@sha256:4b7ce...
 
 As long as the resolved image has the specified digest. This is useful for pinning critical base images to known-good versions.
 
-## [Restrict registries](#restrict-registries) {#restrict-registries .scroll-mt-20 .flex .items-center .gap-2}
+## [Restrict registries](#restrict-registries) {#restrict-registries .flex .items-center .gap-2}
 
 Control which registries your builds can pull from. This helps enforce corporate policies or restrict to trusted sources.
 
@@ -221,7 +200,7 @@ allow if {
 }
 ```
 
-## [Validate platform constraints](#validate-platform-constraints) {#validate-platform-constraints .scroll-mt-20 .flex .items-center .gap-2}
+## [Validate platform constraints](#validate-platform-constraints) {#validate-platform-constraints .flex .items-center .gap-2}
 
 Multi-architecture images support different operating systems and CPU architectures. You can restrict builds to specific platforms:
 
@@ -248,7 +227,7 @@ This policy:
 
 The `os` and `arch` fields come from the image manifest, reflecting the actual image platform. This works with Docker\'s automatic platform selection - policies validate what Buildx resolves, not what you specify.
 
-## [Inspect image metadata](#inspect-image-metadata) {#inspect-image-metadata .scroll-mt-20 .flex .items-center .gap-2}
+## [Inspect image metadata](#inspect-image-metadata) {#inspect-image-metadata .flex .items-center .gap-2}
 
 Images contain metadata like environment variables, labels, and working directories. You can validate these to ensure images meet requirements.
 
@@ -292,9 +271,9 @@ allow if {
 
 The `labels` field is a map, so you access values with bracket notation.
 
-## [Require attestations and provenance](#require-attestations-and-provenance) {#require-attestations-and-provenance .scroll-mt-20 .flex .items-center .gap-2}
+## [Require attestations and provenance](#require-attestations-and-provenance) {#require-attestations-and-provenance .flex .items-center .gap-2}
 
-Modern images include [attestations](/build/metadata/attestations/): machine-readable metadata about how the image was built. [Provenance](/build/metadata/attestations/slsa-provenance/) attestations describe the build process, and [SBOMs](/build/metadata/attestations/sbom/) list the software inside.
+Modern images include [attestations](/build/metadata/attestations/) : machine-readable metadata about how the image was built. [Provenance](/build/metadata/attestations/slsa-provenance/) attestations describe the build process, and [SBOMs](/build/metadata/attestations/sbom/) list the software inside.
 
 Require provenance:
 
@@ -312,9 +291,9 @@ allow if {
 decision := {"allow": allow}
 ```
 
-The `hasProvenance` field is `true` when the image has provenance or SBOM [attestations](https://docs.docker.com/build/metadata/attestations/).
+The `hasProvenance` field is `true` when the image has provenance or SBOM [attestations](https://docs.docker.com/build/metadata/attestations/) .
 
-### [Check provenance metadata](#check-provenance-metadata) {#check-provenance-metadata .scroll-mt-20 .flex .items-center .gap-2}
+### [Check provenance metadata](#check-provenance-metadata) {#check-provenance-metadata .flex .items-center .gap-2}
 
 Use `input.image.provenance` to check how an image was built. For example, require provenance that declares a hermetic build with all dependencies recorded:
 
@@ -333,9 +312,9 @@ allow if {
 decision := {"allow": allow}
 ```
 
-An image with missing fields fails these conditions. Other provenance fields include the builder identity, build arguments, and build definition source; see the [provenance input reference](https://docs.docker.com/build/policies/inputs/#inputimageprovenance). Pair these checks with signature verification when you need to trust the attestation\'s origin.
+An image with missing fields fails these conditions. Other provenance fields include the builder identity, build arguments, and build definition source; see the [provenance input reference](https://docs.docker.com/build/policies/inputs/#inputimageprovenance) . Pair these checks with signature verification when you need to trust the attestation\'s origin.
 
-## [Verify GitHub Actions signatures](#verify-github-actions-signatures) {#verify-github-actions-signatures .scroll-mt-20 .flex .items-center .gap-2}
+## [Verify GitHub Actions signatures](#verify-github-actions-signatures) {#verify-github-actions-signatures .flex .items-center .gap-2}
 
 For images built with GitHub Actions, verify they came from trusted workflows by inspecting signature metadata:
 
@@ -358,9 +337,9 @@ valid_github_signature(sig) if {
 decision := {"allow": allow}
 ```
 
-This pattern works with any GitHub Actions workflow using Sigstore keyless signing. The signature metadata provides cryptographic proof of the build\'s origin. For complete signature verification examples, see [Example policies](https://docs.docker.com/build/policies/examples/).
+This pattern works with any GitHub Actions workflow using Sigstore keyless signing. The signature metadata provides cryptographic proof of the build\'s origin. For complete signature verification examples, see [Example policies](https://docs.docker.com/build/policies/examples/) .
 
-## [Validate provenance materials](#validate-provenance-materials) {#validate-provenance-materials .scroll-mt-20 .flex .items-center .gap-2}
+## [Validate provenance materials](#validate-provenance-materials) {#validate-provenance-materials .flex .items-center .gap-2}
 
 An image\'s provenance can expose metadata about its own build dependencies through `input.image.provenance.materials`. Use this to check the source of a base image, rather than only checking the base image\'s registry and tag.
 
@@ -384,7 +363,7 @@ decision := {"allow": allow}
 
 Replace the repository and commit with your approved source. This checks for at least one matching material; it doesn\'t restrict other dependencies. For image materials, you can also inspect their provenance and nested materials. See the [material input reference](https://docs.docker.com/build/policies/inputs/#provenance-materials) for supported sources and metadata resolution.
 
-## [Combine multiple checks](#combine-multiple-checks) {#combine-multiple-checks .scroll-mt-20 .flex .items-center .gap-2}
+## [Combine multiple checks](#combine-multiple-checks) {#combine-multiple-checks .flex .items-center .gap-2}
 
 Real policies often combine several checks. Multiple conditions in one `allow` rule means AND - all must be true:
 
@@ -431,7 +410,7 @@ decision := {"allow": allow}
 
 Use this pattern to apply different requirements to different base images.
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 You now understand how to validate container images in build policies. To continue learning:
 

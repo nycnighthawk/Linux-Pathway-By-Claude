@@ -1,5 +1,5 @@
 ---
-{"title": "Install a New Windows Server 2012 Active Directory Forest (Level 200)", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-a-new-windows-server-2012-active-directory-forest--level-200-", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Install a New Windows Server 2012 Active Directory Forest (Level 200)", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-a-new-windows-server-2012-active-directory-forest--level-200-", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Install a New Windows Server 2012 Active Directory Forest (Level 200)
@@ -678,6 +678,8 @@ Overriding the reboot is discouraged. The domain controller must reboot to funct
 ## See Also {#see-also .heading-anchor}
 
 [Active Directory Domain Services (TechNet Portal)](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc770946(v=ws.10)) [Active Directory Domain Services for Windows Server 2008 R2](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd378801(v=ws.10)) [Active Directory Domain Services for Windows Server 2008](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd378891(v=ws.10)) [Windows Server Technical Reference (Windows Server 2003)](/en-us/previous-versions/windows/it-pro/windows-server-2003/cc739127(v=ws.10)) [Active Directory Administrative Center: Getting Started (Windows Server 2008 R2)](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd560651(v=ws.10)) [Active Directory Administration with Windows PowerShell (Windows Server 2008 R2)](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd378937(v=ws.10)) [Ask the Directory Services Team (Official Microsoft Commercial Technical Support Blog)](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd378937(v=ws.10))
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

@@ -1,16 +1,8 @@
 ---
-{"title": "Docker contexts", "url": "https://docs.docker.com/engine/manage-resources/contexts/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Docker contexts", "url": "https://docs.docker.com/engine/manage-resources/contexts/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Docker contexts {#docker-contexts pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-## [Introduction](#introduction) {#introduction .scroll-mt-20 .flex .items-center .gap-2}
+## [Introduction](#introduction) {#introduction .flex .items-center .gap-2}
 
 This guide shows how you can use contexts to manage Docker daemons from a single client.
 
@@ -23,7 +15,7 @@ As an example, a single Docker client might be configured with two contexts:
 
 Once these contexts are configured, you can use the `docker context use <context-name>` command to switch between them.
 
-## [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
+## [Prerequisites](#prerequisites) {#prerequisites .flex .items-center .gap-2}
 
 To follow the examples in this guide, you\'ll need:
 
@@ -31,7 +23,7 @@ To follow the examples in this guide, you\'ll need:
 
 Run `docker context` to verify that your Docker client supports contexts.
 
-## [The anatomy of a context](#the-anatomy-of-a-context) {#the-anatomy-of-a-context .scroll-mt-20 .flex .items-center .gap-2}
+## [The anatomy of a context](#the-anatomy-of-a-context) {#the-anatomy-of-a-context .flex .items-center .gap-2}
 
 A context is a combination of several properties. These include:
 
@@ -74,7 +66,7 @@ $ docker context inspect default
 ]
 ```
 
-### [Create a new context](#create-a-new-context) {#create-a-new-context .scroll-mt-20 .flex .items-center .gap-2}
+### [Create a new context](#create-a-new-context) {#create-a-new-context .flex .items-center .gap-2}
 
 You can create new contexts with the `docker context create` command.
 
@@ -99,7 +91,7 @@ docker-test                                           tcp://docker:2375
 
 The current context is indicated with an asterisk (\"\*\").
 
-## [Use a different context](#use-a-different-context) {#use-a-different-context .scroll-mt-20 .flex .items-center .gap-2}
+## [Use a different context](#use-a-different-context) {#use-a-different-context .flex .items-center .gap-2}
 
 You can use `docker context use` to switch between contexts.
 
@@ -142,13 +134,13 @@ You can also use the global `--context` flag to override the context. The follow
 $ docker --context production container ls
 ```
 
-## [Exporting and importing Docker contexts](#exporting-and-importing-docker-contexts) {#exporting-and-importing-docker-contexts .scroll-mt-20 .flex .items-center .gap-2}
+## [Exporting and importing Docker contexts](#exporting-and-importing-docker-contexts) {#exporting-and-importing-docker-contexts .flex .items-center .gap-2}
 
 You can use the `docker context export` and `docker context import` commands to export and import contexts on different hosts.
 
 The `docker context export` command exports an existing context to a file. The file can be imported on any host that has the `docker` client installed.
 
-### [Exporting and importing a context](#exporting-and-importing-a-context) {#exporting-and-importing-a-context .scroll-mt-20 .flex .items-center .gap-2}
+### [Exporting and importing a context](#exporting-and-importing-a-context) {#exporting-and-importing-a-context .flex .items-center .gap-2}
 
 The following example exports an existing context called `docker-test`. It will be written to a file called `docker-test.dockercontext`.
 
@@ -175,7 +167,7 @@ You can verify that the context was imported with `docker context ls`.
 
 The format of the import command is `docker context import <context-name> <context-file>`.
 
-## [Updating a context](#updating-a-context) {#updating-a-context .scroll-mt-20 .flex .items-center .gap-2}
+## [Updating a context](#updating-a-context) {#updating-a-context .flex .items-center .gap-2}
 
 You can use `docker context update` to update fields in an existing context.
 

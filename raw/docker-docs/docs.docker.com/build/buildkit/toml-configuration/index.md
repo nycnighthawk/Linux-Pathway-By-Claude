@@ -1,20 +1,7 @@
 ---
-{"title": "buildkitd.toml", "url": "https://docs.docker.com/build/buildkit/toml-configuration/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "buildkitd.toml", "url": "https://docs.docker.com/build/buildkit/toml-configuration/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# buildkitd.toml {#buildkitd.toml pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-The TOML file used to configure the buildkitd daemon settings has a short list of global settings followed by a series of sections for specific areas of daemon configuration.
-
-The file path is `/etc/buildkit/buildkitd.toml` for rootful mode, `~/.config/buildkit/buildkitd.toml` for rootless mode. A different path can be set with the `--config` flag or the `BUILDKITD_CONFIG` environment variable.
-
-The following is a complete `buildkitd.toml` configuration example. Note that some configuration options are only useful in edge cases.
-
-``` {.chroma tabindex="0"}
 # root is where all buildkit state is stored.
 root = "/var/lib/buildkit"
 # insecure-entitlements allows insecure entitlements, disabled by default.
@@ -268,6 +255,8 @@ provenanceEnvDir = "/etc/buildkit/provenance.d"
 #
 # [cache.gha.verify.policy]
 #   timestampThreshold = 1
+#   # If omitted, require all distinct transparency logs present in the bundle.
+#   # Zero skips log verification and requires a verified TSA timestamp instead.
 #   tlogThreshold = 1
 #   # certificate properties that need to match. Simple wildcards (*) are supported.
 #   certificateIssuer = ""

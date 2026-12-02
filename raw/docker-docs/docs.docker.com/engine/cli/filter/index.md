@@ -1,18 +1,10 @@
 ---
-{"title": "Filter commands", "url": "https://docs.docker.com/engine/cli/filter/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Filter commands", "url": "https://docs.docker.com/engine/cli/filter/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Filter commands {#filter-commands pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 You can use the `--filter` flag to scope your commands. When filtering, the commands only include entries that match the pattern you specify.
 
-## [Using filters](#using-filters) {#using-filters .scroll-mt-20 .flex .items-center .gap-2}
+## [Using filters](#using-filters) {#using-filters .flex .items-center .gap-2}
 
 The `--filter` flag expects a key-value pair separated by an operator.
 
@@ -43,7 +35,7 @@ The available fields (`reference` in this case) depend on the command you run. S
 
 Refer to the [CLI reference description](#reference) for each command to learn about the supported filtering capabilities for each command.
 
-## [Combining filters](#combining-filters) {#combining-filters .scroll-mt-20 .flex .items-center .gap-2}
+## [Combining filters](#combining-filters) {#combining-filters .flex .items-center .gap-2}
 
 You can combine multiple filters by passing multiple `--filter` flags. The following example shows how to print all images that match `alpine:latest` or `busybox` - a logical `OR`.
 
@@ -63,9 +55,9 @@ busybox      uclibc    3e516f71d880   2 hours ago   2.4MB
 busybox      glibc     7338d0c72c65   2 hours ago   6.09MB
 ```
 
-### [Multiple negated filters](#multiple-negated-filters) {#multiple-negated-filters .scroll-mt-20 .flex .items-center .gap-2}
+### [Multiple negated filters](#multiple-negated-filters) {#multiple-negated-filters .flex .items-center .gap-2}
 
-Some commands support negated filters on [labels](https://docs.docker.com/engine/manage-resources/labels/). Negated filters only consider results that don\'t match the specified patterns. The following command prunes all containers that aren\'t labeled `foo`.
+Some commands support negated filters on [labels](https://docs.docker.com/engine/manage-resources/labels/) . Negated filters only consider results that don\'t match the specified patterns. The following command prunes all containers that aren\'t labeled `foo`.
 
 ``` {.chroma tabindex="0"}
 $ docker container prune --filter "label!=foo"
@@ -77,7 +69,7 @@ There\'s a catch in combining multiple negated label filters. Multiple negated f
 $ docker container prune --filter "label!=foo" --filter "label!=bar"
 ```
 
-## [Reference](#reference) {#reference .scroll-mt-20 .flex .items-center .gap-2}
+## [Reference](#reference) {#reference .flex .items-center .gap-2}
 
 For more information about filtering commands, refer to the CLI reference description for commands that support the `--filter` flag:
 

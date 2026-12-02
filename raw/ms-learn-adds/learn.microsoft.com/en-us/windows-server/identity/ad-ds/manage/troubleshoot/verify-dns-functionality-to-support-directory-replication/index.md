@@ -1,5 +1,5 @@
 ---
-{"title": "Verify DNS Functionality to Support Directory Replication", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/troubleshoot/verify-dns-functionality-to-support-directory-replication", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Verify DNS Functionality to Support Directory Replication", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/troubleshoot/verify-dns-functionality-to-support-directory-replication", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Verify DNS Functionality to Support Directory Replication

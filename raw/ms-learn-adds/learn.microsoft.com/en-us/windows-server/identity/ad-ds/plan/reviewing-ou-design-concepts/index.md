@@ -1,5 +1,5 @@
 ---
-{"title": "Reviewing OU Design Concepts", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/reviewing-ou-design-concepts", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Reviewing OU Design Concepts", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/reviewing-ou-design-concepts", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Reviewing OU Design Concepts
@@ -48,7 +48,55 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
+
+Documentation
+
+-   [Creating an Organizational Unit Design](/en-us/windows-server/identity/ad-ds/plan/creating-an-organizational-unit-design?source=recommendations)
+
+    Learn more about: Creating an Organizational Unit Design
+
+-   [Finding Additional Resources for Logical Structure Design](/en-us/windows-server/identity/ad-ds/plan/finding-additional-resources-for-logical-structure-design?source=recommendations)
+
+    Learn more about: Finding Additional Resources for Logical Structure Design
+
+-   [Understanding the Active Directory Logical Model](/en-us/windows-server/identity/ad-ds/plan/understanding-the-active-directory-logical-model?source=recommendations)
+
+    Learn more about: Understanding the Active Directory Logical Model
+
+-   [Appendix A - Reviewing Key AD DS Terms](/en-us/windows-server/identity/ad-ds/plan/appendix-a--reviewing-key-ad-ds-terms?source=recommendations)
+
+    Learn more about: Appendix A: Reviewing Key AD DS Terms
+
+-   [Using the Organizational Domain Forest Model](/en-us/windows-server/identity/ad-ds/plan/using-the-organizational-domain-forest-model?source=recommendations)
+
+    Learn more about: Using the Organizational Domain Forest Model
+
+-   [Delegating Administration by Using OU Objects](/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects?source=recommendations)
+
+    Learn more about: Delegating Administration by Using OU Objects
+
+-   [Delegating Administration of Default Containers and OUs](/en-us/windows-server/identity/ad-ds/plan/delegating-administration-of-default-containers-and-ous?source=recommendations)
+
+    Learn more about: Delegating Administration of Default Containers and OUs
+
+-   [Evaluating AD DS Deployment Strategy Examples](/en-us/windows-server/identity/ad-ds/plan/evaluating-ad-ds-deployment-strategy-examples?source=recommendations)
+
+    Learn more about: Evaluating AD DS Deployment Strategy Examples
+
+Training
+
+Module
+
+[Introduction to AD DS - Training](/en-us/training/modules/introduction-to-ad-ds/?source=recommendations)
+
+Introduction to AD DS
+
+Certification
+
+[Microsoft Certified: Identity and Access Administrator Associate - Certifications](/en-us/credentials/certifications/identity-and-access-administrator/?source=recommendations)
+
+Demonstrate the features of Microsoft Entra ID to modernize identity solutions, implement hybrid solutions, and implement identity governance.
 
 ------------------------------------------------------------------------
 

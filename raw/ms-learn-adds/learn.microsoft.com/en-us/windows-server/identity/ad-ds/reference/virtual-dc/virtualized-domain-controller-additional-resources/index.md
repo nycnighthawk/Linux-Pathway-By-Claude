@@ -1,5 +1,5 @@
 ---
-{"title": "Virtualized Domain Controller Additional Resources", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/reference/virtual-dc/virtualized-domain-controller-additional-resources", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Virtualized Domain Controller Additional Resources", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/reference/virtual-dc/virtualized-domain-controller-additional-resources", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Virtualized Domain Controller Additional Resources
@@ -36,7 +36,21 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
+
+Training
+
+Module
+
+[Manage AD DS domain controllers and FSMO roles - Training](/en-us/training/modules/manage-active-directory-domain-services-flexible-single-master-operation-roles/?source=recommendations)
+
+Learn how to deploy and manage AD DS domain controllers, maintain availability with backup and recovery, manage the global catalog role, and transfer or seize FSMO roles including schema master, domain-naming master, RID master, infrastructure master, and PDC emulator.
+
+Certification
+
+[Microsoft Certified: Azure Virtual Desktop Specialty - Certifications](/en-us/credentials/certifications/azure-virtual-desktop-specialty/?source=recommendations)
+
+Plan, deliver, manage, and monitor virtual desktop experiences and remote apps on Microsoft Azure for any device.
 
 ------------------------------------------------------------------------
 

@@ -1,14 +1,6 @@
 ---
-{"title": "Run containerd in the Docker daemon", "url": "https://docs.docker.com/engine/daemon/embedded-containerd/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Run containerd in the Docker daemon", "url": "https://docs.docker.com/engine/daemon/embedded-containerd/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Run containerd in the Docker daemon {#run-containerd-in-the-docker-daemon pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Starting with Docker Engine 29.7.0, the Docker daemon can run containerd in the same process as `dockerd`. By default, the daemon starts and manages containerd as a separate process.
 
@@ -22,9 +14,9 @@ The performance benefit is greatest when Docker uses the containerd image store.
 
 The embedded server doesn\'t include the container runtime interface (CRI). You can\'t enable `embedded-containerd` and `cri-containerd` at the same time.
 
-## [Enable embedded containerd](#enable-embedded-containerd) {#enable-embedded-containerd .scroll-mt-20 .flex .items-center .gap-2}
+## [Enable embedded containerd](#enable-embedded-containerd) {#enable-embedded-containerd .flex .items-center .gap-2}
 
-Add the `embedded-containerd` feature to the [daemon configuration file](https://docs.docker.com/engine/daemon/#configuration-file):
+Add the `embedded-containerd` feature to the [daemon configuration file](https://docs.docker.com/engine/daemon/#configuration-file) :
 
 ``` {.chroma tabindex="0"}
 {
@@ -52,7 +44,7 @@ You can also enable the feature when starting `dockerd` manually:
 $ sudo dockerd --feature embedded-containerd
 ```
 
-## [Verify the configuration](#verify-the-configuration) {#verify-the-configuration .scroll-mt-20 .flex .items-center .gap-2}
+## [Verify the configuration](#verify-the-configuration) {#verify-the-configuration .flex .items-center .gap-2}
 
 Run `docker info` and check for the experimental mode warning:
 
@@ -65,7 +57,7 @@ than starting and supervising a separate containerd process. The option used to
 enable this mode may also change.
 ```
 
-## [Connect directly to embedded containerd](#connect-directly-to-embedded-containerd) {#connect-directly-to-embedded-containerd .scroll-mt-20 .flex .items-center .gap-2}
+## [Connect directly to embedded containerd](#connect-directly-to-embedded-containerd) {#connect-directly-to-embedded-containerd .flex .items-center .gap-2}
 
 The embedded server provides an endpoint for containerd clients such as `ctr` and `nerdctl`. On Linux, the endpoint is `<exec-root>/containerd/containerd.sock`. With the default daemon configuration, this path is:
 

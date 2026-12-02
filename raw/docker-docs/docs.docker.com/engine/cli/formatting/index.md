@@ -1,14 +1,6 @@
 ---
-{"title": "Format command and log output", "url": "https://docs.docker.com/engine/cli/formatting/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Format command and log output", "url": "https://docs.docker.com/engine/cli/formatting/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Format command and log output {#format-command-and-log-output pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Docker supports [Go templates](https://golang.org/pkg/text/template/) which you can use to manipulate the output format of certain commands and log drivers.
 
@@ -28,7 +20,7 @@ Docker provides a set of basic functions to manipulate template elements. All of
 > $ docker inspect --format '{{join .Args \" , \"}}'
 > ```
 
-## [join](#join) {#join .scroll-mt-20 .flex .items-center .gap-2}
+## [join](#join) {#join .flex .items-center .gap-2}
 
 `join` concatenates a list of strings to create a single string. It puts a separator between each element in the list.
 
@@ -36,7 +28,7 @@ Docker provides a set of basic functions to manipulate template elements. All of
 $ docker inspect --format '{{join .Args " , "}}' container
 ```
 
-## [table](#table) {#table .scroll-mt-20 .flex .items-center .gap-2}
+## [table](#table) {#table .flex .items-center .gap-2}
 
 `table` specifies which fields you want to see its output.
 
@@ -44,7 +36,7 @@ $ docker inspect --format '{{join .Args " , "}}' container
 $ docker image list --format "table {{.ID}}\t{{.Repository}}\t{{.Tag}}\t{{.Size}}"
 ```
 
-## [json](#json) {#json .scroll-mt-20 .flex .items-center .gap-2}
+## [json](#json) {#json .flex .items-center .gap-2}
 
 `json` encodes an element as a json string.
 
@@ -52,7 +44,7 @@ $ docker image list --format "table {{.ID}}\t{{.Repository}}\t{{.Tag}}\t{{.Size}
 $ docker inspect --format '{{json .Mounts}}' container
 ```
 
-## [lower](#lower) {#lower .scroll-mt-20 .flex .items-center .gap-2}
+## [lower](#lower) {#lower .flex .items-center .gap-2}
 
 `lower` transforms a string into its lowercase representation.
 
@@ -60,7 +52,7 @@ $ docker inspect --format '{{json .Mounts}}' container
 $ docker inspect --format "{{lower .Name}}" container
 ```
 
-## [split](#split) {#split .scroll-mt-20 .flex .items-center .gap-2}
+## [split](#split) {#split .flex .items-center .gap-2}
 
 `split` slices a string into a list of strings separated by a separator.
 
@@ -68,7 +60,7 @@ $ docker inspect --format "{{lower .Name}}" container
 $ docker inspect --format '{{split .Image ":"}}' container
 ```
 
-## [title](#title) {#title .scroll-mt-20 .flex .items-center .gap-2}
+## [title](#title) {#title .flex .items-center .gap-2}
 
 `title` capitalizes the first character of a string.
 
@@ -76,7 +68,7 @@ $ docker inspect --format '{{split .Image ":"}}' container
 $ docker inspect --format "{{title .Name}}" container
 ```
 
-## [upper](#upper) {#upper .scroll-mt-20 .flex .items-center .gap-2}
+## [upper](#upper) {#upper .flex .items-center .gap-2}
 
 `upper` transforms a string into its uppercase representation.
 
@@ -84,7 +76,7 @@ $ docker inspect --format "{{title .Name}}" container
 $ docker inspect --format "{{upper .Name}}" container
 ```
 
-## [pad](#pad) {#pad .scroll-mt-20 .flex .items-center .gap-2}
+## [pad](#pad) {#pad .flex .items-center .gap-2}
 
 `pad` adds whitespace padding to a string. You can specify the number of spaces to add before and after the string.
 
@@ -94,7 +86,7 @@ $ docker image list --format '{{pad .Repository 5 10}}'
 
 This example adds 5 spaces before the image repository name and 10 spaces after.
 
-## [truncate](#truncate) {#truncate .scroll-mt-20 .flex .items-center .gap-2}
+## [truncate](#truncate) {#truncate .flex .items-center .gap-2}
 
 `truncate` shortens a string to a specified length. If the string is shorter than the specified length, it remains unchanged.
 
@@ -104,7 +96,7 @@ $ docker image list --format '{{truncate .Repository 15}}'
 
 This example displays the image repository name, truncating it to the first 15 characters if it\'s longer.
 
-## [`println`](#println) {#println .scroll-mt-20 .flex .items-center .gap-2}
+## [`println`](#println) {#println .flex .items-center .gap-2}
 
 `println` prints each value on a new line.
 
@@ -112,7 +104,7 @@ This example displays the image repository name, truncating it to the first 15 c
 $ docker inspect --format='{{range .NetworkSettings.Networks}}{{println .IPAddress}}{{end}}' container
 ```
 
-## [Hint](#hint) {#hint .scroll-mt-20 .flex .items-center .gap-2}
+## [Hint](#hint) {#hint .flex .items-center .gap-2}
 
 To find out what data can be printed, show all content as json:
 

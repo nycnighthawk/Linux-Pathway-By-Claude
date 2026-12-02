@@ -1,14 +1,6 @@
 ---
-{"title": "Read the daemon logs", "url": "https://docs.docker.com/engine/daemon/logs/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Read the daemon logs", "url": "https://docs.docker.com/engine/daemon/logs/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Read the daemon logs {#read-the-daemon-logs pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 The daemon logs may help you diagnose problems. The logs may be saved in one of a few locations, depending on the operating system configuration and the logging subsystem used:
 
@@ -35,7 +27,7 @@ To filter for `dockerd` output only:
 $ grep '"component":"dockerd"' ~/Library/Containers/com.docker.docker/Data/log/vm/init.log
 ```
 
-## [Enable debugging](#enable-debugging) {#enable-debugging .scroll-mt-20 .flex .items-center .gap-2}
+## [Enable debugging](#enable-debugging) {#enable-debugging .flex .items-center .gap-2}
 
 There are two ways to enable debugging. The recommended approach is to set the `debug` key to `true` in the `daemon.json` file. This method works for every Docker platform.
 
@@ -61,7 +53,7 @@ There are two ways to enable debugging. The recommended approach is to set the `
 
 Instead of following this procedure, you can also stop the Docker daemon and restart it manually with the debug flag `-D`. However, this may result in Docker restarting with a different environment than the one the hosts\' startup scripts create, and this may make debugging more difficult.
 
-## [Force a stack trace to be logged](#force-a-stack-trace-to-be-logged) {#force-a-stack-trace-to-be-logged .scroll-mt-20 .flex .items-center .gap-2}
+## [Force a stack trace to be logged](#force-a-stack-trace-to-be-logged) {#force-a-stack-trace-to-be-logged .flex .items-center .gap-2}
 
 If the daemon is unresponsive, you can force a full stack trace to be logged by sending a `SIGUSR1` signal to the daemon.
 
@@ -73,7 +65,7 @@ If the daemon is unresponsive, you can force a full stack trace to be logged by 
 
 -   **Windows Server**:
 
-    Download [docker-signal](https://github.com/moby/docker-signal).
+    Download [docker-signal](https://github.com/moby/docker-signal) .
 
     Get the process ID of dockerd `Get-Process dockerd`.
 
@@ -83,7 +75,7 @@ This forces a stack trace to be logged but doesn\'t stop the daemon. Daemon logs
 
 The daemon continues operating after handling the `SIGUSR1` signal and dumping the stack traces to the log. The stack traces can be used to determine the state of all goroutines and threads within the daemon.
 
-## [View stack traces](#view-stack-traces) {#view-stack-traces .scroll-mt-20 .flex .items-center .gap-2}
+## [View stack traces](#view-stack-traces) {#view-stack-traces .flex .items-center .gap-2}
 
 The Docker daemon log can be viewed by using one of the following methods:
 

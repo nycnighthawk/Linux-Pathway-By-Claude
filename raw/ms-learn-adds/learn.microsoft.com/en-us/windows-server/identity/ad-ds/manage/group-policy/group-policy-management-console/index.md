@@ -1,5 +1,5 @@
 ---
-{"title": "Group Policy Management Console", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-management-console", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Group Policy Management Console", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-management-console", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Group Policy Management Console
@@ -113,6 +113,8 @@ To create a GPO to set only user-related policy settings, disable the Computer C
 -   [Group Policy Processing](group-policy-processing)
 -   [Backing up, restoring, migrating, and copying Group Policy Objects (GPOs)](group-policy-backup-restore)
 -   [Group Policy Modeling and Group Policy Results](group-policy-modeling-results)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

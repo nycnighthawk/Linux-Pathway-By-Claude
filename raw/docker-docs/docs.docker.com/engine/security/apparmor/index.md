@@ -1,126 +1,19 @@
 ---
-{"title": "AppArmor security profiles for Docker", "url": "https://docs.docker.com/engine/security/apparmor/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "AppArmor security profiles for Docker", "url": "https://docs.docker.com/engine/security/apparmor/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# AppArmor security profiles for Docker {#apparmor-security-profiles-for-docker pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-AppArmor (Application Armor) is a Linux security module that protects an operating system and its applications from security threats. To use it, a system administrator associates an AppArmor security profile with each program. Docker expects to find an AppArmor policy loaded and enforced.
-
-Docker automatically generates and loads a default profile for containers named `docker-default`. The Docker binary generates this profile in `tmpfs` and then loads it into the kernel.
-
-> Note
->
-> This profile is used on containers, not on the Docker daemon.
-
-A profile for the Docker Engine daemon exists but it is not currently installed with the `deb` packages. If you are interested in the source for the daemon profile, it is located in [contrib/apparmor](https://github.com/moby/moby/tree/master/contrib/apparmor) in the Docker Engine source repository.
-
-## [Understand the policies](#understand-the-policies) {#understand-the-policies .scroll-mt-20 .flex .items-center .gap-2}
-
-The `docker-default` profile is the default for running containers. It is moderately protective while providing wide application compatibility. The profile is generated from the following [template](https://github.com/moby/profiles/blob/main/apparmor/template.go).
-
-When you run a container, it uses the `docker-default` policy unless you override it with the `security-opt` option. For example, the following explicitly specifies the default policy:
-
-``` {.chroma tabindex="0"}
-$ docker run --rm -it --security-opt apparmor=docker-default hello-world
-```
-
-## [Customize the default profile](#customize-the-default-profile) {#customize-the-default-profile .scroll-mt-20 .flex .items-center .gap-2}
-
-Starting with Docker Engine 29.8, you can configure the daemon to generate the `docker-default` profile from a custom template. This changes the policy for containers that use `docker-default`. Privileged containers without an explicit AppArmor profile use `unconfined`, and containers configured with another profile continue to use that setting.
-
-The template uses Go [text/template](https://pkg.go.dev/text/template) syntax. Docker renders and loads it when the daemon starts. Use the built-in [`baseTemplate`](https://github.com/moby/profiles/blob/main/apparmor/template.go) as a starting point because it includes the rules and template substitutions required for compatibility across supported hosts.
-
-> Caution
->
-> A custom template can reduce container isolation. Review and test every change to the built-in policy.
-
-### [Create a template](#create-a-template) {#create-a-template .scroll-mt-20 .flex .items-center .gap-2}
-
-Copy the contents between the `baseTemplate` backticks and save them as `/etc/docker/apparmor/docker-default`. The template isn\'t a complete AppArmor profile until Docker renders it. Store the file outside the AppArmor profile directory (`/etc/apparmor.d`) because the host AppArmor service can try to parse the template before Docker renders it.
-
-Modify the policy rules as needed. Docker provides the following template data:
-
--   `.Abi`: `abi/3.0` when the host provides that AppArmor ABI, or an empty string
--   `.Name`: the profile name, `docker-default`
--   `.DaemonProfile`: the daemon\'s AppArmor profile, or `unconfined`
--   `.Imports`: host-specific declarations and includes for the global scope
--   `.InnerImports`: host-specific includes for the profile scope
-
-Keep the `.Abi`, `.Name`, `.Imports`, and `.InnerImports` substitutions from the built-in template. Use `.DaemonProfile` in rules that permit signals from the daemon.
-
-### [Configure the daemon](#configure-the-daemon) {#configure-the-daemon .scroll-mt-20 .flex .items-center .gap-2}
-
-Set `apparmor-profile` to the template path in the daemon configuration:
-
-/etc/docker/daemon.json
-
-``` {.chroma tabindex="0"}
-{
-  "apparmor-profile": "/etc/apparmor.d/containers/my-custom-docker-profile.tpl"
-}
-```
-
-You can instead pass the path with the `dockerd --apparmor-profile=/etc/apparmor.d/containers/my-custom-docker-profile.tpl` flag. Don\'t configure the option both as a flag and in `daemon.json`.
-
-### [Restart and verify](#restart-and-verify) {#restart-and-verify .scroll-mt-20 .flex .items-center .gap-2}
-
-Restart the Docker daemon:
-
-``` {.chroma tabindex="0"}
-$ sudo systemctl restart docker
-```
-
-Check the daemon logs for errors while loading the rendered profile:
-
-``` {.chroma tabindex="0"}
-$ sudo journalctl -u docker.service --since "5 minutes ago" --no-pager
-```
-
-Confirm that the logs for the restart don\'t contain `Failed to load default apparmor profile`. If `apparmor_parser` rejects the rendered profile, the daemon continues running and keeps the previously loaded `docker-default` profile.
-
-Confirm that the daemon is configured to use the template path:
-
-``` {.chroma tabindex="0"}
-$ docker info --format '{{json .SecurityOptions}}'
-```
-
-The output includes `name=apparmor,profile=/etc/apparmor.d/containers/my-custom-docker-profile.tpl`.
-
-## [Load and unload profiles](#load-and-unload-profiles) {#load-and-unload-profiles .scroll-mt-20 .flex .items-center .gap-2}
-
-To load a new profile into AppArmor for use with containers:
-
-``` {.chroma tabindex="0"}
-$ apparmor_parser -r -W /path/to/your_profile
-```
-
-Then, run the custom profile with `--security-opt`:
-
-``` {.chroma tabindex="0"}
-$ docker run --rm -it --security-opt apparmor=your_profile hello-world
-```
-
-To unload a profile from AppArmor:
-
-``` {.chroma tabindex="0"}
 # unload the profile
 $ apparmor_parser -R /path/to/profile
 ```
 
-### [Resources for writing profiles](#resources-for-writing-profiles) {#resources-for-writing-profiles .scroll-mt-20 .flex .items-center .gap-2}
+### [Resources for writing profiles](#resources-for-writing-profiles) {#resources-for-writing-profiles .flex .items-center .gap-2}
 
 The syntax for file globbing in AppArmor is a bit different than some other globbing implementations. It is highly suggested you take a look at some of the below resources with regard to AppArmor profile syntax.
 
 -   [Quick Profile Language](https://gitlab.com/apparmor/apparmor/wikis/QuickProfileLanguage)
 -   [Globbing Syntax](https://gitlab.com/apparmor/apparmor/wikis/AppArmor_Core_Policy_Reference#AppArmor_globbing_syntax)
 
-## [Nginx example profile](#nginx-example-profile) {#nginx-example-profile .scroll-mt-20 .flex .items-center .gap-2}
+## [Nginx example profile](#nginx-example-profile) {#nginx-example-profile .flex .items-center .gap-2}
 
 In this example, you create a custom AppArmor profile for Nginx. Below is the custom profile.
 
@@ -243,11 +136,11 @@ profile docker-nginx flags=(attach_disconnected,mediate_deleted) {
 
 You just deployed a container secured with a custom apparmor profile.
 
-## [Debug AppArmor](#debug-apparmor) {#debug-apparmor .scroll-mt-20 .flex .items-center .gap-2}
+## [Debug AppArmor](#debug-apparmor) {#debug-apparmor .flex .items-center .gap-2}
 
 You can use `dmesg` to debug problems and `aa-status` check the loaded profiles.
 
-### [Use dmesg](#use-dmesg) {#use-dmesg .scroll-mt-20 .flex .items-center .gap-2}
+### [Use dmesg](#use-dmesg) {#use-dmesg .flex .items-center .gap-2}
 
 Here are some helpful tips for debugging any problems you might be facing with regard to AppArmor.
 
@@ -267,7 +160,7 @@ Look at another log line:
 
 This time the profile is `docker-default`, which is run on containers by default unless in `privileged` mode. This line shows that apparmor has denied `ptrace` in the container. This is exactly as expected.
 
-### [Use aa-status](#use-aa-status) {#use-aa-status .scroll-mt-20 .flex .items-center .gap-2}
+### [Use aa-status](#use-aa-status) {#use-aa-status .flex .items-center .gap-2}
 
 If you need to check which profiles are loaded, you can use `aa-status`. The output looks like:
 
@@ -305,8 +198,8 @@ The above output shows that the `docker-default` profile running on various cont
 
 The output above also shows the `/usr/bin/docker` (Docker Engine daemon) profile is running in `complain` mode. This means AppArmor only logs to `dmesg` activity outside the bounds of the profile. (Except in the case of Ubuntu Trusty, where some interesting behaviors are enforced.)
 
-## [Contribute to Docker\'s AppArmor code](#contribute-to-dockers-apparmor-code) {#contribute-to-dockers-apparmor-code .scroll-mt-20 .flex .items-center .gap-2}
+## [Contribute to Docker\'s AppArmor code](#contribute-to-dockers-apparmor-code) {#contribute-to-dockers-apparmor-code .flex .items-center .gap-2}
 
 Advanced users and package managers can find a profile for `/usr/bin/docker` (Docker Engine daemon) underneath [contrib/apparmor](https://github.com/moby/moby/tree/master/contrib/apparmor) in the Docker Engine source repository.
 
-The `docker-default` profile for containers lives in [profiles/apparmor](https://github.com/moby/profiles/blob/main/apparmor).
+The `docker-default` profile for containers lives in [profiles/apparmor](https://github.com/moby/profiles/blob/main/apparmor) .

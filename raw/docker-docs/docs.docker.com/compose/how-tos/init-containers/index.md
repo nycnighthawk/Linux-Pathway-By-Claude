@@ -1,14 +1,6 @@
 ---
-{"title": "Use init containers in Compose", "url": "https://docs.docker.com/compose/how-tos/init-containers/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Use init containers in Compose", "url": "https://docs.docker.com/compose/how-tos/init-containers/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Use init containers in Compose {#use-init-containers-in-compose pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Requires: Docker Compose [5.3.0](https://github.com/docker/compose/releases/tag/v5.3.0) and later
 
@@ -16,29 +8,29 @@ Init containers are short-lived containers that run before a service\'s main con
 
 Use them for setup work that must finish before the application boots: running database migrations, fixing volume permissions, generating dynamic configuration, or executing any ordered sequence of prerequisites.
 
-Compose models init containers as [`pre_start`](https://docs.docker.com/reference/compose-file/services/#pre_start) lifecycle hooks. Unlike [`post_start`](https://docs.docker.com/reference/compose-file/services/#post_start) and [`pre_stop`](https://docs.docker.com/reference/compose-file/services/#pre_stop), which run a command inside the running service container, each `pre_start` step runs in its own ephemeral container created after the service container is created but before it is started.
+Compose models init containers as [`pre_start`](https://docs.docker.com/reference/compose-file/services/#pre_start) lifecycle hooks. Unlike [`post_start`](https://docs.docker.com/reference/compose-file/services/#post_start) and [`pre_stop`](https://docs.docker.com/reference/compose-file/services/#pre_stop) , which run a command inside the running service container, each `pre_start` step runs in its own ephemeral container created after the service container is created but before it is started.
 
-## [When not to use init containers](#when-not-to-use-init-containers) {#when-not-to-use-init-containers .scroll-mt-20 .flex .items-center .gap-2}
+## [When not to use init containers](#when-not-to-use-init-containers) {#when-not-to-use-init-containers .flex .items-center .gap-2}
 
 For static files and secrets, use the native [`configs`](https://docs.docker.com/reference/compose-file/configs/) and [`secrets`](https://docs.docker.com/reference/compose-file/secrets/) top-level elements instead. Compose mounts them directly into containers with a configurable target path, mode, UID, and GID. No init container required.
 
-For background tasks with their own lifecycle - scheduled backups, post-exit cleanup, periodic maintenance --- init containers are the wrong tool. Those tasks run independently of service startup, not before it.
+For background tasks with their own lifecycle - scheduled backups, post-exit cleanup, periodic maintenance --- init containers are the wrong tool. Those tasks run independently of service startup, not before it. To run them, use [jobs](https://docs.docker.com/compose/how-tos/jobs/) .
 
-## [How `pre_start` containers run](#how-pre_start-containers-run) {#how-pre_start-containers-run .scroll-mt-20 .flex .items-center .gap-2}
+## [How `pre_start` containers run](#how-pre_start-containers-run) {#how-pre_start-containers-run .flex .items-center .gap-2}
 
 Each step in a service\'s `pre_start` list:
 
 -   Runs in its own ephemeral container, created after the service container is created but before it starts.
 -   Inherits the service\'s image by default. Set `image` to override. The hook image follows the parent service\'s `pull_policy`, including refresh interval (`daily`, `weekly`, `every_<duration>`). This applies when starting services and when running `docker compose pull`.
--   Joins the same networks as the service, so it can reach services declared in [`depends_on`](https://docs.docker.com/reference/compose-file/services/#depends_on).
+-   Joins the same networks as the service, so it can reach services declared in [`depends_on`](https://docs.docker.com/reference/compose-file/workload-spec/#depends_on) .
 -   Shares the service\'s volume mounts, so files written to a shared volume are immediately visible to the service.
 -   Must exit `0` for the next step, and the service itself, to start. A non-zero exit aborts startup for the service and anything that depends on it.
 
 A `pre_start` step is skipped on subsequent `docker compose up` runs if it previously succeeded, its definition hasn\'t changed, or when the service container restarts under its `restart` policy. It reruns if the definition changes, the previous run failed, or the service is recreated with `--force-recreate`.
 
-## [Examples](#examples) {#examples .scroll-mt-20 .flex .items-center .gap-2}
+## [Examples](#examples) {#examples .flex .items-center .gap-2}
 
-### [Run a database migration before the app starts](#run-a-database-migration-before-the-app-starts) {#run-a-database-migration-before-the-app-starts .scroll-mt-20 .flex .items-center .gap-2}
+### [Run a database migration before the app starts](#run-a-database-migration-before-the-app-starts) {#run-a-database-migration-before-the-app-starts .flex .items-center .gap-2}
 
 In the following example, `app` waits for `db` to be healthy, then runs `./manage.py migrate` in an ephemeral container that reuses the app\'s image. The service container only starts once the migration exits `0`.
 
@@ -64,7 +56,7 @@ services:
 
 If the migration fails, `app` does not start and the failure is reported in the `docker compose up` output.
 
-### [Fix volume ownership before a non-root service starts](#fix-volume-ownership-before-a-non-root-service-starts) {#fix-volume-ownership-before-a-non-root-service-starts .scroll-mt-20 .flex .items-center .gap-2}
+### [Fix volume ownership before a non-root service starts](#fix-volume-ownership-before-a-non-root-service-starts) {#fix-volume-ownership-before-a-non-root-service-starts .flex .items-center .gap-2}
 
 Named volumes are created with root ownership. When the service runs as a non-root user, you can use a `pre_start` step to adjust ownership before the service mounts the volume.
 
@@ -86,7 +78,7 @@ volumes:
 
 The `pre_start` step uses a different image (`busybox`) and runs as `root`, even though the service itself runs as user `1000`.
 
-### [Chain multiple setup steps](#chain-multiple-setup-steps) {#chain-multiple-setup-steps .scroll-mt-20 .flex .items-center .gap-2}
+### [Chain multiple setup steps](#chain-multiple-setup-steps) {#chain-multiple-setup-steps .flex .items-center .gap-2}
 
 `pre_start` steps run in declared order. The next step only starts once the previous one exits `0`. In the following example, the application waits for migrations to finish, then for seed data to load, before starting.
 
@@ -107,7 +99,7 @@ services:
 
 Each step runs in its own ephemeral container. If the second step fails, the first step is not rolled back, but `app` does not start.
 
-### [Replace the one-shot service pattern](#replace-the-one-shot-service-pattern) {#replace-the-one-shot-service-pattern .scroll-mt-20 .flex .items-center .gap-2}
+### [Replace the one-shot service pattern](#replace-the-one-shot-service-pattern) {#replace-the-one-shot-service-pattern .flex .items-center .gap-2}
 
 Before `pre_start`, the common way to express \"run X before Y starts\" was to model the setup work as a service with `restart: "no"` and have the main service `depends_on` it with `condition: service_completed_successfully`:
 
@@ -144,17 +136,17 @@ services:
 
 The one-shot service pattern still has its place when the setup work is a shared concern that multiple services depend on, or when it needs to be addressable independently of any single service.
 
-## [Limitations](#limitations) {#limitations .scroll-mt-20 .flex .items-center .gap-2}
+## [Limitations](#limitations) {#limitations .flex .items-center .gap-2}
 
 -   `pre_start` runs once for the service as a whole, not once per replica (`per_replica: false`). Per-replica execution (`per_replica: true`) is not yet supported.
 -   Volume mounts shared across replicas (named volumes, bind mounts) are accessible from a `pre_start` step. Per-instance mounts such as `tmpfs` or anonymous volumes cannot be addressed by a single shared run.
 -   `pre_start` does not re-trigger when you scale a service up. A step runs again only on definition change, prior failure, or `--force-recreate`.
 
-## [Reference and additional information](#reference-and-additional-information) {#reference-and-additional-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Reference and additional information](#reference-and-additional-information) {#reference-and-additional-information .flex .items-center .gap-2}
 
 -   [`pre_start`](https://docs.docker.com/reference/compose-file/services/#pre_start)
 -   [`post_start`](https://docs.docker.com/reference/compose-file/services/#post_start)
 -   [`pre_stop`](https://docs.docker.com/reference/compose-file/services/#pre_stop)
--   [`depends_on`](https://docs.docker.com/reference/compose-file/services/#depends_on)
+-   [`depends_on`](https://docs.docker.com/reference/compose-file/workload-spec/#depends_on)
 -   [Use lifecycle hooks](https://docs.docker.com/compose/how-tos/lifecycle/)
 -   [Control startup order](https://docs.docker.com/compose/how-tos/startup-order/)

@@ -1,18 +1,10 @@
 ---
-{"title": "Bake", "url": "https://docs.docker.com/build/bake/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Bake", "url": "https://docs.docker.com/build/bake/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Bake {#bake pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Bake is a feature of Docker Buildx that lets you define your build configuration using a declarative file, as opposed to specifying a complex CLI expression. It also lets you run multiple builds concurrently with a single invocation.
 
-A Bake file can be written in HCL or JSON format. Bake can also build directly from a [Docker Compose file](https://docs.docker.com/build/bake/compose-file/). Here\'s an example Bake file in HCL format:
+A Bake file can be written in HCL or JSON format. Bake can also build directly from a [Docker Compose file](https://docs.docker.com/build/bake/compose-file/) . Here\'s an example Bake file in HCL format:
 
 docker-bake.hcl
 
@@ -50,8 +42,8 @@ $ docker buildx bake
 
 This executes the `default` group, which builds the `frontend` and `backend` targets concurrently.
 
-## [Get started](#get-started) {#get-started .scroll-mt-20 .flex .items-center .gap-2}
+## [Get started](#get-started) {#get-started .flex .items-center .gap-2}
 
-To learn how to get started with Bake, head over to the [Bake introduction](https://docs.docker.com/build/bake/introduction/).
+To learn how to get started with Bake, head over to the [Bake introduction](https://docs.docker.com/build/bake/introduction/) .
 
-For practical workflows, see [Run tests and lint checks](https://docs.docker.com/build/bake/targets/#run-tests-and-lint-checks), [Export build artifacts](https://docs.docker.com/build/bake/targets/#export-build-artifacts), and [Extend Compose builds with HCL](https://docs.docker.com/build/bake/compose-file/#extend-compose-builds-with-hcl).
+For practical workflows, see [Run tests and lint checks](https://docs.docker.com/build/bake/targets/#run-tests-and-lint-checks) , [Export build artifacts](https://docs.docker.com/build/bake/targets/#export-build-artifacts) , and [Extend Compose builds with HCL](https://docs.docker.com/build/bake/compose-file/#extend-compose-builds-with-hcl) .

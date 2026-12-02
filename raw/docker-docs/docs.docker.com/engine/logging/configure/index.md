@@ -1,18 +1,10 @@
 ---
-{"title": "Configure logging drivers", "url": "https://docs.docker.com/engine/logging/configure/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Configure logging drivers", "url": "https://docs.docker.com/engine/logging/configure/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Configure logging drivers {#configure-logging-drivers pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Docker includes multiple logging mechanisms to help you get information from running containers and services. These mechanisms are called logging drivers. Each Docker daemon has a default logging driver, which each container uses unless you configure it to use a different logging driver, or log driver for short.
 
-As a default, Docker uses the [`json-file` logging driver](https://docs.docker.com/engine/logging/drivers/json-file/), which caches container logs as JSON internally. In addition to using the logging drivers included with Docker, you can also implement and use [logging driver plugins](https://docs.docker.com/engine/logging/plugins/).
+As a default, Docker uses the [`json-file` logging driver](https://docs.docker.com/engine/logging/drivers/json-file/) , which caches container logs as JSON internally. In addition to using the logging drivers included with Docker, you can also implement and use [logging driver plugins](https://docs.docker.com/engine/logging/plugins/) .
 
 > Tip
 >
@@ -22,11 +14,11 @@ As a default, Docker uses the [`json-file` logging driver](https://docs.docker.c
 >
 > For other situations, the `local` logging driver is recommended as it performs log-rotation by default, and uses a more efficient file format. Refer to the [Configure the default logging driver](#configure-the-default-logging-driver) section below to learn how to configure the `local` logging driver as a default, and the [local file logging driver](https://docs.docker.com/engine/logging/drivers/local/) page for more details about the `local` logging driver.
 
-## [Configure the default logging driver](#configure-the-default-logging-driver) {#configure-the-default-logging-driver .scroll-mt-20 .flex .items-center .gap-2}
+## [Configure the default logging driver](#configure-the-default-logging-driver) {#configure-the-default-logging-driver .flex .items-center .gap-2}
 
 To configure the Docker daemon to default to a specific logging driver, set the value of `log-driver` to the name of the logging driver in the `daemon.json` configuration file. Refer to the \"daemon configuration file\" section in the [`dockerd` reference manual](/reference/cli/dockerd/#daemon-configuration-file) for details.
 
-The default logging driver is `json-file`. The following example sets the default logging driver to the [`local` log driver](https://docs.docker.com/engine/logging/drivers/local/):
+The default logging driver is `json-file`. The following example sets the default logging driver to the [`local` log driver](https://docs.docker.com/engine/logging/drivers/local/) :
 
 ``` {.chroma tabindex="0"}
 {
@@ -78,7 +70,7 @@ json-file
 >
 > Changing the default logging driver or logging driver options in the daemon configuration only affects containers that are created after the configuration is changed. Existing containers retain the logging driver options that were used when they were created. To update the logging driver for a container, the container has to be re-created with the desired options. Refer to the [configure the logging driver for a container](#configure-the-logging-driver-for-a-container) section below to learn how to find the logging-driver configuration of a container.
 
-## [Configure the logging driver for a container](#configure-the-logging-driver-for-a-container) {#configure-the-logging-driver-for-a-container .scroll-mt-20 .flex .items-center .gap-2}
+## [Configure the logging driver for a container](#configure-the-logging-driver-for-a-container) {#configure-the-logging-driver-for-a-container .flex .items-center .gap-2}
 
 When you start a container, you can configure it to use a different logging driver than the Docker daemon\'s default, using the `--log-driver` flag. If the logging driver has configurable options, you can set them using one or more instances of the `--log-opt <NAME>=<VALUE>` flag. Even if the container uses the default logging driver, it can use different configurable options.
 
@@ -96,7 +88,7 @@ $ docker inspect -f '{{.HostConfig.LogConfig.Type}}' CONTAINER
 json-file
 ```
 
-## [Configure the delivery mode of log messages from container to log driver](#configure-the-delivery-mode-of-log-messages-from-container-to-log-driver) {#configure-the-delivery-mode-of-log-messages-from-container-to-log-driver .scroll-mt-20 .flex .items-center .gap-2}
+## [Configure the delivery mode of log messages from container to log driver](#configure-the-delivery-mode-of-log-messages-from-container-to-log-driver) {#configure-the-delivery-mode-of-log-messages-from-container-to-log-driver .flex .items-center .gap-2}
 
 Docker provides two modes for delivering messages from the container to the log driver:
 
@@ -119,7 +111,7 @@ The following example starts an Alpine container with log output in non-blocking
 $ docker run -it --log-opt mode=non-blocking --log-opt max-buffer-size=4m alpine ping 127.0.0.1
 ```
 
-### [Use environment variables or labels with logging drivers](#use-environment-variables-or-labels-with-logging-drivers) {#use-environment-variables-or-labels-with-logging-drivers .scroll-mt-20 .flex .items-center .gap-2}
+### [Use environment variables or labels with logging drivers](#use-environment-variables-or-labels-with-logging-drivers) {#use-environment-variables-or-labels-with-logging-drivers .flex .items-center .gap-2}
 
 Some logging drivers add the value of a container\'s `--env|-e` or `--label` flags to the container\'s logs. This example starts a container using the Docker daemon\'s default logging driver (in the following example, `json-file`) but sets the environment variable `os=ubuntu`.
 
@@ -133,9 +125,9 @@ If the logging driver supports it, this adds additional fields to the logging ou
 "attrs":{"production_status":"testing","os":"ubuntu"}
 ```
 
-## [Supported logging drivers](#supported-logging-drivers) {#supported-logging-drivers .scroll-mt-20 .flex .items-center .gap-2}
+## [Supported logging drivers](#supported-logging-drivers) {#supported-logging-drivers .flex .items-center .gap-2}
 
-The following logging drivers are supported. See the link to each driver\'s documentation for its configurable options, if applicable. If you are using [logging driver plugins](https://docs.docker.com/engine/logging/plugins/), you may see more options.
+The following logging drivers are supported. See the link to each driver\'s documentation for its configurable options, if applicable. If you are using [logging driver plugins](https://docs.docker.com/engine/logging/plugins/) , you may see more options.
 
   Driver                                                                     Description
   -------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------------------
@@ -151,7 +143,7 @@ The following logging drivers are supported. See the link to each driver\'s docu
   [`etwlogs`](https://docs.docker.com/engine/logging/drivers/etwlogs/)       Writes log messages as Event Tracing for Windows (ETW) events. Only available on Windows platforms.
   [`gcplogs`](https://docs.docker.com/engine/logging/drivers/gcplogs/)       Writes log messages to Google Cloud Platform (GCP) Logging.
 
-## [Limitations of logging drivers](#limitations-of-logging-drivers) {#limitations-of-logging-drivers .scroll-mt-20 .flex .items-center .gap-2}
+## [Limitations of logging drivers](#limitations-of-logging-drivers) {#limitations-of-logging-drivers .flex .items-center .gap-2}
 
 -   Reading log information requires decompressing rotated log files, which causes a temporary increase in disk usage (until the log entries from the rotated files are read) and an increased CPU usage while decompressing.
 -   The capacity of the host storage where the Docker data directory resides determines the maximum size of the log file information.

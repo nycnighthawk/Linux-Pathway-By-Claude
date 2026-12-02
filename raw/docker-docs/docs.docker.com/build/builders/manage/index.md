@@ -1,20 +1,12 @@
 ---
-{"title": "Manage builders", "url": "https://docs.docker.com/build/builders/manage/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Manage builders", "url": "https://docs.docker.com/build/builders/manage/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Manage builders {#manage-builders pagefind-weight="10"}
+You can create, inspect, and manage builders using `docker buildx` commands, or [using Docker Desktop](#manage-builders-with-docker-desktop) .
 
-------------------------------------------------------------------------
+## [Create a new builder](#create-a-new-builder) {#create-a-new-builder .flex .items-center .gap-2}
 
-Table of contents
-
-------------------------------------------------------------------------
-
-You can create, inspect, and manage builders using `docker buildx` commands, or [using Docker Desktop](#manage-builders-with-docker-desktop).
-
-## [Create a new builder](#create-a-new-builder) {#create-a-new-builder .scroll-mt-20 .flex .items-center .gap-2}
-
-The default builder uses the [`docker` driver](https://docs.docker.com/build/builders/drivers/docker/). You can\'t manually create new `docker` builders, but you can create builders that use other drivers, such as the [`docker-container` driver](https://docs.docker.com/build/builders/drivers/docker-container/), which runs the BuildKit daemon in a container.
+The default builder uses the [`docker` driver](https://docs.docker.com/build/builders/drivers/docker/) . You can\'t manually create new `docker` builders, but you can create builders that use other drivers, such as the [`docker-container` driver](https://docs.docker.com/build/builders/drivers/docker-container/) , which runs the BuildKit daemon in a container.
 
 Use the [`docker buildx create`](/reference/cli/docker/buildx/create/) command to create a builder.
 
@@ -22,9 +14,9 @@ Use the [`docker buildx create`](/reference/cli/docker/buildx/create/) command t
 $ docker buildx create --name=<builder-name>
 ```
 
-Buildx uses the `docker-container` driver by default if you omit the `--driver` flag. For more information about available drivers, see [Build drivers](https://docs.docker.com/build/builders/drivers/).
+Buildx uses the `docker-container` driver by default if you omit the `--driver` flag. For more information about available drivers, see [Build drivers](https://docs.docker.com/build/builders/drivers/) .
 
-## [List available builders](#list-available-builders) {#list-available-builders .scroll-mt-20 .flex .items-center .gap-2}
+## [List available builders](#list-available-builders) {#list-available-builders .flex .items-center .gap-2}
 
 Use `docker buildx ls` to see builder instances available on your system, and the drivers they\'re using.
 
@@ -37,9 +29,9 @@ my_builder      docker-container
   my_builder0   default              running  v0.11.6  linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/386
 ```
 
-The asterisk (`*`) next to the builder name indicates the [selected builder](https://docs.docker.com/build/builders/#selected-builder).
+The asterisk (`*`) next to the builder name indicates the [selected builder](https://docs.docker.com/build/builders/#selected-builder) .
 
-## [Inspect a builder](#inspect-a-builder) {#inspect-a-builder .scroll-mt-20 .flex .items-center .gap-2}
+## [Inspect a builder](#inspect-a-builder) {#inspect-a-builder .flex .items-center .gap-2}
 
 To inspect a builder with the CLI, use `docker buildx inspect <name>`. You can only inspect a builder if the builder is active. You can add the `--bootstrap` flag to the command to start the builder.
 
@@ -87,7 +79,7 @@ Reclaimable:  2.01GB
 Total:        2.01GB
 ```
 
-## [Remove a builder](#remove-a-builder) {#remove-a-builder .scroll-mt-20 .flex .items-center .gap-2}
+## [Remove a builder](#remove-a-builder) {#remove-a-builder .flex .items-center .gap-2}
 
 Use the [`docker buildx remove`](/reference/cli/docker/buildx/create/) command to remove a builder.
 
@@ -99,10 +91,10 @@ If you remove your currently selected builder, the default `docker` builder is a
 
 Local build cache for the builder is also removed.
 
-### [Removing remote builders](#removing-remote-builders) {#removing-remote-builders .scroll-mt-20 .flex .items-center .gap-2}
+### [Removing remote builders](#removing-remote-builders) {#removing-remote-builders .flex .items-center .gap-2}
 
 Removing a remote builder doesn\'t affect the remote build cache. It also doesn\'t stop the remote BuildKit daemon. It only removes your connection to the builder.
 
-## [Manage builders with Docker Desktop](#manage-builders-with-docker-desktop) {#manage-builders-with-docker-desktop .scroll-mt-20 .flex .items-center .gap-2}
+## [Manage builders with Docker Desktop](#manage-builders-with-docker-desktop) {#manage-builders-with-docker-desktop .flex .items-center .gap-2}
 
-If you have turned on the [Docker Desktop Builds view](https://docs.docker.com/desktop/use-desktop/builds/), you can inspect builders in [Docker Desktop settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/#builders).
+If you have turned on the [Docker Desktop Builds view](https://docs.docker.com/desktop/use-desktop/builds/) , you can inspect builders in [Docker Desktop settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/#builders) .

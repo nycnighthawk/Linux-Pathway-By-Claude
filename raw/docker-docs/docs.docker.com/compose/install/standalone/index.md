@@ -1,14 +1,6 @@
 ---
-{"title": "Install the Docker Compose standalone (Legacy)", "url": "https://docs.docker.com/compose/install/standalone/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Install the Docker Compose standalone (Legacy)", "url": "https://docs.docker.com/compose/install/standalone/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Install the Docker Compose standalone (Legacy) {#install-the-docker-compose-standalone-legacy pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 > Warning
 >
@@ -21,7 +13,7 @@ This page contains instructions on how to install Docker Compose standalone on L
 > The Docker Compose standalone uses the `-compose` syntax instead of the current standard syntax `compose`.\
 > For example, you must type `docker-compose up` when using Docker Compose standalone, instead of `docker compose up`. Use it only for backward compatibility.
 
-## [On Linux](#on-linux) {#on-linux .scroll-mt-20 .flex .items-center .gap-2}
+## [On Linux](#on-linux) {#on-linux .flex .items-center .gap-2}
 
 1.  To download and install the Docker Compose standalone, run:
 
@@ -45,7 +37,7 @@ This page contains instructions on how to install Docker Compose standalone on L
 > $ sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
 > ```
 
-## [On Windows Server](#on-windows-server) {#on-windows-server .scroll-mt-20 .flex .items-center .gap-2}
+## [On Windows Server](#on-windows-server) {#on-windows-server .flex .items-center .gap-2}
 
 Follow these instructions if you are [running the Docker daemon directly on Microsoft Windows Server](https://docs.docker.com/engine/install/binaries/#install-server-and-client-binaries-on-windows) and want to install Docker Compose.
 
@@ -76,7 +68,7 @@ Follow these instructions if you are [running the Docker daemon directly on Micr
     Docker Compose version v5.6.0
     ```
 
-## [What\'s next?](#whats-next) {#whats-next .scroll-mt-20 .flex .items-center .gap-2}
+## [What\'s next?](#whats-next) {#whats-next .flex .items-center .gap-2}
 
 -   [Understand how Compose works](https://docs.docker.com/compose/intro/compose-application-model/)
 -   [Try the Quickstart guide](https://docs.docker.com/compose/gettingstarted/)

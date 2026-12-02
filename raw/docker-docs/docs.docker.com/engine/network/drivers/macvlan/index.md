@@ -1,25 +1,17 @@
 ---
-{"title": "Macvlan network driver", "url": "https://docs.docker.com/engine/network/drivers/macvlan/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Macvlan network driver", "url": "https://docs.docker.com/engine/network/drivers/macvlan/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Macvlan network driver {#macvlan-network-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Some applications, especially legacy applications or applications which monitor network traffic, expect to be directly connected to the physical network. In this type of situation, you can use the `macvlan` network driver to assign a MAC address to each container\'s virtual network interface, making it appear to be a physical network interface directly connected to the physical network. In this case, you need to designate a physical interface on your Docker host to use for the Macvlan, as well as the subnet and gateway of the network. You can even isolate your Macvlan networks using different physical network interfaces.
 
-## [Platform support and requirements](#platform-support-and-requirements) {#platform-support-and-requirements .scroll-mt-20 .flex .items-center .gap-2}
+## [Platform support and requirements](#platform-support-and-requirements) {#platform-support-and-requirements .flex .items-center .gap-2}
 
 -   The macvlan driver only works on Linux hosts. It is not supported on Docker Desktop for Mac or Windows, or Docker Engine on Windows.
 -   Most cloud providers block macvlan networking. You may need physical access to your networking equipment.
 -   Requires at least Linux kernel version 3.9 (version 4.0 or later is recommended).
 -   The macvlan driver is not supported in rootless mode.
 
-## [Considerations](#considerations) {#considerations .scroll-mt-20 .flex .items-center .gap-2}
+## [Considerations](#considerations) {#considerations .flex .items-center .gap-2}
 
 -   You may unintentionally degrade your network due to IP address exhaustion or to \"VLAN spread\", a situation that occurs when you have an inappropriately large number of unique MAC addresses in your network.
 
@@ -29,7 +21,7 @@ Some applications, especially legacy applications or applications which monitor 
 
 -   Containers attached to a macvlan network cannot communicate with the host directly, this is a restriction in the Linux kernel. If you need communication between the host and the containers, you can connect the containers to a bridge network as well as the macvlan. It is also possible to create a macvlan interface on the host with the same parent interface, and assign it an IP address in the Docker network\'s subnet.
 
-## [Options](#options) {#options .scroll-mt-20 .flex .items-center .gap-2}
+## [Options](#options) {#options .flex .items-center .gap-2}
 
 The following table describes the driver-specific options that you can pass to `--opt` when creating a network using the `macvlan` driver.
 
@@ -38,7 +30,7 @@ The following table describes the driver-specific options that you can pass to `
   `macvlan_mode`   `bridge`   Sets the Macvlan mode. Can be one of: `bridge`, `vepa`, `passthru`, `private`
   `parent`                    Specifies the parent interface to use.
 
-## [Create a Macvlan network](#create-a-macvlan-network) {#create-a-macvlan-network .scroll-mt-20 .flex .items-center .gap-2}
+## [Create a Macvlan network](#create-a-macvlan-network) {#create-a-macvlan-network .flex .items-center .gap-2}
 
 When you create a Macvlan network, it can either be in bridge mode or 802.1Q trunk bridge mode.
 
@@ -46,7 +38,7 @@ When you create a Macvlan network, it can either be in bridge mode or 802.1Q tru
 
 -   In 802.1Q trunk bridge mode, traffic goes through an 802.1Q sub-interface which Docker creates on the fly. This allows you to control routing and filtering at a more granular level.
 
-### [Bridge mode](#bridge-mode) {#bridge-mode .scroll-mt-20 .flex .items-center .gap-2}
+### [Bridge mode](#bridge-mode) {#bridge-mode .flex .items-center .gap-2}
 
 To create a `macvlan` network which bridges with a given physical network interface, use `--driver macvlan` with the `docker network create` command. You also need to specify the `parent`, which is the interface the traffic will physically go through on the Docker host.
 
@@ -68,7 +60,7 @@ $ docker network create -d macvlan \
   -o parent=eth0 macnet32
 ```
 
-### [802.1Q trunk bridge mode](#8021q-trunk-bridge-mode) {#8021q-trunk-bridge-mode .scroll-mt-20 .flex .items-center .gap-2}
+### [802.1Q trunk bridge mode](#8021q-trunk-bridge-mode) {#8021q-trunk-bridge-mode .flex .items-center .gap-2}
 
 If you specify a `parent` interface name with a dot included, such as `eth0.50`, Docker interprets that as a sub-interface of `eth0` and creates the sub-interface automatically.
 
@@ -79,13 +71,13 @@ $ docker network create -d macvlan \
     -o parent=eth0.50 macvlan50
 ```
 
-### [Use an IPvlan instead of Macvlan](#use-an-ipvlan-instead-of-macvlan) {#use-an-ipvlan-instead-of-macvlan .scroll-mt-20 .flex .items-center .gap-2}
+### [Use an IPvlan instead of Macvlan](#use-an-ipvlan-instead-of-macvlan) {#use-an-ipvlan-instead-of-macvlan .flex .items-center .gap-2}
 
 An `ipvlan` network created with option `-o ipvlan_mode=l2` is similar to a macvlan network. The main difference is that the `ipvlan` driver doesn\'t assign a MAC address to each container, the layer-2 network stack is shared by devices in the ipvlan network. So, containers use the parent interface\'s MAC address.
 
 The network will see fewer MAC addresses, and the host\'s MAC address will be associated with the IP address of each container.
 
-The choice of network type depends on your environment and requirements. There are some notes about the trade-offs in the [Linux kernel documentation](https://docs.kernel.org/networking/ipvlan.html#what-to-choose-macvlan-vs-ipvlan).
+The choice of network type depends on your environment and requirements. There are some notes about the trade-offs in the [Linux kernel documentation](https://docs.kernel.org/networking/ipvlan.html#what-to-choose-macvlan-vs-ipvlan) .
 
 ``` {.chroma tabindex="0"}
 $ docker network create -d ipvlan \
@@ -94,9 +86,9 @@ $ docker network create -d ipvlan \
      -o ipvlan_mode=l2 -o parent=eth0 ipvlan210
 ```
 
-## [Use IPv6](#use-ipv6) {#use-ipv6 .scroll-mt-20 .flex .items-center .gap-2}
+## [Use IPv6](#use-ipv6) {#use-ipv6 .flex .items-center .gap-2}
 
-If you have [configured the Docker daemon to allow IPv6](https://docs.docker.com/engine/daemon/ipv6/), you can use dual-stack IPv4/IPv6 `macvlan` networks.
+If you have [configured the Docker daemon to allow IPv6](https://docs.docker.com/engine/daemon/ipv6/) , you can use dual-stack IPv4/IPv6 `macvlan` networks.
 
 ``` {.chroma tabindex="0"}
 $ docker network create -d macvlan \
@@ -107,7 +99,7 @@ $ docker network create -d macvlan \
      -o macvlan_mode=bridge macvlan216
 ```
 
-### [Use router-assigned IPv6 addresses](#use-router-assigned-ipv6-addresses) {#use-router-assigned-ipv6-addresses .scroll-mt-20 .flex .items-center .gap-2}
+### [Use router-assigned IPv6 addresses](#use-router-assigned-ipv6-addresses) {#use-router-assigned-ipv6-addresses .flex .items-center .gap-2}
 
 The previous example assigns IPv6 addresses from a subnet managed by Docker\'s IPAM. On a `macvlan` network, you can instead let containers receive IPv6 addresses directly from a router on the parent network, using stateless address autoconfiguration (SLAAC).
 
@@ -119,9 +111,9 @@ $ docker network connect \
     my-macvlan-net my-container
 ```
 
-Use the literal string `IFNAME` in the sysctl name. Docker replaces it with the name of the container\'s interface on this network. `disable_ipv6` is a per-interface sysctl, so it must be set with the `endpoint.sysctls` driver option rather than `docker run --sysctl`. For more details, see [`docker network connect`](/reference/cli/docker/network/connect/#sysctl).
+Use the literal string `IFNAME` in the sysctl name. Docker replaces it with the name of the container\'s interface on this network. `disable_ipv6` is a per-interface sysctl, so it must be set with the `endpoint.sysctls` driver option rather than `docker run --sysctl`. For more details, see [`docker network connect`](/reference/cli/docker/network/connect/#sysctl) .
 
-## [Usage examples](#usage-examples) {#usage-examples .scroll-mt-20 .flex .items-center .gap-2}
+## [Usage examples](#usage-examples) {#usage-examples .flex .items-center .gap-2}
 
 This section provides hands-on examples for working with macvlan networks, including bridge mode and 802.1Q trunk bridge mode.
 
@@ -129,7 +121,7 @@ This section provides hands-on examples for working with macvlan networks, inclu
 >
 > These examples assume your ethernet interface is `eth0`. If your device has a different name, use that instead.
 
-### [Bridge mode example](#bridge-mode-example) {#bridge-mode-example .scroll-mt-20 .flex .items-center .gap-2}
+### [Bridge mode example](#bridge-mode-example) {#bridge-mode-example .flex .items-center .gap-2}
 
 In bridge mode, your traffic flows through `eth0` and Docker routes traffic to your container using its MAC address. To network devices on your network, your container appears to be physically attached to the network.
 
@@ -207,7 +199,7 @@ In bridge mode, your traffic flows through `eth0` and Docker routes traffic to y
     $ docker network rm my-macvlan-net
     ```
 
-### [802.1Q trunked bridge mode example](#8021q-trunked-bridge-mode-example) {#8021q-trunked-bridge-mode-example .scroll-mt-20 .flex .items-center .gap-2}
+### [802.1Q trunked bridge mode example](#8021q-trunked-bridge-mode-example) {#8021q-trunked-bridge-mode-example .flex .items-center .gap-2}
 
 In 802.1Q trunk bridge mode, your traffic flows through a sub-interface of `eth0` (called `eth0.10`) and Docker routes traffic to your container using its MAC address. To network devices on your network, your container appears to be physically attached to the network.
 

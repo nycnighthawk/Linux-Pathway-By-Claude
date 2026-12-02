@@ -1,18 +1,10 @@
 ---
-{"title": "Bind mounts", "url": "https://docs.docker.com/engine/storage/bind-mounts/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Bind mounts", "url": "https://docs.docker.com/engine/storage/bind-mounts/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Bind mounts {#bind-mounts pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 When you use a bind mount, a file or directory on the host machine is mounted from the host into a container. By contrast, when you use a volume, a new directory is created within Docker\'s storage directory on the host machine. Docker creates and maintains this storage location, but containers access it directly using standard filesystem operations.
 
-## [When to use bind mounts](#when-to-use-bind-mounts) {#when-to-use-bind-mounts .scroll-mt-20 .flex .items-center .gap-2}
+## [When to use bind mounts](#when-to-use-bind-mounts) {#when-to-use-bind-mounts .flex .items-center .gap-2}
 
 Bind mounts are appropriate for the following types of use case:
 
@@ -24,13 +16,13 @@ Bind mounts are appropriate for the following types of use case:
 
 Bind mounts are also available for builds: you can bind mount source code from the host into the build container to test, lint, or compile a project.
 
-## [Bind-mounting over existing data](#bind-mounting-over-existing-data) {#bind-mounting-over-existing-data .scroll-mt-20 .flex .items-center .gap-2}
+## [Bind-mounting over existing data](#bind-mounting-over-existing-data) {#bind-mounting-over-existing-data .flex .items-center .gap-2}
 
 If you bind mount file or directory into a directory in the container in which files or directories exist, the pre-existing files are obscured by the mount. This is similar to if you were to save files into `/mnt` on a Linux host, and then mounted a USB drive into `/mnt`. The contents of `/mnt` would be obscured by the contents of the USB drive until the USB drive was unmounted.
 
 With containers, there\'s no straightforward way of removing a mount to reveal the obscured files again. Your best option is to recreate the container without the mount.
 
-## [Considerations and constraints](#considerations-and-constraints) {#considerations-and-constraints .scroll-mt-20 .flex .items-center .gap-2}
+## [Considerations and constraints](#considerations-and-constraints) {#considerations-and-constraints .flex .items-center .gap-2}
 
 -   Bind mounts have write access to files on the host by default.
 
@@ -48,7 +40,7 @@ With containers, there\'s no straightforward way of removing a mount to reveal t
 
     Bind mounts rely on the host machine\'s filesystem having a specific directory structure available. This reliance means that containers with bind mounts may fail if run on a different host without the same directory structure.
 
-## [Syntax](#syntax) {#syntax .scroll-mt-20 .flex .items-center .gap-2}
+## [Syntax](#syntax) {#syntax .flex .items-center .gap-2}
 
 To create a bind mount, you can use either the `--mount` or `--volume` flag.
 
@@ -74,7 +66,7 @@ You can use the `bind-create-src` option to automatically create the source dire
 $ docker run --mount type=bind,src=/home/user/mydir,dst=/mnt/foo,bind-create-src alpine
 ```
 
-### [Options for \--mount](#options-for---mount) {#options-for---mount .scroll-mt-20 .flex .items-center .gap-2}
+### [Options for \--mount](#options-for---mount) {#options-for---mount .flex .items-center .gap-2}
 
 The `--mount` flag consists of multiple key-value pairs, separated by commas and each consisting of a `<key>=<value>` tuple. The order of the keys isn\'t significant.
 
@@ -88,8 +80,8 @@ Valid options for `--mount type=bind` include:
   -------------------------------- -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
   `source`, `src`                  The location of the file or directory on the host. This can be an absolute or relative path.
   `destination`, `dst`, `target`   The path where the file or directory is mounted in the container. Must be an absolute path.
-  `readonly`, `ro`                 If present, causes the bind mount to be [mounted into the container as read-only](#use-a-read-only-bind-mount).
-  `bind-propagation`               If present, changes the [bind propagation](#configure-bind-propagation).
+  `readonly`, `ro`                 If present, causes the bind mount to be [mounted into the container as read-only](#use-a-read-only-bind-mount) .
+  `bind-propagation`               If present, changes the [bind propagation](#configure-bind-propagation) .
   `bind-create-src`                Automatically creates the source directory on the host if it doesn\'t exist. By default, `--mount` produces an error if the source path doesn\'t exist on the daemon.
 
 Example
@@ -98,7 +90,7 @@ Example
 $ docker run --mount type=bind,src=.,dst=/project,ro,bind-propagation=rshared
 ```
 
-### [Options for \--volume](#options-for---volume) {#options-for---volume .scroll-mt-20 .flex .items-center .gap-2}
+### [Options for \--volume](#options-for---volume) {#options-for---volume .flex .items-center .gap-2}
 
 The `--volume` or `-v` flag consists of three fields, separated by colon characters (`:`). The fields must be in the correct order.
 
@@ -111,15 +103,15 @@ The first field is the path on the host to bind mount into the container. The se
 The third field is optional, and is a comma-separated list of options. Valid options for `--volume` with a bind mount include:
 
   Option                 Description
-  ---------------------- --------------------------------------------------------------------------------------------------------------------
-  `readonly`, `ro`       If present, causes the bind mount to be [mounted into the container as read-only](#use-a-read-only-bind-mount).
+  ---------------------- ---------------------------------------------------------------------------------------------------------------------
+  `readonly`, `ro`       If present, causes the bind mount to be [mounted into the container as read-only](#use-a-read-only-bind-mount) .
   `z`, `Z`               Configures SELinux labeling. See [Configure the SELinux label](#configure-the-selinux-label)
-  `rprivate` (default)   Sets bind propagation to `rprivate` for this mount. See [Configure bind propagation](#configure-bind-propagation).
-  `private`              Sets bind propagation to `private` for this mount. See [Configure bind propagation](#configure-bind-propagation).
-  `rshared`              Sets bind propagation to `rshared` for this mount. See [Configure bind propagation](#configure-bind-propagation).
-  `shared`               Sets bind propagation to `shared` for this mount. See [Configure bind propagation](#configure-bind-propagation).
-  `rslave`               Sets bind propagation to `rslave` for this mount. See [Configure bind propagation](#configure-bind-propagation).
-  `slave`                Sets bind propagation to `slave` for this mount. See [Configure bind propagation](#configure-bind-propagation).
+  `rprivate` (default)   Sets bind propagation to `rprivate` for this mount. See [Configure bind propagation](#configure-bind-propagation) .
+  `private`              Sets bind propagation to `private` for this mount. See [Configure bind propagation](#configure-bind-propagation) .
+  `rshared`              Sets bind propagation to `rshared` for this mount. See [Configure bind propagation](#configure-bind-propagation) .
+  `shared`               Sets bind propagation to `shared` for this mount. See [Configure bind propagation](#configure-bind-propagation) .
+  `rslave`               Sets bind propagation to `rslave` for this mount. See [Configure bind propagation](#configure-bind-propagation) .
+  `slave`                Sets bind propagation to `slave` for this mount. See [Configure bind propagation](#configure-bind-propagation) .
 
 Example
 
@@ -127,9 +119,9 @@ Example
 $ docker run -v .:/project:ro,rshared
 ```
 
-## [Start a container with a bind mount](#start-a-container-with-a-bind-mount) {#start-a-container-with-a-bind-mount .scroll-mt-20 .flex .items-center .gap-2}
+## [Start a container with a bind mount](#start-a-container-with-a-bind-mount) {#start-a-container-with-a-bind-mount .flex .items-center .gap-2}
 
-Consider a case where you have a directory `source` and that when you build the source code, the artifacts are saved into another directory, `source/target/`. You want the artifacts to be available to the container at `/app/`, and you want the container to get access to a new build each time you build the source on your development host. Use the following command to bind-mount the `target/` directory into your container at `/app/`. Run the command from within the `source` directory. The `$(pwd)` sub-command expands to the current working directory on Linux or macOS hosts. If you\'re on Windows, see also [Path conversions on Windows](https://docs.docker.com/desktop/troubleshoot-and-support/troubleshoot/topics/).
+Consider a case where you have a directory `source` and that when you build the source code, the artifacts are saved into another directory, `source/target/`. You want the artifacts to be available to the container at `/app/`, and you want the container to get access to a new build each time you build the source on your development host. Use the following command to bind-mount the `target/` directory into your container at `/app/`. Run the command from within the `source` directory. The `$(pwd)` sub-command expands to the current working directory on Linux or macOS hosts. If you\'re on Windows, see also [Path conversions on Windows](https://docs.docker.com/desktop/troubleshoot-and-support/troubleshoot/topics/) .
 
 The following `--mount` and `-v` examples produce the same result. You can\'t run them both unless you remove the `devtest` container after running the first one.
 
@@ -172,9 +164,9 @@ Stop and remove the container:
 $ docker container rm -fv devtest
 ```
 
-### [Mount into a non-empty directory on the container](#mount-into-a-non-empty-directory-on-the-container) {#mount-into-a-non-empty-directory-on-the-container .scroll-mt-20 .flex .items-center .gap-2}
+### [Mount into a non-empty directory on the container](#mount-into-a-non-empty-directory-on-the-container) {#mount-into-a-non-empty-directory-on-the-container .flex .items-center .gap-2}
 
-If you bind-mount a directory into a non-empty directory on the container, the directory\'s existing contents are obscured by the bind mount. This can be beneficial, such as when you want to test a new version of your application without building a new image. However, it can also be surprising and this behavior differs from that of [volumes](https://docs.docker.com/engine/storage/volumes/).
+If you bind-mount a directory into a non-empty directory on the container, the directory\'s existing contents are obscured by the bind mount. This can be beneficial, such as when you want to test a new version of your application without building a new image. However, it can also be surprising and this behavior differs from that of [volumes](https://docs.docker.com/engine/storage/volumes/) .
 
 This example is contrived to be extreme, but replaces the contents of the container\'s `/usr/` directory with the `/tmp/` directory on the host machine. In most cases, this would result in a non-functioning container.
 
@@ -208,7 +200,7 @@ The container is created but does not start. Remove it:
 $ docker container rm broken-container
 ```
 
-## [Use a read-only bind mount](#use-a-read-only-bind-mount) {#use-a-read-only-bind-mount .scroll-mt-20 .flex .items-center .gap-2}
+## [Use a read-only bind mount](#use-a-read-only-bind-mount) {#use-a-read-only-bind-mount .flex .items-center .gap-2}
 
 For some development applications, the container needs to write into the bind mount, so changes are propagated back to the Docker host. At other times, the container only needs read access.
 
@@ -253,7 +245,7 @@ Stop and remove the container:
 $ docker container rm -fv devtest
 ```
 
-## [Recursive mounts](#recursive-mounts) {#recursive-mounts .scroll-mt-20 .flex .items-center .gap-2}
+## [Recursive mounts](#recursive-mounts) {#recursive-mounts .flex .items-center .gap-2}
 
 When you bind mount a path that itself contains mounts, those submounts are also included in the bind mount by default. This behavior is configurable, using the `bind-recursive` option for `--mount`. This option is only supported with the `--mount` flag, not with `-v` or `--volume`.
 
@@ -268,7 +260,7 @@ Supported values for the `bind-recursive` option are:
   `writable`            Submounts are read-write.
   `readonly`            Submounts are read-only. Requires kernel v5.12 or later.
 
-## [Configure bind propagation](#configure-bind-propagation) {#configure-bind-propagation .scroll-mt-20 .flex .items-center .gap-2}
+## [Configure bind propagation](#configure-bind-propagation) {#configure-bind-propagation .flex .items-center .gap-2}
 
 Bind propagation defaults to `rprivate` for both bind mounts and volumes. It is only configurable for bind mounts, and only on Linux host machines. Bind propagation is an advanced topic and many users never need to configure it.
 
@@ -289,7 +281,7 @@ Bind propagation refers to whether or not mounts created within a given bind-mou
 
 Before you can set bind propagation on a mount point, the host filesystem needs to already support bind propagation.
 
-For more information about bind propagation, see the [Linux kernel documentation for shared subtree](https://www.kernel.org/doc/Documentation/filesystems/sharedsubtree.txt).
+For more information about bind propagation, see the [Linux kernel documentation for shared subtree](https://www.kernel.org/doc/Documentation/filesystems/sharedsubtree.txt) .
 
 The following example mounts the `target/` directory into the container twice, and the second mount sets both the `ro` option and the `rslave` bind propagation option.
 
@@ -315,7 +307,7 @@ $ docker run -d \
 
 Now if you create `/app/foo/`, `/app2/foo/` also exists.
 
-## [Configure the SELinux label](#configure-the-selinux-label) {#configure-the-selinux-label .scroll-mt-20 .flex .items-center .gap-2}
+## [Configure the SELinux label](#configure-the-selinux-label) {#configure-the-selinux-label .flex .items-center .gap-2}
 
 If you use SELinux, you can add the `z` or `Z` options to modify the SELinux label of the host file or directory being mounted into the container. This affects the file or directory on the host machine itself and can have consequences outside of the scope of Docker.
 
@@ -340,7 +332,7 @@ $ docker run -d \
   nginx:latest
 ```
 
-## [Use a bind mount with Docker Compose](#use-a-bind-mount-with-docker-compose) {#use-a-bind-mount-with-docker-compose .scroll-mt-20 .flex .items-center .gap-2}
+## [Use a bind mount with Docker Compose](#use-a-bind-mount-with-docker-compose) {#use-a-bind-mount-with-docker-compose .flex .items-center .gap-2}
 
 A single Docker Compose service with a bind mount looks like this:
 
@@ -356,11 +348,11 @@ volumes:
   myapp:
 ```
 
-For more information about using volumes of the `bind` type with Compose, see [Compose reference on the volumes top-level element](https://docs.docker.com/reference/compose-file/volumes/). and [Compose reference on the volume attribute](https://docs.docker.com/reference/compose-file/services/#volumes).
+For more information about using volumes of the `bind` type with Compose, see [Compose reference on the volumes top-level element](https://docs.docker.com/reference/compose-file/volumes/) . and [Compose reference on the volume attribute](https://docs.docker.com/reference/compose-file/container-spec/#volumes) .
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
--   Learn about [volumes](https://docs.docker.com/engine/storage/volumes/).
--   Learn about [tmpfs mounts](https://docs.docker.com/engine/storage/tmpfs/).
--   Learn about [image mounts](https://docs.docker.com/engine/storage/image-mounts/).
--   Learn about [storage drivers](/engine/storage/drivers/).
+-   Learn about [volumes](https://docs.docker.com/engine/storage/volumes/) .
+-   Learn about [tmpfs mounts](https://docs.docker.com/engine/storage/tmpfs/) .
+-   Learn about [image mounts](https://docs.docker.com/engine/storage/image-mounts/) .
+-   Learn about [storage drivers](/engine/storage/drivers/) .

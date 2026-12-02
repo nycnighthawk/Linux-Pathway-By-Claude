@@ -1,67 +1,7 @@
 ---
-{"title": "Build variables", "url": "https://docs.docker.com/build/building/variables/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Build variables", "url": "https://docs.docker.com/build/building/variables/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Build variables {#build-variables pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-In Docker Build, build arguments (`ARG`) and environment variables (`ENV`) both serve as a means to pass information into the build process. You can use them to parameterize the build, allowing for more flexible and configurable builds.
-
-> Warning
->
-> Build arguments and environment variables are inappropriate for passing secrets to your build, because they\'re exposed in the final image. Instead, use secret mounts or SSH mounts, which expose secrets to your builds securely.
->
-> See [Build secrets](https://docs.docker.com/build/building/secrets/) for more information.
-
-## [Similarities and differences](#similarities-and-differences) {#similarities-and-differences .scroll-mt-20 .flex .items-center .gap-2}
-
-Build arguments and environment variables are similar. They\'re both declared in the Dockerfile and can be set using flags for the `docker build` command. Both can be used to parameterize the build. But they each serve a distinct purpose.
-
-### [Build arguments](#build-arguments) {#build-arguments .scroll-mt-20 .flex .items-center .gap-2}
-
-Build arguments are variables for the Dockerfile itself. Use them to parameterize values of Dockerfile instructions. For example, you might use a build argument to specify the version of a dependency to install.
-
-Build arguments have no effect on the build unless it\'s used in an instruction. They\'re not accessible or present in containers instantiated from the image unless explicitly passed through from the Dockerfile into the image filesystem or configuration. They may persist in the image metadata, as provenance attestations and in the image history, which is why they\'re not suitable for holding secrets.
-
-They make Dockerfiles more flexible, and easier to maintain.
-
-For an example on how you can use build arguments, see [`ARG` usage example](#arg-usage-example).
-
-### [Environment variables](#environment-variables) {#environment-variables .scroll-mt-20 .flex .items-center .gap-2}
-
-Environment variables are passed through to the build execution environment, and persist in containers instantiated from the image.
-
-Environment variables are primarily used to:
-
--   Configure the execution environment for builds
--   Set default environment variables for containers
-
-Environment variables, if set, can directly influence the execution of your build, and the behavior or configuration of the application.
-
-You can\'t override or set an environment variable at build-time. Values for environment variables must be declared in the Dockerfile. You can combine environment variables and build arguments to allow environment variables to be configured at build-time.
-
-For an example on how to use environment variables for configuring builds, see [`ENV` usage example](#env-usage-example).
-
-## [`ARG` usage example](#arg-usage-example) {#arg-usage-example .scroll-mt-20 .flex .items-center .gap-2}
-
-Build arguments are commonly used to specify versions of components, such as image variants or package versions, used in a build.
-
-Specifying versions as build arguments lets you build with different versions without having to manually update the Dockerfile. It also makes it easier to maintain the Dockerfile, since it lets you declare versions at the top of the file.
-
-Build arguments can also be a way to reuse a value in multiple places. For example, if you use multiple flavors of `alpine` in your build, you can ensure you\'re using the same version of `alpine` everywhere:
-
--   `golang:1.22-alpine${ALPINE_VERSION}`
--   `python:3.12-alpine${ALPINE_VERSION}`
--   `nginx:1-alpine${ALPINE_VERSION}`
-
-The following example defines the version of `node` and `alpine` using build arguments.
-
-``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
 
 ARG NODE_VERSION="24"
@@ -93,7 +33,7 @@ For more information on how to use build arguments, refer to:
 -   [`ARG` Dockerfile reference](https://docs.docker.com/reference/dockerfile/#arg)
 -   [`docker build --build-arg` reference](/reference/cli/docker/buildx/build/#build-arg)
 
-## [`ENV` usage example](#env-usage-example) {#env-usage-example .scroll-mt-20 .flex .items-center .gap-2}
+## [`ENV` usage example](#env-usage-example) {#env-usage-example .flex .items-center .gap-2}
 
 Declaring an environment variable with `ENV` makes the variable available to all subsequent instructions in the build stage. The following example shows an example setting `NODE_ENV` to `production` before installing JavaScript dependencies with `npm`. Setting the variable makes `npm` omits packages needed only for local development.
 
@@ -136,7 +76,7 @@ For more information on how to use environment variables in builds, refer to:
 
 -   [`ENV` Dockerfile reference](https://docs.docker.com/reference/dockerfile/#env)
 
-## [Scoping](#scoping) {#scoping .scroll-mt-20 .flex .items-center .gap-2}
+## [Scoping](#scoping) {#scoping .flex .items-center .gap-2}
 
 Build arguments declared in the global scope of a Dockerfile aren\'t automatically inherited into the build stages. They\'re only accessible in the global scope.
 
@@ -183,11 +123,11 @@ RUN echo "hello $NAME!"
 
 The following diagram further exemplifies how build argument and environment variable inheritance works for multi-stage builds.
 
-## [Pre-defined build arguments](#pre-defined-build-arguments) {#pre-defined-build-arguments .scroll-mt-20 .flex .items-center .gap-2}
+## [Pre-defined build arguments](#pre-defined-build-arguments) {#pre-defined-build-arguments .flex .items-center .gap-2}
 
 This section describes pre-defined build arguments available to all builds by default.
 
-### [Multi-platform build arguments](#multi-platform-build-arguments) {#multi-platform-build-arguments .scroll-mt-20 .flex .items-center .gap-2}
+### [Multi-platform build arguments](#multi-platform-build-arguments) {#multi-platform-build-arguments .flex .items-center .gap-2}
 
 Multi-platform build arguments describe the build and target platforms for the build.
 
@@ -219,7 +159,7 @@ RUN GOOS=$TARGETOS go build -o ./exe .
 
 For more information about multi-platform build arguments, refer to [Multi-platform arguments](https://docs.docker.com/reference/dockerfile/#automatic-platform-args-in-the-global-scope)
 
-### [Proxy arguments](#proxy-arguments) {#proxy-arguments .scroll-mt-20 .flex .items-center .gap-2}
+### [Proxy arguments](#proxy-arguments) {#proxy-arguments .flex .items-center .gap-2}
 
 Proxy build arguments let you specify proxies to use for your build. You don\'t need to declare or reference these arguments in the Dockerfile. Specifying a proxy with `--build-arg` is enough to make your build use the proxy.
 
@@ -239,9 +179,9 @@ To configure a proxy for your build:
 $ docker build --build-arg HTTP_PROXY=https://my-proxy.example.com .
 ```
 
-For more information about proxy build arguments, refer to [Proxy arguments](https://docs.docker.com/reference/dockerfile/#predefined-args).
+For more information about proxy build arguments, refer to [Proxy arguments](https://docs.docker.com/reference/dockerfile/#predefined-args) .
 
-## [Build tool configuration variables](#build-tool-configuration-variables) {#build-tool-configuration-variables .scroll-mt-20 .flex .items-center .gap-2}
+## [Build tool configuration variables](#build-tool-configuration-variables) {#build-tool-configuration-variables .flex .items-center .gap-2}
 
 The following environment variables enable, disable, or change the behavior of Buildx and BuildKit. Note that these variables aren\'t used to configure the build container; they aren\'t available inside the build and they have no relation to the `ENV` instruction. They\'re used to configure the Buildx client, or the BuildKit daemon.
 
@@ -275,11 +215,11 @@ The following environment variables enable, disable, or change the behavior of B
   [BUILDX_SEND_GIT_QUERY_AS_INPUT](#buildx_send_git_query_as_input)             Boolean             Resolve Git URL queries in Buildx for frontend compatibility.
   [EXPERIMENTAL_BUILDKIT_SOURCE_POLICY](#experimental_buildkit_source_policy)   String              Specify a BuildKit source policy file.
 
-BuildKit also supports a few additional configuration parameters. Refer to [BuildKit built-in build args](https://docs.docker.com/reference/dockerfile/#buildkit-built-in-build-args).
+BuildKit also supports a few additional configuration parameters. Refer to [BuildKit built-in build args](https://docs.docker.com/reference/dockerfile/#buildkit-built-in-build-args) .
 
 You can express Boolean values for environment variables in different ways. For example, `true`, `1`, and `T` all evaluate to true. Evaluation is done using the `strconv.ParseBool` function in the Go standard library. See the [reference documentation](https://pkg.go.dev/strconv#ParseBool) for details.
 
-### [BUILDKIT_COLORS](#buildkit_colors) {#buildkit_colors .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDKIT_COLORS](#buildkit_colors) {#buildkit_colors .flex .items-center .gap-2}
 
 Changes the colors of the terminal output. Set `BUILDKIT_COLORS` to a CSV string in the following format:
 
@@ -287,11 +227,11 @@ Changes the colors of the terminal output. Set `BUILDKIT_COLORS` to a CSV string
 $ export BUILDKIT_COLORS="run=123,20,245:error=yellow:cancel=blue:warning=white"
 ```
 
-Color values can be any valid RGB hex code, or one of the [BuildKit predefined colors](https://github.com/moby/buildkit/blob/master/util/progress/progressui/colors.go).
+Color values can be any valid RGB hex code, or one of the [BuildKit predefined colors](https://github.com/moby/buildkit/blob/master/util/progress/progressui/colors.go) .
 
-Setting `NO_COLOR` to anything turns off colorized output, as recommended by [no-color.org](https://no-color.org/).
+Setting `NO_COLOR` to anything turns off colorized output, as recommended by [no-color.org](https://no-color.org/) .
 
-### [BUILDKIT_HOST](#buildkit_host) {#buildkit_host .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDKIT_HOST](#buildkit_host) {#buildkit_host .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.9.0](https://github.com/docker/buildx/releases/tag/v0.9.0) and later
 
@@ -306,7 +246,7 @@ $ docker buildx create --name=remote --driver=remote
 
 If you specify both the `BUILDKIT_HOST` environment variable and a positional argument, the argument takes priority.
 
-### [BUILDKIT_PROGRESS](#buildkit_progress) {#buildkit_progress .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDKIT_PROGRESS](#buildkit_progress) {#buildkit_progress .flex .items-center .gap-2}
 
 Sets the type of the BuildKit progress output. Valid values are:
 
@@ -323,7 +263,7 @@ Usage:
 $ export BUILDKIT_PROGRESS=plain
 ```
 
-### [BUILDKIT_TTY_LOG_LINES](#buildkit_tty_log_lines) {#buildkit_tty_log_lines .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDKIT_TTY_LOG_LINES](#buildkit_tty_log_lines) {#buildkit_tty_log_lines .flex .items-center .gap-2}
 
 You can change how many log lines are visible for active steps in TTY mode by setting `BUILDKIT_TTY_LOG_LINES` to a number (default to `6`).
 
@@ -331,7 +271,7 @@ You can change how many log lines are visible for active steps in TTY mode by se
 $ export BUILDKIT_TTY_LOG_LINES=8
 ```
 
-### [EXPERIMENTAL_BUILDKIT_SOURCE_POLICY](#experimental_buildkit_source_policy) {#experimental_buildkit_source_policy .scroll-mt-20 .flex .items-center .gap-2}
+### [EXPERIMENTAL_BUILDKIT_SOURCE_POLICY](#experimental_buildkit_source_policy) {#experimental_buildkit_source_policy .flex .items-center .gap-2}
 
 Lets you specify a [BuildKit source policy](https://github.com/moby/buildkit/blob/master/docs/build-repro.md#reproducing-the-pinned-dependencies) file for creating reproducible builds with pinned dependencies.
 
@@ -372,7 +312,9 @@ Example:
 }
 ```
 
-### [BUILDX_BAKE_DISABLE_VARS_ENV_LOOKUP](#buildx_bake_disable_vars_env_lookup) {#buildx_bake_disable_vars_env_lookup .scroll-mt-20 .flex .items-center .gap-2}
+For a workflow that replaces an HTTP download with an immutable registry blob, see [Pin an HTTP download to a registry blob](https://docs.docker.com/build/building/reproducible-builds/#pin-an-http-download-to-a-registry-blob) .
+
+### [BUILDX_BAKE_DISABLE_VARS_ENV_LOOKUP](#buildx_bake_disable_vars_env_lookup) {#buildx_bake_disable_vars_env_lookup .flex .items-center .gap-2}
 
 Set `BUILDX_BAKE_DISABLE_VARS_ENV_LOOKUP=1` to prevent Bake definitions from reading variable values from the process environment. For HCL input, this disables environment overrides of declared variables. It also disables the implicit environment lookup for `--set app.arg.NAME` when no value is given.
 
@@ -386,7 +328,7 @@ You can still pass values explicitly with `--var TAG=dev` or `--set app.arg.NAME
 
 For Compose input, this setting excludes the process environment from variable interpolation. Bake still loads `.env` from the working directory and accepts explicit `--var` values. The setting doesn\'t disable environment variables used to configure Buildx itself, such as `BUILDX_BUILDER`.
 
-### [BUILDX_BAKE_FILE](#buildx_bake_file) {#buildx_bake_file .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_BAKE_FILE](#buildx_bake_file) {#buildx_bake_file .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.26.0](https://github.com/docker/buildx/releases/tag/v0.26.0) and later
 
@@ -411,7 +353,7 @@ If both `BUILDX_BAKE_FILE` and the `-f` flag are set, only the files provided vi
 
 If a listed file does not exist or is invalid, bake returns an error.
 
-### [BUILDX_BAKE_FILE_RELATIVE_PATHS](#buildx_bake_file_relative_paths) {#buildx_bake_file_relative_paths .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_BAKE_FILE_RELATIVE_PATHS](#buildx_bake_file_relative_paths) {#buildx_bake_file_relative_paths .flex .items-center .gap-2}
 
 By default, Bake resolves local directory paths in `target.context` and `target.contexts` from the directory where you run the command. Set `BUILDX_BAKE_FILE_RELATIVE_PATHS=1` to resolve these paths from the definition file instead.
 
@@ -426,7 +368,7 @@ $ BUILDX_BAKE_FILE_RELATIVE_PATHS=1 \
 
 Use the `cwd://` prefix, such as `context = "cwd://src"`, to keep a path relative to the invocation directory. Absolute paths, remote URLs, and special contexts such as `target:app` keep their existing meaning.
 
-### [BUILDX_BAKE_FILE_SEPARATOR](#buildx_bake_file_separator) {#buildx_bake_file_separator .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_BAKE_FILE_SEPARATOR](#buildx_bake_file_separator) {#buildx_bake_file_separator .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.26.0](https://github.com/docker/buildx/releases/tag/v0.26.0) and later
 
@@ -439,7 +381,7 @@ export BUILDX_BAKE_PATH_SEPARATOR=@
 export BUILDX_BAKE_FILE=file1.hcl@file2.hcl
 ```
 
-### [BUILDX_BAKE_GIT_ADVICE](#buildx_bake_git_advice) {#buildx_bake_git_advice .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_BAKE_GIT_ADVICE](#buildx_bake_git_advice) {#buildx_bake_git_advice .flex .items-center .gap-2}
 
 Set `BUILDX_BAKE_GIT_ADVICE=1` to show Git advice messages while fetching a remote Bake definition. Advice includes messages such as Git\'s detached HEAD notice. Advice is disabled by default.
 
@@ -455,13 +397,13 @@ $ docker buildx build --progress=plain --build-arg BUILDKIT_GIT_ADVICE=1 \
     https://github.com/user/myrepo.git
 ```
 
-See the [built-in arguments](https://docs.docker.com/reference/dockerfile/#buildkit-built-in-build-args).
+See the [built-in arguments](https://docs.docker.com/reference/dockerfile/#buildkit-built-in-build-args) .
 
-### [BUILDX_BAKE_GIT_AUTH_HEADER](#buildx_bake_git_auth_header) {#buildx_bake_git_auth_header .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_BAKE_GIT_AUTH_HEADER](#buildx_bake_git_auth_header) {#buildx_bake_git_auth_header .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.14.0](https://github.com/docker/buildx/releases/tag/v0.14.0) and later
 
-Sets the HTTP authentication scheme when using a remote Bake definition in a private Git repository. This is equivalent to the [`GIT_AUTH_HEADER` secret](https://docs.docker.com/build/building/secrets/#http-authentication-scheme), but facilitates the pre-flight authentication in Bake when loading the remote Bake file. Supported values are `bearer` (default) and `basic`.
+Sets the HTTP authentication scheme when using a remote Bake definition in a private Git repository. This is equivalent to the [`GIT_AUTH_HEADER` secret](https://docs.docker.com/build/building/secrets/#http-authentication-scheme) , but facilitates the pre-flight authentication in Bake when loading the remote Bake file. Supported values are `bearer` (default) and `basic`.
 
 Bake also uses this scheme when authenticating Git build contexts on the same host as the remote definition. See [`BUILDX_BAKE_GIT_AUTH_TOKEN`](#buildx_bake_git_auth_token) for details.
 
@@ -471,11 +413,11 @@ Usage:
 $ export BUILDX_BAKE_GIT_AUTH_HEADER=basic
 ```
 
-### [BUILDX_BAKE_GIT_AUTH_TOKEN](#buildx_bake_git_auth_token) {#buildx_bake_git_auth_token .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_BAKE_GIT_AUTH_TOKEN](#buildx_bake_git_auth_token) {#buildx_bake_git_auth_token .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.14.0](https://github.com/docker/buildx/releases/tag/v0.14.0) and later
 
-Sets the HTTP authentication token when using a remote Bake definition in a private Git repository. This is equivalent to the [`GIT_AUTH_TOKEN` secret](https://docs.docker.com/build/building/secrets/#git-authentication-for-remote-contexts), but facilitates the pre-flight authentication in Bake when loading the remote Bake file.
+Sets the HTTP authentication token when using a remote Bake definition in a private Git repository. This is equivalent to the [`GIT_AUTH_TOKEN` secret](https://docs.docker.com/build/building/secrets/#git-authentication-for-remote-contexts) , but facilitates the pre-flight authentication in Bake when loading the remote Bake file.
 
 Usage:
 
@@ -489,7 +431,7 @@ Bake determines which host can use these credentials from the remote definition 
 
 When you use only local Bake definition files, `BUILDX_BAKE_GIT_AUTH_TOKEN` and `BUILDX_BAKE_GIT_AUTH_HEADER` don\'t provide credentials for Git build contexts. Configure [Git authentication secrets](https://docs.docker.com/build/building/secrets/#git-authentication-for-remote-contexts) for those contexts instead.
 
-### [BUILDX_BAKE_GIT_SSH](#buildx_bake_git_ssh) {#buildx_bake_git_ssh .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_BAKE_GIT_SSH](#buildx_bake_git_ssh) {#buildx_bake_git_ssh .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.14.0](https://github.com/docker/buildx/releases/tag/v0.14.0) and later
 
@@ -503,7 +445,7 @@ Usage:
 $ export BUILDX_BAKE_GIT_SSH=/run/foo/listener.sock,~/.creds/ssh.sock
 ```
 
-### [BUILDX_BUILDER](#buildx_builder) {#buildx_builder .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_BUILDER](#buildx_builder) {#buildx_builder .flex .items-center .gap-2}
 
 Overrides the configured builder instance. Same as the `docker buildx --builder` CLI flag.
 
@@ -513,7 +455,7 @@ Usage:
 $ export BUILDX_BUILDER=my-builder
 ```
 
-### [BUILDX_CONFIG](#buildx_config) {#buildx_config .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_CONFIG](#buildx_config) {#buildx_config .flex .items-center .gap-2}
 
 You can use `BUILDX_CONFIG` to specify the directory to use for build configuration, state, and logs. The lookup order for this directory is as follows:
 
@@ -527,9 +469,9 @@ Usage:
 $ export BUILDX_CONFIG=/usr/local/etc
 ```
 
-For repository- and scope-specific credentials stored under this directory, see [Registry authentication](https://docs.docker.com/build/building/registry-auth/).
+For repository- and scope-specific credentials stored under this directory, see [Registry authentication](https://docs.docker.com/build/building/registry-auth/) .
 
-### [BUILDX_CPU_PROFILE](#buildx_cpu_profile) {#buildx_cpu_profile .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_CPU_PROFILE](#buildx_cpu_profile) {#buildx_cpu_profile .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.18.0](https://github.com/docker/buildx/releases/tag/v0.18.0) and later
 
@@ -545,7 +487,7 @@ Usage:
 $ export BUILDX_CPU_PROFILE=buildx_cpu.prof
 ```
 
-### [BUILDX_EXPERIMENTAL](#buildx_experimental) {#buildx_experimental .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_EXPERIMENTAL](#buildx_experimental) {#buildx_experimental .flex .items-center .gap-2}
 
 Enables experimental build features.
 
@@ -555,11 +497,11 @@ Usage:
 $ export BUILDX_EXPERIMENTAL=1
 ```
 
-### [BUILDX_GIT_CHECK_DIRTY](#buildx_git_check_dirty) {#buildx_git_check_dirty .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_GIT_CHECK_DIRTY](#buildx_git_check_dirty) {#buildx_git_check_dirty .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.10.4](https://github.com/docker/buildx/releases/tag/v0.10.4) and later
 
-When set to true, checks for dirty state in source control information for [provenance attestations](https://docs.docker.com/build/metadata/attestations/slsa-provenance/).
+When set to true, checks for dirty state in source control information for [provenance attestations](https://docs.docker.com/build/metadata/attestations/slsa-provenance/) .
 
 Usage:
 
@@ -567,11 +509,11 @@ Usage:
 $ export BUILDX_GIT_CHECK_DIRTY=1
 ```
 
-### [BUILDX_GIT_INFO](#buildx_git_info) {#buildx_git_info .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_GIT_INFO](#buildx_git_info) {#buildx_git_info .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.10.0](https://github.com/docker/buildx/releases/tag/v0.10.0) and later
 
-When set to false, removes source control information from [provenance attestations](https://docs.docker.com/build/metadata/attestations/slsa-provenance/).
+When set to false, removes source control information from [provenance attestations](https://docs.docker.com/build/metadata/attestations/slsa-provenance/) .
 
 Usage:
 
@@ -579,7 +521,7 @@ Usage:
 $ export BUILDX_GIT_INFO=0
 ```
 
-### [BUILDX_GIT_LABELS](#buildx_git_labels) {#buildx_git_labels .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_GIT_LABELS](#buildx_git_labels) {#buildx_git_labels .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.10.0](https://github.com/docker/buildx/releases/tag/v0.10.0) and later
 
@@ -606,7 +548,7 @@ Usage:
 
 If the repository is in a dirty state, the `revision` gets a `-dirty` suffix.
 
-### [BUILDX_MEM_PROFILE](#buildx_mem_profile) {#buildx_mem_profile .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_MEM_PROFILE](#buildx_mem_profile) {#buildx_mem_profile .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.18.0](https://github.com/docker/buildx/releases/tag/v0.18.0) and later
 
@@ -622,23 +564,23 @@ Usage:
 $ export BUILDX_MEM_PROFILE=buildx_mem.prof
 ```
 
-### [BUILDX_METADATA_PROVENANCE](#buildx_metadata_provenance) {#buildx_metadata_provenance .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_METADATA_PROVENANCE](#buildx_metadata_provenance) {#buildx_metadata_provenance .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.14.0](https://github.com/docker/buildx/releases/tag/v0.14.0) and later
 
-By default, Buildx includes minimal provenance information in the metadata file through [`--metadata-file` flag](/reference/cli/docker/buildx/build/#metadata-file). This environment variable allows you to customize the provenance information included in the metadata file:
+By default, Buildx includes minimal provenance information in the metadata file through [`--metadata-file` flag](/reference/cli/docker/buildx/build/#metadata-file) . This environment variable allows you to customize the provenance information included in the metadata file:
 
 -   `min` sets minimal provenance (default).
 -   `max` sets full provenance.
 -   `disabled`, `false` or `0` does not set any provenance.
 
-### [BUILDX_METADATA_WARNINGS](#buildx_metadata_warnings) {#buildx_metadata_warnings .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_METADATA_WARNINGS](#buildx_metadata_warnings) {#buildx_metadata_warnings .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.16.0](https://github.com/docker/buildx/releases/tag/v0.16.0) and later
 
-By default, Buildx does not include build warnings in the metadata file through [`--metadata-file` flag](/reference/cli/docker/buildx/build/#metadata-file). You can set this environment variable to `1` or `true` to include them.
+By default, Buildx does not include build warnings in the metadata file through [`--metadata-file` flag](/reference/cli/docker/buildx/build/#metadata-file) . You can set this environment variable to `1` or `true` to include them.
 
-### [BUILDX_NO_DEFAULT_ATTESTATIONS](#buildx_no_default_attestations) {#buildx_no_default_attestations .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_NO_DEFAULT_ATTESTATIONS](#buildx_no_default_attestations) {#buildx_no_default_attestations .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.10.4](https://github.com/docker/buildx/releases/tag/v0.10.4) and later
 
@@ -650,7 +592,7 @@ Usage:
 $ export BUILDX_NO_DEFAULT_ATTESTATIONS=1
 ```
 
-### [BUILDX_NO_DEFAULT_OCI_ARTIFACT](#buildx_no_default_oci_artifact) {#buildx_no_default_oci_artifact .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_NO_DEFAULT_OCI_ARTIFACT](#buildx_no_default_oci_artifact) {#buildx_no_default_oci_artifact .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.36.1](https://github.com/docker/buildx/releases/tag/v0.36.1) and later
 
@@ -662,7 +604,7 @@ Usage:
 $ export BUILDX_NO_DEFAULT_OCI_ARTIFACT=1
 ```
 
-### [BUILDX_NO_DEFAULT_LOAD](#buildx_no_default_load) {#buildx_no_default_load .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_NO_DEFAULT_LOAD](#buildx_no_default_load) {#buildx_no_default_load .flex .items-center .gap-2}
 
 When you build an image using the `docker` driver, the image is automatically loaded to the image store when the build finishes. Set `BUILDX_NO_DEFAULT_LOAD` to disable automatic loading of images to the local container store.
 
@@ -672,7 +614,7 @@ Usage:
 $ export BUILDX_NO_DEFAULT_LOAD=1
 ```
 
-### [BUILDX_SEND_GIT_QUERY_AS_INPUT](#buildx_send_git_query_as_input) {#buildx_send_git_query_as_input .scroll-mt-20 .flex .items-center .gap-2}
+### [BUILDX_SEND_GIT_QUERY_AS_INPUT](#buildx_send_git_query_as_input) {#buildx_send_git_query_as_input .flex .items-center .gap-2}
 
 Set `BUILDX_SEND_GIT_QUERY_AS_INPUT=1` to use Git URL queries with a BuildKit daemon or Dockerfile frontend that doesn\'t support the Git query-string format. Buildx resolves the Git URL into a source input instead of requiring the frontend to interpret the query. The default is `false`.
 

@@ -1,27 +1,19 @@
 ---
-{"title": "Use provider services", "url": "https://docs.docker.com/compose/how-tos/provider-services/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Use provider services", "url": "https://docs.docker.com/compose/how-tos/provider-services/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Use provider services {#use-provider-services pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Requires: Docker Compose [2.36.0](https://github.com/docker/compose/releases/tag/v2.36.0) and later
 
 Docker Compose supports provider services, which allow integration with services whose lifecycles are managed by third-party components rather than by Compose itself.\
 This feature enables you to define and utilize platform-specific services without the need for manual setup or direct lifecycle management.
 
-## [What are provider services?](#what-are-provider-services) {#what-are-provider-services .scroll-mt-20 .flex .items-center .gap-2}
+## [What are provider services?](#what-are-provider-services) {#what-are-provider-services .flex .items-center .gap-2}
 
 Provider services are a special type of service in Compose that represents platform capabilities rather than containers. They allow you to declare dependencies on specific platform features that your application needs.
 
 When you define a provider service in your Compose file, Compose works with the platform to provision and configure the requested capability, making it available to your application services.
 
-## [Using provider services](#using-provider-services) {#using-provider-services .scroll-mt-20 .flex .items-center .gap-2}
+## [Using provider services](#using-provider-services) {#using-provider-services .flex .items-center .gap-2}
 
 To use a provider service in your Compose file, you need to:
 
@@ -50,7 +42,7 @@ Notice the dedicated `provider` attribute in the `database` service. This attrib
 
 The `depends_on` attribute in the `app` service specifies that it depends on the `database` service. This means that the `database` service will be started before the `app` service, allowing the provider information to be injected into the `app` service.
 
-## [How it works](#how-it-works) {#how-it-works .scroll-mt-20 .flex .items-center .gap-2}
+## [How it works](#how-it-works) {#how-it-works .flex .items-center .gap-2}
 
 During the `docker compose up` command execution, Compose identifies services relying on providers and works with them to provision the requested capabilities. The provider then populates Compose model with information about how to access the provisioned resource.
 
@@ -68,7 +60,7 @@ For example, if your provider service is named `database`, your application serv
 
 Your application can then use these environment variables to interact with the provisioned resource.
 
-## [Provider types](#provider-types) {#provider-types .scroll-mt-20 .flex .items-center .gap-2}
+## [Provider types](#provider-types) {#provider-types .flex .items-center .gap-2}
 
 The `type` field in a provider service references the name of either:
 
@@ -101,7 +93,7 @@ This information is then passed to dependent services as environment variables.
 >
 > If you\'re working with AI models in Compose, use the [`models` top-level element](https://docs.docker.com/ai/compose/models-and-compose/) instead.
 
-## [Benefits of using provider services](#benefits-of-using-provider-services) {#benefits-of-using-provider-services .scroll-mt-20 .flex .items-center .gap-2}
+## [Benefits of using provider services](#benefits-of-using-provider-services) {#benefits-of-using-provider-services .flex .items-center .gap-2}
 
 Using provider services in your Compose applications offers several benefits:
 
@@ -109,14 +101,14 @@ Using provider services in your Compose applications offers several benefits:
 2.  Declarative approach: You can declare all your application\'s dependencies in one place
 3.  Consistent workflow: You use the same Compose commands to manage your entire application, including platform capabilities
 
-## [Creating your own provider](#creating-your-own-provider) {#creating-your-own-provider .scroll-mt-20 .flex .items-center .gap-2}
+## [Creating your own provider](#creating-your-own-provider) {#creating-your-own-provider .flex .items-center .gap-2}
 
 If you want to create your own provider to extend Compose with custom capabilities, you can implement a Compose plugin that registers provider types.
 
-For detailed information on how to create and implement your own provider, refer to the [Compose Extensions documentation](https://github.com/docker/compose/blob/main/docs/extension.md).\
+For detailed information on how to create and implement your own provider, refer to the [Compose Extensions documentation](https://github.com/docker/compose/blob/main/docs/extension.md) .\
 This guide explains the extension mechanism that allows you to add new provider types to Compose.
 
-## [Reference](#reference) {#reference .scroll-mt-20 .flex .items-center .gap-2}
+## [Reference](#reference) {#reference .flex .items-center .gap-2}
 
 -   [Docker Model Runner documentation](https://docs.docker.com/ai/model-runner/)
 -   [Compose Extensions documentation](https://github.com/docker/compose/blob/main/docs/extension.md)

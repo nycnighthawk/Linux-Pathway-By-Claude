@@ -1,26 +1,18 @@
 ---
-{"title": "Package and deploy Docker Compose applications as OCI artifacts", "url": "https://docs.docker.com/compose/how-tos/oci-artifact/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Package and deploy Docker Compose applications as OCI artifacts", "url": "https://docs.docker.com/compose/how-tos/oci-artifact/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Package and deploy Docker Compose applications as OCI artifacts {#package-and-deploy-docker-compose-applications-as-oci-artifacts pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Requires: Docker Compose [2.34.0](https://github.com/docker/compose/releases/tag/v2.34.0) and later
 
-Docker Compose supports working with [OCI artifacts](https://docs.docker.com/docker-hub/repos/manage/hub-images/oci-artifacts/), allowing you to package and distribute your Compose applications through container registries. This means you can store your Compose files alongside your container images, making it easier to version, share, and deploy your multi-container applications.
+Docker Compose supports working with [OCI artifacts](https://docs.docker.com/docker-hub/repos/manage/hub-images/oci-artifacts/) , allowing you to package and distribute your Compose applications through container registries. This means you can store your Compose files alongside your container images, making it easier to version, share, and deploy your multi-container applications.
 
-## [Publish your Compose application as an OCI artifact](#publish-your-compose-application-as-an-oci-artifact) {#publish-your-compose-application-as-an-oci-artifact .scroll-mt-20 .flex .items-center .gap-2}
+## [Publish your Compose application as an OCI artifact](#publish-your-compose-application-as-an-oci-artifact) {#publish-your-compose-application-as-an-oci-artifact .flex .items-center .gap-2}
 
 To distribute your Compose application as an OCI artifact, you can use the `docker compose publish` command, to publish it to an OCI-compliant registry. This allows others to then deploy your application directly from the registry.
 
-The publish function supports most of the composition capabilities of Compose, like overrides, extends or include, [with some limitations](#limitations).
+The publish function supports most of the composition capabilities of Compose, like overrides, extends or include, [with some limitations](#limitations) .
 
-### [General steps](#general-steps) {#general-steps .scroll-mt-20 .flex .items-center .gap-2}
+### [General steps](#general-steps) {#general-steps .flex .items-center .gap-2}
 
 1.  Navigate to your Compose application\'s directory.\
     Ensure you\'re in the directory containing your `compose.yml` file or that you are specifying your Compose file with the `-f` flag.
@@ -43,7 +35,7 @@ The publish function supports most of the composition capabilities of Compose, l
     $ docker compose -f compose-base.yml -f compose-production.yml publish username/my-compose-app:latest
     ```
 
-### [Advanced publishing options](#advanced-publishing-options) {#advanced-publishing-options .scroll-mt-20 .flex .items-center .gap-2}
+### [Advanced publishing options](#advanced-publishing-options) {#advanced-publishing-options .flex .items-center .gap-2}
 
 When publishing, you can pass additional options:
 
@@ -84,7 +76,7 @@ Are you ok to publish these environment variables? [y/N]:
 
 If you decline, the publish process stops without sending anything to the registry.
 
-## [Limitations](#limitations) {#limitations .scroll-mt-20 .flex .items-center .gap-2}
+## [Limitations](#limitations) {#limitations .flex .items-center .gap-2}
 
 There are limitations to publishing Compose applications as OCI artifacts. You can\'t publish a Compose configuration:
 
@@ -92,7 +84,7 @@ There are limitations to publishing Compose applications as OCI artifacts. You c
 -   With service(s) containing only a `build` section
 -   That includes local files with the `include` attribute. To publish successfully, ensure that any included local files are also published. You can then use `include` to reference these files as remote `include` is supported.
 
-## [Start an OCI artifact application](#start-an-oci-artifact-application) {#start-an-oci-artifact-application .scroll-mt-20 .flex .items-center .gap-2}
+## [Start an OCI artifact application](#start-an-oci-artifact-application) {#start-an-oci-artifact-application .flex .items-center .gap-2}
 
 To start a Docker Compose application that uses an OCI artifact, you can use the `-f` (or `--file`) flag followed by the OCI artifact reference. This allows you to specify a Compose file stored as an OCI artifact in a registry.
 
@@ -108,13 +100,13 @@ To then run the Compose application, use the `docker compose up` command with th
 $ docker compose -f oci://docker.io/username/my-compose-app:latest up
 ```
 
-### [Troubleshooting](#troubleshooting) {#troubleshooting .scroll-mt-20 .flex .items-center .gap-2}
+### [Troubleshooting](#troubleshooting) {#troubleshooting .flex .items-center .gap-2}
 
 When you run an application from an OCI artifact, Compose may display warning messages that require you to confirm the following so as to limit the risk of running a malicious application:
 
 -   A list of the interpolation variables used along with their values
 -   A list of all environment variables used by the application
--   If your OCI artifact application is using another remote resources, for example via [`include`](/reference/compose-file/include/).
+-   If your OCI artifact application is using another remote resources, for example via [`include`](/reference/compose-file/include/) .
 
 ``` {.chroma tabindex="0"}
 $ REGISTRY=myregistry.com docker compose -f oci://docker.io/username/my-compose-app:latest up
@@ -149,7 +141,7 @@ The `docker compose publish` command supports non-interactive execution, letting
 $ docker compose publish -y username/my-compose-app:latest
 ```
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 -   [Familiarize yourself with Compose\'s trust model](https://docs.docker.com/compose/trust-model/)
 -   [Learn about OCI artifacts in Docker Hub](https://docs.docker.com/docker-hub/repos/manage/hub-images/oci-artifacts/)

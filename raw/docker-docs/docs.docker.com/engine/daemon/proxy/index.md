@@ -1,22 +1,14 @@
 ---
-{"title": "Daemon proxy configuration", "url": "https://docs.docker.com/engine/daemon/proxy/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Daemon proxy configuration", "url": "https://docs.docker.com/engine/daemon/proxy/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Daemon proxy configuration {#daemon-proxy-configuration pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 If your organization uses a proxy server to connect to the internet, you may need to configure the Docker daemon to use the proxy server. The daemon uses a proxy server to access images stored on Docker Hub and other registries, and to reach other nodes in a Docker swarm.
 
-This page describes how to configure a proxy for the Docker daemon. For instructions on configuring proxy settings for the Docker CLI, see [Configure Docker CLI to use a proxy server](https://docs.docker.com/engine/cli/proxy/).
+This page describes how to configure a proxy for the Docker daemon. For instructions on configuring proxy settings for the Docker CLI, see [Configure Docker CLI to use a proxy server](https://docs.docker.com/engine/cli/proxy/) .
 
 > Important
 >
-> Proxy configurations specified in the `daemon.json` are ignored by Docker Desktop. If you use Docker Desktop, you can configure proxies using the [Docker Desktop settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/#proxies).
+> Proxy configurations specified in the `daemon.json` are ignored by Docker Desktop. If you use Docker Desktop, you can configure proxies using the [Docker Desktop settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/#proxies) .
 
 There are two ways you can configure these settings:
 
@@ -25,7 +17,7 @@ There are two ways you can configure these settings:
 
 Configuring the daemon directly takes precedence over environment variables.
 
-## [Daemon configuration](#daemon-configuration) {#daemon-configuration .scroll-mt-20 .flex .items-center .gap-2}
+## [Daemon configuration](#daemon-configuration) {#daemon-configuration .flex .items-center .gap-2}
 
 You may configure proxy behavior for the daemon in the `daemon.json` file, or using CLI flags for the `--http-proxy` or `--https-proxy` flags for the `dockerd` command. Configuration using `daemon.json` is recommended.
 
@@ -45,7 +37,7 @@ After changing the configuration file, restart the daemon for the proxy configur
 $ sudo systemctl restart docker
 ```
 
-## [Environment variables](#environment-variables) {#environment-variables .scroll-mt-20 .flex .items-center .gap-2}
+## [Environment variables](#environment-variables) {#environment-variables .flex .items-center .gap-2}
 
 The Docker daemon checks the following environment variables in its start-up environment to configure HTTP or HTTPS proxy behavior:
 
@@ -56,13 +48,13 @@ The Docker daemon checks the following environment variables in its start-up env
 -   `NO_PROXY`
 -   `no_proxy`
 
-### [systemd unit file](#systemd-unit-file) {#systemd-unit-file .scroll-mt-20 .flex .items-center .gap-2}
+### [systemd unit file](#systemd-unit-file) {#systemd-unit-file .flex .items-center .gap-2}
 
 If you\'re running the Docker daemon as a systemd service, you can create a systemd drop-in file that sets the variables for the `docker` service.
 
 > **Note for rootless mode**
 >
-> The location of systemd configuration files are different when running Docker in [rootless mode](https://docs.docker.com/engine/security/rootless/). When running in rootless mode, Docker is started as a user-mode systemd service, and uses files stored in each users\' home directory in `~/.config/systemd/<user>/docker.service.d/`. In addition, `systemctl` must be executed without `sudo` and with the `--user` flag. Select the \"Rootless mode\" tab if you are running Docker in rootless mode.
+> The location of systemd configuration files are different when running Docker in [rootless mode](https://docs.docker.com/engine/security/rootless/) . When running in rootless mode, Docker is started as a user-mode systemd service, and uses files stored in each users\' home directory in `~/.config/systemd/<user>/docker.service.d/`. In addition, `systemctl` must be executed without `sudo` and with the `--user` flag. Select the \"Rootless mode\" tab if you are running Docker in rootless mode.
 
 1.  Create a systemd drop-in directory for the `docker` service:
 

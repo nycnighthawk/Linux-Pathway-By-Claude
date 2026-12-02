@@ -1,5 +1,5 @@
 ---
-{"title": "Advanced Active Directory Replication and Topology Management Using Windows PowerShell (Level 200)", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/powershell/advanced-active-directory-replication-and-topology-management-using-windows-powershell--level-200-", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Advanced Active Directory Replication and Topology Management Using Windows PowerShell (Level 200)", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/powershell/advanced-active-directory-replication-and-topology-management-using-windows-powershell--level-200-", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Advanced Active Directory Replication and Topology Management Using Windows PowerShell (Level 200)
@@ -239,6 +239,8 @@ Get-ADReplicationSite -filter * -property subnets | where-object {!$_.subnets -e
 ## See Also {#see-also .heading-anchor}
 
 [Introduction to Active Directory Replication and Topology Management Using Windows PowerShell (Level 100)](introduction-to-active-directory-replication-and-topology-management-using-windows-powershell--level-100-)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

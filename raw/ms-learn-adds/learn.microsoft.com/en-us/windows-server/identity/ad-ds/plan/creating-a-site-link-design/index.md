@@ -1,5 +1,5 @@
 ---
-{"title": "Creating a Site Link Design", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/creating-a-site-link-design", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Creating a Site Link Design", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/creating-a-site-link-design", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Creating a Site Link Design
@@ -38,6 +38,8 @@ To name site links, use a consistent naming scheme, such as name_of_site1-name_o
 
 [Setting Site Link Properties](setting-site-link-properties)
 
+Reading mode disabled
+
 ------------------------------------------------------------------------
 
 ## Feedback {#ms--feedback .title .is-3}
@@ -52,49 +54,7 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
-
-Documentation
-
--   [Creating a Site Design](/en-us/windows-server/identity/ad-ds/plan/creating-a-site-design?source=recommendations)
-
-    Learn more about: Creating a Site Design
-
--   [Creating a Site Link Bridge Design](/en-us/windows-server/identity/ad-ds/plan/creating-a-site-link-bridge-design?source=recommendations)
-
-    Learn more about: Creating a Site Link Bridge Design
-
--   [Collecting Network Information](/en-us/windows-server/identity/ad-ds/plan/collecting-network-information?source=recommendations)
-
-    Learn more about: Collecting Network Information
-
--   [Designing the Site Topology](/en-us/windows-server/identity/ad-ds/plan/designing-the-site-topology?source=recommendations)
-
-    Learn more about: Designing the Site Topology
-
--   [Active Directory Replication Concepts](/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts?source=recommendations)
-
-    Learn more about: Active Directory Replication Concepts
-
--   [Determining the Cost](/en-us/windows-server/identity/ad-ds/plan/determining-the-cost?source=recommendations)
-
-    Learn more about assigning cost values to links
-
--   [Appendix A - Locations and Subnet Prefixes](/en-us/windows-server/identity/ad-ds/plan/appendix-a--locations-and-subnet-prefixes?source=recommendations)
-
-    Learn more about: Appendix A: Locations and Subnet Prefixes
-
--   [Setting Site Link Properties](/en-us/windows-server/identity/ad-ds/plan/setting-site-link-properties?source=recommendations)
-
-    Learn more about: Setting Site Link Properties
-
-Training
-
-Module
-
-[Manage advanced features of AD DS - Training](/en-us/training/modules/manage-advanced-features-of-ad-ds/?source=recommendations)
-
-Learn how to create trust relationships between AD DS forests and domains, implement Enhanced Security Administrative Environment (ESAE) forests, monitor and troubleshoot AD DS replication, and create custom AD DS partitions.
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
 
 ------------------------------------------------------------------------
 

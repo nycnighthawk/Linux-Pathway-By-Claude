@@ -1,14 +1,6 @@
 ---
-{"title": "Extend your Compose file", "url": "https://docs.docker.com/compose/how-tos/multiple-compose-files/extends/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Extend your Compose file", "url": "https://docs.docker.com/compose/how-tos/multiple-compose-files/extends/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Extend your Compose file {#extend-your-compose-file pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Docker Compose\'s [`extends` attribute](https://docs.docker.com/reference/compose-file/services/#extends) lets you share common configurations among different files, or even different projects entirely.
 
@@ -22,9 +14,9 @@ Extending services is useful if you have several services that reuse a common se
 >
 > `extends` is not supported when deploying with `docker stack deploy`. Running `docker stack config` on a Compose file that uses `extends` returns the error: `Configuration contains forbidden properties`.
 
-## [How the `extends` attribute works](#how-the-extends-attribute-works) {#how-the-extends-attribute-works .scroll-mt-20 .flex .items-center .gap-2}
+## [How the `extends` attribute works](#how-the-extends-attribute-works) {#how-the-extends-attribute-works .flex .items-center .gap-2}
 
-### [Extending services from another file](#extending-services-from-another-file) {#extending-services-from-another-file .scroll-mt-20 .flex .items-center .gap-2}
+### [Extending services from another file](#extending-services-from-another-file) {#extending-services-from-another-file .flex .items-center .gap-2}
 
 Take the following example:
 
@@ -68,9 +60,9 @@ services:
       service: webapp
 ```
 
-Alternatively, you can use [include](https://docs.docker.com/compose/how-tos/multiple-compose-files/include/).
+Alternatively, you can use [include](https://docs.docker.com/compose/how-tos/multiple-compose-files/include/) .
 
-### [Extending services within the same file](#extending-services-within-the-same-file) {#extending-services-within-the-same-file .scroll-mt-20 .flex .items-center .gap-2}
+### [Extending services within the same file](#extending-services-within-the-same-file) {#extending-services-within-the-same-file .flex .items-center .gap-2}
 
 If you define services in the same Compose file and extend one service from another, both the original service and the extended service will be part of your final configuration. For example:
 
@@ -84,7 +76,7 @@ services:
       - DEBUG=1
 ```
 
-### [Extending services within the same file and from another file](#extending-services-within-the-same-file-and-from-another-file) {#extending-services-within-the-same-file-and-from-another-file .scroll-mt-20 .flex .items-center .gap-2}
+### [Extending services within the same file and from another file](#extending-services-within-the-same-file-and-from-another-file) {#extending-services-within-the-same-file-and-from-another-file .flex .items-center .gap-2}
 
 You can go further and define, or re-define, configuration locally in `compose.yaml`:
 
@@ -103,7 +95,7 @@ services:
     cpu_shares: 10
 ```
 
-## [Additional example](#additional-example) {#additional-example .scroll-mt-20 .flex .items-center .gap-2}
+## [Additional example](#additional-example) {#additional-example .flex .items-center .gap-2}
 
 Extending an individual service is useful when you have multiple services that have a common configuration. The example below is a Compose app with two services, a web application and a queue worker. Both services use the same codebase and share many configuration options.
 
@@ -143,7 +135,7 @@ services:
       - queue
 ```
 
-## [Relative paths](#relative-paths) {#relative-paths .scroll-mt-20 .flex .items-center .gap-2}
+## [Relative paths](#relative-paths) {#relative-paths .flex .items-center .gap-2}
 
 When using `extends` with a `file` attribute which points to another folder, relative paths declared by the service being extended are converted so they still point to the same file when used by the extending service. This is illustrated in the following example:
 
@@ -176,6 +168,6 @@ services:
       - ../commons/container.env
 ```
 
-## [Reference information](#reference-information) {#reference-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Reference information](#reference-information) {#reference-information .flex .items-center .gap-2}
 
 -   [`extends`](https://docs.docker.com/reference/compose-file/services/#extends)

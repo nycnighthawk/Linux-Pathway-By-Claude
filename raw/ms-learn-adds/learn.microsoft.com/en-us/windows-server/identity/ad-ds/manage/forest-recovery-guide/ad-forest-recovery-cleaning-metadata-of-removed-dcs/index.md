@@ -1,5 +1,5 @@
 ---
-{"title": "Active Directory Forest Recovery - Clean the metadata of removed writable domain controllers", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-cleaning-metadata-of-removed-dcs", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Active Directory Forest Recovery - Clean the metadata of removed writable domain controllers", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-cleaning-metadata-of-removed-dcs", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Active Directory Forest Recovery - Clean the metadata of removed writable domain controllers {#active-directory-forest-recovery----clean-the-metadata-of-removed-writable-domain-controllers}
@@ -63,45 +63,7 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
-
-Documentation
-
--   [AD Forest Recovery - Adding the GC](/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-add-gc?source=recommendations)
-
-    Learn more about: AD Forest Recovery - Adding the GC
-
--   [AD Forest Recovery - Seizing an Operations Master Role](/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-seizing-operations-master-role?source=recommendations)
-
-    Learn more about: AD Forest Recovery - Seizing an operations master role
-
--   [AD Forest Recovery - Remove the global catalog](/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-remove-gc?source=recommendations)
-
-    Learn more about: AD Forest Recovery - Removing the global catalog
-
--   [Clean up AD DS server metadata](/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup?source=recommendations)
-
-    Use built-in tools to clean up metadata from removed domain controllers
-
--   [Can\'t promote a domain controller to a global catalog server - Windows Server](/en-us/troubleshoot/windows-server/active-directory/cannot-promote-dc-to-global-catalog-server?source=recommendations)
-
-    Describes a problem where you can\'t promote a Windows Server-based domain controller to be a global catalog server.
-
--   [DC rename doesn\'t rename all AD DFSR \`SYSVOL\` objects - Windows Server](/en-us/troubleshoot/windows-server/active-directory/sysvol-msdfsr-member-container-not-updated?source=recommendations)
-
-    Fixes an issue where the \`SYSVOL\` msDFSR-Member container used by DFS Replication isn\'t updated.
-
--   [Active Directory Forest Recovery - Performing a nonauthoritative restore of Active Directory Domain Services](/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-perform-nonauthoritative-restore?source=recommendations)
-
-    The following procedures use the wbadmin.exe to perform a nonauthoritative restore of Active Directory or Active Directory Domain Services (AD DS). If you\'re using a different backup solution or if you intend to complete the authoritative restore of SYSVOL later in the forest recovery process\...
-
-Training
-
-Module
-
-[Troubleshoot Active Directory - Training](/en-us/training/modules/troubleshoot-active-directory/?source=recommendations)
-
-Learn how to troubleshoot Active Directory including recovering deleted objects with AD Recycle Bin, managing the AD DS database with NtdsUtil, restoring SYSVOL, troubleshooting replication, and diagnosing hybrid authentication with Microsoft Entra Connect.
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
 
 ------------------------------------------------------------------------
 

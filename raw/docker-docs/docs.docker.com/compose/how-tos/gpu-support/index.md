@@ -1,20 +1,12 @@
 ---
-{"title": "Run Docker Compose services with GPU access", "url": "https://docs.docker.com/compose/how-tos/gpu-support/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Run Docker Compose services with GPU access", "url": "https://docs.docker.com/compose/how-tos/gpu-support/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Run Docker Compose services with GPU access {#run-docker-compose-services-with-gpu-access pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Compose services can define GPU device reservations if the Docker host contains such devices and the Docker Daemon is set accordingly. For this, make sure you install the [prerequisites](https://docs.docker.com/engine/containers/resource_constraints/#gpu) if you haven\'t already done so.
 
 The examples in the following sections focus specifically on providing service containers access to GPU devices with Docker Compose.
 
-## [Enabling GPU access to service containers](#enabling-gpu-access-to-service-containers) {#enabling-gpu-access-to-service-containers .scroll-mt-20 .flex .items-center .gap-2}
+## [Enabling GPU access to service containers](#enabling-gpu-access-to-service-containers) {#enabling-gpu-access-to-service-containers .flex .items-center .gap-2}
 
 GPUs are referenced in a `compose.yaml` file using the [device](https://docs.docker.com/reference/compose-file/deploy/#devices) attribute from the Compose Deploy specification, within your services that need them.
 
@@ -34,9 +26,9 @@ This provides more granular control over a GPU reservation as custom values can 
 >
 > `count` and `device_ids` are mutually exclusive. You must only define one field at a time.
 
-For more information on these properties, see the [Compose Deploy Specification](https://docs.docker.com/reference/compose-file/deploy/#devices).
+For more information on these properties, see the [Compose Deploy Specification](https://docs.docker.com/reference/compose-file/deploy/#devices) .
 
-### [Example of a Compose file for running a service with access to 1 GPU device](#example-of-a-compose-file-for-running-a-service-with-access-to-1-gpu-device) {#example-of-a-compose-file-for-running-a-service-with-access-to-1-gpu-device .scroll-mt-20 .flex .items-center .gap-2}
+### [Example of a Compose file for running a service with access to 1 GPU device](#example-of-a-compose-file-for-running-a-service-with-access-to-1-gpu-device) {#example-of-a-compose-file-for-running-a-service-with-access-to-1-gpu-device .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 services:
@@ -112,7 +104,7 @@ $ nvidia-smi
 +-------------------------------+----------------------+----------------------+
 ```
 
-## [Access specific devices](#access-specific-devices) {#access-specific-devices .scroll-mt-20 .flex .items-center .gap-2}
+## [Access specific devices](#access-specific-devices) {#access-specific-devices .flex .items-center .gap-2}
 
 To allow access only to GPU-0 and GPU-3 devices:
 

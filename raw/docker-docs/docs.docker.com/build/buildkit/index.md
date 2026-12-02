@@ -1,14 +1,6 @@
 ---
-{"title": "BuildKit", "url": "https://docs.docker.com/build/buildkit/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "BuildKit", "url": "https://docs.docker.com/build/buildkit/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# BuildKit {#buildkit pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 [BuildKit](https://github.com/moby/buildkit) is the builder backend used by Docker. BuildKit provides improved functionality and improves your builds\' performance over the legacy builder used in earlier versions of Docker. It also introduces support for handling more complex scenarios:
 
@@ -22,7 +14,7 @@ Table of contents
 
 The main areas BuildKit improves on the legacy builder are performance, storage management, and extensibility. From the performance side, a significant update is a fully concurrent build graph solver. It can run build steps in parallel when possible and optimize out commands that don\'t have an impact on the final result. The access to the local source files has also been optimized. By tracking only the updates made to these files between repeated build invocations, there is no need to wait for local files to be read or uploaded before the work can begin.
 
-## [LLB](#llb) {#llb .scroll-mt-20 .flex .items-center .gap-2}
+## [LLB](#llb) {#llb .flex .items-center .gap-2}
 
 At the core of BuildKit is a [Low-Level Build (LLB)](https://github.com/moby/buildkit#exploring-llb) definition format. LLB is an intermediate binary format that allows developers to extend BuildKit. LLB defines a content-addressable dependency graph that can be used to put together complex build definitions. It also supports features not exposed in Dockerfiles, like direct data mounting and nested invocation.
 
@@ -30,36 +22,36 @@ Everything about execution and caching of your builds is defined in LLB. The cac
 
 LLB can be generated directly using a [golang client package](https://pkg.go.dev/github.com/moby/buildkit/client/llb) that allows defining the relationships between your build operations using Go language primitives. This gives you full power to run anything you can imagine, but will probably not be how most people will define their builds. Instead, most users would use a frontend component, or LLB nested invocation, to run a prepared set of build steps.
 
-## [Frontend](#frontend) {#frontend .scroll-mt-20 .flex .items-center .gap-2}
+## [Frontend](#frontend) {#frontend .flex .items-center .gap-2}
 
 A frontend is a component that takes a human-readable build format and converts it to LLB so BuildKit can execute it. Frontends can be distributed as images, and the user can target a specific version of a frontend that is guaranteed to work for the features used by their definition.
 
-For example, to build a [Dockerfile](https://docs.docker.com/reference/dockerfile/) with BuildKit, you would [use an external Dockerfile frontend](https://docs.docker.com/build/buildkit/frontend/).
+For example, to build a [Dockerfile](https://docs.docker.com/reference/dockerfile/) with BuildKit, you would [use an external Dockerfile frontend](https://docs.docker.com/build/buildkit/frontend/) .
 
-## [Getting started](#getting-started) {#getting-started .scroll-mt-20 .flex .items-center .gap-2}
+## [Getting started](#getting-started) {#getting-started .flex .items-center .gap-2}
 
 BuildKit is the default builder for Docker Desktop and Docker Engine users. If you\'re building Windows containers, the legacy builder is used instead.
 
-## [BuildKit on Windows](#buildkit-on-windows) {#buildkit-on-windows .scroll-mt-20 .flex .items-center .gap-2}
+## [BuildKit on Windows](#buildkit-on-windows) {#buildkit-on-windows .flex .items-center .gap-2}
 
 > Warning
 >
 > BuildKit only fully supports building Linux containers. Windows container support is experimental.
 
-BuildKit has experimental support for Windows containers (WCOW) as of version 0.13. This section walks you through the steps for trying it out. To share feedback, [open an issue in the repository](https://github.com/moby/buildkit/issues/new), especially `buildkitd.exe`.
+BuildKit has experimental support for Windows containers (WCOW) as of version 0.13. This section walks you through the steps for trying it out. To share feedback, [open an issue in the repository](https://github.com/moby/buildkit/issues/new) , especially `buildkitd.exe`.
 
-### [Known limitations](#known-limitations) {#known-limitations .scroll-mt-20 .flex .items-center .gap-2}
+### [Known limitations](#known-limitations) {#known-limitations .flex .items-center .gap-2}
 
-For information about open bugs and limitations related to BuildKit on Windows, see [GitHub issues](https://github.com/moby/buildkit/issues?q=is%3Aissue%20state%3Aopen%20label%3Aarea%2Fwindows-wcow).
+For information about open bugs and limitations related to BuildKit on Windows, see [GitHub issues](https://github.com/moby/buildkit/issues?q=is%3Aissue%20state%3Aopen%20label%3Aarea%2Fwindows-wcow) .
 
-### [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
+### [Prerequisites](#prerequisites) {#prerequisites .flex .items-center .gap-2}
 
 -   Architecture: `amd64`, `arm64` (binaries available but not officially tested yet).
 -   Supported OS: Windows Server 2019, Windows Server 2022, Windows 11.
--   Base images: `ServerCore:ltsc2019`, `ServerCore:ltsc2022`, `NanoServer:ltsc2022`. See the [compatibility map here](https://learn.microsoft.com/en-us/virtualization/windowscontainers/deploy-containers/version-compatibility?tabs=windows-server-2019%2Cwindows-11#windows-server-host-os-compatibility).
+-   Base images: `ServerCore:ltsc2019`, `ServerCore:ltsc2022`, `NanoServer:ltsc2022`. See the [compatibility map here](https://learn.microsoft.com/en-us/virtualization/windowscontainers/deploy-containers/version-compatibility?tabs=windows-server-2019%2Cwindows-11#windows-server-host-os-compatibility) .
 -   Docker Desktop version 4.29 or later
 
-### [Steps](#steps) {#steps .scroll-mt-20 .flex .items-center .gap-2}
+### [Steps](#steps) {#steps .flex .items-center .gap-2}
 
 > Note
 >
@@ -77,7 +69,7 @@ For information about open bugs and limitations related to BuildKit on Windows, 
 
     Select the Docker icon in the taskbar, and then **Switch to Windows containers\...**.
 
-3.  Install containerd version 1.7.7 or later following the [setup instructions](https://github.com/containerd/containerd/blob/main/docs/getting-started.md#installing-containerd-on-windows).
+3.  Install containerd version 1.7.7 or later following the [setup instructions](https://github.com/containerd/containerd/blob/main/docs/getting-started.md#installing-containerd-on-windows) .
 
 4.  Download and extract the latest BuildKit release.
 

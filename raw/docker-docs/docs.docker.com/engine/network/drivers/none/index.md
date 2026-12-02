@@ -1,14 +1,6 @@
 ---
-{"title": "None network driver", "url": "https://docs.docker.com/engine/network/drivers/none/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "None network driver", "url": "https://docs.docker.com/engine/network/drivers/none/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# None network driver {#none-network-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 If you want to completely isolate the networking stack of a container, you can use the `--network none` flag when starting the container. Within the container, only the loopback device is created.
 
@@ -30,7 +22,7 @@ $ docker run --rm --network none --name no-net-alpine alpine:latest ip addr show
        valid_lft forever preferred_lft forever
 ```
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 -   Learn about [networking from the container\'s point of view](https://docs.docker.com/engine/network/)
 -   Learn about [host networking](https://docs.docker.com/engine/network/drivers/host/)

@@ -1,5 +1,5 @@
 ---
-{"title": "Planning Regional Domain Controller Placement", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/planning-regional-domain-controller-placement", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Planning Regional Domain Controller Placement", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/planning-regional-domain-controller-placement", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Planning Regional Domain Controller Placement

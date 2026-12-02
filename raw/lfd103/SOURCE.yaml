@@ -5,7 +5,7 @@ license_note: null
 mode: outline
 reuse: link-only
 stream: Ref
-retrieved: '2026-11-01'
+retrieved: '2026-12-02'
 upstream:
 - https://training.linuxfoundation.org/training/a-beginners-guide-to-linux-kernel-development-lfd103/
 text_files: 1
@@ -14,4 +14,4 @@ failed: []
 blocked: []
 queue_left: 0
 cap_reached: true
-pin: 2026-11-01:pages=1
+pin: 2026-12-02:pages=1

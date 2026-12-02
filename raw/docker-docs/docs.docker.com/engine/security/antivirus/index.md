@@ -1,12 +1,6 @@
 ---
-{"title": "Antivirus software and Docker", "url": "https://docs.docker.com/engine/security/antivirus/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Antivirus software and Docker", "url": "https://docs.docker.com/engine/security/antivirus/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Antivirus software and Docker {#antivirus-software-and-docker pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 When antivirus software scans files used by Docker, these files may be locked in a way that causes Docker commands to hang.
 

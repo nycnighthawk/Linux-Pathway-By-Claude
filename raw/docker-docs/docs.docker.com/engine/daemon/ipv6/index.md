@@ -1,18 +1,10 @@
 ---
-{"title": "Use IPv6 networking", "url": "https://docs.docker.com/engine/daemon/ipv6/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Use IPv6 networking", "url": "https://docs.docker.com/engine/daemon/ipv6/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Use IPv6 networking {#use-ipv6-networking pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 IPv6 is only supported on Docker daemons running on Linux hosts.
 
-## [Create an IPv6 network](#create-an-ipv6-network) {#create-an-ipv6-network .scroll-mt-20 .flex .items-center .gap-2}
+## [Create an IPv6 network](#create-an-ipv6-network) {#create-an-ipv6-network .flex .items-center .gap-2}
 
 -   Using `docker network create`:
 
@@ -39,7 +31,7 @@ IPv6 is only supported on Docker daemons running on Linux hosts.
 
 > Note
 >
-> The address `2001:db8::/64` in these examples is [reserved for use in documentation](https://en.wikipedia.org/wiki/Reserved_IP_addresses#IPv6). Replace it with a valid IPv6 network, for example a [Unique Local Address (ULA)](https://en.wikipedia.org/wiki/Unique_local_address) subnet from `fd00::/8`.
+> The address `2001:db8::/64` in these examples is [reserved for use in documentation](https://en.wikipedia.org/wiki/Reserved_IP_addresses#IPv6) . Replace it with a valid IPv6 network, for example a [Unique Local Address (ULA)](https://en.wikipedia.org/wiki/Unique_local_address) subnet from `fd00::/8`.
 
 You can now run containers that attach to the `ip6net` network.
 
@@ -64,7 +56,7 @@ User-Agent: curl/8.1.2
 Accept: */*
 ```
 
-## [Use IPv6 for the default bridge network](#use-ipv6-for-the-default-bridge-network) {#use-ipv6-for-the-default-bridge-network .scroll-mt-20 .flex .items-center .gap-2}
+## [Use IPv6 for the default bridge network](#use-ipv6-for-the-default-bridge-network) {#use-ipv6-for-the-default-bridge-network .flex .items-center .gap-2}
 
 The following steps show you how to use IPv6 on the default bridge network.
 
@@ -79,7 +71,7 @@ The following steps show you how to use IPv6 on the default bridge network.
 
     > Note
     >
-    > The address `2001:db8:1::/64` in this example is [reserved for use in documentation](https://en.wikipedia.org/wiki/Reserved_IP_addresses#IPv6). Replace it with a valid IPv6 network, for example a [Unique Local Address (ULA)](https://en.wikipedia.org/wiki/Unique_local_address) subnet from `fd00::/8`.
+    > The address `2001:db8:1::/64` in this example is [reserved for use in documentation](https://en.wikipedia.org/wiki/Reserved_IP_addresses#IPv6) . Replace it with a valid IPv6 network, for example a [Unique Local Address (ULA)](https://en.wikipedia.org/wiki/Unique_local_address) subnet from `fd00::/8`.
 
     -   `ipv6` enables IPv6 networking on the default network.
     -   `fixed-cidr-v6` assigns a subnet to the default bridge network, enabling dynamic IPv6 address allocation.
@@ -116,13 +108,13 @@ User-Agent: curl/8.1.2
 Accept: */*
 ```
 
-## [Dynamic IPv6 subnet allocation](#dynamic-ipv6-subnet-allocation) {#dynamic-ipv6-subnet-allocation .scroll-mt-20 .flex .items-center .gap-2}
+## [Dynamic IPv6 subnet allocation](#dynamic-ipv6-subnet-allocation) {#dynamic-ipv6-subnet-allocation .flex .items-center .gap-2}
 
 If you don\'t explicitly configure subnets for user-defined networks, using `docker network create --subnet=<your-subnet>`, those networks use the default address pools of the daemon as a fallback. This also applies to networks created from a Docker Compose file, with `enable_ipv6` set to `true`.
 
 If no IPv6 pools are included in Docker Engine\'s `default-address-pools`, and no `--subnet` option is given, [Unique Local Addresses (ULAs)](https://en.wikipedia.org/wiki/Unique_local_address) will be used when IPv6 is enabled. These `/64` subnets include a 40-bit Global ID based on the Docker Engine\'s randomly generated ID, to give a high probability of uniqueness.
 
-The built-in default address pool configuration is shown in [Subnet allocation](https://docs.docker.com/engine/network/#subnet-allocation). It does not include any IPv6 pools.
+The built-in default address pool configuration is shown in [Subnet allocation](https://docs.docker.com/engine/network/#subnet-allocation) . It does not include any IPv6 pools.
 
 To use different pools of IPv6 subnets for dynamic address allocation, you must manually configure address pools of the daemon to include:
 
@@ -142,18 +134,18 @@ The following example shows a valid configuration with IPv4 and IPv6 pools, both
 
 > Note
 >
-> The address `2001:db8::` in this example is [reserved for use in documentation](https://en.wikipedia.org/wiki/Reserved_IP_addresses#IPv6). Replace it with a valid IPv6 network.
+> The address `2001:db8::` in this example is [reserved for use in documentation](https://en.wikipedia.org/wiki/Reserved_IP_addresses#IPv6) . Replace it with a valid IPv6 network.
 >
 > The default IPv4 pools are from the private address range, similar to the default IPv6 [ULA](https://en.wikipedia.org/wiki/Unique_local_address) networks.
 
 See [Subnet allocation](https://docs.docker.com/engine/network/#subnet-allocation) for more information about `default-address-pools`.
 
-## [Docker in Docker](#docker-in-docker) {#docker-in-docker .scroll-mt-20 .flex .items-center .gap-2}
+## [Docker in Docker](#docker-in-docker) {#docker-in-docker .flex .items-center .gap-2}
 
 On a host using `xtables` (legacy `iptables`) instead of `nftables`, kernel module `ip6_tables` must be loaded before an IPv6 Docker network can be created, It is normally loaded automatically when Docker starts.
 
-However, if you running Docker in Docker that is not based on a recent version of the [official `docker` image](https://hub.docker.com/_/docker), you may need to run `modprobe ip6_tables` on your host. Alternatively, use daemon option `--ip6tables=false` to disable `ip6tables` for the containerized Docker Engine.
+However, if you running Docker in Docker that is not based on a recent version of the [official `docker` image](https://hub.docker.com/_/docker) , you may need to run `modprobe ip6_tables` on your host. Alternatively, use daemon option `--ip6tables=false` to disable `ip6tables` for the containerized Docker Engine.
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 -   [Networking overview](https://docs.docker.com/engine/network/)

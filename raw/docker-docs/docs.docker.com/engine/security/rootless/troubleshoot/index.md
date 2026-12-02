@@ -1,149 +1,7 @@
 ---
-{"title": "Troubleshooting", "url": "https://docs.docker.com/engine/security/rootless/troubleshoot/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Troubleshooting", "url": "https://docs.docker.com/engine/security/rootless/troubleshoot/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Troubleshooting {#troubleshooting pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-### [Distribution-specific hint](#distribution-specific-hint) {#distribution-specific-hint .scroll-mt-20 .flex .items-center .gap-2}
-
--   Ubuntu 24.04 and later enables restricted unprivileged user namespaces by default, which prevents unprivileged processes in creating user namespaces unless an AppArmor profile is configured to allow programs to use unprivileged user namespaces.
-
-    If you install `docker-ce-rootless-extras` using the deb package (`apt-get install docker-ce-rootless-extras`), then the AppArmor profile for `rootlesskit` is already bundled with the `apparmor` deb package. With this installation method, you don\'t need to add any manual the AppArmor configuration. If you install the rootless extras using the [installation script](https://get.docker.com/rootless), however, you must add an AppArmor profile for `rootlesskit` manually:
-
-    1.  Create and install the currently logged-in user\'s AppArmor profile:
-
-        ``` {.chroma tabindex="0"}
-        $ filename=$(echo $HOME/bin/rootlesskit | sed -e 's@^/@@' -e 's@/@.@g')
-        $ [ ! -z "${filename}" ] && sudo cat <<EOF > /etc/apparmor.d/${filename}
-        abi <abi/4.0>,
-        include <tunables/global>
-
-        "$HOME/bin/rootlesskit" flags=(unconfined) {
-          userns,
-
-          include if exists <local/${filename}>
-        }
-        EOF
-        ```
-
-    2.  Restart AppArmor.
-
-        ``` {.chroma tabindex="0"}
-        $ systemctl restart apparmor.service
-        ```
-
--   Add `kernel.unprivileged_userns_clone=1` to `/etc/sysctl.conf` (or `/etc/sysctl.d`) and run `sudo sysctl --system`
-
--   `sudo modprobe ip_tables iptable_mangle iptable_nat iptable_filter` is required. This might be required on other distributions as well depending on the configuration.
-
--   Known to work on openSUSE 15 and SLES 15.
-
--   For RHEL 8 and similar distributions, installing `fuse-overlayfs` is recommended. Run `sudo dnf install -y fuse-overlayfs`. This step is not required on RHEL 9 and similar distributions.
-
--   You might need `sudo dnf install -y iptables`.
-
-## [Known limitations](#known-limitations) {#known-limitations .scroll-mt-20 .flex .items-center .gap-2}
-
--   Only the following storage drivers are supported:
-    -   `overlay2` (only if running with kernel 5.11 or later)
-    -   `fuse-overlayfs` (only if running with kernel 4.18 or later, and `fuse-overlayfs` is installed)
-    -   `btrfs` (only if running with kernel 4.18 or later, or `~/.local/share/docker` is mounted with `user_subvol_rm_allowed` mount option)
-    -   `vfs`
--   cgroup is supported only when running with cgroup v2 and systemd. See [Limiting resources](https://docs.docker.com/engine/security/rootless/tips/#limiting-resources).
--   Following features are not supported:
-    -   AppArmor
-    -   Checkpoint
-    -   Overlay network
-    -   Exposing SCTP ports
--   To use the `ping` command, see [Routing ping packets](https://docs.docker.com/engine/security/rootless/tips/#routing-ping-packets).
--   To expose privileged TCP/UDP ports (\< 1024), see [Exposing privileged ports](https://docs.docker.com/engine/security/rootless/tips/#exposing-privileged-ports).
--   `IPAddress` shown in `docker inspect` is namespaced inside RootlessKit\'s network namespace. This means the IP address is not reachable from the host without `nsenter`-ing into the network namespace.
--   Port forwarding with `docker run -p` does not propagate source IP addresses by default. See [`docker run -p` does not propagate source IP addresses](#docker-run--p-does-not-propagate-source-ip-addresses) to enable source IP propagation.
--   NFS mounts as the docker \"data-root\" is not supported. This limitation is not specific to rootless mode.
--   Capabilities added with `--cap-add` apply only to resources governed by the container\'s user namespace. They don\'t grant privileges over host or other global resources. As a result, operations that require capabilities in the [initial user namespace](https://man7.org/linux/man-pages/man7/user_namespaces.7.html) can still fail.
-
-### [Historical limitations](#historical-limitations) {#historical-limitations .scroll-mt-20 .flex .items-center .gap-2}
-
-#### [Until Docker Engine v29.5](#until-docker-engine-v295) {#until-docker-engine-v295 .scroll-mt-20 .flex .items-center .gap-2}
-
--   Host network (`docker run --net=host`) was namespaced inside RootlessKit. This meant that ports listened by containers with `--net=host` were not reachable from the real host network namespace.
-
-## [Troubleshooting](#troubleshooting) {#troubleshooting .scroll-mt-20 .flex .items-center .gap-2}
-
-### [Unable to install with systemd when systemd is present on the system](#unable-to-install-with-systemd-when-systemd-is-present-on-the-system) {#unable-to-install-with-systemd-when-systemd-is-present-on-the-system .scroll-mt-20 .flex .items-center .gap-2}
-
-``` {.chroma tabindex="0"}
-$ dockerd-rootless-setuptool.sh install
-[INFO] systemd not detected, dockerd-rootless.sh needs to be started manually:
-...
-```
-
-`rootlesskit` cannot detect systemd properly if you switch to your user via `sudo su`. For users which cannot be logged-in, you must use the `machinectl` command which is part of the `systemd-container` package. After installing `systemd-container` switch to `myuser` with the following command:
-
-``` {.chroma tabindex="0"}
-$ sudo machinectl shell myuser@
-```
-
-Where `myuser@` is your desired username and @ signifies this machine.
-
-### [Errors when starting the Docker daemon](#errors-when-starting-the-docker-daemon) {#errors-when-starting-the-docker-daemon .scroll-mt-20 .flex .items-center .gap-2}
-
-**\[rootlesskit:parent\] error: failed to start the child: fork/exec /proc/self/exe: operation not permitted**
-
-This error occurs mostly when the value of `/proc/sys/kernel/unprivileged_userns_clone` is set to 0:
-
-``` {.chroma tabindex="0"}
-$ cat /proc/sys/kernel/unprivileged_userns_clone
-0
-```
-
-To fix this issue, add `kernel.unprivileged_userns_clone=1` to `/etc/sysctl.conf` (or `/etc/sysctl.d`) and run `sudo sysctl --system`.
-
-**\[rootlesskit:parent\] error: failed to start the child: fork/exec /proc/self/exe: no space left on device**
-
-This error occurs mostly when the value of `/proc/sys/user/max_user_namespaces` is too small:
-
-``` {.chroma tabindex="0"}
-$ cat /proc/sys/user/max_user_namespaces
-0
-```
-
-To fix this issue, add `user.max_user_namespaces=28633` to `/etc/sysctl.conf` (or `/etc/sysctl.d`) and run `sudo sysctl --system`.
-
-**\[rootlesskit:parent\] error: failed to setup UID/GID map: failed to compute uid/gid map: No subuid ranges found for user 1001 (\"testuser\")**
-
-This error occurs when `/etc/subuid` and `/etc/subgid` are not configured. See [Prerequisites](https://docs.docker.com/engine/security/rootless/#prerequisites).
-
-**could not get XDG_RUNTIME_DIR**
-
-This error occurs when `$XDG_RUNTIME_DIR` is not set.
-
-On a non-systemd host, you need to create a directory and then set the path:
-
-``` {.chroma tabindex="0"}
-$ export XDG_RUNTIME_DIR=$HOME/.docker/xrd
-$ rm -rf $XDG_RUNTIME_DIR
-$ mkdir -p $XDG_RUNTIME_DIR
-$ dockerd-rootless.sh
-```
-
-> Note
->
-> You must remove the directory every time you log out.
-
-On a systemd host, log into the host using `pam_systemd` (see below). The value is automatically set to `/run/user/$UID` and cleaned up on every logout.
-
-**`systemctl --user` fails with \"Failed to connect to bus: No such file or directory\"**
-
-This error occurs mostly when you switch from the root user to a non-root user with `sudo`:
-
-``` {.chroma tabindex="0"}
 # sudo -iu testuser
 $ systemctl --user start docker
 Failed to connect to bus: No such file or directory
@@ -157,13 +15,13 @@ Instead of `sudo -iu <USERNAME>`, you need to log in using `pam_systemd`. For ex
 
 **The daemon does not start up automatically**
 
-You need `sudo loginctl enable-linger $(whoami)` to enable the daemon to start up automatically. See [Advanced Usage](https://docs.docker.com/engine/security/rootless/tips/#advanced-usage).
+You need `sudo loginctl enable-linger $(whoami)` to enable the daemon to start up automatically. See [Advanced Usage](https://docs.docker.com/engine/security/rootless/tips/#advanced-usage) .
 
-### [`docker pull` errors](#docker-pull-errors) {#docker-pull-errors .scroll-mt-20 .flex .items-center .gap-2}
+### [`docker pull` errors](#docker-pull-errors) {#docker-pull-errors .flex .items-center .gap-2}
 
 **docker: failed to register layer: Error processing tar file(exit status 1): lchown \<FILE\>: invalid argument**
 
-This error occurs when the number of available entries in `/etc/subuid` or `/etc/subgid` is not sufficient. The number of entries required vary across images. However, 65,536 entries are sufficient for most images. See [Prerequisites](https://docs.docker.com/engine/security/rootless/#prerequisites).
+This error occurs when the number of available entries in `/etc/subuid` or `/etc/subgid` is not sufficient. The number of entries required vary across images. However, 65,536 entries are sufficient for most images. See [Prerequisites](https://docs.docker.com/engine/security/rootless/#prerequisites) .
 
 **docker: failed to register layer: ApplyLayer exit status 1 stdout: stderr: lchown \<FILE\>: operation not permitted**
 
@@ -175,7 +33,7 @@ A workaround is to specify non-NFS `data-root` directory in `~/.config/docker/da
 {"data-root":"/somewhere-out-of-nfs"}
 ```
 
-### [`docker run` errors](#docker-run-errors) {#docker-run-errors .scroll-mt-20 .flex .items-center .gap-2}
+### [`docker run` errors](#docker-run-errors) {#docker-run-errors .flex .items-center .gap-2}
 
 **docker: Error response from daemon: OCI runtime create failed: \...: read unix @-\>/run/systemd/private: read: connection reset by peer: unknown.**
 
@@ -198,9 +56,9 @@ If the error still occurs, try running `systemctl --user enable --now dbus` (wit
 
 **`--cpus`, `--memory`, and `--pids-limit` are ignored**
 
-This is an expected behavior on cgroup v1 mode. To use these flags, the host needs to be configured for enabling cgroup v2. For more information, see [Limiting resources](https://docs.docker.com/engine/security/rootless/tips/#limiting-resources).
+This is an expected behavior on cgroup v1 mode. To use these flags, the host needs to be configured for enabling cgroup v2. For more information, see [Limiting resources](https://docs.docker.com/engine/security/rootless/tips/#limiting-resources) .
 
-### [Networking errors](#networking-errors) {#networking-errors .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking errors](#networking-errors) {#networking-errors .flex .items-center .gap-2}
 
 This section provides troubleshooting tips for networking in rootless mode.
 
@@ -229,7 +87,7 @@ For information about troubleshooting specific networking issues, see:
 -   [Network is slow](#network-is-slow)
 -   [`docker run -p` does not propagate source IP addresses](#docker-run--p-does-not-propagate-source-ip-addresses)
 
-#### [`docker run -p` fails with `cannot expose privileged port`](#docker-run--p-fails-with-cannot-expose-privileged-port) {#docker-run--p-fails-with-cannot-expose-privileged-port .scroll-mt-20 .flex .items-center .gap-2}
+#### [`docker run -p` fails with `cannot expose privileged port`](#docker-run--p-fails-with-cannot-expose-privileged-port) {#docker-run--p-fails-with-cannot-expose-privileged-port .flex .items-center .gap-2}
 
 `docker run -p` fails with this error when a privileged port (\< 1024) is specified as the host port.
 
@@ -244,9 +102,9 @@ When you experience this error, consider using an unprivileged port instead. For
 $ docker run -p 8080:80 nginx:alpine
 ```
 
-To allow exposing privileged ports, see [Exposing privileged ports](https://docs.docker.com/engine/security/rootless/tips/#exposing-privileged-ports).
+To allow exposing privileged ports, see [Exposing privileged ports](https://docs.docker.com/engine/security/rootless/tips/#exposing-privileged-ports) .
 
-#### [Ping doesn\'t work](#ping-doesnt-work) {#ping-doesnt-work .scroll-mt-20 .flex .items-center .gap-2}
+#### [Ping doesn\'t work](#ping-doesnt-work) {#ping-doesnt-work .flex .items-center .gap-2}
 
 Ping does not work when `/proc/sys/net/ipv4/ping_group_range` is set to `1 0`:
 
@@ -255,17 +113,17 @@ $ cat /proc/sys/net/ipv4/ping_group_range
 1       0
 ```
 
-For details, see [Routing ping packets](https://docs.docker.com/engine/security/rootless/tips/#routing-ping-packets).
+For details, see [Routing ping packets](https://docs.docker.com/engine/security/rootless/tips/#routing-ping-packets) .
 
-#### [`IPAddress` shown in `docker inspect` is unreachable](#ipaddress-shown-in-docker-inspect-is-unreachable) {#ipaddress-shown-in-docker-inspect-is-unreachable .scroll-mt-20 .flex .items-center .gap-2}
+#### [`IPAddress` shown in `docker inspect` is unreachable](#ipaddress-shown-in-docker-inspect-is-unreachable) {#ipaddress-shown-in-docker-inspect-is-unreachable .flex .items-center .gap-2}
 
 This is an expected behavior, as the daemon is namespaced inside RootlessKit\'s network namespace. Use `docker run -p` instead.
 
-#### [`--net=host` doesn\'t listen ports on the host network namespace](#--nethost-doesnt-listen-ports-on-the-host-network-namespace) {#--nethost-doesnt-listen-ports-on-the-host-network-namespace .scroll-mt-20 .flex .items-center .gap-2}
+#### [`--net=host` doesn\'t listen ports on the host network namespace](#--nethost-doesnt-listen-ports-on-the-host-network-namespace) {#--nethost-doesnt-listen-ports-on-the-host-network-namespace .flex .items-center .gap-2}
 
 This was an expected behavior until Docker Engine v29.5, as the daemon was namespaced inside RootlessKit\'s network namespace. Use `docker run -p` instead, or upgrade to Docker Engine v29.5 or later.
 
-#### [Network is slow](#network-is-slow) {#network-is-slow .scroll-mt-20 .flex .items-center .gap-2}
+#### [Network is slow](#network-is-slow) {#network-is-slow .flex .items-center .gap-2}
 
 Docker with rootless mode uses a TCP/IP stack running in user mode, such as:
 
@@ -278,11 +136,11 @@ The TCP/IP stack in user mode is generally slower than the one in kernel mode, a
 
 See [RootlessKit documentation](https://github.com/rootless-containers/rootlesskit/blob/v3.0.0/docs/network.md) for more information.
 
-##### [Workaround 1: bypass user-mode TCP/IP stack](#workaround-1-bypass-user-mode-tcpip-stack) {#workaround-1-bypass-user-mode-tcpip-stack .scroll-mt-20 .flex .items-center .gap-2}
+##### [Workaround 1: bypass user-mode TCP/IP stack](#workaround-1-bypass-user-mode-tcpip-stack) {#workaround-1-bypass-user-mode-tcpip-stack .flex .items-center .gap-2}
 
 Use `docker run --net=host` to bypass the user-mode TCP/IP stack. This is applicable since Docker Engine v29.5. However, this requires the container to share the host network namespace, which may not be desirable for security reasons.
 
-##### [Workaround 2: disable user-mode TCP/IP stack](#workaround-2-disable-user-mode-tcpip-stack) {#workaround-2-disable-user-mode-tcpip-stack .scroll-mt-20 .flex .items-center .gap-2}
+##### [Workaround 2: disable user-mode TCP/IP stack](#workaround-2-disable-user-mode-tcpip-stack) {#workaround-2-disable-user-mode-tcpip-stack .flex .items-center .gap-2}
 
 Alternatively, you can use the `lxc-user-nic` network driver (experimental) to disable the user-mode TCP/IP stack entirely. However, this requires configuring `/etc/lxc/lxc-usernet` for enabling the privileged helper.
 
@@ -321,7 +179,7 @@ systemctl --user daemon-reload
 systemctl --user restart docker
 ```
 
-#### [`docker run -p` does not propagate source IP addresses](#docker-run--p-does-not-propagate-source-ip-addresses) {#docker-run--p-does-not-propagate-source-ip-addresses .scroll-mt-20 .flex .items-center .gap-2}
+#### [`docker run -p` does not propagate source IP addresses](#docker-run--p-does-not-propagate-source-ip-addresses) {#docker-run--p-does-not-propagate-source-ip-addresses .flex .items-center .gap-2}
 
 This is because Docker Engine\'s `userland-proxy` is incompatible with RootlessKit\'s source IP propagation.
 
@@ -388,7 +246,7 @@ For more information about networking options for RootlessKit, see:
 -   [Network drivers](https://github.com/rootless-containers/rootlesskit/blob/v3.0.0/docs/network.md)
 -   [Port drivers](https://github.com/rootless-containers/rootlesskit/blob/v3.0.0/docs/port.md)
 
-### [Tips for debugging](#tips-for-debugging) {#tips-for-debugging .scroll-mt-20 .flex .items-center .gap-2}
+### [Tips for debugging](#tips-for-debugging) {#tips-for-debugging .flex .items-center .gap-2}
 
 **Entering into `dockerd` namespaces**
 
@@ -396,7 +254,7 @@ The `dockerd-rootless.sh` script executes `dockerd` in its own user, mount, and 
 
 For debugging, you can enter the namespaces by running `nsenter -U --preserve-credentials -n -m -t $(cat $XDG_RUNTIME_DIR/docker.pid)`.
 
-## [Uninstall](#uninstall) {#uninstall .scroll-mt-20 .flex .items-center .gap-2}
+## [Uninstall](#uninstall) {#uninstall .flex .items-center .gap-2}
 
 To remove the systemd service of the Docker daemon, run `dockerd-rootless-setuptool.sh uninstall`:
 
@@ -414,7 +272,7 @@ Unset environment variables PATH and DOCKER_HOST if you have added them to `~/.b
 
 To remove the data directory, run `rootlesskit rm -rf ~/.local/share/docker`.
 
-To remove the binaries, remove `docker-ce-rootless-extras` package if you installed Docker with package managers. If you installed Docker with [https://get.docker.com/rootless](https://get.docker.com/rootless) ([Install without packages](https://docs.docker.com/engine/security/rootless/#install)), remove the binary files under `~/bin`:
+To remove the binaries, remove `docker-ce-rootless-extras` package if you installed Docker with package managers. If you installed Docker with [https://get.docker.com/rootless](https://get.docker.com/rootless) ([Install without packages](https://docs.docker.com/engine/security/rootless/#install) ), remove the binary files under `~/bin`:
 
 ``` {.chroma tabindex="0"}
 $ cd ~/bin

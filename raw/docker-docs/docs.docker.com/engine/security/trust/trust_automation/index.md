@@ -1,38 +1,7 @@
 ---
-{"title": "Automation with content trust", "url": "https://docs.docker.com/engine/security/trust/trust_automation/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Automation with content trust", "url": "https://docs.docker.com/engine/security/trust/trust_automation/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Automation with content trust {#automation-with-content-trust pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-It is very common for Docker Content Trust to be built into existing automation systems. To allow tools to wrap Docker and push trusted content, there are environment variables that can be passed through to the client.
-
-This guide follows the steps as described in [Signing images with Docker Content Trust](https://docs.docker.com/engine/security/trust/#signing-images-with-docker-content-trust). Make sure you understand and follow the prerequisites.
-
-When working directly with the Notary client, it uses its [own set of environment variables](https://github.com/theupdateframework/notary/blob/master/docs/reference/client-config.md#environment-variables-optional).
-
-## [Add a delegation private key](#add-a-delegation-private-key) {#add-a-delegation-private-key .scroll-mt-20 .flex .items-center .gap-2}
-
-To automate importing a delegation private key to the local Docker trust store, we need to pass a passphrase for the new key. This passphrase will be required every time that delegation signs a tag.
-
-``` {.chroma tabindex="0"}
-$ export DOCKER_CONTENT_TRUST_REPOSITORY_PASSPHRASE="mypassphrase123"
-
-$ docker trust key load delegation.key --name jeff
-Loading key from "delegation.key"...
-Successfully imported key from delegation.key
-```
-
-## [Add a delegation public key](#add-a-delegation-public-key) {#add-a-delegation-public-key .scroll-mt-20 .flex .items-center .gap-2}
-
-If you initialize a repository at the same time as adding a delegation public key, then you will need to use the local Notary Canonical Root Key\'s passphrase to create the repositories trust data. If the repository has already been initiated then you only need the repositories passphrase.
-
-``` {.chroma tabindex="0"}
 # Export the Local Root Key Passphrase if required.
 $ export DOCKER_CONTENT_TRUST_ROOT_PASSPHRASE="rootpassphrase123"
 
@@ -47,7 +16,7 @@ Successfully initialized "registry.example.com/admin/demo"
 Successfully added signer: registry.example.com/admin/demo
 ```
 
-## [Sign an image](#sign-an-image) {#sign-an-image .scroll-mt-20 .flex .items-center .gap-2}
+## [Sign an image](#sign-an-image) {#sign-an-image .flex .items-center .gap-2}
 
 Finally when signing an image, we will need to export the passphrase of the signing key. This was created when the key was loaded into the local Docker trust store with `$ docker trust key load`.
 
@@ -63,7 +32,7 @@ Signing and pushing trust metadata
 Successfully signed registry.example.com/admin/demo:1
 ```
 
-## [Build with content trust](#build-with-content-trust) {#build-with-content-trust .scroll-mt-20 .flex .items-center .gap-2}
+## [Build with content trust](#build-with-content-trust) {#build-with-content-trust .flex .items-center .gap-2}
 
 You can also build with content trust. Before running the `docker build` command, you should set the environment variable `DOCKER_CONTENT_TRUST` either manually or in a scripted fashion. Consider the simple Dockerfile below.
 
@@ -92,7 +61,7 @@ $  docker build -t docker/trusttest:testing .
 unable to process Dockerfile: No trust data for notrust
 ```
 
-## [Related information](#related-information) {#related-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Related information](#related-information) {#related-information .flex .items-center .gap-2}
 
 -   [Delegations for content trust](https://docs.docker.com/engine/security/trust/trust_delegation/)
 -   [Content trust in Docker](https://docs.docker.com/engine/security/trust/)

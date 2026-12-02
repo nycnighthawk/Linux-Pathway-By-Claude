@@ -1,5 +1,5 @@
 ---
-{"title": "OpenSSH for Windows overview", "url": "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "OpenSSH for Windows overview", "url": "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # OpenSSH for Windows overview
@@ -41,6 +41,8 @@ Feedback on Windows OpenSSH is welcomed and can be provided by creating GitHub i
 ## Next steps {#next-steps .heading-anchor}
 
 -   [Get started with OpenSSH](openssh_install_firstuse)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

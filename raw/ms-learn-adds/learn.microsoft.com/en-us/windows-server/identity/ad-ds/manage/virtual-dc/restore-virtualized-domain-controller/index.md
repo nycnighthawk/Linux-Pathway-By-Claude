@@ -1,5 +1,5 @@
 ---
-{"title": "Restore a virtual domain controller", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/virtual-dc/restore-virtualized-domain-controller", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Restore a virtual domain controller", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/virtual-dc/restore-virtualized-domain-controller", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Restore a virtual domain controller

@@ -1,18 +1,10 @@
 ---
-{"title": "Protect the Docker daemon socket", "url": "https://docs.docker.com/engine/security/protect-access/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Protect the Docker daemon socket", "url": "https://docs.docker.com/engine/security/protect-access/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Protect the Docker daemon socket {#protect-the-docker-daemon-socket pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 By default, Docker runs through a non-networked UNIX socket. It can also optionally communicate using SSH or a TLS (HTTPS) socket.
 
-## [Use SSH to protect the Docker daemon socket](#use-ssh-to-protect-the-docker-daemon-socket) {#use-ssh-to-protect-the-docker-daemon-socket .scroll-mt-20 .flex .items-center .gap-2}
+## [Use SSH to protect the Docker daemon socket](#use-ssh-to-protect-the-docker-daemon-socket) {#use-ssh-to-protect-the-docker-daemon-socket .flex .items-center .gap-2}
 
 > Note
 >
@@ -57,7 +49,7 @@ $ docker info
 <prints output of the remote engine>
 ```
 
-### [SSH Tips](#ssh-tips) {#ssh-tips .scroll-mt-20 .flex .items-center .gap-2}
+### [SSH Tips](#ssh-tips) {#ssh-tips .flex .items-center .gap-2}
 
 For the best user experience with SSH, configure `~/.ssh/config` as follows to allow reusing an SSH connection for multiple invocations of the `docker` CLI:
 
@@ -67,7 +59,7 @@ ControlPath       ~/.ssh/control-%C
 ControlPersist    yes
 ```
 
-## [Use TLS (HTTPS) to protect the Docker daemon socket](#use-tls-https-to-protect-the-docker-daemon-socket) {#use-tls-https-to-protect-the-docker-daemon-socket .scroll-mt-20 .flex .items-center .gap-2}
+## [Use TLS (HTTPS) to protect the Docker daemon socket](#use-tls-https-to-protect-the-docker-daemon-socket) {#use-tls-https-to-protect-the-docker-daemon-socket .flex .items-center .gap-2}
 
 If you need Docker to be reachable through HTTP rather than SSH in a safe manner, you can enable TLS (HTTPS) by specifying the `tlsverify` flag and pointing Docker\'s `tlscacert` flag to a trusted CA certificate.
 
@@ -77,7 +69,7 @@ In the daemon mode, it only allows connections from clients authenticated by a c
 >
 > Using TLS and managing a CA is an advanced topic. Familiarize yourself with OpenSSL, x509, and TLS before using it in production.
 
-### [Create a CA, server and client keys with OpenSSL](#create-a-ca-server-and-client-keys-with-openssl) {#create-a-ca-server-and-client-keys-with-openssl .scroll-mt-20 .flex .items-center .gap-2}
+### [Create a CA, server and client keys with OpenSSL](#create-a-ca-server-and-client-keys-with-openssl) {#create-a-ca-server-and-client-keys-with-openssl .flex .items-center .gap-2}
 
 > Note
 >
@@ -245,7 +237,7 @@ $ docker --tlsverify \
 >
 > As shown in the example above, you don\'t need to run the `docker` client with `sudo` or the `docker` group when you use certificate authentication. That means anyone with the keys can give any instructions to your Docker daemon, giving them root access to the machine hosting the daemon. Guard these keys as you would a root password!
 
-### [Secure by default](#secure-by-default) {#secure-by-default .scroll-mt-20 .flex .items-center .gap-2}
+### [Secure by default](#secure-by-default) {#secure-by-default .flex .items-center .gap-2}
 
 If you want to secure your Docker client connections by default, you can move the files to the `.docker` directory in your home directory \-\-- and set the `DOCKER_HOST` and `DOCKER_TLS_VERIFY` variables as well (instead of passing `-H=tcp://$HOST:2376` and `--tlsverify` on every call).
 
@@ -260,16 +252,16 @@ Docker now connects securely by default:
 
     $ docker ps
 
-### [Other modes](#other-modes) {#other-modes .scroll-mt-20 .flex .items-center .gap-2}
+### [Other modes](#other-modes) {#other-modes .flex .items-center .gap-2}
 
 If you don\'t want to have complete two-way authentication, you can run Docker in various other modes by mixing the flags.
 
-#### [Daemon modes](#daemon-modes) {#daemon-modes .scroll-mt-20 .flex .items-center .gap-2}
+#### [Daemon modes](#daemon-modes) {#daemon-modes .flex .items-center .gap-2}
 
 -   `tlsverify`, `tlscacert`, `tlscert`, `tlskey` set: Authenticate clients
 -   `tls`, `tlscert`, `tlskey`: Do not authenticate clients
 
-#### [Client modes](#client-modes) {#client-modes .scroll-mt-20 .flex .items-center .gap-2}
+#### [Client modes](#client-modes) {#client-modes .flex .items-center .gap-2}
 
 -   `tls`: Authenticate server based on public/default CA pool
 -   `tlsverify`, `tlscacert`: Authenticate server based on given CA
@@ -283,7 +275,7 @@ $ export DOCKER_CERT_PATH=~/.docker/zone1/
 $ docker --tlsverify ps
 ```
 
-#### [Connecting to the secure Docker port using `curl`](#connecting-to-the-secure-docker-port-using-curl) {#connecting-to-the-secure-docker-port-using-curl .scroll-mt-20 .flex .items-center .gap-2}
+#### [Connecting to the secure Docker port using `curl`](#connecting-to-the-secure-docker-port-using-curl) {#connecting-to-the-secure-docker-port-using-curl .flex .items-center .gap-2}
 
 To use `curl` to make test API requests, you need to use three extra command line flags:
 
@@ -294,7 +286,7 @@ $ curl https://$HOST:2376/images/json \
   --cacert ~/.docker/ca.pem
 ```
 
-## [Related information](#related-information) {#related-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Related information](#related-information) {#related-information .flex .items-center .gap-2}
 
 -   [Using certificates for repository client verification](https://docs.docker.com/engine/security/certificates/)
 -   [Use trusted images](https://docs.docker.com/engine/security/trust/)

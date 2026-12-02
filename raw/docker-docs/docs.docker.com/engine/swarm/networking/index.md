@@ -1,18 +1,10 @@
 ---
-{"title": "Manage swarm service networks", "url": "https://docs.docker.com/engine/swarm/networking/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Manage swarm service networks", "url": "https://docs.docker.com/engine/swarm/networking/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Manage swarm service networks {#manage-swarm-service-networks pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 This page describes networking for swarm services.
 
-## [Swarm and types of traffic](#swarm-and-types-of-traffic) {#swarm-and-types-of-traffic .scroll-mt-20 .flex .items-center .gap-2}
+## [Swarm and types of traffic](#swarm-and-types-of-traffic) {#swarm-and-types-of-traffic .flex .items-center .gap-2}
 
 A Docker swarm generates two different kinds of traffic:
 
@@ -20,7 +12,7 @@ A Docker swarm generates two different kinds of traffic:
 
 -   Application data plane traffic: This includes container traffic and traffic to and from external clients.
 
-## [Key network concepts](#key-network-concepts) {#key-network-concepts .scroll-mt-20 .flex .items-center .gap-2}
+## [Key network concepts](#key-network-concepts) {#key-network-concepts .flex .items-center .gap-2}
 
 The following three network concepts are important to swarm services:
 
@@ -38,7 +30,7 @@ The following three network concepts are important to swarm services:
 >
 > See also [Networking overview](https://docs.docker.com/engine/network/) for more details about Swarm networking in general.
 
-## [Firewall considerations](#firewall-considerations) {#firewall-considerations .scroll-mt-20 .flex .items-center .gap-2}
+## [Firewall considerations](#firewall-considerations) {#firewall-considerations .flex .items-center .gap-2}
 
 Docker daemons participating in a swarm need the ability to communicate with each other over the following ports:
 
@@ -47,14 +39,14 @@ Docker daemons participating in a swarm need the ability to communicate with eac
 
 When setting up networking in a Swarm, special care should be taken. Consult the [tutorial](https://docs.docker.com/engine/swarm/swarm-tutorial/#open-protocols-and-ports-between-the-hosts) for an overview.
 
-## [Overlay networking](#overlay-networking) {#overlay-networking .scroll-mt-20 .flex .items-center .gap-2}
+## [Overlay networking](#overlay-networking) {#overlay-networking .flex .items-center .gap-2}
 
 When you initialize a swarm or join a Docker host to an existing swarm, two new networks are created on that Docker host:
 
 -   An overlay network called `ingress`, which handles the control and data traffic related to swarm services. When you create a swarm service and do not connect it to a user-defined overlay network, it connects to the `ingress` network by default.
 -   A bridge network called `docker_gwbridge`, which connects the individual Docker daemon to the other daemons participating in the swarm.
 
-### [Create an overlay network](#create-an-overlay-network) {#create-an-overlay-network .scroll-mt-20 .flex .items-center .gap-2}
+### [Create an overlay network](#create-an-overlay-network) {#create-an-overlay-network .flex .items-center .gap-2}
 
 To create an overlay network, specify the `overlay` driver when using the `docker network create` command:
 
@@ -159,11 +151,11 @@ $ docker network inspect my-network
 ]
 ```
 
-### [Customize an overlay network](#customize-an-overlay-network) {#customize-an-overlay-network .scroll-mt-20 .flex .items-center .gap-2}
+### [Customize an overlay network](#customize-an-overlay-network) {#customize-an-overlay-network .flex .items-center .gap-2}
 
 There may be situations where you don\'t want to use the default configuration for an overlay network. For a full list of configurable options, run the command `docker network create --help`. The following are some of the most common options to change.
 
-#### [Configure the subnet and gateway](#configure-the-subnet-and-gateway) {#configure-the-subnet-and-gateway .scroll-mt-20 .flex .items-center .gap-2}
+#### [Configure the subnet and gateway](#configure-the-subnet-and-gateway) {#configure-the-subnet-and-gateway .flex .items-center .gap-2}
 
 By default, the network\'s subnet and gateway are configured automatically when the first service is connected to the network. You can configure these when creating a network using the `--subnet` and `--gateway` flags. The following example extends the previous one by configuring the subnet and gateway.
 
@@ -175,7 +167,7 @@ $ docker network create \
   my-network
 ```
 
-##### [Using custom default address pools](#using-custom-default-address-pools) {#using-custom-default-address-pools .scroll-mt-20 .flex .items-center .gap-2}
+##### [Using custom default address pools](#using-custom-default-address-pools) {#using-custom-default-address-pools .flex .items-center .gap-2}
 
 To customize subnet allocation for your Swarm networks, you can [optionally configure them](https://docs.docker.com/engine/swarm/swarm-mode/) during `swarm init`.
 
@@ -195,13 +187,13 @@ The default mask length can be configured and is the same for all networks. It i
 >
 > Default address pools can only be configured on `swarm init` and cannot be altered after cluster creation.
 
-##### [Overlay network size limitations](#overlay-network-size-limitations) {#overlay-network-size-limitations .scroll-mt-20 .flex .items-center .gap-2}
+##### [Overlay network size limitations](#overlay-network-size-limitations) {#overlay-network-size-limitations .flex .items-center .gap-2}
 
 Docker recommends creating overlay networks with `/24` blocks. The `/24` overlay network blocks limit the network to 256 IP addresses.
 
-This recommendation addresses [limitations with swarm mode](https://github.com/moby/moby/issues/30820). If you need more than 256 IP addresses, do not increase the IP block size. You can either use `dnsrr` endpoint mode with an external load balancer, or use multiple smaller overlay networks. See [Configure service discovery](#configure-service-discovery) for more information about different endpoint modes.
+This recommendation addresses [limitations with swarm mode](https://github.com/moby/moby/issues/30820) . If you need more than 256 IP addresses, do not increase the IP block size. You can either use `dnsrr` endpoint mode with an external load balancer, or use multiple smaller overlay networks. See [Configure service discovery](#configure-service-discovery) for more information about different endpoint modes.
 
-#### [Use direct server return](#use-direct-server-return) {#use-direct-server-return .scroll-mt-20 .flex .items-center .gap-2}
+#### [Use direct server return](#use-direct-server-return) {#use-direct-server-return .flex .items-center .gap-2}
 
 Direct server return (DSR) changes east-west overlay load balancing so that IPVS routes packets by changing the destination MAC address. The source IP and destination virtual IP (VIP) remain unchanged.
 
@@ -218,9 +210,9 @@ $ docker network create \
 >
 > DSR is supported only for traffic between services on Linux nodes. The ingress routing mesh does not use DSR.
 
-#### [Configure encryption of application data](#encryption) {#encryption .scroll-mt-20 .flex .items-center .gap-2}
+#### [Configure encryption of application data](#encryption) {#encryption .flex .items-center .gap-2}
 
-Management and control plane data related to a swarm is always encrypted. For more details about the encryption mechanisms, see the [Docker swarm mode overlay network security model](https://docs.docker.com/engine/network/drivers/overlay/).
+Management and control plane data related to a swarm is always encrypted. For more details about the encryption mechanisms, see the [Docker swarm mode overlay network security model](https://docs.docker.com/engine/network/drivers/overlay/) .
 
 Application data among swarm nodes is not encrypted by default. To encrypt this traffic on a given overlay network, use the `--opt encrypted` flag on `docker network create`. This enables IPSEC encryption at the level of the vxlan. This encryption imposes a non-negligible performance penalty, so you should test this option before using it in production.
 
@@ -228,7 +220,7 @@ Application data among swarm nodes is not encrypted by default. To encrypt this 
 >
 > You must [customize the automatically created ingress](#customize-ingress) to enable encryption. By default, all ingress traffic is unencrypted, as encryption is a network-level option.
 
-## [Attach a service to an overlay network](#attach-a-service-to-an-overlay-network) {#attach-a-service-to-an-overlay-network .scroll-mt-20 .flex .items-center .gap-2}
+## [Attach a service to an overlay network](#attach-a-service-to-an-overlay-network) {#attach-a-service-to-an-overlay-network .flex .items-center .gap-2}
 
 To attach a service to an existing overlay network, pass the `--network` flag to `docker service create`, or the `--network-add` flag to `docker service update`.
 
@@ -244,7 +236,7 @@ Service containers connected to an overlay network can communicate with each oth
 
 To see which networks a service is connected to, use `docker service ls` to find the name of the service, then `docker service ps <service-name>` to list the networks. Alternately, to see which services\' containers are connected to a network, use `docker network inspect <network-name>`. You can run these commands from any swarm node which is joined to the swarm and is in a `running` state.
 
-### [Configure service discovery](#configure-service-discovery) {#configure-service-discovery .scroll-mt-20 .flex .items-center .gap-2}
+### [Configure service discovery](#configure-service-discovery) {#configure-service-discovery .flex .items-center .gap-2}
 
 Service discovery is the mechanism Docker uses to route a request from your service\'s external clients to an individual swarm node, without the client needing to know how many nodes are participating in the service or their IP addresses or ports. You don\'t need to publish ports which are used between services on the same network. For instance, if you have a WordPress service that stores its data in a MySQL service, and they are connected to the same overlay network, you do not need to publish the MySQL port to the client, only the WordPress HTTP port.
 
@@ -256,13 +248,13 @@ Service discovery can work in two different ways: internal connection-based load
 
     DNS round-robin is useful in cases where you want to use your own load balancer, such as HAProxy. To configure a service to use DNSRR, use the flag `--endpoint-mode dnsrr` when creating a new service or updating an existing one.
 
-### [Container discovery](#container-discovery) {#container-discovery .scroll-mt-20 .flex .items-center .gap-2}
+### [Container discovery](#container-discovery) {#container-discovery .flex .items-center .gap-2}
 
 For most situations, connect to the service name. Docker load-balances requests across all running tasks (\"containers\") backing the service. To resolve the IP addresses of all individual tasks backing a service directly, perform a DNS lookup for `tasks.<service-name>`. Docker returns a list of all task IP addresses for that service, one per running replica.
 
-## [Customize the ingress network](#customize-ingress) {#customize-ingress .scroll-mt-20 .flex .items-center .gap-2}
+## [Customize the ingress network](#customize-ingress) {#customize-ingress .flex .items-center .gap-2}
 
-Most users never need to configure the `ingress` network, but Docker allows you to do so. This can be useful if the automatically-chosen subnet conflicts with one that already exists on your network, or you need to customize other low-level network settings such as the MTU, or if you want to [enable encryption](#encryption).
+Most users never need to configure the `ingress` network, but Docker allows you to do so. This can be useful if the automatically-chosen subnet conflicts with one that already exists on your network, or you need to customize other low-level network settings such as the MTU, or if you want to [enable encryption](#encryption) .
 
 Customizing the `ingress` network involves removing and recreating it. This is usually done before you create any services in the swarm. If you have existing services which publish ports, those services need to be removed before you can remove the `ingress` network.
 
@@ -300,7 +292,7 @@ During the time that no `ingress` network exists, existing services which do not
 
 4.  Restart the services that you stopped in the first step.
 
-## [Customize the docker_gwbridge](#customize-the-docker_gwbridge) {#customize-the-docker_gwbridge .scroll-mt-20 .flex .items-center .gap-2}
+## [Customize the docker_gwbridge](#customize-the-docker_gwbridge) {#customize-the-docker_gwbridge .flex .items-center .gap-2}
 
 The `docker_gwbridge` is a virtual bridge that connects the overlay networks (including the `ingress` network) to an individual Docker daemon\'s physical network. Docker creates it automatically when you initialize a swarm or join a Docker host to a swarm, but it is not a Docker device. It exists in the kernel of the Docker host. If you need to customize its settings, you must do so before joining the Docker host to the swarm, or after temporarily removing the host from the swarm.
 
@@ -312,7 +304,7 @@ You need to have the `brctl` application installed on your operating system in o
 
 3.  Start Docker. Do not join or initialize the swarm.
 
-4.  Create or re-create the `docker_gwbridge` bridge with your custom settings. This example uses the subnet `10.11.0.0/16`. For a full list of customizable options, see [Bridge driver options](/reference/cli/docker/network/create/#bridge-driver-options).
+4.  Create or re-create the `docker_gwbridge` bridge with your custom settings. This example uses the subnet `10.11.0.0/16`. For a full list of customizable options, see [Bridge driver options](/reference/cli/docker/network/create/#bridge-driver-options) .
 
     ``` {.chroma tabindex="0"}
     $ docker network create \
@@ -325,7 +317,7 @@ You need to have the `brctl` application installed on your operating system in o
 
 5.  Initialize or join the swarm.
 
-## [Use a separate interface for control and data traffic](#use-a-separate-interface-for-control-and-data-traffic) {#use-a-separate-interface-for-control-and-data-traffic .scroll-mt-20 .flex .items-center .gap-2}
+## [Use a separate interface for control and data traffic](#use-a-separate-interface-for-control-and-data-traffic) {#use-a-separate-interface-for-control-and-data-traffic .flex .items-center .gap-2}
 
 By default, all swarm traffic is sent over the same interface, including control and management traffic for maintaining the swarm itself and data traffic to and from the service containers.
 
@@ -347,7 +339,7 @@ $ docker swarm join \
   192.168.99.100:2377
 ```
 
-## [Publish ports on an overlay network](#publish-ports-on-an-overlay-network) {#publish-ports-on-an-overlay-network .scroll-mt-20 .flex .items-center .gap-2}
+## [Publish ports on an overlay network](#publish-ports-on-an-overlay-network) {#publish-ports-on-an-overlay-network .flex .items-center .gap-2}
 
 Swarm services connected to the same overlay network effectively expose all ports to each other. For a port to be accessible outside of the service, that port must be *published* using the `-p` or `--publish` flag on `docker service create` or `docker service update`. Both the legacy colon-separated syntax and the newer comma-separated value syntax are supported. The longer syntax is preferred because it is somewhat self-documenting.
 
@@ -364,7 +356,7 @@ Swarm services connected to the same overlay network effectively expose all port
   `-p published=8080,target=80,protocol=tcp -p published=8080,target=80,protocol=udp`   
   -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-## [Learn more](#learn-more) {#learn-more .scroll-mt-20 .flex .items-center .gap-2}
+## [Learn more](#learn-more) {#learn-more .flex .items-center .gap-2}
 
 -   [Deploy services to a swarm](https://docs.docker.com/engine/swarm/services/)
 -   [Swarm administration guide](https://docs.docker.com/engine/swarm/admin_guide/)

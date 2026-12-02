@@ -1,32 +1,7 @@
 ---
-{"title": "Build dependent images", "url": "https://docs.docker.com/compose/how-tos/dependent-images/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Build dependent images", "url": "https://docs.docker.com/compose/how-tos/dependent-images/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Build dependent images {#build-dependent-images pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-Requires: Docker Compose [2.22.0](https://github.com/docker/compose/releases/tag/v2.22.0) and later
-
-To reduce push/pull time and image weight, a common practice for Compose applications is to have services share base layers as much as possible. You typically select the same operating system base image for all services. But you can also get one step further by sharing image layers when your images share the same system packages. The challenge to address is then to avoid repeating the exact same Dockerfile instruction in all services.
-
-For illustration, this page assumes you want all your services to be built with an `alpine` base image and install the system package `openssl`.
-
-## [Multi-stage Dockerfile](#multi-stage-dockerfile) {#multi-stage-dockerfile .scroll-mt-20 .flex .items-center .gap-2}
-
-The recommended approach is to group the shared declaration in a single Dockerfile, and use multi-stage features so that service images are built from this shared declaration.
-
-Dockerfile:
-
-``` {.chroma tabindex="0"}
-FROM alpine as base
-RUN /bin/sh -c apk add --update --no-cache openssl
-
-FROM base as service_a
 # build service a
 ...
 
@@ -47,7 +22,7 @@ services:
        target: service_b
 ```
 
-## [Use another service\'s image as the base image](#use-another-services-image-as-the-base-image) {#use-another-services-image-as-the-base-image .scroll-mt-20 .flex .items-center .gap-2}
+## [Use another service\'s image as the base image](#use-another-services-image-as-the-base-image) {#use-another-services-image-as-the-base-image .flex .items-center .gap-2}
 
 A popular pattern is to reuse a service image as a base image in another service. As Compose does not parse the Dockerfile, it can\'t automatically detect this dependency between services to correctly order the build execution.
 
@@ -127,7 +102,7 @@ services:
          base_image: "service:a"
 ```
 
-## [Build with Bake](#build-with-bake) {#build-with-bake .scroll-mt-20 .flex .items-center .gap-2}
+## [Build with Bake](#build-with-bake) {#build-with-bake .flex .items-center .gap-2}
 
 Using [Bake](https://docs.docker.com/build/bake/) let you pass the complete build definition for all services and to orchestrate build execution in the most efficient way.
 
@@ -157,7 +132,7 @@ Bake can also be selected as the default builder by editing your `$HOME/.docker/
 }
 ```
 
-## [Additional resources](#additional-resources) {#additional-resources .scroll-mt-20 .flex .items-center .gap-2}
+## [Additional resources](#additional-resources) {#additional-resources .flex .items-center .gap-2}
 
 -   [Docker Compose build reference](/reference/cli/docker/compose/build/)
 -   [Learn about multi-stage Dockerfiles](https://docs.docker.com/build/building/multi-stage/)

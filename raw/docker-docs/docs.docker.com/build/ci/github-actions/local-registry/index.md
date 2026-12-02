@@ -1,12 +1,6 @@
 ---
-{"title": "Local registry with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/local-registry/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Local registry with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/local-registry/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Local registry with GitHub Actions {#local-registry-with-github-actions pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 For testing purposes you may need to create a [local registry](https://hub.docker.com/_/registry) to push images into:
 

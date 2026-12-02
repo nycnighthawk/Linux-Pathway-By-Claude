@@ -1,5 +1,5 @@
 ---
-{"title": "Configuring a Computer for Troubleshooting", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/troubleshoot/configuring-a-computer-for-troubleshooting", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Configuring a Computer for Troubleshooting", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/troubleshoot/configuring-a-computer-for-troubleshooting", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Configuring a Computer for Troubleshooting
@@ -54,6 +54,8 @@ To change the logging level for a diagnostic entry
 3.  Double-click the entry, and in **Base**, click **Decimal**.
 4.  In **Value**, type an integer from **0** through **5**, and then click **OK**.
 
+Reading mode disabled
+
 ------------------------------------------------------------------------
 
 ## Feedback {#ms--feedback .title .is-3}
@@ -68,7 +70,43 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
+
+Documentation
+
+-   [AD DS Troubleshooting](/en-us/windows-server/identity/ad-ds/manage/ad-ds-troubleshooting?source=recommendations)
+
+    Overview of the troubleshooting section for AD DS
+
+-   [Additional Resources](/en-us/windows-server/identity/additional-resources_12?source=recommendations)
+
+    Learn more about: Additional Resources
+
+-   [Using ETW to troubleshoot LDAP connections](/en-us/windows-server/identity/ad-ds/manage/troubleshoot/troubleshoot-ldap-using-etw?source=recommendations)
+
+    How to turn on and use ETW to trace LDAP connections between AD DS domain controllers.
+
+-   [Safely virtualizing Active Directory Domain Services (AD DS)](/en-us/windows-server/identity/ad-ds/introduction-to-active-directory-domain-services-ad-ds-virtualization-level-100?source=recommendations)
+
+    USN Rollback and safe virtualization of Active Directory
+
+-   [Troubleshooting Active Directory Replication Problems](/en-us/windows-server/identity/ad-ds/manage/troubleshoot/troubleshooting-active-directory-replication-problems?source=recommendations)
+
+    Learn more about: Troubleshooting Active Directory Replication Problems
+
+Training
+
+Module
+
+[Troubleshoot Active Directory - Training](/en-us/training/modules/troubleshoot-active-directory/?source=recommendations)
+
+Learn how to troubleshoot Active Directory including recovering deleted objects with AD Recycle Bin, managing the AD DS database with NtdsUtil, restoring SYSVOL, troubleshooting replication, and diagnosing hybrid authentication with Microsoft Entra Connect.
+
+Certification
+
+[Microsoft Certified: Identity and Access Administrator Associate - Certifications](/en-us/credentials/certifications/identity-and-access-administrator/?source=recommendations)
+
+Demonstrate the features of Microsoft Entra ID to modernize identity solutions, implement hybrid solutions, and implement identity governance.
 
 ------------------------------------------------------------------------
 

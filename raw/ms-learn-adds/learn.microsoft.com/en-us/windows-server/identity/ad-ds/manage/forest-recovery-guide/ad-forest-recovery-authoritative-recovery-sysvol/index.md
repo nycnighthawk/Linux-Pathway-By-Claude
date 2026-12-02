@@ -1,5 +1,5 @@
 ---
-{"title": "Active Directory Forest Recovery - Perform an authoritative synchronization of DFSR-replicated SYSVOL", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-authoritative-recovery-sysvol", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Active Directory Forest Recovery - Perform an authoritative synchronization of DFSR-replicated SYSVOL", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-authoritative-recovery-sysvol", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Active Directory Forest Recovery - Perform an authoritative synchronization of DFSR-replicated SYSVOL
@@ -69,49 +69,7 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
-
-Documentation
-
--   [Active Directory Forest Recovery - Performing a nonauthoritative restore of Active Directory Domain Services](/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-perform-nonauthoritative-restore?source=recommendations)
-
-    The following procedures use the wbadmin.exe to perform a nonauthoritative restore of Active Directory or Active Directory Domain Services (AD DS). If you\'re using a different backup solution or if you intend to complete the authoritative restore of SYSVOL later in the forest recovery process\...
-
--   [Force synchronization for Distributed File System Replication (DFSR) replicated sysvol replication - Windows Server](/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization?source=recommendations)
-
-    Describes how to restart DFSR on a server, either authoritatively or non-authoritative.
-
--   [How to rebuild the SYSVOL tree and its content in a domain - Windows Server](/en-us/troubleshoot/windows-server/group-policy/rebuild-sysvol-tree-and-content-in-a-domain?source=recommendations)
-
-    Describes how to use the Burflags registry value to rebuild each domain controller\'s copy of the system volume tree (SYSVOL) on all domain controllers in a common Active Directory domain.
-
--   [AD Forest Recovery - Configure DNS Server service](/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-configure-dns?source=recommendations)
-
-    Learn more about: AD Forest Recovery - Configuring the DNS Server service
-
--   [Distributed File System Replication (DFSR) SYSVOL fails to migrate or replicate - Windows Server](/en-us/troubleshoot/windows-server/group-policy/dfsr-sysvol-fails-migrate-replicate?source=recommendations)
-
-    Provides a solution to issues where DFSR SYSVOL fails to migrate or replicate, or SYSVOL isn\'t shared.
-
--   [Backing Up and Restoring an FRS-Replicated SYSVOL Folder - Win32 apps](/en-us/windows/win32/vss/backing-up-and-restoring-an-frs-replicated-sysvol-folder?source=recommendations)
-
-    This topic explains how to determine whether a SYSVOL folder is replicated by DFSR or FSR and explains how to backup and restore an FRS-replicated SYSVOL folder.
-
--   [Troubleshoot missing SYSVOL and Netlogon shares for Distributed File System (DFS) Replication - Windows Server](/en-us/troubleshoot/windows-server/networking/troubleshoot-missing-sysvol-and-netlogon-shares?source=recommendations)
-
-    Describes how to troubleshoot SYSVOL and Netlogon shares that are missing.
-
--   [The NETLOGON share is not present after you install Active Directory Domain Services on a new full or read-only Windows Server 2008-based domain controller - Windows Server](/en-us/troubleshoot/windows-server/active-directory/netlogon-share-not-present-after-install-ad-ds-on-full-read-only-domain-controller?source=recommendations)
-
-    This article contains a workaround for a problem that occurs after you install AD DS on a new full or read-only Windows Server 2008-based domain controller.
-
-Training
-
-Module
-
-[Troubleshoot Active Directory - Training](/en-us/training/modules/troubleshoot-active-directory/?source=recommendations)
-
-Learn how to troubleshoot Active Directory including recovering deleted objects with AD Recycle Bin, managing the AD DS database with NtdsUtil, restoring SYSVOL, troubleshooting replication, and diagnosing hybrid authentication with Microsoft Entra Connect.
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
 
 ------------------------------------------------------------------------
 

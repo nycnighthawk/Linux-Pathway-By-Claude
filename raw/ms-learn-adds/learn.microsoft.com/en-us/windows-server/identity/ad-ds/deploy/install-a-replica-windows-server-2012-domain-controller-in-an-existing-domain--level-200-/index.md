@@ -1,5 +1,5 @@
 ---
-{"title": "Install a Replica Windows Server 2012 Domain Controller in an Existing Domain (Level 200)", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-a-replica-windows-server-2012-domain-controller-in-an-existing-domain--level-200-", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Install a Replica Windows Server 2012 Domain Controller in an Existing Domain (Level 200)", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-a-replica-windows-server-2012-domain-controller-in-an-existing-domain--level-200-", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Install a Replica Windows Server 2012 Domain Controller in an Existing Domain (Level 200)
@@ -380,51 +380,7 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
-
-Documentation
-
--   [Install a New Windows Server 2012 Active Directory Forest (Level 200)](/en-us/windows-server/identity/ad-ds/deploy/install-a-new-windows-server-2012-active-directory-forest--level-200-?source=recommendations)
-
-    Learn more about: Install a New Windows Server 2012 Active Directory Forest (Level 200)
-
--   [Install Active Directory Domain Services on Windows Server](/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-?source=recommendations)
-
-    Learn more about how to install Active Directory Domain Services in Windows Server using PowerShell, or Server Manager.
-
--   [Install a New Windows Server 2012 Active Directory Child or Tree Domain (Level 200)](/en-us/windows-server/identity/ad-ds/deploy/install-a-new-windows-server-2012-active-directory-child-or-tree-domain--level-200-?source=recommendations)
-
-    Learn more about: Install a New Windows Server 2012 Active Directory Child or Tree Domain (Level 200)
-
--   [What\'s New in Active Directory Domain Services Installation and Removal](/en-us/windows-server/identity/ad-ds/deploy/what-s-new-in-active-directory-domain-services-installation-and-removal?source=recommendations)
-
-    Learn more about: What\'s New in Active Directory Domain Services Installation and Removal
-
--   [Install a Windows Server 2012 Active Directory Read-Only Domain Controller (RODC) (Level 200)](/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-?source=recommendations)
-
-    This article explains how to create a staged RODC account and then attach a server to that account during RODC installation. This article also explains how to install an RODC without performing a staged installation.
-
--   [AD DS Simplified Administration](/en-us/windows-server/identity/ad-ds/manage/ad-ds-simplified-administration?source=recommendations)
-
-    Learn more about: AD DS Simplified Administration
-
--   [AD DS Configuration Wizard Page Descriptions](/en-us/windows-server/identity/ad-ds/deploy/ad-ds-installation-and-removal-wizard-page-descriptions?source=recommendations)
-
-    Find out about the Active Directory Domain Services Configuration Wizard pages that you use to promote a server to a domain controller and to demote a server.
-
-Training
-
-Module
-
-[Active Directory Domain Services migration - Training](/en-us/training/modules/active-directory-domain-services-migration/?source=recommendations)
-
-Determine the best approach to moving domain controllers to Windows Server 2025.
-
-Certification
-
-[Microsoft Certified: Windows Server Administrator Associate - Certifications](/en-us/credentials/certifications/windows-server-hybrid-administrator/?source=recommendations)
-
-As a Windows Server administrator, you integrate Windows Server environments with Azure services and manage Windows Server in on-premises networks.
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
 
 ------------------------------------------------------------------------
 

@@ -1,38 +1,30 @@
 ---
-{"title": "Docker volume plugins", "url": "https://docs.docker.com/engine/extend/plugins_volume/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Docker volume plugins", "url": "https://docs.docker.com/engine/extend/plugins_volume/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Docker volume plugins {#docker-volume-plugins pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Docker Engine volume plugins enable Engine deployments to be integrated with external storage systems such as Amazon EBS, and enable data volumes to persist beyond the lifetime of a single Docker host. See the [plugin documentation](https://docs.docker.com/engine/extend/legacy_plugins/) for more information.
 
-## [Changelog](#changelog) {#changelog .scroll-mt-20 .flex .items-center .gap-2}
+## [Changelog](#changelog) {#changelog .flex .items-center .gap-2}
 
-### [1.13.0](#1130) {#1130 .scroll-mt-20 .flex .items-center .gap-2}
+### [1.13.0](#1130) {#1130 .flex .items-center .gap-2}
 
--   If used as part of the v2 plugin architecture, mountpoints that are part of paths returned by the plugin must be mounted under the directory specified by `PropagatedMount` in the plugin configuration ([#26398](https://github.com/docker/docker/pull/26398))
+-   If used as part of the v2 plugin architecture, mountpoints that are part of paths returned by the plugin must be mounted under the directory specified by `PropagatedMount` in the plugin configuration ([#26398](https://github.com/docker/docker/pull/26398) )
 
-### [1.12.0](#1120) {#1120 .scroll-mt-20 .flex .items-center .gap-2}
+### [1.12.0](#1120) {#1120 .flex .items-center .gap-2}
 
--   Add `Status` field to `VolumeDriver.Get` response ([#21006](https://github.com/docker/docker/pull/21006#))
--   Add `VolumeDriver.Capabilities` to get capabilities of the volume driver ([#22077](https://github.com/docker/docker/pull/22077))
+-   Add `Status` field to `VolumeDriver.Get` response ([#21006](https://github.com/docker/docker/pull/21006#) )
+-   Add `VolumeDriver.Capabilities` to get capabilities of the volume driver ([#22077](https://github.com/docker/docker/pull/22077) )
 
-### [1.10.0](#1100) {#1100 .scroll-mt-20 .flex .items-center .gap-2}
+### [1.10.0](#1100) {#1100 .flex .items-center .gap-2}
 
--   Add `VolumeDriver.Get` which gets the details about the volume ([#16534](https://github.com/docker/docker/pull/16534))
--   Add `VolumeDriver.List` which lists all volumes owned by the driver ([#16534](https://github.com/docker/docker/pull/16534))
+-   Add `VolumeDriver.Get` which gets the details about the volume ([#16534](https://github.com/docker/docker/pull/16534) )
+-   Add `VolumeDriver.List` which lists all volumes owned by the driver ([#16534](https://github.com/docker/docker/pull/16534) )
 
-### [1.8.0](#180) {#180 .scroll-mt-20 .flex .items-center .gap-2}
+### [1.8.0](#180) {#180 .flex .items-center .gap-2}
 
--   Initial support for volume driver plugins ([#14659](https://github.com/docker/docker/pull/14659))
+-   Initial support for volume driver plugins ([#14659](https://github.com/docker/docker/pull/14659) )
 
-## [Command-line changes](#command-line-changes) {#command-line-changes .scroll-mt-20 .flex .items-center .gap-2}
+## [Command-line changes](#command-line-changes) {#command-line-changes .flex .items-center .gap-2}
 
 To give a container access to a volume, use the `--volume` and `--volume-driver` flags on the `docker container run` command. The `--volume` (or `-v`) flag accepts a volume name and path on the host, and the `--volume-driver` flag accepts a driver type.
 
@@ -42,24 +34,24 @@ $ docker volume create --driver=myplugin volumename
 $ docker container run -it --volume volumename:/data busybox sh
 ```
 
-### [`--volume`](#--volume) {#--volume .scroll-mt-20 .flex .items-center .gap-2}
+### [`--volume`](#--volume) {#--volume .flex .items-center .gap-2}
 
 The `--volume` (or `-v`) flag takes a value that is in the format `<volume_name>:<mountpoint>`. The two parts of the value are separated by a colon (`:`) character.
 
 -   The volume name is a human-readable name for the volume, and cannot begin with a `/` character. It is referred to as `volume_name` in the rest of this topic.
 -   The `Mountpoint` is the path on the host (v1) or in the plugin (v2) where the volume has been made available.
 
-### [`--volume-driver`](#--volume-driver) {#--volume-driver .scroll-mt-20 .flex .items-center .gap-2}
+### [`--volume-driver`](#--volume-driver) {#--volume-driver .flex .items-center .gap-2}
 
 Specifying the `--volume-driver` flag together with a volume name (using `--volume`) allows you to use plugins to manage volumes for the container.
 
 The `--volume-driver` flag is used as a default for all volumes created for the container, including anonymous volumes. Use the [`--mount`](https://docs.docker.com/reference/cli/docker/container/run/#mount) flag with the [`volume-driver`](https://docs.docker.com/engine/storage/volumes/#start-a-container-which-creates-a-volume-using-a-volume-driver) option to specify the driver to use for each volume individually.
 
-## [Create a VolumeDriver](#create-a-volumedriver) {#create-a-volumedriver .scroll-mt-20 .flex .items-center .gap-2}
+## [Create a VolumeDriver](#create-a-volumedriver) {#create-a-volumedriver .flex .items-center .gap-2}
 
 The container creation endpoint (`/containers/create`) accepts a `VolumeDriver` field of type `string` allowing to specify the name of the driver. If not specified, it defaults to `"local"` (the default driver for local volumes).
 
-## [Volume plugin protocol](#volume-plugin-protocol) {#volume-plugin-protocol .scroll-mt-20 .flex .items-center .gap-2}
+## [Volume plugin protocol](#volume-plugin-protocol) {#volume-plugin-protocol .flex .items-center .gap-2}
 
 If a plugin registers itself as a `VolumeDriver` when activated, it must provide the Docker Daemon with writeable paths on the host filesystem. The Docker daemon provides these paths to containers to consume. The Docker daemon makes the volumes available by bind-mounting the provided paths into the containers.
 
@@ -67,7 +59,7 @@ If a plugin registers itself as a `VolumeDriver` when activated, it must provide
 >
 > Volume plugins should *not* write data to the `/var/lib/docker/` directory, including `/var/lib/docker/volumes`. The `/var/lib/docker/` directory is reserved for Docker.
 
-### [`/VolumeDriver.Create`](#volumedrivercreate) {#volumedrivercreate .scroll-mt-20 .flex .items-center .gap-2}
+### [`/VolumeDriver.Create`](#volumedrivercreate) {#volumedrivercreate .flex .items-center .gap-2}
 
 Request:
 
@@ -90,7 +82,7 @@ Response:
 
 Respond with a string error if an error occurred.
 
-### [`/VolumeDriver.Remove`](#volumedriverremove) {#volumedriverremove .scroll-mt-20 .flex .items-center .gap-2}
+### [`/VolumeDriver.Remove`](#volumedriverremove) {#volumedriverremove .flex .items-center .gap-2}
 
 Request:
 
@@ -112,7 +104,7 @@ Response:
 
 Respond with a string error if an error occurred.
 
-### [`/VolumeDriver.Mount`](#volumedrivermount) {#volumedrivermount .scroll-mt-20 .flex .items-center .gap-2}
+### [`/VolumeDriver.Mount`](#volumedrivermount) {#volumedrivermount .flex .items-center .gap-2}
 
 Request:
 
@@ -151,7 +143,7 @@ Response:
 
 `Err` is either empty or contains an error string.
 
-### [`/VolumeDriver.Path`](#volumedriverpath) {#volumedriverpath .scroll-mt-20 .flex .items-center .gap-2}
+### [`/VolumeDriver.Path`](#volumedriverpath) {#volumedriverpath .flex .items-center .gap-2}
 
 Request:
 
@@ -187,7 +179,7 @@ Respond with the path on the host (v1) or inside the plugin (v2) where the volum
 
 `Mountpoint` is optional. However, the plugin may be queried again later if one is not provided.
 
-### [`/VolumeDriver.Unmount`](#volumedriverunmount) {#volumedriverunmount .scroll-mt-20 .flex .items-center .gap-2}
+### [`/VolumeDriver.Unmount`](#volumedriverunmount) {#volumedriverunmount .flex .items-center .gap-2}
 
 Request:
 
@@ -212,7 +204,7 @@ Response:
 
 Respond with a string error if an error occurred.
 
-### [`/VolumeDriver.Get`](#volumedriverget) {#volumedriverget .scroll-mt-20 .flex .items-center .gap-2}
+### [`/VolumeDriver.Get`](#volumedriverget) {#volumedriverget .flex .items-center .gap-2}
 
 Request:
 
@@ -254,7 +246,7 @@ Response:
 
 Respond with a string error if an error occurred. `Mountpoint` and `Status` are optional.
 
-### [/VolumeDriver.List](#volumedriverlist) {#volumedriverlist .scroll-mt-20 .flex .items-center .gap-2}
+### [/VolumeDriver.List](#volumedriverlist) {#volumedriverlist .flex .items-center .gap-2}
 
 Request:
 
@@ -296,7 +288,7 @@ Response:
 
 Respond with a string error if an error occurred. `Mountpoint` is optional.
 
-### [/VolumeDriver.Capabilities](#volumedrivercapabilities) {#volumedrivercapabilities .scroll-mt-20 .flex .items-center .gap-2}
+### [/VolumeDriver.Capabilities](#volumedrivercapabilities) {#volumedrivercapabilities .flex .items-center .gap-2}
 
 Request:
 

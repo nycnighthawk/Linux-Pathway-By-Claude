@@ -1,14 +1,6 @@
 ---
-{"title": "Packet filtering and firewalls", "url": "https://docs.docker.com/engine/network/packet-filtering-firewalls/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Packet filtering and firewalls", "url": "https://docs.docker.com/engine/network/packet-filtering-firewalls/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Packet filtering and firewalls {#packet-filtering-and-firewalls pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 On Linux, Docker creates firewall rules to implement network isolation, [port publishing](https://docs.docker.com/engine/network/port-publishing/) and filtering.
 
@@ -22,15 +14,15 @@ This page describes options that control Docker\'s firewall rules to implement f
 >
 > No rules are created for `ipvlan`, `macvlan` or `host` networking.
 
-## [Firewall backend](#firewall-backend) {#firewall-backend .scroll-mt-20 .flex .items-center .gap-2}
+## [Firewall backend](#firewall-backend) {#firewall-backend .flex .items-center .gap-2}
 
-By default, Docker Engine creates its firewall rules using iptables, see [Docker with iptables](https://docs.docker.com/engine/network/firewall-iptables/). It also has support for nftables, see [Docker with nftables](https://docs.docker.com/engine/network/firewall-nftables/).
+By default, Docker Engine creates its firewall rules using iptables, see [Docker with iptables](https://docs.docker.com/engine/network/firewall-iptables/) . It also has support for nftables, see [Docker with nftables](https://docs.docker.com/engine/network/firewall-nftables/) .
 
 For bridge networks, iptables and nftables have the same functionality.
 
-Docker Engine option `firewall-backend` can be used to select whether iptables or nftables is used. See [daemon configuration](https://docs.docker.com/reference/cli/dockerd/).
+Docker Engine option `firewall-backend` can be used to select whether iptables or nftables is used. See [daemon configuration](https://docs.docker.com/reference/cli/dockerd/) .
 
-## [Docker on a router](#docker-on-a-router) {#docker-on-a-router .scroll-mt-20 .flex .items-center .gap-2}
+## [Docker on a router](#docker-on-a-router) {#docker-on-a-router .flex .items-center .gap-2}
 
 On Linux, Docker needs \"IP Forwarding\" enabled on the host. So, it enables the `sysctl` settings `net.ipv4.ip_forward` and `net.ipv6.conf.all.forwarding` if they are not already enabled when it starts. When it does that, it also configures the firewall to drop forwarded packets unless they are explicitly accepted.
 
@@ -40,17 +32,17 @@ To stop Docker from setting the forwarding policy to \"drop\", include `"ip-forw
 
 > Note
 >
-> With the experimental nftables backend, Docker does not enable IP forwarding itself, and it will not create a default \"drop\" nftables policy. See [Migrating from iptables to nftables](https://docs.docker.com/engine/network/firewall-nftables/#migrating-from-iptables-to-nftables).
+> With the experimental nftables backend, Docker does not enable IP forwarding itself, and it will not create a default \"drop\" nftables policy. See [Migrating from iptables to nftables](https://docs.docker.com/engine/network/firewall-nftables/#migrating-from-iptables-to-nftables) .
 
-## [Prevent Docker from manipulating firewall rules](#prevent-docker-from-manipulating-firewall-rules) {#prevent-docker-from-manipulating-firewall-rules .scroll-mt-20 .flex .items-center .gap-2}
+## [Prevent Docker from manipulating firewall rules](#prevent-docker-from-manipulating-firewall-rules) {#prevent-docker-from-manipulating-firewall-rules .flex .items-center .gap-2}
 
-Setting the `iptables` or `ip6tables` keys to `false` in [daemon configuration](https://docs.docker.com/reference/cli/dockerd/), will prevent Docker from creating most of its `iptables` or `nftables` rules. But, this option is not appropriate for most users, it is likely to break container networking for the Docker Engine.
+Setting the `iptables` or `ip6tables` keys to `false` in [daemon configuration](https://docs.docker.com/reference/cli/dockerd/) , will prevent Docker from creating most of its `iptables` or `nftables` rules. But, this option is not appropriate for most users, it is likely to break container networking for the Docker Engine.
 
 For example, with Docker\'s firewalling disabled and no replacement rules, containers in bridge networks will not be able to access internet hosts by masquerading, but all of their ports will be accessible to hosts on the local network.
 
 It is not possible to completely prevent Docker from creating firewall rules, and creating rules after-the-fact is extremely involved and beyond the scope of these instructions.
 
-## [Integration with firewalld](#integration-with-firewalld) {#integration-with-firewalld .scroll-mt-20 .flex .items-center .gap-2}
+## [Integration with firewalld](#integration-with-firewalld) {#integration-with-firewalld .flex .items-center .gap-2}
 
 If you are running Docker with the `iptables` or `ip6tables` options set to `true`, and [firewalld](https://firewalld.org) is enabled on your system, in addition to its usual iptables or nftables rules, Docker creates a `firewalld` zone called `docker`, with target `ACCEPT`.
 
@@ -58,7 +50,7 @@ All bridge network interfaces created by Docker (for example, `docker0`) are ins
 
 Docker also creates a forwarding policy called `docker-forwarding` that allows forwarding from `ANY` zone to the `docker` zone.
 
-## [Docker and ufw](#docker-and-ufw) {#docker-and-ufw .scroll-mt-20 .flex .items-center .gap-2}
+## [Docker and ufw](#docker-and-ufw) {#docker-and-ufw .flex .items-center .gap-2}
 
 [Uncomplicated Firewall](https://launchpad.net/ufw) (ufw) is a frontend that ships with Ubuntu, and it lets you manage firewall rules. Docker and ufw use firewall rules in ways that make them incompatible with each other.
 

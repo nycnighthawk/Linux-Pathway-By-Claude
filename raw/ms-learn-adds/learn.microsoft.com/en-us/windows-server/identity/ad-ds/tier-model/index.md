@@ -1,5 +1,5 @@
 ---
-{"title": "Tier model for Active Directory Domain Services", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/tier-model", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Tier model for Active Directory Domain Services", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/tier-model", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Tier model for Active Directory Domain Services

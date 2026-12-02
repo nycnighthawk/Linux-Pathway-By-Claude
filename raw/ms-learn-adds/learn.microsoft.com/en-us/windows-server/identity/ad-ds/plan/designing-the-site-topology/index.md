@@ -1,5 +1,5 @@
 ---
-{"title": "Designing the Site Topology", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/designing-the-site-topology", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Designing the Site Topology", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/designing-the-site-topology", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Designing the Site Topology
@@ -40,6 +40,8 @@ After you complete your site topology design, you must verify that your domain c
 
 -   [Finding Additional Resources for Windows Server 2008 Active Directory Site Topology Design](finding-additional-resources-for-windows-server-2008-active-directory-site-topology-design)
 
+Reading mode disabled
+
 ------------------------------------------------------------------------
 
 ## Feedback {#ms--feedback .title .is-3}
@@ -54,55 +56,7 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
-
-Documentation
-
--   [Creating a Site Design](/en-us/windows-server/identity/ad-ds/plan/creating-a-site-design?source=recommendations)
-
-    Learn more about: Creating a Site Design
-
--   [Site functions](/en-us/windows-server/identity/ad-ds/plan/site-functions?source=recommendations)
-
-    Learn more about various site functions in AD DS
-
--   [Understanding Active Directory Site Topology](/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology?source=recommendations)
-
-    Learn more about: Understanding Active Directory Site Topology
-
--   [Collecting Network Information](/en-us/windows-server/identity/ad-ds/plan/collecting-network-information?source=recommendations)
-
-    Learn more about: Collecting Network Information
-
--   [Active Directory Replication Concepts](/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts?source=recommendations)
-
-    Learn more about: Active Directory Replication Concepts
-
--   [Creating a Site Link Bridge Design](/en-us/windows-server/identity/ad-ds/plan/creating-a-site-link-bridge-design?source=recommendations)
-
-    Learn more about: Creating a Site Link Bridge Design
-
--   [Creating a Site Link Design](/en-us/windows-server/identity/ad-ds/plan/creating-a-site-link-design?source=recommendations)
-
-    Learn more about: Creating a Site Link Design
-
--   [Planning Domain Controller Placement](/en-us/windows-server/identity/ad-ds/plan/planning-domain-controller-placement?source=recommendations)
-
-    Learn more about: Planning Domain Controller Placement
-
-Training
-
-Module
-
-[Deploy and manage Active Directory Domain Services domain controllers - Training](/en-us/training/modules/deploy-manage-active-directory-domain-services-domain-controllers/?source=recommendations)
-
-This module introduces you to the topology of domain controllers within an Active Directory environment. It also starts you down the path of deploying, managing, and migrating a domain controller between servers.
-
-Certification
-
-[Microsoft Certified: Azure Network Engineer Associate - Certifications](/en-us/credentials/certifications/azure-network-engineer-associate/?source=recommendations)
-
-Demonstrate the design, implementation, and maintenance of Azure networking infrastructure, load balancing traffic, network routing, and more.
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
 
 ------------------------------------------------------------------------
 

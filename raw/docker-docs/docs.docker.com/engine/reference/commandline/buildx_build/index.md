@@ -1,273 +1,11 @@
 ---
-{"title": "docker buildx build", "url": "https://docs.docker.com/engine/reference/commandline/buildx_build/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "docker buildx build", "url": "https://docs.docker.com/engine/reference/commandline/buildx_build/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# docker buildx build
-
-------------------------------------------------------------------------
-
-+--------------------------------------------------------------------+------------------------------------------------------------------------------+
-| Description                                                        | Start a build                                                                |
-+--------------------------------------------------------------------+------------------------------------------------------------------------------+
-| Usage                                                              | `docker buildx build [OPTIONS] PATH | URL | -`                               |
-+--------------------------------------------------------------------+------------------------------------------------------------------------------+
-| Aliases                                                            | `docker build` `docker builder build` `docker image build` `docker buildx b` |
-|                                                                    |                                                                              |
-| An alias is a short or memorable alternative for a longer command. |                                                                              |
-+--------------------------------------------------------------------+------------------------------------------------------------------------------+
-
-## [Description](#description) {#description .scroll-mt-20 .flex .items-center .gap-2}
-
-The `docker buildx build` command starts a build using BuildKit.
-
-## [Options](#options) {#options .scroll-mt-20 .flex .items-center .gap-2}
-
-  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Option                                    Default                 Description
-  ----------------------------------------- ----------------------- ------------------------------------------------------------------------------------------------------------------------------------------------
-  [`--add-host`](#add-host)                                         Add a custom host-to-IP mapping (format: `host:ip`)
-
-  [`--allow`](#allow)                                               Allow extra privileged entitlement (e.g., `network.host`, `security.insecure`, `device`, `buildx.local.delete`)\
-
-  [`--annotation`](#annotation)                                     Add annotation to the image
-
-  [`--attest`](#attest)                                             Attestation parameters (format: `type=sbom,generator=image`)
-
-  [`--build-arg`](#build-arg)                                       Set build-time variables
-
-  [`--build-context`](#build-context)                               Additional build contexts (e.g., name=path)
-
-  [`--cache-from`](#cache-from)                                     External cache sources (e.g., `user/app:cache`, `type=local,src=path/to/dir`)\
-
-  [`--cache-to`](#cache-to)                                         Cache export destinations (e.g., `user/app:cache`, `type=local,dest=path/to/dir`)\
-
-  [`--call`](#call)                         `build`                 Set method for evaluating build (`check`, `outline`, `targets`)
-
-  [`--cgroup-parent`](#cgroup-parent)                               Set the parent cgroup for the `RUN` instructions during build
-
-  [`--check`](#check)                                               Shorthand for `--call=check`
-
-  [`-f, --file`](#file)                                             Name of the Dockerfile (default: `PATH/Dockerfile`)
-
-  `--iidfile`                                                       Write the image ID to a file
-
-  `--label`                                                         Set metadata for an image
-
-  [`--load`](#load)                                                 Shorthand for `--output=type=docker`
-
-  [`--metadata-file`](#metadata-file)                               Write build result metadata to a file
-
-  [`--network`](#network)                                           Set the networking mode for the `RUN` instructions during build
-
-  `--no-cache`                                                      Do not use cache when building the image
-
-  [`--no-cache-filter`](#no-cache-filter)                           Do not cache specified stages
-
-  [`-o, --output`](#output)                                         Output destination (format: `type=local,dest=path`)
-
-  [`--platform`](#platform)                                         Set target platform for build
-
-  `--policy`                                                        Policy configuration (format: `filename=path[,filename=path][,reset=true|false][,disabled=true|false][,strict=true|false][,log-level=level]`)\
-
-  [`--progress`](#progress)                 `auto`                  Set type of progress output (`auto`, `none`, `plain`, `quiet`, `rawjson`, `tty`). Use plain to show container output\
-
-  [`--provenance`](#provenance)                                     Shorthand for `--attest=type=provenance`
-
-  `--pull`                                                          Always attempt to pull all referenced images
-
-  [`--push`](#push)                                                 Shorthand for `--output=type=registry,unpack=false`
-
-  `-q, --quiet`                                                     Suppress the build output and print image ID on success
-
-  [`--resource`](#resource)                                         Resource limits for build containers (format: `memory=2g`, `cpu-quota=50000`)\
-
-  [`--sbom`](#sbom)                                                 Shorthand for `--attest=type=sbom`
-
-  [`--secret`](#secret)                                             Secret to expose to the build (format: `id=mysecret[,src=/local/secret]`)\
-
-  [`--shm-size`](#shm-size)                                         Shared memory size for build containers
-
-  [`--ssh`](#ssh)                                                   SSH agent socket or keys to expose to the build (format: `default|<id>[=<socket>|<key>[,<key>]]`)\
-
-  [`-t, --tag`](#tag)                                               Image identifier (format: `[registry/]repository[:tag]`)
-
-  [`--target`](#target)                                             Set the target build stage to build
-
-  [`--ulimit`](#ulimit)                                             Ulimit options
-  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-## [Examples](#examples) {#examples .scroll-mt-20 .flex .items-center .gap-2}
-
-### [Add entries to container hosts file (\--add-host)](#add-host) {#add-host .scroll-mt-20 .flex .items-center .gap-2}
-
-You can add other hosts into a build container\'s `/etc/hosts` file by using one or more `--add-host` flags. This example adds static addresses for hosts named `my-hostname` and `my_hostname_v6`:
-
-``` {.chroma tabindex="0"}
-$ docker buildx build --add-host my_hostname=8.8.8.8 --add-host my_hostname_v6=2001:4860:4860::8888 .
-```
-
-If you need your build to connect to services running on the host, you can use the special `host-gateway` value for `--add-host`. In the following example, build containers resolve `host.docker.internal` to the host\'s gateway IP.
-
-``` {.chroma tabindex="0"}
-$ docker buildx build --add-host host.docker.internal=host-gateway .
-```
-
-You can wrap an IPv6 address in square brackets. `=` and `:` are both valid separators. Both formats in the following example are valid:
-
-``` {.chroma tabindex="0"}
-$ docker buildx build --add-host my-hostname:10.180.0.1 --add-host my-hostname_v6=[2001:4860:4860::8888] .
-```
-
-### [Create annotations (\--annotation)](#annotation) {#annotation .scroll-mt-20 .flex .items-center .gap-2}
-
-``` {.chroma tabindex="0"}
---annotation="key=value"
---annotation="[type:]key=value"
-```
-
-Add OCI annotations to the image index, manifest, or descriptor. The following example adds the `foo=bar` annotation to the image manifests:
-
-``` {.chroma tabindex="0"}
-$ docker buildx build -t TAG --annotation "foo=bar" --push .
-```
-
-You can optionally add a type prefix to specify the level of the annotation. By default, the image manifest is annotated. The following example adds the `foo=bar` annotation the image index instead of the manifests:
-
-``` {.chroma tabindex="0"}
-$ docker buildx build -t TAG --annotation "index:foo=bar" --push .
-```
-
-You can specify multiple types, separated by a comma (,) to add the annotation to multiple image components. The following example adds the `foo=bar` annotation to image index, descriptors, manifests:
-
-``` {.chroma tabindex="0"}
-$ docker buildx build -t TAG --annotation "index,manifest,manifest-descriptor:foo=bar" --push .
-```
-
-You can also specify a platform qualifier in square brackets (`[os/arch]`) in the type prefix, to apply the annotation to a subset of manifests with the matching platform. The following example adds the `foo=bar` annotation only to the manifest with the `linux/amd64` platform:
-
-``` {.chroma tabindex="0"}
-$ docker buildx build -t TAG --annotation "manifest[linux/amd64]:foo=bar" --push .
-```
-
-Wildcards are not supported in the platform qualifier; you can\'t specify a type prefix like `manifest[linux/*]` to add annotations only to manifests which has `linux` as the OS platform.
-
-For more information about annotations, see [Annotations](/build/building/annotations/).
-
-### [Create attestations (\--attest)](#attest) {#attest .scroll-mt-20 .flex .items-center .gap-2}
-
-``` {.chroma tabindex="0"}
---attest=type=sbom,...
---attest=type=provenance,...
-```
-
-Create [image attestations](/build/metadata/attestations/). BuildKit currently supports:
-
--   `sbom` - Software Bill of Materials.
-
-    Use `--attest=type=sbom` to generate an SBOM for an image at build-time. Alternatively, you can use the [`--sbom` shorthand](#sbom).
-
-    For more information, see [here](/build/metadata/attestations/sbom/).
-
--   `provenance` - SLSA Provenance
-
-    Use `--attest=type=provenance` to generate provenance for an image at build-time. Alternatively, you can use the [`--provenance` shorthand](#provenance).
-
-    By default, a minimal provenance attestation will be created for the build result, which will only be attached for images pushed to registries.
-
-    For more information, see [here](/build/metadata/attestations/slsa-provenance/).
-
-### [Allow extra privileged entitlement (\--allow)](#allow) {#allow .scroll-mt-20 .flex .items-center .gap-2}
-
-``` {.chroma tabindex="0"}
---allow=ENTITLEMENT
-```
-
-Allow extra privileged entitlement. List of entitlements:
-
--   `network.host` - Allows executions with host networking.
--   `security.insecure` - Allows executions without sandbox. See [related Dockerfile extensions](/reference/dockerfile/#run---security).
--   `device` - Allows access to Container Device Interface (CDI) devices.
-    -   `--allow device` - Grants access to all devices.
-    -   `--allow device=kind|name` - Grants access to a specific device.
-    -   `--allow device=kind|name,alias=kind|name` - Grants access to a specific device, with optional aliasing.
--   `buildx.local.delete` - Allows local outputs using `mode=delete` to delete stale destination files when the destination is the current working directory or outside it.
-
-For BuildKit entitlements to be enabled, the BuildKit daemon also needs to allow them with `--allow-insecure-entitlement` (see [`create --buildkitd-flags`](/reference/cli/docker/buildx/create/#buildkitd-flags)). The `buildx.local.delete` entitlement is checked by Buildx and isn\'t sent to the BuildKit daemon.
-
-``` {.chroma tabindex="0"}
-$ docker buildx create --use --name insecure-builder --buildkitd-flags '--allow-insecure-entitlement security.insecure'
-$ docker buildx build --allow security.insecure .
-```
-
-### [Set build-time variables (\--build-arg)](#build-arg) {#build-arg .scroll-mt-20 .flex .items-center .gap-2}
-
-You can use `ENV` instructions in a Dockerfile to define variable values. These values persist in the built image. Often persistence isn\'t what you want. Users want to specify variables differently depending on which host they build an image on.
-
-A good example is `http_proxy` or source versions for pulling intermediate files. The `ARG` instruction lets Dockerfile authors define values that users can set at build-time using the `--build-arg` flag:
-
-``` {.chroma tabindex="0"}
-$ docker buildx build --build-arg HTTP_PROXY=http://10.20.30.2:1234 --build-arg FTP_PROXY=http://40.50.60.5:4567 .
-```
-
-This flag allows you to pass the build-time variables that are accessed like regular environment variables in the `RUN` instruction of the Dockerfile. These values don\'t persist in the intermediate or final images like `ENV` values do. You must add `--build-arg` for each build argument.
-
-Using this flag doesn\'t alter the output you see when the build process echoes the`ARG` lines from the Dockerfile.
-
-For detailed information on using `ARG` and `ENV` instructions, see the [Dockerfile reference](/reference/dockerfile/).
-
-You can also use the `--build-arg` flag without a value, in which case the daemon propagates the value from the local environment into the Docker container it\'s building:
-
-``` {.chroma tabindex="0"}
-$ export HTTP_PROXY=http://10.20.30.2:1234
-$ docker buildx build --build-arg HTTP_PROXY .
-```
-
-This example is similar to how `docker run -e` works. Refer to the [`docker run` documentation](/reference/cli/docker/container/run/#env) for more information.
-
-There are also useful built-in build arguments, such as:
-
--   `BUILDKIT_CONTEXT_KEEP_GIT_DIR=<bool>`: trigger git context to keep the `.git` directory
--   `BUILDKIT_INLINE_CACHE=<bool>`: inline cache metadata to image config or not
--   `BUILDKIT_MULTI_PLATFORM=<bool>`: opt into deterministic output regardless of multi-platform output or not
-
-``` {.chroma tabindex="0"}
-$ docker buildx build --build-arg BUILDKIT_MULTI_PLATFORM=1 .
-```
-
-Learn more about the built-in build arguments in the [Dockerfile reference docs](/reference/dockerfile/#buildkit-built-in-build-args).
-
-### [Additional build contexts (\--build-context)](#build-context) {#build-context .scroll-mt-20 .flex .items-center .gap-2}
-
-``` {.chroma tabindex="0"}
---build-context=name=VALUE
-```
-
-Define additional build context with specified contents.
-
-In a Dockerfile:
-
--   the context can be accessed when `FROM name` or `--from=name` is used
--   the context overrides a stage called `name` when used as `FROM ... AS name`
--   the context overrides a `#syntax` directive when used as `#syntax=name`
-
-The value can be a:
-
--   local source directory
--   [local OCI layout compliant directory](https://github.com/opencontainers/image-spec/blob/main/image-layout.md)
--   container image
--   Git URL
--   HTTP URL
-
-#### [Use a local path](#local-path) {#local-path .scroll-mt-20 .flex .items-center .gap-2}
-
-Expose a secondary local source directory:
-
-``` {.chroma tabindex="0"}
-$ docker buildx build --build-context project=path/to/project/source .
 # docker buildx build --build-context project=https://github.com/myuser/project.git .
 ```
 
-#### [Use a container image](#docker-image) {#docker-image .scroll-mt-20 .flex .items-center .gap-2}
+#### [Use a container image](#docker-image) {#docker-image .flex .items-center .gap-2}
 
 Use the `docker-image://` scheme.
 
@@ -283,11 +21,11 @@ FROM alpine
 COPY --from=project myfile /
 ```
 
-#### [Use an OCI layout directory as build context](#source-oci-layout) {#source-oci-layout .scroll-mt-20 .flex .items-center .gap-2}
+#### [Use an OCI layout directory as build context](#source-oci-layout) {#source-oci-layout .flex .items-center .gap-2}
 
 Use the `oci-layout:///` scheme.
 
-Source an image from a local [OCI layout compliant directory](https://github.com/opencontainers/image-spec/blob/main/image-layout.md), either by tag, or by digest:
+Source an image from a local [OCI layout compliant directory](https://github.com/opencontainers/image-spec/blob/main/image-layout.md) , either by tag, or by digest:
 
 ``` {.chroma tabindex="0"}
 $ docker buildx build --build-context foo=oci-layout:///path/to/local/layout:<tag>
@@ -303,13 +41,13 @@ COPY --from=foo myfile /
 FROM foo
 ```
 
-The OCI layout directory must be compliant with the [OCI layout specification](https://github.com/opencontainers/image-spec/blob/main/image-layout.md).
+The OCI layout directory must be compliant with the [OCI layout specification](https://github.com/opencontainers/image-spec/blob/main/image-layout.md) .
 
-### [Override the configured builder instance (\--builder)](#builder) {#builder .scroll-mt-20 .flex .items-center .gap-2}
+### [Override the configured builder instance (\--builder)](#builder) {#builder .flex .items-center .gap-2}
 
-Same as [`buildx --builder`](/reference/cli/docker/buildx/#builder).
+Same as [`buildx --builder`](/reference/cli/docker/buildx/#builder) .
 
-### [Use an external cache source for a build (\--cache-from)](#cache-from) {#cache-from .scroll-mt-20 .flex .items-center .gap-2}
+### [Use an external cache source for a build (\--cache-from)](#cache-from) {#cache-from .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 --cache-from=[NAME|type=TYPE[,KEY=VALUE]]
@@ -338,7 +76,7 @@ $ docker buildx build --cache-from=type=s3,region=eu-west-1,bucket=mybucket .
 >
 > More info about cache exporters and available attributes can be found in the [Cache storage backends documentation](/build/cache/backends/)
 
-### [Export build cache to an external cache destination (\--cache-to)](#cache-to) {#cache-to .scroll-mt-20 .flex .items-center .gap-2}
+### [Export build cache to an external cache destination (\--cache-to)](#cache-to) {#cache-to .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 --cache-to=[NAME|type=TYPE[,KEY=VALUE]]
@@ -366,7 +104,7 @@ $ docker buildx build --cache-to=type=s3,region=eu-west-1,bucket=mybucket .
 >
 > More info about cache exporters and available attributes can be found in the [Cache storage backends documentation](/build/cache/backends/)
 
-### [Invoke a frontend method (\--call)](#call) {#call .scroll-mt-20 .flex .items-center .gap-2}
+### [Invoke a frontend method (\--call)](#call) {#call .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 --call=[build|check|outline|targets]
@@ -374,7 +112,7 @@ $ docker buildx build --cache-to=type=s3,region=eu-west-1,bucket=mybucket .
 
 BuildKit frontends can support alternative modes of executions for builds, using frontend methods. Frontend methods are a way to change or extend the behavior of a build invocation, which lets you, for example, inspect, validate, or generate alternative outputs from a build.
 
-The `--call` flag for `docker buildx build` lets you specify the frontend method that you want to execute. If this flag is unspecified, it defaults to executing the build and evaluating [build checks](/reference/build-checks/).
+The `--call` flag for `docker buildx build` lets you specify the frontend method that you want to execute. If this flag is unspecified, it defaults to executing the build and evaluating [build checks](/reference/build-checks/) .
 
 For Dockerfiles, the available methods are:
 
@@ -397,7 +135,7 @@ targets              1.0.0   List all targets current build supports
 subrequests.describe 1.0.0   List available subrequest types
 ```
 
-#### [Descriptions](#descriptions) {#descriptions .scroll-mt-20 .flex .items-center .gap-2}
+#### [Descriptions](#descriptions) {#descriptions .flex .items-center .gap-2}
 
 The [`--call=targets`](#call-targets) and [`--call=outline`](#call-outline) methods include descriptions for build targets and arguments, if available. Descriptions are generated from comments in the Dockerfile. A comment on the line before a `FROM` instruction becomes the description of a build target, and a comment before an `ARG` instruction the description of a build argument. The comment must lead with the name of the stage or argument, for example:
 
@@ -423,9 +161,9 @@ BUILD ARG    VALUE   DESCRIPTION
 GO_VERSION   1.22    sets the Go version for the build
 ```
 
-For more examples on how to write Dockerfile docstrings, check out [the Dockerfile for Docker docs](https://github.com/docker/docs/blob/main/Dockerfile).
+For more examples on how to write Dockerfile docstrings, check out [the Dockerfile for Docker docs](https://github.com/docker/docs/blob/main/Dockerfile) .
 
-#### [Call: check (\--check)](#check) {#check .scroll-mt-20 .flex .items-center .gap-2}
+#### [Call: check (\--check)](#check) {#check .flex .items-center .gap-2}
 
 The `check` method evaluates build checks without executing the build. The `--check` flag is a convenient shorthand for `--call=check`. Use the `check` method to validate the build configuration before starting the build.
 
@@ -446,7 +184,7 @@ Dockerfile:43
 
 Using `--check` without specifying a target evaluates the entire Dockerfile. If you want to evaluate a specific target, use the `--target` flag.
 
-#### [Call: outline](#call-outline) {#call-outline .scroll-mt-20 .flex .items-center .gap-2}
+#### [Call: outline](#call-outline) {#call-outline .flex .items-center .gap-2}
 
 The `outline` method prints the name of the specified target (or the default target, if `--target` isn\'t specified), and the build arguments that the target consumes, along with their default values, if set.
 
@@ -478,7 +216,7 @@ $ docker buildx build \
   --target release https://github.com/docker/docs.git
 ```
 
-#### [Call: targets](#call-targets) {#call-targets .scroll-mt-20 .flex .items-center .gap-2}
+#### [Call: targets](#call-targets) {#call-targets .flex .items-center .gap-2}
 
 The `targets` method lists all the build targets in the Dockerfile. These are the stages that you can build using the `--target` flag. It also indicates the default target, which is the target that will be built when you don\'t specify a target.
 
@@ -505,11 +243,11 @@ test-go-redirects checks that the /go/ redirects are valid
 release (default) is an empty scratch image with only compiled assets
 ```
 
-### [Use a custom parent cgroup (\--cgroup-parent)](#cgroup-parent) {#cgroup-parent .scroll-mt-20 .flex .items-center .gap-2}
+### [Use a custom parent cgroup (\--cgroup-parent)](#cgroup-parent) {#cgroup-parent .flex .items-center .gap-2}
 
-When you run `docker buildx build` with the `--cgroup-parent` option, the daemon runs the containers used in the build with the [corresponding `docker run` flag](/reference/cli/docker/container/run/#cgroup-parent).
+When you run `docker buildx build` with the `--cgroup-parent` option, the daemon runs the containers used in the build with the [corresponding `docker run` flag](/reference/cli/docker/container/run/#cgroup-parent) .
 
-### [Specify a Dockerfile (-f, \--file)](#file) {#file .scroll-mt-20 .flex .items-center .gap-2}
+### [Specify a Dockerfile (-f, \--file)](#file) {#file .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 $ docker buildx build -f [PATH|URL|-] .
@@ -523,7 +261,7 @@ The supported inputs formats are:
 -   [`Remote URL`](#remote-url)
 -   [`Standard input`](#standard-input)
 
-#### [Local file path](#local-file-path) {#local-file-path .scroll-mt-20 .flex .items-center .gap-2}
+#### [Local file path](#local-file-path) {#local-file-path .flex .items-center .gap-2}
 
 To specify a path to a local Dockerfile:
 
@@ -531,7 +269,7 @@ To specify a path to a local Dockerfile:
 $ docker buildx build -f path/to/Dockerfile .
 ```
 
-#### [Remote URL](#remote-url) {#remote-url .scroll-mt-20 .flex .items-center .gap-2}
+#### [Remote URL](#remote-url) {#remote-url .flex .items-center .gap-2}
 
 To specify a URL to a remote Dockerfile:
 
@@ -539,7 +277,7 @@ To specify a URL to a remote Dockerfile:
 $ docker buildx build -f https://raw.githubusercontent.com/docker/buildx/refs/tags/v0.29.0/Dockerfile .
 ```
 
-#### [Standard input](#standard-input) {#standard-input .scroll-mt-20 .flex .items-center .gap-2}
+#### [Standard input](#standard-input) {#standard-input .flex .items-center .gap-2}
 
 To read a Dockerfile from stdin, use `-` as the argument:
 
@@ -547,11 +285,11 @@ To read a Dockerfile from stdin, use `-` as the argument:
 $ cat Dockerfile | docker buildx build -f - .
 ```
 
-### [Load the single-platform build result to `docker images` (\--load)](#load) {#load .scroll-mt-20 .flex .items-center .gap-2}
+### [Load the single-platform build result to `docker images` (\--load)](#load) {#load .flex .items-center .gap-2}
 
-Shorthand for [`--output=type=docker`](#docker). Will automatically load the single-platform build result to `docker images`.
+Shorthand for [`--output=type=docker`](#docker) . Will automatically load the single-platform build result to `docker images`.
 
-### [Write build result metadata to a file (\--metadata-file)](#metadata-file) {#metadata-file .scroll-mt-20 .flex .items-center .gap-2}
+### [Write build result metadata to a file (\--metadata-file)](#metadata-file) {#metadata-file .flex .items-center .gap-2}
 
 To output build metadata such as the image digest, pass the `--metadata-file` flag. The metadata will be written as a JSON object to the specified file. The directory of the specified file must already exist and be writable.
 
@@ -591,7 +329,7 @@ $ cat metadata.json
 >
 > Build warnings (`buildx.build.warnings`) are not included by default. Set the `BUILDX_METADATA_WARNINGS` environment variable to `1` or `true` to include them.
 
-### [Set the networking mode for the RUN instructions during build (\--network)](#network) {#network .scroll-mt-20 .flex .items-center .gap-2}
+### [Set the networking mode for the RUN instructions during build (\--network)](#network) {#network .flex .items-center .gap-2}
 
 Available options for the networking mode are:
 
@@ -599,9 +337,9 @@ Available options for the networking mode are:
 -   `none`: Run with no network access.
 -   `host`: Run in the host's network environment.
 
-Find more details in the [Dockerfile reference](/reference/dockerfile/#run---network).
+Find more details in the [Dockerfile reference](/reference/dockerfile/#run---network) .
 
-### [Ignore build cache for specific stages (\--no-cache-filter)](#no-cache-filter) {#no-cache-filter .scroll-mt-20 .flex .items-center .gap-2}
+### [Ignore build cache for specific stages (\--no-cache-filter)](#no-cache-filter) {#no-cache-filter .flex .items-center .gap-2}
 
 The `--no-cache-filter` lets you specify one or more stages of a multi-stage Dockerfile for which build cache should be ignored. To specify multiple stages, use a comma-separated syntax:
 
@@ -654,15 +392,15 @@ $ docker buildx build --no-cache-filter install,release .
 
 The arguments for the `--no-cache-filter` flag must be names of stages.
 
-### [Set the export action for the build result (-o, \--output)](#output) {#output .scroll-mt-20 .flex .items-center .gap-2}
+### [Set the export action for the build result (-o, \--output)](#output) {#output .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 -o, --output=[PATH,-,type=TYPE[,KEY=VALUE]
 ```
 
-Sets the export action for the build result. The default output, when using the `docker` [build driver](/build/builders/drivers/), is a container image exported to the local image store. The `--output` flag makes this step configurable allows export of results directly to the client\'s filesystem, an OCI image tarball, a registry, and more.
+Sets the export action for the build result. The default output, when using the `docker` [build driver](/build/builders/drivers/) , is a container image exported to the local image store. The `--output` flag makes this step configurable allows export of results directly to the client\'s filesystem, an OCI image tarball, a registry, and more.
 
-Buildx with `docker` driver only supports the local, tarball, and image [exporters](/build/exporters/). The `docker-container` driver supports all exporters.
+Buildx with `docker` driver only supports the local, tarball, and image [exporters](/build/exporters/) . The `docker-container` driver supports all exporters.
 
 If you only specify a filepath as the argument to `--output`, Buildx uses the local exporter. If the value is `-`, Buildx uses the `tar` exporter and writes the output to stdout.
 
@@ -686,7 +424,7 @@ Supported exported types are:
 -   [`image`](#image)
 -   [`registry`](#registry)
 
-#### [`local`](#local) {#local .scroll-mt-20 .flex .items-center .gap-2}
+#### [`local`](#local) {#local .flex .items-center .gap-2}
 
 The `local` export type writes all result files to a directory on the client. The new files will be owned by the current user. On multi-platform builds, all results will be put in subdirectories by their platform.
 
@@ -695,9 +433,9 @@ Attribute key:
 -   `dest` - destination directory where files will be written
 -   `mode` - write mode, either `copy` or `delete`. The default is `copy`. `delete` removes stale files from the destination after exporting the build result. It can be used without `--allow` when `dest` resolves to a subdirectory of the current working directory. If `dest` is the current working directory or resolves outside it, pass `--allow=buildx.local.delete`.
 
-For more information, see [Local and tar exporters](/build/exporters/local-tar/).
+For more information, see [Local and tar exporters](/build/exporters/local-tar/) .
 
-#### [`tar`](#tar) {#tar .scroll-mt-20 .flex .items-center .gap-2}
+#### [`tar`](#tar) {#tar .flex .items-center .gap-2}
 
 The `tar` export type writes all result files as a single tarball on the client. On multi-platform builds all results will be put in subdirectories by their platform.
 
@@ -705,9 +443,9 @@ Attribute key:
 
 -   `dest` - destination path where tarball will be written. "-" writes to stdout.
 
-For more information, see [Local and tar exporters](/build/exporters/local-tar/).
+For more information, see [Local and tar exporters](/build/exporters/local-tar/) .
 
-#### [`oci`](#oci) {#oci .scroll-mt-20 .flex .items-center .gap-2}
+#### [`oci`](#oci) {#oci .flex .items-center .gap-2}
 
 The `oci` export type writes the result image or manifest list as an [OCI image layout](https://github.com/opencontainers/image-spec/blob/v1.0.1/image-layout.md) tarball on the client.
 
@@ -715,22 +453,22 @@ Attribute key:
 
 -   `dest` - destination path where tarball will be written. "-" writes to stdout.
 
-For more information, see [OCI and Docker exporters](/build/exporters/oci-docker/).
+For more information, see [OCI and Docker exporters](/build/exporters/oci-docker/) .
 
-#### [`docker`](#docker) {#docker .scroll-mt-20 .flex .items-center .gap-2}
+#### [`docker`](#docker) {#docker .flex .items-center .gap-2}
 
 The `docker` export type writes the single-platform result image as a [Docker image specification](https://github.com/docker/docker/blob/v20.10.2/image/spec/v1.2.md) tarball on the client. Tarballs created by this exporter are also OCI compatible.
 
-The default image store in Docker Engine doesn\'t support loading multi-platform images. You can enable the containerd image store, or push multi-platform images is to directly push to a registry, see [`registry`](#registry).
+The default image store in Docker Engine doesn\'t support loading multi-platform images. You can enable the containerd image store, or push multi-platform images is to directly push to a registry, see [`registry`](#registry) .
 
 Attribute keys:
 
 -   `dest` - destination path where tarball will be written. If not specified, the tar will be loaded automatically to the local image store.
 -   `context` - name for the Docker context where to import the result
 
-For more information, see [OCI and Docker exporters](/build/exporters/oci-docker/).
+For more information, see [OCI and Docker exporters](/build/exporters/oci-docker/) .
 
-#### [`image`](#image) {#image .scroll-mt-20 .flex .items-center .gap-2}
+#### [`image`](#image) {#image .flex .items-center .gap-2}
 
 The `image` exporter writes the build result as an image or a manifest list. When using `docker` driver the image will appear in `docker images`. Optionally, image can be automatically pushed to a registry by specifying attributes.
 
@@ -739,15 +477,15 @@ Attribute keys:
 -   `name` - name (references) for the new image.
 -   `push` - Boolean to automatically push the image.
 
-For more information, see [Image and registry exporters](/build/exporters/image-registry/).
+For more information, see [Image and registry exporters](/build/exporters/image-registry/) .
 
-#### [`registry`](#registry) {#registry .scroll-mt-20 .flex .items-center .gap-2}
+#### [`registry`](#registry) {#registry .flex .items-center .gap-2}
 
 The `registry` exporter is a shortcut for `type=image,push=true`.
 
-For more information, see [Image and registry exporters](/build/exporters/image-registry/).
+For more information, see [Image and registry exporters](/build/exporters/image-registry/) .
 
-### [Set the target platforms for the build (\--platform)](#platform) {#platform .scroll-mt-20 .flex .items-center .gap-2}
+### [Set the target platforms for the build (\--platform)](#platform) {#platform .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 --platform=value[,value]
@@ -763,7 +501,7 @@ If the `Dockerfile` needs to invoke the `RUN` command, the builder needs runtime
 
 Inside a `Dockerfile`, you can access the current platform value through `TARGETPLATFORM` build argument. Refer to the [Dockerfile reference](/reference/dockerfile/#automatic-platform-args-in-the-global-scope) for the full description of automatic platform argument variants .
 
-You can find the formatting definition for the platform specifier in the [containerd source code](https://github.com/containerd/containerd/blob/v1.4.3/platforms/platforms.go#L63).
+You can find the formatting definition for the platform specifier in the [containerd source code](https://github.com/containerd/containerd/blob/v1.4.3/platforms/platforms.go#L63) .
 
 ``` {.chroma tabindex="0"}
 $ docker buildx build --platform=linux/arm64 .
@@ -771,7 +509,7 @@ $ docker buildx build --platform=linux/amd64,linux/arm64,linux/arm/v7 .
 $ docker buildx build --platform=darwin .
 ```
 
-### [Set type of progress output (\--progress)](#progress) {#progress .scroll-mt-20 .flex .items-center .gap-2}
+### [Set type of progress output (\--progress)](#progress) {#progress .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 --progress=VALUE
@@ -810,37 +548,37 @@ $ docker buildx build --load --progress=plain .
 
 The `rawjson` output marshals the solve status events from BuildKit to JSON lines. This mode is designed to be read by an external program.
 
-### [Create provenance attestations (\--provenance)](#provenance) {#provenance .scroll-mt-20 .flex .items-center .gap-2}
+### [Create provenance attestations (\--provenance)](#provenance) {#provenance .flex .items-center .gap-2}
 
-Shorthand for [`--attest=type=provenance`](#attest), used to configure provenance attestations for the build result. For example, `--provenance=mode=max` can be used as an abbreviation for `--attest=type=provenance,mode=max`.
+Shorthand for [`--attest=type=provenance`](#attest) , used to configure provenance attestations for the build result. For example, `--provenance=mode=max` can be used as an abbreviation for `--attest=type=provenance,mode=max`.
 
 Additionally, `--provenance` can be used with Boolean values to enable or disable provenance attestations. For example, `--provenance=false` disables all provenance attestations, while `--provenance=true` enables all provenance attestations.
 
 By default, a minimal provenance attestation will be created for the build result. Note that the default image store in Docker Engine doesn\'t support attestations. Provenance attestations only persist for images pushed directly to a registry if you use the default image store. Alternatively, you can switch to using the containerd image store.
 
-For more information about provenance attestations, see [here](/build/metadata/attestations/slsa-provenance/).
+For more information about provenance attestations, see [here](/build/metadata/attestations/slsa-provenance/) .
 
-### [Push the build result to a registry (\--push)](#push) {#push .scroll-mt-20 .flex .items-center .gap-2}
+### [Push the build result to a registry (\--push)](#push) {#push .flex .items-center .gap-2}
 
-Shorthand for [`--output=type=registry`](#registry). Will automatically push the build result to registry.
+Shorthand for [`--output=type=registry`](#registry) . Will automatically push the build result to registry.
 
-### [Create SBOM attestations (\--sbom)](#sbom) {#sbom .scroll-mt-20 .flex .items-center .gap-2}
+### [Create SBOM attestations (\--sbom)](#sbom) {#sbom .flex .items-center .gap-2}
 
-Shorthand for [`--attest=type=sbom`](#attest), used to configure SBOM attestations for the build result. For example, `--sbom=generator=<user>/<generator-image>` can be used as an abbreviation for `--attest=type=sbom,generator=<user>/<generator-image>`.
+Shorthand for [`--attest=type=sbom`](#attest) , used to configure SBOM attestations for the build result. For example, `--sbom=generator=<user>/<generator-image>` can be used as an abbreviation for `--attest=type=sbom,generator=<user>/<generator-image>`.
 
 Additionally, `--sbom` can be used with Boolean values to enable or disable SBOM attestations. For example, `--sbom=false` disables all SBOM attestations.
 
 Note that the default image store in Docker Engine doesn\'t support attestations. Provenance attestations only persist for images pushed directly to a registry if you use the default image store. Alternatively, you can switch to using the containerd image store.
 
-For more information, see [here](/build/metadata/attestations/sbom/).
+For more information, see [here](/build/metadata/attestations/sbom/) .
 
-### [Secret to expose to the build (\--secret)](#secret) {#secret .scroll-mt-20 .flex .items-center .gap-2}
+### [Secret to expose to the build (\--secret)](#secret) {#secret .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 --secret=[type=TYPE[,KEY=VALUE]
 ```
 
-Exposes secrets (authentication credentials, tokens) to the build. A secret can be mounted into the build using a `RUN --mount=type=secret` mount in the [Dockerfile](/reference/dockerfile/#run---mounttypesecret). For more information about how to use build secrets, see [Build secrets](/build/building/secrets/).
+Exposes secrets (authentication credentials, tokens) to the build. A secret can be mounted into the build using a `RUN --mount=type=secret` mount in the [Dockerfile](/reference/dockerfile/#run---mounttypesecret) . For more information about how to use build secrets, see [Build secrets](/build/building/secrets/) .
 
 Supported types are:
 
@@ -849,24 +587,24 @@ Supported types are:
 
 Buildx attempts to detect the `type` automatically if unset. If an environment variable with the same key as `id` is set, then Buildx uses `type=env` and the variable value becomes the secret. If no such environment variable is set, and `type` is not set, then Buildx falls back to `type=file`.
 
-#### [`type=file`](#typefile) {#typefile .scroll-mt-20 .flex .items-center .gap-2}
+#### [`type=file`](#typefile) {#typefile .flex .items-center .gap-2}
 
 Source a build secret from a file.
 
-##### [`type=file` synopsis](#typefile-synopsis) {#typefile-synopsis .scroll-mt-20 .flex .items-center .gap-2}
+##### [`type=file` synopsis](#typefile-synopsis) {#typefile-synopsis .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 $ docker buildx build --secret [type=file,]id=ID[,src=FILEPATH] .
 ```
 
-##### [`type=file` attributes](#typefile-attributes) {#typefile-attributes .scroll-mt-20 .flex .items-center .gap-2}
+##### [`type=file` attributes](#typefile-attributes) {#typefile-attributes .flex .items-center .gap-2}
 
   Key               Description                                                                                             Default
   ----------------- ------------------------------------------------------------------------------------------------------- ----------------------------
   `id`              ID of the secret.                                                                                       N/A (this key is required)
   `src`, `source`   Filepath of the file containing the secret value (absolute or relative to current working directory).   `id` if unset.
 
-###### [`type=file` usage](#typefile-usage) {#typefile-usage .scroll-mt-20 .flex .items-center .gap-2}
+###### [`type=file` usage](#typefile-usage) {#typefile-usage .flex .items-center .gap-2}
 
 In the following example, `type=file` is automatically detected because no environment variable matching `aws` (the ID) is set.
 
@@ -882,24 +620,24 @@ RUN --mount=type=secret,id=aws,target=/root/.aws/credentials \
   aws s3 cp s3://... ...
 ```
 
-#### [`type=env`](#typeenv) {#typeenv .scroll-mt-20 .flex .items-center .gap-2}
+#### [`type=env`](#typeenv) {#typeenv .flex .items-center .gap-2}
 
 Source a build secret from an environment variable.
 
-##### [`type=env` synopsis](#typeenv-synopsis) {#typeenv-synopsis .scroll-mt-20 .flex .items-center .gap-2}
+##### [`type=env` synopsis](#typeenv-synopsis) {#typeenv-synopsis .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 $ docker buildx build --secret [type=env,]id=ID[,env=VARIABLE] .
 ```
 
-##### [`type=env` attributes](#typeenv-attributes) {#typeenv-attributes .scroll-mt-20 .flex .items-center .gap-2}
+##### [`type=env` attributes](#typeenv-attributes) {#typeenv-attributes .flex .items-center .gap-2}
 
   Key                      Description                                       Default
   ------------------------ ------------------------------------------------- ----------------------------
   `id`                     ID of the secret.                                 N/A (this key is required)
   `env`, `src`, `source`   Environment variable to source the secret from.   `id` if unset.
 
-##### [`type=env` usage](#typeenv-usage) {#typeenv-usage .scroll-mt-20 .flex .items-center .gap-2}
+##### [`type=env` usage](#typeenv-usage) {#typeenv-usage .flex .items-center .gap-2}
 
 In the following example, `type=env` is automatically detected because an environment variable matching `id` is set.
 
@@ -931,7 +669,7 @@ $ API_KEY=token docker buildx build --secret type=env,id=SECRET_TOKEN,src=API_KE
 >
 > Specifying the environment variable name with `src` or `source`, you are required to set `type=env` explicitly, or else Buildx assumes that the secret is `type=file`, and looks for a file with the name of `src` or `source` (in this case, a file named `API_KEY` relative to the location where the `docker buildx build` command was executed.
 
-### [Shared memory size for build containers (\--shm-size)](#shm-size) {#shm-size .scroll-mt-20 .flex .items-center .gap-2}
+### [Shared memory size for build containers (\--shm-size)](#shm-size) {#shm-size .flex .items-center .gap-2}
 
 Sets the size of the shared memory allocated for build containers when using `RUN` instructions.
 
@@ -941,7 +679,7 @@ The format is `<number><unit>`. `number` must be greater than `0`. Unit is optio
 >
 > In most cases, it is recommended to let the builder automatically determine the appropriate configurations. Manual adjustments should only be considered when specific performance tuning is required for complex build scenarios.
 
-### [SSH agent socket or keys to expose to the build (\--ssh)](#ssh) {#ssh .scroll-mt-20 .flex .items-center .gap-2}
+### [SSH agent socket or keys to expose to the build (\--ssh)](#ssh) {#ssh .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 --ssh=default|<id>[=<socket>|<key>[,<key>]]
@@ -949,7 +687,7 @@ The format is `<number><unit>`. `number` must be greater than `0`. Unit is optio
 
 This can be useful when some commands in your Dockerfile need specific SSH authentication (e.g., cloning a private repository).
 
-`--ssh` exposes SSH agent socket or keys to the build and can be used with the [`RUN --mount=type=ssh` mount](/reference/dockerfile/#run---mounttypessh).
+`--ssh` exposes SSH agent socket or keys to the build and can be used with the [`RUN --mount=type=ssh` mount](/reference/dockerfile/#run---mounttypessh) .
 
 Example to access Gitlab using an SSH agent socket:
 
@@ -970,7 +708,7 @@ $ ssh-add ~/.ssh/id_rsa
 $ docker buildx build --ssh default=$SSH_AUTH_SOCK .
 ```
 
-### [Tag an image (-t, \--tag)](#tag) {#tag .scroll-mt-20 .flex .items-center .gap-2}
+### [Tag an image (-t, \--tag)](#tag) {#tag .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 $ docker buildx build -t docker/apache:2.0 .
@@ -978,7 +716,7 @@ $ docker buildx build -t docker/apache:2.0 .
 
 This examples builds in the same way as the previous example, but it then tags the resulting image. The repository name will be `docker/apache` and the tag `2.0`.
 
-[Read more about valid tags](/reference/cli/docker/image/tag/).
+[Read more about valid tags](/reference/cli/docker/image/tag/) .
 
 You can apply multiple tags to an image. For example, you can apply the `latest` tag to a newly built image and add another tag that references a specific version.
 
@@ -988,7 +726,7 @@ For example, to tag an image both as `docker/fedora-jboss:latest` and `docker/fe
 $ docker buildx build -t docker/fedora-jboss:latest -t docker/fedora-jboss:v2.1 .
 ```
 
-### [Specifying target build stage (\--target)](#target) {#target .scroll-mt-20 .flex .items-center .gap-2}
+### [Specifying target build stage (\--target)](#target) {#target .flex .items-center .gap-2}
 
 When building a Dockerfile with multiple build stages, use the `--target` option to specify an intermediate build stage by name as a final stage for the resulting image. The builder skips commands after the target stage.
 
@@ -1004,7 +742,7 @@ FROM alpine AS production-env
 $ docker buildx build -t mybuildimage --target build-env .
 ```
 
-### [Set ulimits (\--ulimit)](#ulimit) {#ulimit .scroll-mt-20 .flex .items-center .gap-2}
+### [Set ulimits (\--ulimit)](#ulimit) {#ulimit .flex .items-center .gap-2}
 
 `--ulimit` overrides the default ulimits of build\'s containers when using `RUN` instructions and are specified with a soft and hard limit as such: `<type>=<soft limit>[:<hard limit>]`, for example:
 
@@ -1020,7 +758,7 @@ $ docker buildx build --ulimit nofile=1024:1024 .
 >
 > In most cases, it is recommended to let the builder automatically determine the appropriate configurations. Manual adjustments should only be considered when specific performance tuning is required for complex build scenarios.
 
-### [Set CPU and memory limits for build containers (\--resource)](#resource) {#resource .scroll-mt-20 .flex .items-center .gap-2}
+### [Set CPU and memory limits for build containers (\--resource)](#resource) {#resource .flex .items-center .gap-2}
 
 The `--resource` flag constrains the resources available to the containers that run your `RUN` instructions during the build. It\'s repeatable and takes `key=value` pairs, where `key` is one of:
 

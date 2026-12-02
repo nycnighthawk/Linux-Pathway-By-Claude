@@ -1,86 +1,7 @@
 ---
-{"title": "Build context", "url": "https://docs.docker.com/build/building/context/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Build context", "url": "https://docs.docker.com/build/building/context/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Build context {#build-context pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-The `docker build` and `docker buildx build` commands build Docker images from a [Dockerfile](https://docs.docker.com/reference/dockerfile/) and a context.
-
-## [What is a build context?](#what-is-a-build-context) {#what-is-a-build-context .scroll-mt-20 .flex .items-center .gap-2}
-
-The build context is the set of files that your build can access. The positional argument that you pass to the build command specifies the context that you want to use for the build:
-
-``` {.chroma tabindex="0"}
-$ docker build [OPTIONS] PATH | URL | -
-                         ^^^^^^^^^^^^^^
-```
-
-You can pass any of the following inputs as the context for a build:
-
--   The relative or absolute path to a local directory
--   A remote URL of a Git repository, tarball, or plain-text file
--   A plain-text file or tarball piped to the `docker build` command through standard input
-
-### [Filesystem contexts](#filesystem-contexts) {#filesystem-contexts .scroll-mt-20 .flex .items-center .gap-2}
-
-When your build context is a local directory, a remote Git repository, or a tar file, then that becomes the set of files that the builder can access during the build. Build instructions such as `COPY` and `ADD` can refer to any of the files and directories in the context.
-
-A filesystem build context is processed recursively:
-
--   When you specify a local directory or a tarball, all subdirectories are included
--   When you specify a remote Git repository, the repository and all submodules are included
-
-For more information about the different types of filesystem contexts that you can use with your builds, see:
-
--   [Local files](#local-context)
--   [Git repositories](#git-repositories)
--   [Remote tarballs](#remote-tarballs)
-
-### [Text file contexts](#text-file-contexts) {#text-file-contexts .scroll-mt-20 .flex .items-center .gap-2}
-
-When your build context is a plain-text file, the builder interprets the file as a Dockerfile. With this approach, the build doesn\'t use a filesystem context.
-
-For more information, see [empty build context](#empty-context).
-
-## [Local context](#local-context) {#local-context .scroll-mt-20 .flex .items-center .gap-2}
-
-To use a local build context, you can specify a relative or absolute filepath to the `docker build` command. The following example shows a build command that uses the current directory (`.`) as a build context:
-
-``` {.chroma tabindex="0"}
-$ docker build .
-...
-#16 [internal] load build context
-#16 sha256:23ca2f94460dcbaf5b3c3edbaaa933281a4e0ea3d92fe295193e4df44dc68f85
-#16 transferring context: 13.16MB 2.2s done
-...
-```
-
-This makes files and directories in the current working directory available to the builder. The builder loads the files it needs from the build context when needed.
-
-You can also use local tarballs as build context, by piping the tarball contents to the `docker build` command. See [Tarballs](#local-tarballs).
-
-### [Local directories](#local-directories) {#local-directories .scroll-mt-20 .flex .items-center .gap-2}
-
-Consider the following directory structure:
-
-``` {.chroma tabindex="0"}
-.
-├── index.ts
-├── src/
-├── Dockerfile
-├── package.json
-└── package-lock.json
-```
-
-Dockerfile instructions can reference and include these files in the build if you pass this directory as a context.
-
-``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
 FROM node:latest
 WORKDIR /src
@@ -93,7 +14,7 @@ COPY index.ts src .
 $ docker build .
 ```
 
-### [Local context with Dockerfile from stdin](#local-context-with-dockerfile-from-stdin) {#local-context-with-dockerfile-from-stdin .scroll-mt-20 .flex .items-center .gap-2}
+### [Local context with Dockerfile from stdin](#local-context-with-dockerfile-from-stdin) {#local-context-with-dockerfile-from-stdin .flex .items-center .gap-2}
 
 Use the following syntax to build an image using files on your local filesystem, while using a Dockerfile from stdin.
 
@@ -122,7 +43,7 @@ RUN cat /somefile.txt
 EOF
 ```
 
-### [Local tarballs](#local-tarballs) {#local-tarballs .scroll-mt-20 .flex .items-center .gap-2}
+### [Local tarballs](#local-tarballs) {#local-tarballs .flex .items-center .gap-2}
 
 When you pipe a tarball to the build command, the build uses the contents of the tarball as a filesystem context.
 
@@ -152,16 +73,16 @@ The build resolves the Dockerfile from the tarball context. You can use the `--f
 $ docker build --file test.Dockerfile - < foo.tar.gz
 ```
 
-## [Remote context](#remote-context) {#remote-context .scroll-mt-20 .flex .items-center .gap-2}
+## [Remote context](#remote-context) {#remote-context .flex .items-center .gap-2}
 
 You can specify the address of a remote Git repository, tarball, or plain-text file as your build context.
 
--   For Git repositories, the builder automatically clones the repository. See [Git repositories](#git-repositories).
--   For tarballs, the builder downloads and extracts the contents of the tarball. See [Tarballs](#remote-tarballs).
+-   For Git repositories, the builder automatically clones the repository. See [Git repositories](#git-repositories) .
+-   For tarballs, the builder downloads and extracts the contents of the tarball. See [Tarballs](#remote-tarballs) .
 
-If the remote tarball is a text file, the builder receives no [filesystem context](#filesystem-contexts), and instead assumes that the remote file is a Dockerfile. See [Empty build context](#empty-context).
+If the remote tarball is a text file, the builder receives no [filesystem context](#filesystem-contexts) , and instead assumes that the remote file is a Dockerfile. See [Empty build context](#empty-context) .
 
-### [Git repositories](#git-repositories) {#git-repositories .scroll-mt-20 .flex .items-center .gap-2}
+### [Git repositories](#git-repositories) {#git-repositories .flex .items-center .gap-2}
 
 When you pass a URL pointing to the location of a Git repository as an argument to `docker build`, the builder uses the repository as the build context.
 
@@ -175,7 +96,7 @@ $ docker build https://github.com/user/myrepo.git
 
 By default, the builder clones the latest commit on the default branch of the repository that you specify.
 
-#### [URL fragments](#url-fragments) {#url-fragments .scroll-mt-20 .flex .items-center .gap-2}
+#### [URL fragments](#url-fragments) {#url-fragments .flex .items-center .gap-2}
 
 You can append URL fragments to the Git repository address to make the builder clone a specific branch, tag, and subdirectory of a repository.
 
@@ -212,11 +133,11 @@ docker build github.com/docker/buildx#d4f088e689b41353d74f1a0bfcd6d7c0b213aed2
 docker build github.com/docker/buildx#d4f088e
 ```
 
-#### [URL queries](#url-queries) {#url-queries .scroll-mt-20 .flex .items-center .gap-2}
+#### [URL queries](#url-queries) {#url-queries .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.28.0](https://github.com/docker/buildx/releases/tag/v0.28.0) and later, Dockerfile [1.18.0](https://github.com/moby/buildkit/releases/tag/dockerfile%2F1.18.0) and later, and Docker Desktop [4.46.0](https://docs.docker.com/desktop/release-notes/#4460) and later
 
-URL queries are more structured and recommended over [URL fragments](#url-fragments):
+URL queries are more structured and recommended over [URL fragments](#url-fragments) :
 
 ``` {.chroma tabindex="0"}
 $ docker buildx build 'https://github.com/user/myrepo.git?branch=container&subdir=docker'
@@ -253,11 +174,11 @@ $ docker buildx build 'https://github.com/user/myrepo.git?tag=v0.1.0&commit=dead
 >
 > Short commit hash is supported with `checksum` (alias `commit`) query but for `ref`, only the full hash of the commit is supported.
 
-If your BuildKit daemon or Dockerfile frontend doesn\'t support URL queries, set `BUILDX_SEND_GIT_QUERY_AS_INPUT=1` to let Buildx resolve them. This changes the context\'s provenance representation; see the [compatibility setting](https://docs.docker.com/build/building/variables/#buildx_send_git_query_as_input).
+If your BuildKit daemon or Dockerfile frontend doesn\'t support URL queries, set `BUILDX_SEND_GIT_QUERY_AS_INPUT=1` to let Buildx resolve them. This changes the context\'s provenance representation; see the [compatibility setting](https://docs.docker.com/build/building/variables/#buildx_send_git_query_as_input) .
 
-#### [Keep `.git` directory](#keep-git-directory) {#keep-git-directory .scroll-mt-20 .flex .items-center .gap-2}
+#### [Keep `.git` directory](#keep-git-directory) {#keep-git-directory .flex .items-center .gap-2}
 
-By default, BuildKit doesn\'t keep the `.git` directory when using Git contexts. You can configure BuildKit to keep the directory by setting the [`BUILDKIT_CONTEXT_KEEP_GIT_DIR` build argument](https://docs.docker.com/reference/dockerfile/#buildkit-built-in-build-args). This can be useful if you want to retrieve Git information during your build:
+By default, BuildKit doesn\'t keep the `.git` directory when using Git contexts. You can configure BuildKit to keep the directory by setting the [`BUILDKIT_CONTEXT_KEEP_GIT_DIR` build argument](https://docs.docker.com/reference/dockerfile/#buildkit-built-in-build-args) . This can be useful if you want to retrieve Git information during your build:
 
 ``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
@@ -273,17 +194,17 @@ $ docker build \
   https://github.com/user/myrepo.git#main
 ```
 
-#### [Private repositories](#private-repositories) {#private-repositories .scroll-mt-20 .flex .items-center .gap-2}
+#### [Private repositories](#private-repositories) {#private-repositories .flex .items-center .gap-2}
 
 When you specify a Git context that\'s also a private repository, the builder needs you to provide the necessary authentication credentials. You can use either SSH or token-based authentication.
 
-Buildx automatically detects and uses SSH credentials if the Git context you specify is an SSH or Git address. By default, this uses `$SSH_AUTH_SOCK`. You can configure the SSH credentials to use with the [`--ssh` flag](/reference/cli/docker/buildx/build/#ssh).
+Buildx automatically detects and uses SSH credentials if the Git context you specify is an SSH or Git address. By default, this uses `$SSH_AUTH_SOCK`. You can configure the SSH credentials to use with the [`--ssh` flag](/reference/cli/docker/buildx/build/#ssh) .
 
 ``` {.chroma tabindex="0"}
 $ docker buildx build --ssh default git@github.com:user/private.git
 ```
 
-If you want to use token-based authentication instead, you can pass the token using the [`--secret` flag](/reference/cli/docker/buildx/build/#secret).
+If you want to use token-based authentication instead, you can pass the token using the [`--secret` flag](/reference/cli/docker/buildx/build/#secret) .
 
 ``` {.chroma tabindex="0"}
 $ GIT_AUTH_TOKEN=<token> docker buildx build \
@@ -295,7 +216,7 @@ $ GIT_AUTH_TOKEN=<token> docker buildx build \
 >
 > Don\'t use `--build-arg` for secrets.
 
-### [Remote context with Dockerfile from stdin](#remote-context-with-dockerfile-from-stdin) {#remote-context-with-dockerfile-from-stdin .scroll-mt-20 .flex .items-center .gap-2}
+### [Remote context with Dockerfile from stdin](#remote-context-with-dockerfile-from-stdin) {#remote-context-with-dockerfile-from-stdin .flex .items-center .gap-2}
 
 Use the following syntax to build an image using files from a remote URL, while using a Dockerfile from stdin.
 
@@ -316,7 +237,7 @@ COPY hello.c ./
 EOF
 ```
 
-### [Remote tarballs](#remote-tarballs) {#remote-tarballs .scroll-mt-20 .flex .items-center .gap-2}
+### [Remote tarballs](#remote-tarballs) {#remote-tarballs .flex .items-center .gap-2}
 
 If you pass the URL to a remote tarball, the URL itself is sent to the builder.
 
@@ -332,13 +253,13 @@ $ docker build http://server/context.tar.gz
 
 The download operation will be performed on the host where the BuildKit daemon is running. Note that if you\'re using a remote Docker context or a remote builder, that\'s not necessarily the same machine as where you issue the build command. BuildKit fetches the `context.tar.gz` and uses it as the build context. Tarball contexts must be tar archives conforming to the standard `tar` Unix format and can be compressed with any one of the `xz`, `bzip2`, `gzip` or `identity` (no compression) formats.
 
-## [Empty context](#empty-context) {#empty-context .scroll-mt-20 .flex .items-center .gap-2}
+## [Empty context](#empty-context) {#empty-context .flex .items-center .gap-2}
 
 When you use a text file as the build context, the builder interprets the file as a Dockerfile. Using a text file as context means that the build has no filesystem context.
 
 You can build with an empty build context when your Dockerfile doesn\'t depend on any local files.
 
-### [How to build without a context](#how-to-build-without-a-context) {#how-to-build-without-a-context .scroll-mt-20 .flex .items-center .gap-2}
+### [How to build without a context](#how-to-build-without-a-context) {#how-to-build-without-a-context .flex .items-center .gap-2}
 
 You can pass the text file using a standard input stream, or by pointing at the URL of a remote text file.
 
@@ -387,7 +308,7 @@ Dockerfile:2
 ERROR: failed to solve: failed to compute cache key: failed to calculate checksum of ref 7ab2bb61-0c28-432e-abf5-a4c3440bc6b6::4lgfpdf54n5uqxnv9v6ymg7ih: "/main.c": not found
 ```
 
-## [.dockerignore files](#dockerignore-files) {#dockerignore-files .scroll-mt-20 .flex .items-center .gap-2}
+## [.dockerignore files](#dockerignore-files) {#dockerignore-files .flex .items-center .gap-2}
 
 You can use a `.dockerignore` file to exclude files or directories from the build context.
 
@@ -399,7 +320,7 @@ bar
 
 This helps avoid sending unwanted files and directories to the builder, improving build speed, especially when using a remote builder.
 
-### [Filename and location](#filename-and-location) {#filename-and-location .scroll-mt-20 .flex .items-center .gap-2}
+### [Filename and location](#filename-and-location) {#filename-and-location .flex .items-center .gap-2}
 
 When you run a build command, the build client looks for a file named `.dockerignore` in the root directory of the context. If this file exists, the files and directories that match patterns in the files are removed from the build context before it\'s sent to the builder.
 
@@ -422,7 +343,7 @@ If you use multiple Dockerfiles, you can use different ignore-files for each Doc
 
 A Dockerfile-specific ignore-file takes precedence over the `.dockerignore` file at the root of the build context if both exist.
 
-### [Syntax](#syntax) {#syntax .scroll-mt-20 .flex .items-center .gap-2}
+### [Syntax](#syntax) {#syntax .flex .items-center .gap-2}
 
 The `.dockerignore` file is a newline-separated list of patterns similar to the file globs of Unix shells. Leading and trailing slashes in ignore patterns are disregarded. The following patterns all exclude a file or directory named `bar` in the subdirectory `foo` under the root of the build context:
 
@@ -439,7 +360,7 @@ If a line in `.dockerignore` file starts with `#` in column 1, then this line is
 
 If you\'re interested in learning the precise details of the `.dockerignore` pattern matching logic, check out the [moby/patternmatcher repository](https://github.com/moby/patternmatcher/tree/main/ignorefile) on GitHub, which contains the source code.
 
-#### [Matching](#matching) {#matching .scroll-mt-20 .flex .items-center .gap-2}
+#### [Matching](#matching) {#matching .flex .items-center .gap-2}
 
 The following code snippet shows an example `.dockerignore` file.
 
@@ -469,7 +390,7 @@ Beyond Go\'s `filepath.Match` rules, Docker also supports a special wildcard str
 
 You can use the `.dockerignore` file to exclude the `Dockerfile` and `.dockerignore` files. These files are still sent to the builder as they\'re needed for running the build. But you can\'t copy the files into the image using `ADD`, `COPY`, or bind mounts.
 
-#### [Negating matches](#negating-matches) {#negating-matches .scroll-mt-20 .flex .items-center .gap-2}
+#### [Negating matches](#negating-matches) {#negating-matches .flex .items-center .gap-2}
 
 You can prepend lines with a `!` (exclamation mark) to make exceptions to exclusions. The following is an example `.dockerignore` file that uses this mechanism:
 
@@ -500,7 +421,7 @@ README-secret.md
 
 All of the README files are included. The middle line has no effect because `!README*.md` matches `README-secret.md` and comes last.
 
-## [Named contexts](#named-contexts) {#named-contexts .scroll-mt-20 .flex .items-center .gap-2}
+## [Named contexts](#named-contexts) {#named-contexts .flex .items-center .gap-2}
 
 In addition to the default build context (the positional argument to the `docker build` command), you can also pass additional named contexts to builds.
 
@@ -515,7 +436,7 @@ In this example:
 -   The named `docs` context points to the `./docs` directory.
 -   The default context (`.`) points to the current working directory.
 
-### [Using named contexts in a Dockerfile](#using-named-contexts-in-a-dockerfile) {#using-named-contexts-in-a-dockerfile .scroll-mt-20 .flex .items-center .gap-2}
+### [Using named contexts in a Dockerfile](#using-named-contexts-in-a-dockerfile) {#using-named-contexts-in-a-dockerfile .flex .items-center .gap-2}
 
 Dockerfile instructions can reference named contexts as if they are stages in a multi-stage build.
 
@@ -538,11 +459,11 @@ RUN --mount=from=docs,target=/app/docs \
     make manpages
 ```
 
-### [Use cases for named contexts](#use-cases-for-named-contexts) {#use-cases-for-named-contexts .scroll-mt-20 .flex .items-center .gap-2}
+### [Use cases for named contexts](#use-cases-for-named-contexts) {#use-cases-for-named-contexts .flex .items-center .gap-2}
 
 Using named contexts allows for greater flexibility and efficiency when building Docker images. Here are some scenarios where using named contexts can be useful:
 
-#### [Example: combine local and remote sources](#example-combine-local-and-remote-sources) {#example-combine-local-and-remote-sources .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example: combine local and remote sources](#example-combine-local-and-remote-sources) {#example-combine-local-and-remote-sources .flex .items-center .gap-2}
 
 You can define separate named contexts for different types of sources. For example, consider a project where the application source code is local, but the deployment scripts are stored in a Git repository:
 
@@ -563,7 +484,7 @@ COPY . /opt/app
 RUN --mount=from=scripts,target=/scripts /scripts/main.sh
 ```
 
-#### [Example: dynamic builds with custom dependencies](#example-dynamic-builds-with-custom-dependencies) {#example-dynamic-builds-with-custom-dependencies .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example: dynamic builds with custom dependencies](#example-dynamic-builds-with-custom-dependencies) {#example-dynamic-builds-with-custom-dependencies .flex .items-center .gap-2}
 
 In some scenarios, you might need to dynamically inject configuration files or dependencies into the build from external sources. Named contexts make this straightforward by allowing you to mount different configurations without modifying the default build context.
 
@@ -581,7 +502,7 @@ FROM nginx:alpine
 COPY --from=config nginx.conf /etc/nginx/nginx.conf
 ```
 
-#### [Example: pin or override images](#example-pin-or-override-images) {#example-pin-or-override-images .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example: pin or override images](#example-pin-or-override-images) {#example-pin-or-override-images .flex .items-center .gap-2}
 
 You can refer to named contexts in a Dockerfile the same way you can refer to an image. That means you can change an image reference in your Dockerfile by overriding it with a named context. For example, given the following Dockerfile:
 
@@ -597,7 +518,7 @@ docker buildx build --build-context alpine:3.23=docker-image://alpine:edge .
 
 The `docker-image://` prefix marks the context as an image reference. The reference can be a local image or an image in your registry.
 
-### [Named contexts with Bake](#named-contexts-with-bake) {#named-contexts-with-bake .scroll-mt-20 .flex .items-center .gap-2}
+### [Named contexts with Bake](#named-contexts-with-bake) {#named-contexts-with-bake .flex .items-center .gap-2}
 
 [Bake](https://docs.docker.com/build/bake/) is a tool built into `docker build` that lets you manage your build configuration with a configuration file. Bake fully supports named contexts.
 
@@ -619,7 +540,7 @@ This is equivalent to the following CLI invocation:
 $ docker build --build-context docs=./docs .
 ```
 
-#### [Linking targets with named contexts](#linking-targets-with-named-contexts) {#linking-targets-with-named-contexts .scroll-mt-20 .flex .items-center .gap-2}
+#### [Linking targets with named contexts](#linking-targets-with-named-contexts) {#linking-targets-with-named-contexts .flex .items-center .gap-2}
 
 In addition to making complex builds more manageable, Bake also provides additional features on top of what you can do with `docker build` on the CLI. You can use named contexts to create build pipelines, where one target depends on and builds on top of another. For example, consider a Docker build setup where you have two Dockerfiles:
 
@@ -658,7 +579,7 @@ With this configuration, references to `mybaseimage` in `app.Dockerfile` use the
 $ docker buildx bake app
 ```
 
-### [Further reading](#further-reading) {#further-reading .scroll-mt-20 .flex .items-center .gap-2}
+### [Further reading](#further-reading) {#further-reading .flex .items-center .gap-2}
 
 For more information about working with named contexts, see:
 

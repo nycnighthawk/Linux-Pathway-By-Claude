@@ -1,5 +1,5 @@
 ---
-{"title": "Service Administrator Scope of Authority", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/service-administrator-scope-of-authority", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Service Administrator Scope of Authority", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/service-administrator-scope-of-authority", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Service Administrator Scope of Authority

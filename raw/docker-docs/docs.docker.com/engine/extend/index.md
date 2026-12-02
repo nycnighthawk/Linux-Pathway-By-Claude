@@ -1,14 +1,6 @@
 ---
-{"title": "Docker Engine managed plugin system", "url": "https://docs.docker.com/engine/extend/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Docker Engine managed plugin system", "url": "https://docs.docker.com/engine/extend/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Docker Engine managed plugin system {#docker-engine-managed-plugin-system pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 -   [Installing and using a plugin](https://docs.docker.com/engine/extend/#installing-and-using-a-plugin)
 -   [Developing a plugin](https://docs.docker.com/engine/extend/#developing-a-plugin)
@@ -16,13 +8,13 @@ Table of contents
 
 Docker Engine\'s plugin system lets you install, start, stop, and remove plugins using Docker Engine.
 
-For information about legacy (non-managed) plugins, refer to [Understand legacy Docker Engine plugins](https://docs.docker.com/engine/extend/legacy_plugins/).
+For information about legacy (non-managed) plugins, refer to [Understand legacy Docker Engine plugins](https://docs.docker.com/engine/extend/legacy_plugins/) .
 
 > Note
 >
 > Docker Engine managed plugins are currently not supported on Windows daemons.
 
-## [Installing and using a plugin](#installing-and-using-a-plugin) {#installing-and-using-a-plugin .scroll-mt-20 .flex .items-center .gap-2}
+## [Installing and using a plugin](#installing-and-using-a-plugin) {#installing-and-using-a-plugin .flex .items-center .gap-2}
 
 Plugins are distributed as Docker images and can be hosted on Docker Hub or on a private registry.
 
@@ -32,7 +24,7 @@ To check the status of installed plugins, use the `docker plugin ls` command. Pl
 
 After a plugin is installed, you can use it as an option for another Docker operation, such as creating a volume.
 
-In the following example, you install the [`rclone` plugin](https://rclone.org/docker/), verify that it is enabled, and use it to create a volume.
+In the following example, you install the [`rclone` plugin](https://rclone.org/docker/) , verify that it is enabled, and use it to create a volume.
 
 > Note
 >
@@ -115,11 +107,11 @@ In the following example, you install the [`rclone` plugin](https://rclone.org/d
     sshvolume
     ```
 
-To disable a plugin, use the `docker plugin disable` command. To completely remove it, use the `docker plugin remove` command. For other available commands and options, see the [command line reference](https://docs.docker.com/reference/cli/docker/).
+To disable a plugin, use the `docker plugin disable` command. To completely remove it, use the `docker plugin remove` command. For other available commands and options, see the [command line reference](https://docs.docker.com/reference/cli/docker/) .
 
-## [Developing a plugin](#developing-a-plugin) {#developing-a-plugin .scroll-mt-20 .flex .items-center .gap-2}
+## [Developing a plugin](#developing-a-plugin) {#developing-a-plugin .flex .items-center .gap-2}
 
-#### [The rootfs directory](#the-rootfs-directory) {#the-rootfs-directory .scroll-mt-20 .flex .items-center .gap-2}
+#### [The rootfs directory](#the-rootfs-directory) {#the-rootfs-directory .flex .items-center .gap-2}
 
 The `rootfs` directory represents the root filesystem of the plugin. In this example, it was created from a Dockerfile:
 
@@ -138,9 +130,9 @@ $ docker rm -vf "$id"
 $ docker rmi rootfsimage
 ```
 
-#### [The config.json file](#the-configjson-file) {#the-configjson-file .scroll-mt-20 .flex .items-center .gap-2}
+#### [The config.json file](#the-configjson-file) {#the-configjson-file .flex .items-center .gap-2}
 
-The `config.json` file describes the plugin. See the [plugins config reference](https://docs.docker.com/engine/extend/config/).
+The `config.json` file describes the plugin. See the [plugins config reference](https://docs.docker.com/engine/extend/config/) .
 
 Consider the following `config.json` file.
 
@@ -164,13 +156,13 @@ Consider the following `config.json` file.
 
 This plugin is a volume driver. It requires a `host` network and the `CAP_SYS_ADMIN` capability. It depends upon the `/docker-volume-sshfs` entrypoint and uses the `/run/docker/plugins/sshfs.sock` socket to communicate with Docker Engine. This plugin has no runtime parameters.
 
-#### [Creating the plugin](#creating-the-plugin) {#creating-the-plugin .scroll-mt-20 .flex .items-center .gap-2}
+#### [Creating the plugin](#creating-the-plugin) {#creating-the-plugin .flex .items-center .gap-2}
 
 A new plugin can be created by running `docker plugin create <plugin-name> ./path/to/plugin/data` where the plugin data contains a plugin configuration file `config.json` and a root filesystem in subdirectory `rootfs`.
 
 After that the plugin `<plugin-name>` will show up in `docker plugin ls`. Plugins can be pushed to remote registries with `docker plugin push <plugin-name>`.
 
-## [Debugging plugins](#debugging-plugins) {#debugging-plugins .scroll-mt-20 .flex .items-center .gap-2}
+## [Debugging plugins](#debugging-plugins) {#debugging-plugins .flex .items-center .gap-2}
 
 Stdout of a plugin is redirected to dockerd logs. Such entries have a `plugin=<ID>` suffix. Here are a few examples of commands for pluginID `f52a3df433b9aceee436eaada0752f5797aab1de47e5485f1690a073b860ff62` and their corresponding log entries in the docker daemon logs.
 
@@ -198,7 +190,7 @@ INFO[0421] Path Called...    Returned path /data/samplevol  plugin=f52a3df433b9a
 INFO[0421] Unmount Called... Unmounted samplevol            plugin=f52a3df433b9aceee436eaada0752f5797aab1de47e5485f1690a073b860ff62
 ```
 
-#### [Using runc to obtain logfiles and shell into the plugin.](#using-runc-to-obtain-logfiles-and-shell-into-the-plugin) {#using-runc-to-obtain-logfiles-and-shell-into-the-plugin .scroll-mt-20 .flex .items-center .gap-2}
+#### [Using runc to obtain logfiles and shell into the plugin.](#using-runc-to-obtain-logfiles-and-shell-into-the-plugin) {#using-runc-to-obtain-logfiles-and-shell-into-the-plugin .flex .items-center .gap-2}
 
 Use `runc`, the default docker container runtime, for debugging plugins by collecting plugin logs redirected to a file.
 
@@ -221,7 +213,7 @@ If the plugin has a built-in shell, then exec into the plugin can be done as fol
 $ sudo runc --root /run/docker/runtime-runc/plugins.moby exec -t 93f1e7dbfe11c938782c2993628c895cf28e2274072c4a346a6002446c949b25 sh
 ```
 
-#### [Using curl to debug plugin socket issues.](#using-curl-to-debug-plugin-socket-issues) {#using-curl-to-debug-plugin-socket-issues .scroll-mt-20 .flex .items-center .gap-2}
+#### [Using curl to debug plugin socket issues.](#using-curl-to-debug-plugin-socket-issues) {#using-curl-to-debug-plugin-socket-issues .flex .items-center .gap-2}
 
 To verify if the plugin API socket that the docker daemon communicates with is responsive, use curl. In this example, we will make API calls from the docker host to volume and network plugins using curl 7.47.0 to ensure that the plugin is listening on the said socket. For a well functioning plugin, these basic requests should work. Note that plugin sockets are available on the host under `/var/run/docker/plugins/<pluginID>`
 

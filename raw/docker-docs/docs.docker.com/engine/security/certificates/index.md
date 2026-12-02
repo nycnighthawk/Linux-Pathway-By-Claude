@@ -1,22 +1,14 @@
 ---
-{"title": "Verify repository client with certificates", "url": "https://docs.docker.com/engine/security/certificates/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Verify repository client with certificates", "url": "https://docs.docker.com/engine/security/certificates/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Verify repository client with certificates {#verify-repository-client-with-certificates pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-In [Running Docker with HTTPS](https://docs.docker.com/engine/security/protect-access/), you learned that, by default, Docker runs via a non-networked Unix socket and TLS must be enabled in order to have the Docker client and the daemon communicate securely over HTTPS. TLS ensures authenticity of the registry endpoint and that traffic to/from registry is encrypted.
+In [Running Docker with HTTPS](https://docs.docker.com/engine/security/protect-access/) , you learned that, by default, Docker runs via a non-networked Unix socket and TLS must be enabled in order to have the Docker client and the daemon communicate securely over HTTPS. TLS ensures authenticity of the registry endpoint and that traffic to/from registry is encrypted.
 
 This article demonstrates how to ensure the traffic between the Docker registry server and the Docker daemon (a client of the registry server) is encrypted and properly authenticated using certificate-based client-server authentication.
 
 We show you how to install a Certificate Authority (CA) root certificate for the registry and how to set the client TLS certificate for verification.
 
-## [Understand the configuration](#understand-the-configuration) {#understand-the-configuration .scroll-mt-20 .flex .items-center .gap-2}
+## [Understand the configuration](#understand-the-configuration) {#understand-the-configuration .flex .items-center .gap-2}
 
 A custom certificate is configured by creating a directory under the daemon\'s certificate root using the same name as the registry\'s hostname, such as `localhost`. All `*.crt` files are added to this directory as CA roots.
 
@@ -50,7 +42,7 @@ The following illustrates a configuration with custom certificates:
 
 The preceding example is operating-system specific and is for illustrative purposes only. You should consult your operating system documentation for creating an os-provided bundled certificate chain.
 
-## [Create the client certificates](#create-the-client-certificates) {#create-the-client-certificates .scroll-mt-20 .flex .items-center .gap-2}
+## [Create the client certificates](#create-the-client-certificates) {#create-the-client-certificates .flex .items-center .gap-2}
 
 Use OpenSSL\'s `genrsa` and `req` commands to first generate an RSA key and then use the key to create the certificate.
 
@@ -63,7 +55,7 @@ $ openssl req -new -x509 -text -key client.key -out client.cert
 >
 > These TLS commands only generate a working set of certificates on Linux. The version of OpenSSL in macOS is incompatible with the type of certificate Docker requires.
 
-## [Troubleshooting tips](#troubleshooting-tips) {#troubleshooting-tips .scroll-mt-20 .flex .items-center .gap-2}
+## [Troubleshooting tips](#troubleshooting-tips) {#troubleshooting-tips .flex .items-center .gap-2}
 
 The Docker daemon interprets `.crt` files as CA certificates and `.cert` files as client certificates. If a CA certificate is accidentally given the extension `.cert` instead of the correct `.crt` extension, the Docker daemon logs the following error message:
 
@@ -81,7 +73,7 @@ If the Docker registry is accessed without a port number, do not add the port to
        └── ca.crt
 ```
 
-## [Related information](#related-information) {#related-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Related information](#related-information) {#related-information .flex .items-center .gap-2}
 
 -   [Use trusted images](https://docs.docker.com/engine/security/trust/)
 -   [Protect the Docker daemon socket](https://docs.docker.com/engine/security/protect-access/)

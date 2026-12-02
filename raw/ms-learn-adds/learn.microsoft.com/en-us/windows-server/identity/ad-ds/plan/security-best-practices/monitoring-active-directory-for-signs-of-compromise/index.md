@@ -1,5 +1,5 @@
 ---
-{"title": "Monitoring Active Directory for Signs of Compromise", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/monitoring-active-directory-for-signs-of-compromise", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Monitoring Active Directory for Signs of Compromise", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/monitoring-active-directory-for-signs-of-compromise", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Monitoring Active Directory for Signs of Compromise
@@ -676,6 +676,8 @@ Auditing subcategories can be configured by using several methods, including Gro
 -   [How to use Group Policy to configure detailed security auditing settings for Windows Vista-based and Windows Server 2008-based computers in a Windows Server 2008 domain, in a Windows Server 2003 domain, or in a Windows 2000 domain](/en-us/troubleshoot/windows-server/group-policy/configure-group-policies-set-security)
 
 -   [Advanced Security Audit Policy Step-by-Step Guide](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd408940(v=ws.10))
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

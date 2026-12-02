@@ -1,14 +1,6 @@
 ---
-{"title": "Host network driver", "url": "https://docs.docker.com/engine/network/drivers/host/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Host network driver", "url": "https://docs.docker.com/engine/network/drivers/host/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Host network driver {#host-network-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 If you use the `host` network mode for a container, that container\'s network stack isn\'t isolated from the Docker host (the container shares the host\'s networking namespace), and the container doesn\'t get its own IP-address allocated. For instance, if you run a container which binds to port 80 and you use `host` networking, the container\'s application is available on port 80 on the host\'s IP address.
 
@@ -27,7 +19,7 @@ Host mode networking can be useful for the following use cases:
 
 This is because it doesn\'t require network address translation (NAT), and no \"userland-proxy\" is created for each port.
 
-## [Platform support](#platform-support) {#platform-support .scroll-mt-20 .flex .items-center .gap-2}
+## [Platform support](#platform-support) {#platform-support .flex .items-center .gap-2}
 
 The host networking driver is supported on:
 
@@ -40,7 +32,7 @@ The host networking driver is supported on:
 
 You can also use a `host` network for a swarm service, by passing `--network host` to the `docker service create` command. In this case, control traffic (traffic related to managing the swarm and the service) is still sent across an overlay network, but the individual swarm service containers send data using the Docker daemon\'s host network and ports. This creates some extra limitations. For instance, if a service container binds to port 80, only one service container can run on a given swarm node.
 
-## [Docker Desktop](#docker-desktop) {#docker-desktop .scroll-mt-20 .flex .items-center .gap-2}
+## [Docker Desktop](#docker-desktop) {#docker-desktop .flex .items-center .gap-2}
 
 Host networking is supported on Docker Desktop version 4.34 and later. To enable this feature:
 
@@ -52,7 +44,7 @@ Host networking is supported on Docker Desktop version 4.34 and later. To enable
 
 This feature works in both directions. This means you can access a server that is running in a container from your host and you can access servers running on your host from any container that is started with host networking enabled. TCP as well as UDP are supported as communication protocols.
 
-### [Examples](#examples) {#examples .scroll-mt-20 .flex .items-center .gap-2}
+### [Examples](#examples) {#examples .flex .items-center .gap-2}
 
 The following command starts netcat in a container that listens on port `8000`:
 
@@ -80,23 +72,23 @@ If you then want to access a service on your host from the container (in this ex
 $ nc localhost 80
 ```
 
-### [Limitations](#limitations) {#limitations .scroll-mt-20 .flex .items-center .gap-2}
+### [Limitations](#limitations) {#limitations .flex .items-center .gap-2}
 
 -   Processes inside the container cannot bind to the IP addresses of the host because the container has no direct access to the interfaces of the host.
 -   The host network feature of Docker Desktop works on layer 4. This means that unlike with Docker on Linux, network protocols that operate below TCP or UDP are not supported.
 -   This feature doesn\'t work with Enhanced Container Isolation enabled, since isolating your containers from the host and allowing them access to the host network contradict each other.
 -   Only Linux containers are supported. Host networking does not work with Windows containers.
 
-## [Usage example](#usage-example) {#usage-example .scroll-mt-20 .flex .items-center .gap-2}
+## [Usage example](#usage-example) {#usage-example .flex .items-center .gap-2}
 
 This example shows how to start an Nginx container that binds directly to port 80 on the Docker host. From a networking perspective, this provides the same level of isolation as if Nginx were running directly on the host, but the container remains isolated in all other aspects (storage, process namespace, user namespace).
 
-### [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
+### [Prerequisites](#prerequisites) {#prerequisites .flex .items-center .gap-2}
 
--   Port 80 must be available on the Docker host. To make Nginx listen on a different port, see the [Nginx image documentation](https://hub.docker.com/_/nginx/).
+-   Port 80 must be available on the Docker host. To make Nginx listen on a different port, see the [Nginx image documentation](https://hub.docker.com/_/nginx/) .
 -   The host networking driver only works on Linux hosts, and as an opt-in feature in Docker Desktop version 4.34 and later.
 
-### [Steps](#steps) {#steps .scroll-mt-20 .flex .items-center .gap-2}
+### [Steps](#steps) {#steps .flex .items-center .gap-2}
 
 1.  Create and start the container as a detached process. The `--rm` option removes the container when it exits. The `-d` flag starts it in the background:
 
@@ -104,7 +96,7 @@ This example shows how to start an Nginx container that binds directly to port 8
     $ docker run --rm -d --network host --name my_nginx nginx
     ```
 
-2.  Access Nginx by browsing to [http://localhost:80/](http://localhost:80/).
+2.  Access Nginx by browsing to [http://localhost:80/](http://localhost:80/) .
 
 3.  Examine your network stack:
 
@@ -126,7 +118,7 @@ This example shows how to start an Nginx container that binds directly to port 8
     $ docker container stop my_nginx
     ```
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 -   Learn about [networking from the container\'s point of view](https://docs.docker.com/engine/network/)
 -   Learn about [bridge networks](https://docs.docker.com/engine/network/drivers/bridge/)

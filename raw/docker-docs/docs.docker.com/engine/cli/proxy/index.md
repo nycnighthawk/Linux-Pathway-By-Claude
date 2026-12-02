@@ -1,18 +1,10 @@
 ---
-{"title": "Use a proxy server with the Docker CLI", "url": "https://docs.docker.com/engine/cli/proxy/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Use a proxy server with the Docker CLI", "url": "https://docs.docker.com/engine/cli/proxy/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Use a proxy server with the Docker CLI {#use-a-proxy-server-with-the-docker-cli pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 This page describes how to configure the Docker CLI to use proxies via environment variables in containers.
 
-This page doesn\'t describe how to configure proxies for Docker Desktop. For instructions, see [configuring Docker Desktop to use HTTP/HTTPS proxies](https://docs.docker.com/desktop/settings-and-maintenance/settings/#proxies).
+This page doesn\'t describe how to configure proxies for Docker Desktop. For instructions, see [configuring Docker Desktop to use HTTP/HTTPS proxies](https://docs.docker.com/desktop/settings-and-maintenance/settings/#proxies) .
 
 If you\'re running Docker Engine without Docker Desktop, refer to [Configure the Docker daemon to use a proxy](https://docs.docker.com/engine/daemon/proxy/) to learn how to configure a proxy server for the Docker daemon (`dockerd`) itself.
 
@@ -25,9 +17,9 @@ If your container needs to use an HTTP, HTTPS, or FTP proxy server, you can conf
 >
 > Unfortunately, there\'s no standard that defines how web clients should handle proxy environment variables, or the format for defining them.
 >
-> If you\'re interested in the history of these variables, check out this blog post on the subject, by the GitLab team: [We need to talk: Can we standardize NO_PROXY?](https://about.gitlab.com/blog/2021/01/27/we-need-to-talk-no-proxy/).
+> If you\'re interested in the history of these variables, check out this blog post on the subject, by the GitLab team: [We need to talk: Can we standardize NO_PROXY?](https://about.gitlab.com/blog/2021/01/27/we-need-to-talk-no-proxy/) .
 
-## [Configure the Docker client](#configure-the-docker-client) {#configure-the-docker-client .scroll-mt-20 .flex .items-center .gap-2}
+## [Configure the Docker client](#configure-the-docker-client) {#configure-the-docker-client .flex .items-center .gap-2}
 
 You can add proxy configurations for the Docker client using a JSON configuration file, located in `~/.docker/config.json`. Builds and containers use the configuration specified in this file.
 
@@ -63,11 +55,11 @@ The following table describes the available configuration parameters.
 
 These settings are used to configure proxy environment variables for containers only, and not used as proxy settings for the Docker CLI or the Docker Engine itself. Refer to the [environment variables](/reference/cli/docker/#environment-variables) and [configure the Docker daemon to use a proxy server](https://docs.docker.com/engine/daemon/proxy/) sections for configuring proxy settings for the CLI and daemon.
 
-### [Run containers with a proxy configuration](#run-containers-with-a-proxy-configuration) {#run-containers-with-a-proxy-configuration .scroll-mt-20 .flex .items-center .gap-2}
+### [Run containers with a proxy configuration](#run-containers-with-a-proxy-configuration) {#run-containers-with-a-proxy-configuration .flex .items-center .gap-2}
 
 When you start a container, its proxy-related environment variables are set to reflect your proxy configuration in `~/.docker/config.json`.
 
-For example, assuming a proxy configuration like the example shown in the [earlier section](#configure-the-docker-client), environment variables for containers that you run are set as follows:
+For example, assuming a proxy configuration like the example shown in the [earlier section](#configure-the-docker-client) , environment variables for containers that you run are set as follows:
 
 ``` {.chroma tabindex="0"}
 $ docker run --rm alpine sh -c 'env | grep -i  _PROXY'
@@ -79,11 +71,11 @@ no_proxy=*.test.example.com,.example.org,127.0.0.0/8
 NO_PROXY=*.test.example.com,.example.org,127.0.0.0/8
 ```
 
-### [Build with a proxy configuration](#build-with-a-proxy-configuration) {#build-with-a-proxy-configuration .scroll-mt-20 .flex .items-center .gap-2}
+### [Build with a proxy configuration](#build-with-a-proxy-configuration) {#build-with-a-proxy-configuration .flex .items-center .gap-2}
 
 When you invoke a build, proxy-related build arguments are pre-populated automatically, based on the proxy settings in your Docker client configuration file.
 
-Assuming a proxy configuration like the example shown in the [earlier section](#configure-the-docker-client), environment are set as follows during builds:
+Assuming a proxy configuration like the example shown in the [earlier section](#configure-the-docker-client) , environment are set as follows during builds:
 
 ``` {.chroma tabindex="0"}
 $ docker build \
@@ -106,7 +98,7 @@ EOF
 #5 DONE 0.1s
 ```
 
-### [Configure proxy settings per daemon](#configure-proxy-settings-per-daemon) {#configure-proxy-settings-per-daemon .scroll-mt-20 .flex .items-center .gap-2}
+### [Configure proxy settings per daemon](#configure-proxy-settings-per-daemon) {#configure-proxy-settings-per-daemon .flex .items-center .gap-2}
 
 The `default` key under `proxies` in `~/.docker/config.json` configures the proxy settings for all daemons that the client connects to. To configure the proxies for individual daemons, use the address of the daemon instead of the `default` key.
 
@@ -127,9 +119,9 @@ The following example configures both a default proxy config, and a no-proxy ove
 }
 ```
 
-## [Set proxy using the CLI](#set-proxy-using-the-cli) {#set-proxy-using-the-cli .scroll-mt-20 .flex .items-center .gap-2}
+## [Set proxy using the CLI](#set-proxy-using-the-cli) {#set-proxy-using-the-cli .flex .items-center .gap-2}
 
-Instead of [configuring the Docker client](#configure-the-docker-client), you can specify proxy configurations on the command-line when you invoke the `docker build` and `docker run` commands.
+Instead of [configuring the Docker client](#configure-the-docker-client) , you can specify proxy configurations on the command-line when you invoke the `docker build` and `docker run` commands.
 
 Proxy configuration on the command-line uses the `--build-arg` flag for builds, and the `--env` flag for when you want to run containers with a proxy.
 
@@ -138,9 +130,9 @@ $ docker build --build-arg HTTP_PROXY="http://proxy.example.com:3128" .
 $ docker run --env HTTP_PROXY="http://proxy.example.com:3128" redis
 ```
 
-For a list of all the proxy-related build arguments that you can use with the `docker build` command, see [Predefined ARGs](https://docs.docker.com/reference/dockerfile/#predefined-args). These proxy values are only available in the build container. They\'re not included in the build output.
+For a list of all the proxy-related build arguments that you can use with the `docker build` command, see [Predefined ARGs](https://docs.docker.com/reference/dockerfile/#predefined-args) . These proxy values are only available in the build container. They\'re not included in the build output.
 
-## [Proxy as environment variable for builds](#proxy-as-environment-variable-for-builds) {#proxy-as-environment-variable-for-builds .scroll-mt-20 .flex .items-center .gap-2}
+## [Proxy as environment variable for builds](#proxy-as-environment-variable-for-builds) {#proxy-as-environment-variable-for-builds .flex .items-center .gap-2}
 
 Don\'t use the `ENV` Dockerfile instruction to specify proxy settings for builds. Use build arguments instead.
 

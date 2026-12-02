@@ -1,5 +1,5 @@
 ---
-{"title": "Deploying AD DS in a New Organization", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/deploying-ad-ds-in-a-new-organization", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Deploying AD DS in a New Organization", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/deploying-ad-ds-in-a-new-organization", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Deploying AD DS in a New Organization

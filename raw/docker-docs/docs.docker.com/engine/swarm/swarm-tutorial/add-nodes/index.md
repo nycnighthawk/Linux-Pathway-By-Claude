@@ -1,12 +1,6 @@
 ---
-{"title": "Add nodes to the swarm", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/add-nodes/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Add nodes to the swarm", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/add-nodes/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Add nodes to the swarm {#add-nodes-to-the-swarm pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 Once you\'ve [created a swarm](https://docs.docker.com/engine/swarm/swarm-tutorial/create-swarm/) with a manager node, you\'re ready to add worker nodes.
 
@@ -60,7 +54,7 @@ Once you\'ve [created a swarm](https://docs.docker.com/engine/swarm/swarm-tutori
 
     Swarm management commands like `docker node ls` only work on manager nodes.
 
-## [What\'s next?](#whats-next) {#whats-next .scroll-mt-20 .flex .items-center .gap-2}
+## [What\'s next?](#whats-next) {#whats-next .flex .items-center .gap-2}
 
 Now your swarm consists of a manager and two worker nodes. Next, you\'ll deploy a service.
 

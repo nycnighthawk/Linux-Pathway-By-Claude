@@ -1,12 +1,6 @@
 ---
-{"title": "Scale the service in the swarm", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/scale-service/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Scale the service in the swarm", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/scale-service/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Scale the service in the swarm {#scale-the-service-in-the-swarm pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 Once you have [deployed a service](https://docs.docker.com/engine/swarm/swarm-tutorial/deploy-service/) to a swarm, you are ready to use the Docker CLI to scale the number of containers in the service. Containers running in a service are called tasks.
 
@@ -52,7 +46,7 @@ Once you have [deployed a service](https://docs.docker.com/engine/swarm/swarm-tu
 
     If you want to see the containers running on other nodes, ssh into those nodes and run the `docker ps` command.
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 At this point in the tutorial, you\'re finished with the `helloworld` service. Next, you\'ll delete the service
 

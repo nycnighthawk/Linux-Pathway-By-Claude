@@ -1,22 +1,14 @@
 ---
-{"title": "Docker daemon configuration overview", "url": "https://docs.docker.com/engine/daemon/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Docker daemon configuration overview", "url": "https://docs.docker.com/engine/daemon/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Docker daemon configuration overview {#docker-daemon-configuration-overview pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 This page shows you how to customize the Docker daemon, `dockerd`.
 
 > Note
 >
-> This page is for users who\'ve installed Docker Engine manually. If you\'re using Docker Desktop, refer to the [settings page](https://docs.docker.com/desktop/settings-and-maintenance/settings/#docker-engine).
+> This page is for users who\'ve installed Docker Engine manually. If you\'re using Docker Desktop, refer to the [settings page](https://docs.docker.com/desktop/settings-and-maintenance/settings/#docker-engine) .
 
-## [Configure the Docker daemon](#configure-the-docker-daemon) {#configure-the-docker-daemon .scroll-mt-20 .flex .items-center .gap-2}
+## [Configure the Docker daemon](#configure-the-docker-daemon) {#configure-the-docker-daemon .flex .items-center .gap-2}
 
 There are two ways to configure the Docker daemon:
 
@@ -25,7 +17,7 @@ There are two ways to configure the Docker daemon:
 
 You can use both of these options together as long as you don\'t specify the same option both as a flag and in the JSON file. If that happens, the Docker daemon won\'t start and prints an error message.
 
-### [Configuration file](#configuration-file) {#configuration-file .scroll-mt-20 .flex .items-center .gap-2}
+### [Configuration file](#configuration-file) {#configuration-file .flex .items-center .gap-2}
 
 The following table shows the location where the Docker daemon expects to find the configuration file by default, depending on your system and how you\'re running the daemon.
 
@@ -41,7 +33,7 @@ You can also explicitly specify the location of the configuration file on startu
 
 Learn about the available configuration options in the [dockerd reference docs](https://docs.docker.com/reference/cli/dockerd/#daemon-configuration-file)
 
-### [Configuration using flags](#configuration-using-flags) {#configuration-using-flags .scroll-mt-20 .flex .items-center .gap-2}
+### [Configuration using flags](#configuration-using-flags) {#configuration-using-flags .flex .items-center .gap-2}
 
 You can also start the Docker daemon manually and configure it using flags. This can be useful for troubleshooting problems.
 
@@ -55,7 +47,7 @@ $ dockerd --debug \
   --host tcp://192.168.59.3:2376
 ```
 
-#### [Listen on a Unix socket on Windows](#listen-on-a-unix-socket-on-windows) {#listen-on-a-unix-socket-on-windows .scroll-mt-20 .flex .items-center .gap-2}
+#### [Listen on a Unix socket on Windows](#listen-on-a-unix-socket-on-windows) {#listen-on-a-unix-socket-on-windows .flex .items-center .gap-2}
 
 Starting with Docker Engine 29.5, you can configure `dockerd` on Windows to listen on a Unix socket. This setting is optional. The default Windows endpoint remains the `npipe` named pipe.
 
@@ -75,13 +67,13 @@ Configure the Docker client to use the same socket:
 PS C:\> docker -H unix://C:/Users/<USER>/docker.sock info
 ```
 
-Learn about the available configuration options in the [dockerd reference docs](https://docs.docker.com/reference/cli/dockerd/), or by running:
+Learn about the available configuration options in the [dockerd reference docs](https://docs.docker.com/reference/cli/dockerd/) , or by running:
 
 ``` {.chroma tabindex="0"}
 $ dockerd --help
 ```
 
-## [Daemon data directory](#daemon-data-directory) {#daemon-data-directory .scroll-mt-20 .flex .items-center .gap-2}
+## [Daemon data directory](#daemon-data-directory) {#daemon-data-directory .flex .items-center .gap-2}
 
 The Docker daemon persists all data in a single directory. This tracks everything related to Docker, including containers, images, volumes, service definition, and secrets.
 
@@ -94,7 +86,7 @@ When using the [containerd image store](https://docs.docker.com/engine/storage/c
 
 When using [classic storage drivers](https://docs.docker.com/engine/storage/drivers/) like `overlay2` (the default for upgraded installations), all data is stored in `/var/lib/docker`.
 
-### [Configure the data directory location](#configure-the-data-directory-location) {#configure-the-data-directory-location .scroll-mt-20 .flex .items-center .gap-2}
+### [Configure the data directory location](#configure-the-data-directory-location) {#configure-the-data-directory-location .flex .items-center .gap-2}
 
 You can configure the Docker daemon to use a different storage directory using the `data-root` configuration option.
 
@@ -115,7 +107,7 @@ root = "/mnt/containerd-data"
 
 Make sure you use a dedicated directory for each daemon. If two daemons share the same directory, for example an NFS share, you will experience errors that are difficult to troubleshoot.
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 Many specific configuration options are discussed throughout the Docker documentation. Some places to go next include:
 

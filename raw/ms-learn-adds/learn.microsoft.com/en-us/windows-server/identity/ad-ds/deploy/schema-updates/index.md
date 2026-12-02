@@ -1,5 +1,5 @@
 ---
-{"title": "Windows Server Active Directory schema updates", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/schema-updates", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Windows Server Active Directory schema updates", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/schema-updates", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Windows Server Active Directory schema updates
@@ -48904,6 +48904,8 @@ objectVersion: 47
 [Domain-wide schema update operations](domain-wide-updates)
 
 [Forest-wide schema update operations](rodc/forest-wide-updates)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

@@ -1,71 +1,7 @@
 ---
-{"title": "Dockerfile overview", "url": "https://docs.docker.com/build/concepts/dockerfile/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Dockerfile overview", "url": "https://docs.docker.com/build/concepts/dockerfile/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Dockerfile overview {#dockerfile-overview pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-## [Dockerfile](#dockerfile) {#dockerfile .scroll-mt-20 .flex .items-center .gap-2}
-
-It all starts with a Dockerfile.
-
-Docker builds images by reading the instructions from a Dockerfile. A Dockerfile is a text file containing instructions for building your source code. The Dockerfile instruction syntax is defined by the specification reference in the [Dockerfile reference](https://docs.docker.com/reference/dockerfile/).
-
-Here are the most common types of instructions:
-
-  Instruction                                                                      Description
-  -------------------------------------------------------------------------------- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  [`FROM <image>`](https://docs.docker.com/reference/dockerfile/#from)             Defines a base for your image.
-  [`RUN <command>`](https://docs.docker.com/reference/dockerfile/#run)             Executes any commands in a new layer on top of the current image and commits the result. `RUN` also has a shell form for running commands.
-  [`WORKDIR <directory>`](https://docs.docker.com/reference/dockerfile/#workdir)   Sets the working directory for any `RUN`, `CMD`, `ENTRYPOINT`, `COPY`, and `ADD` instructions that follow it in the Dockerfile.
-  [`COPY <src> <dest>`](https://docs.docker.com/reference/dockerfile/#copy)        Copies new files or directories from `<src>` and adds them to the filesystem of the container at the path `<dest>`.
-  [`CMD <command>`](https://docs.docker.com/reference/dockerfile/#cmd)             Lets you define the default program that is run once you start the container based on this image. Each Dockerfile only has one `CMD`, and only the last `CMD` instance is respected when multiple exist.
-
-Dockerfiles are crucial inputs for image builds and can facilitate automated, multi-layer image builds based on your unique configurations. Dockerfiles can start simple and grow with your needs to support more complex scenarios.
-
-### [Filename](#filename) {#filename .scroll-mt-20 .flex .items-center .gap-2}
-
-The default filename to use for a Dockerfile is `Dockerfile`, without a file extension. Using the default name allows you to run the `docker build` command without having to specify additional command flags.
-
-Some projects may need distinct Dockerfiles for specific purposes. A common convention is to name these `<something>.Dockerfile`. You can specify the Dockerfile filename using the `--file` flag for the `docker build` command. Refer to the [`docker build` CLI reference](/reference/cli/docker/buildx/build/#file) to learn about the `--file` flag.
-
-> Note
->
-> We recommend using the default (`Dockerfile`) for your project\'s primary Dockerfile.
-
-## [Docker images](#docker-images) {#docker-images .scroll-mt-20 .flex .items-center .gap-2}
-
-Docker images consist of layers. Each layer is the result of a build instruction in the Dockerfile. Layers are stacked sequentially, and each one is a delta representing the changes applied to the previous layer.
-
-### [Example](#example) {#example .scroll-mt-20 .flex .items-center .gap-2}
-
-Here\'s what a typical workflow for building applications with Docker looks like.
-
-The following example code shows a small \"Hello World\" application written in Python, using the Flask framework.
-
-``` {.chroma tabindex="0"}
-from flask import Flask
-app = Flask(__name__)
-
-@app.route("/")
-def hello():
-    return "Hello World!"
-```
-
-In order to ship and deploy this application without Docker Build, you would need to make sure that:
-
--   The required runtime dependencies are installed on the server
--   The Python code gets uploaded to the server\'s filesystem
--   The server starts your application, using the necessary parameters
-
-The following Dockerfile creates a container image, which has all the dependencies installed and that automatically starts your application.
-
-``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
 FROM ubuntu:22.04
 
@@ -94,9 +30,9 @@ Here\'s a breakdown of what this Dockerfile does:
 -   [Exposed ports](#exposed-ports)
 -   [Starting the application](#starting-the-application)
 
-### [Dockerfile syntax](#dockerfile-syntax) {#dockerfile-syntax .scroll-mt-20 .flex .items-center .gap-2}
+### [Dockerfile syntax](#dockerfile-syntax) {#dockerfile-syntax .flex .items-center .gap-2}
 
-The first line to add to a Dockerfile is a [`# syntax` parser directive](https://docs.docker.com/reference/dockerfile/#syntax). While optional, this directive instructs the Docker builder what syntax to use when parsing the Dockerfile, and allows older Docker versions with [BuildKit enabled](https://docs.docker.com/build/buildkit/#getting-started) to use a specific [Dockerfile frontend](https://docs.docker.com/build/buildkit/frontend/) before starting the build. [Parser directives](https://docs.docker.com/reference/dockerfile/#parser-directives) must appear before any other comment, whitespace, or Dockerfile instruction in your Dockerfile, and should be the first line in Dockerfiles.
+The first line to add to a Dockerfile is a [`# syntax` parser directive](https://docs.docker.com/reference/dockerfile/#syntax) . While optional, this directive instructs the Docker builder what syntax to use when parsing the Dockerfile, and allows older Docker versions with [BuildKit enabled](https://docs.docker.com/build/buildkit/#getting-started) to use a specific [Dockerfile frontend](https://docs.docker.com/build/buildkit/frontend/) before starting the build. [Parser directives](https://docs.docker.com/reference/dockerfile/#parser-directives) must appear before any other comment, whitespace, or Dockerfile instruction in your Dockerfile, and should be the first line in Dockerfiles.
 
 ``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
@@ -106,7 +42,7 @@ The first line to add to a Dockerfile is a [`# syntax` parser directive](https:/
 >
 > We recommend using `docker/dockerfile:1`, which always points to the latest release of the version 1 syntax. BuildKit automatically checks for updates of the syntax before building, making sure you are using the most current version.
 
-### [Base image](#base-image) {#base-image .scroll-mt-20 .flex .items-center .gap-2}
+### [Base image](#base-image) {#base-image .flex .items-center .gap-2}
 
 The line following the syntax directive defines what base image to use:
 
@@ -118,7 +54,7 @@ The [`FROM` instruction](https://docs.docker.com/reference/dockerfile/#from) set
 
 [Docker Hub](https://hub.docker.com/search?badges=official) contains a large set of official images that you can use for this purpose.
 
-### [Environment setup](#environment-setup) {#environment-setup .scroll-mt-20 .flex .items-center .gap-2}
+### [Environment setup](#environment-setup) {#environment-setup .flex .items-center .gap-2}
 
 The following line executes a build command inside the base image.
 
@@ -129,7 +65,7 @@ RUN apt-get update && apt-get install -y python3 python3-pip
 
 This [`RUN` instruction](https://docs.docker.com/reference/dockerfile/#run) executes a shell in Ubuntu that updates the APT package index and installs Python tools in the container.
 
-### [Comments](#comments) {#comments .scroll-mt-20 .flex .items-center .gap-2}
+### [Comments](#comments) {#comments .flex .items-center .gap-2}
 
 Note the `# install app dependencies` line. This is a comment. Comments in Dockerfiles begin with the `#` symbol. As your Dockerfile evolves, comments can be instrumental to document how your Dockerfile works for any future readers and editors of the file, including your future self.
 
@@ -137,7 +73,7 @@ Note the `# install app dependencies` line. This is a comment. Comments in Docke
 >
 > You might\'ve noticed that comments are denoted using the same symbol as the [syntax directive](#dockerfile-syntax) on the first line of the file. The symbol is only interpreted as a directive if the pattern matches a directive and appears at the beginning of the Dockerfile. Otherwise, it\'s treated as a comment.
 
-### [Installing dependencies](#installing-dependencies) {#installing-dependencies .scroll-mt-20 .flex .items-center .gap-2}
+### [Installing dependencies](#installing-dependencies) {#installing-dependencies .flex .items-center .gap-2}
 
 The second `RUN` instruction installs the `flask` dependency required by the Python application.
 
@@ -147,7 +83,7 @@ RUN pip install flask==3.0.*
 
 A prerequisite for this instruction is that `pip` is installed into the build container. The first `RUN` command installs `pip`, which ensures that we can use the command to install the flask web framework.
 
-### [Copying files](#copying-files) {#copying-files .scroll-mt-20 .flex .items-center .gap-2}
+### [Copying files](#copying-files) {#copying-files .flex .items-center .gap-2}
 
 The next instruction uses the [`COPY` instruction](https://docs.docker.com/reference/dockerfile/#copy) to copy the `hello.py` file from the local build context into the root directory of our image.
 
@@ -159,9 +95,9 @@ A [build context](https://docs.docker.com/build/concepts/context/) is the set of
 
 After the `COPY` instruction, the `hello.py` file is added to the filesystem of the build container.
 
-### [Setting environment variables](#setting-environment-variables) {#setting-environment-variables .scroll-mt-20 .flex .items-center .gap-2}
+### [Setting environment variables](#setting-environment-variables) {#setting-environment-variables .flex .items-center .gap-2}
 
-If your application uses environment variables, you can set environment variables in your Docker build using the [`ENV` instruction](https://docs.docker.com/reference/dockerfile/#env).
+If your application uses environment variables, you can set environment variables in your Docker build using the [`ENV` instruction](https://docs.docker.com/reference/dockerfile/#env) .
 
 ``` {.chroma tabindex="0"}
 ENV FLASK_APP=hello
@@ -169,7 +105,7 @@ ENV FLASK_APP=hello
 
 This sets a Linux environment variable we\'ll need later. Flask, the framework used in this example, uses this variable to start the application. Without this, flask wouldn\'t know where to find our application to be able to run it.
 
-### [Exposed ports](#exposed-ports) {#exposed-ports .scroll-mt-20 .flex .items-center .gap-2}
+### [Exposed ports](#exposed-ports) {#exposed-ports .flex .items-center .gap-2}
 
 The [`EXPOSE` instruction](https://docs.docker.com/reference/dockerfile/#expose) marks that our final image has a service listening on port `8000`.
 
@@ -179,7 +115,7 @@ EXPOSE 8000
 
 This instruction isn\'t required, but it is a good practice and helps tools and team members understand what this application is doing.
 
-### [Starting the application](#starting-the-application) {#starting-the-application .scroll-mt-20 .flex .items-center .gap-2}
+### [Starting the application](#starting-the-application) {#starting-the-application .flex .items-center .gap-2}
 
 Finally, [`CMD` instruction](https://docs.docker.com/reference/dockerfile/#cmd) sets the command that is run when the user starts a container based on this image.
 
@@ -195,9 +131,9 @@ CMD flask run --host 0.0.0.0 --port 8000
 
 There are subtle differences between these two versions, for example in how they trap signals like `SIGTERM` and `SIGKILL`. For more information about these differences, see [Shell and exec form](https://docs.docker.com/reference/dockerfile/#shell-and-exec-form)
 
-## [Building](#building) {#building .scroll-mt-20 .flex .items-center .gap-2}
+## [Building](#building) {#building .flex .items-center .gap-2}
 
-To build a container image using the Dockerfile example from the [previous section](#example), you use the `docker build` command:
+To build a container image using the Dockerfile example from the [previous section](#example) , you use the `docker build` command:
 
 ``` {.chroma tabindex="0"}
 $ docker build -t test:latest .

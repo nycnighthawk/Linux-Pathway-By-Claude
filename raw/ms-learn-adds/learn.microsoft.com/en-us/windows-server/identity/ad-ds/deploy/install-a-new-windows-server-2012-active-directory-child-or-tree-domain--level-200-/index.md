@@ -1,5 +1,5 @@
 ---
-{"title": "Install a New Windows Server 2012 Active Directory Child or Tree Domain (Level 200)", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-a-new-windows-server-2012-active-directory-child-or-tree-domain--level-200-", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Install a New Windows Server 2012 Active Directory Child or Tree Domain (Level 200)", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-a-new-windows-server-2012-active-directory-child-or-tree-domain--level-200-", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Install a New Windows Server 2012 Active Directory Child or Tree Domain (Level 200)
@@ -345,6 +345,8 @@ Overriding the reboot is not recommended. The domain controller must reboot to f
 ### Results {#results .heading-anchor}
 
 The **Results** page shows the success or failure of the promotion and any important administrative information. The domain controller will automatically reboot after 10 seconds.
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

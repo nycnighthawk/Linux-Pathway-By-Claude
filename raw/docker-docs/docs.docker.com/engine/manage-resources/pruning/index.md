@@ -1,18 +1,10 @@
 ---
-{"title": "Prune unused Docker objects", "url": "https://docs.docker.com/engine/manage-resources/pruning/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Prune unused Docker objects", "url": "https://docs.docker.com/engine/manage-resources/pruning/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Prune unused Docker objects {#prune-unused-docker-objects pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Docker takes a conservative approach to cleaning up unused objects (often referred to as \"garbage collection\"), such as images, containers, volumes, networks, and build cache. These objects are generally not removed unless you explicitly ask Docker to do so. This can cause Docker to use extra disk space. For each type of object, Docker provides a `prune` command. In addition, you can use `docker system prune` to clean up multiple types of objects at once (including unused build cache). This topic shows how to use these `prune` commands.
 
-## [Prune images](#prune-images) {#prune-images .scroll-mt-20 .flex .items-center .gap-2}
+## [Prune images](#prune-images) {#prune-images .flex .items-center .gap-2}
 
 The `docker image prune` command allows you to clean up unused images. By default, `docker image prune` only cleans up *dangling* images. A dangling image is one that isn\'t tagged, and isn\'t referenced by any container. To remove dangling images:
 
@@ -42,7 +34,7 @@ $ docker image prune -a --filter "until=24h"
 
 Other filtering expressions are available. See the [`docker image prune` reference](/reference/cli/docker/image/prune/) for more examples.
 
-## [Prune containers](#prune-containers) {#prune-containers .scroll-mt-20 .flex .items-center .gap-2}
+## [Prune containers](#prune-containers) {#prune-containers .flex .items-center .gap-2}
 
 When you stop a container, it isn\'t automatically removed unless you started it with the `--rm` flag. To see all containers on the Docker host, including stopped containers, use `docker ps -a`. You may be surprised how many containers exist, especially on a development system! A stopped container\'s writable layers still take up disk space. To clean this up, you can use the `docker container prune` command.
 
@@ -63,7 +55,7 @@ $ docker container prune --filter "until=24h"
 
 Other filtering expressions are available. See the [`docker container prune` reference](/reference/cli/docker/container/prune/) for more examples.
 
-## [Prune volumes](#prune-volumes) {#prune-volumes .scroll-mt-20 .flex .items-center .gap-2}
+## [Prune volumes](#prune-volumes) {#prune-volumes .flex .items-center .gap-2}
 
 Volumes can be used by one or more containers, and take up space on the Docker host. Volumes are never removed automatically, because to do so could destroy data.
 
@@ -84,7 +76,7 @@ $ docker volume prune --filter "label!=keep"
 
 Other filtering expressions are available. See the [`docker volume prune` reference](/reference/cli/docker/volume/prune/) for more examples.
 
-## [Prune networks](#prune-networks) {#prune-networks .scroll-mt-20 .flex .items-center .gap-2}
+## [Prune networks](#prune-networks) {#prune-networks .flex .items-center .gap-2}
 
 Docker networks don\'t take up much disk space, but they do create `iptables` rules, bridge network devices, and routing table entries. To clean these things up, you can use `docker network prune` to clean up networks which aren\'t used by any containers.
 
@@ -105,7 +97,7 @@ $ docker network prune --filter "until=24h"
 
 Other filtering expressions are available. See the [`docker network prune` reference](/reference/cli/docker/network/prune/) for more examples.
 
-## [Prune build cache](#prune-build-cache) {#prune-build-cache .scroll-mt-20 .flex .items-center .gap-2}
+## [Prune build cache](#prune-build-cache) {#prune-build-cache .flex .items-center .gap-2}
 
 `docker buildx prune` removes the build cache for the currently selected builder. If you use multiple builders, each builder maintains its own cache --- use the `--builder` flag to target a specific builder instance.
 
@@ -120,7 +112,7 @@ By default, you\'re prompted to continue. To bypass the prompt, use the `-f` or 
 
 See the [`docker buildx prune` reference](/reference/cli/docker/buildx/prune/) for all options, including `--all` to also remove internal and frontend images.
 
-## [Prune everything](#prune-everything) {#prune-everything .scroll-mt-20 .flex .items-center .gap-2}
+## [Prune everything](#prune-everything) {#prune-everything .flex .items-center .gap-2}
 
 The `docker system prune` command is a shortcut that prunes images, containers, networks, and unused build cache (including BuildKit cache mounts). Volumes aren\'t pruned by default. Add `--volumes` to also remove unused **anonymous** volumes. Named unused volumes are left alone; use `docker volume prune --all` if you intend to delete those too.
 

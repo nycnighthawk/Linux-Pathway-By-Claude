@@ -1,5 +1,5 @@
 ---
-{"title": "Appendix A: Locations and Subnet Prefixes", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-a--locations-and-subnet-prefixes", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Appendix A: Locations and Subnet Prefixes", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-a--locations-and-subnet-prefixes", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Appendix A: Locations and Subnet Prefixes

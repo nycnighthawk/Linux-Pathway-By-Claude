@@ -1,28 +1,20 @@
 ---
-{"title": "Rootless mode", "url": "https://docs.docker.com/engine/security/rootless", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Rootless mode", "url": "https://docs.docker.com/engine/security/rootless", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Rootless mode {#rootless-mode pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Rootless mode lets you run the Docker daemon and containers as a non-root user to mitigate potential vulnerabilities in the daemon and the container runtime.
 
 Rootless mode does not require root privileges even during the installation of the Docker daemon, as long as the [prerequisites](#prerequisites) are met.
 
-## [How it works](#how-it-works) {#how-it-works .scroll-mt-20 .flex .items-center .gap-2}
+## [How it works](#how-it-works) {#how-it-works .flex .items-center .gap-2}
 
-Rootless mode executes the Docker daemon and containers inside a user namespace. This is similar to [`userns-remap` mode](https://docs.docker.com/engine/security/userns-remap/), except that with `userns-remap` mode, the daemon itself is running with root privileges, whereas in rootless mode, both the daemon and the container are running without root privileges.
+Rootless mode executes the Docker daemon and containers inside a user namespace. This is similar to [`userns-remap` mode](https://docs.docker.com/engine/security/userns-remap/) , except that with `userns-remap` mode, the daemon itself is running with root privileges, whereas in rootless mode, both the daemon and the container are running without root privileges.
 
 The two modes also differ in how they map container UIDs and GIDs to the host: see [UID/GID mapping](https://docs.docker.com/engine/security/rootless/uid-gid-mapping/) for details.
 
 Rootless mode does not use binaries with `SETUID` bits or file capabilities, except `newuidmap` and `newgidmap`, which are needed to allow multiple UIDs/GIDs to be used in the user namespace.
 
-## [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
+## [Prerequisites](#prerequisites) {#prerequisites .flex .items-center .gap-2}
 
 -   You must install `newuidmap` and `newgidmap` on the host. These commands are provided by the `uidmap` package on most distributions.
 
@@ -41,7 +33,7 @@ testuser:231072:65536
 
 The `dockerd-rootless-setuptool.sh install` script (see following) automatically shows help when the prerequisites are not satisfied.
 
-## [Install](#install) {#install .scroll-mt-20 .flex .items-center .gap-2}
+## [Install](#install) {#install .flex .items-center .gap-2}
 
 > Note
 >
@@ -54,7 +46,7 @@ The `dockerd-rootless-setuptool.sh install` script (see following) automatically
 >
 > Should you choose not to shut down the `docker` service and socket, you will need to use the `--force` parameter in the next section. There are no known issues, but until you shutdown and disable you\'re still running rootful Docker.
 
-If you installed Docker 20.10 or later with [RPM/DEB packages](/engine/install), you should have `dockerd-rootless-setuptool.sh` in `/usr/bin`.
+If you installed Docker 20.10 or later with [RPM/DEB packages](/engine/install) , you should have `dockerd-rootless-setuptool.sh` in `/usr/bin`.
 
 Run `dockerd-rootless-setuptool.sh install` as a non-root user to set up the daemon:
 
@@ -84,7 +76,7 @@ If `dockerd-rootless-setuptool.sh` is not present, you may need to install the `
 $ sudo apt-get install -y docker-ce-rootless-extras
 ```
 
-If you do not have permission to run package managers like `apt-get` and `dnf`, consider using the installation script available at [https://get.docker.com/rootless](https://get.docker.com/rootless). Since static packages are not available for `s390x`, hence it is not supported for `s390x`.
+If you do not have permission to run package managers like `apt-get` and `dnf`, consider using the installation script available at [https://get.docker.com/rootless](https://get.docker.com/rootless) . Since static packages are not available for `s390x`, hence it is not supported for `s390x`.
 
 ``` {.chroma tabindex="0"}
 $ curl -fsSL https://get.docker.com/rootless | sh

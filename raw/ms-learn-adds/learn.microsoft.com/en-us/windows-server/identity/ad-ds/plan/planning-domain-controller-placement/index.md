@@ -1,5 +1,5 @@
 ---
-{"title": "Planning Domain Controller Placement", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/planning-domain-controller-placement", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Planning Domain Controller Placement", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/planning-domain-controller-placement", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Planning Domain Controller Placement
@@ -44,55 +44,7 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
-
-Documentation
-
--   [Planning Regional Domain Controller Placement](/en-us/windows-server/identity/ad-ds/plan/planning-regional-domain-controller-placement?source=recommendations)
-
-    Learn more about: Planning Regional Domain Controller Placement
-
--   [Designing the Site Topology](/en-us/windows-server/identity/ad-ds/plan/designing-the-site-topology?source=recommendations)
-
-    Learn more about: Designing the Site Topology
-
--   [Active Directory Replication Concepts](/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts?source=recommendations)
-
-    Learn more about: Active Directory Replication Concepts
-
--   [Creating a Site Design](/en-us/windows-server/identity/ad-ds/plan/creating-a-site-design?source=recommendations)
-
-    Learn more about: Creating a Site Design
-
--   [Collecting Network Information](/en-us/windows-server/identity/ad-ds/plan/collecting-network-information?source=recommendations)
-
-    Learn more about: Collecting Network Information
-
--   [Planning Global Catalog Server Placement](/en-us/windows-server/identity/ad-ds/plan/planning-global-catalog-server-placement?source=recommendations)
-
-    Learn more about: Planning Global Catalog Server Placement
-
--   [Understanding Active Directory Site Topology](/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology?source=recommendations)
-
-    Learn more about: Understanding Active Directory Site Topology
-
--   [Planning Forest Root Domain Controller Placement](/en-us/windows-server/identity/ad-ds/plan/planning-forest-root-domain-controller-placement?source=recommendations)
-
-    Learn more about: Planning Forest Root Domain Controller Placement
-
-Training
-
-Module
-
-[Manage AD DS domain controllers and FSMO roles - Training](/en-us/training/modules/manage-active-directory-domain-services-flexible-single-master-operation-roles/?source=recommendations)
-
-Learn how to deploy and manage AD DS domain controllers, maintain availability with backup and recovery, manage the global catalog role, and transfer or seize FSMO roles including schema master, domain-naming master, RID master, infrastructure master, and PDC emulator.
-
-Certification
-
-[Microsoft Certified: Windows Server Administrator Associate - Certifications](/en-us/credentials/certifications/windows-server-hybrid-administrator/?source=recommendations)
-
-As a Windows Server administrator, you integrate Windows Server environments with Azure services and manage Windows Server in on-premises networks.
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
 
 ------------------------------------------------------------------------
 

@@ -1,5 +1,5 @@
 ---
-{"title": "Special identity groups", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-special-identities-groups", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Special identity groups", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-special-identities-groups", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Special identity groups
@@ -634,47 +634,7 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
-
-Documentation
-
--   [Active Directory Security Groups](/en-us/windows-server/identity/ad-ds/manage/understand-security-groups?source=recommendations)
-
-    Become familiar with Windows Server Active Directory security groups, group scope, and group functions. See information on groups, such as members and rights.
-
--   [Add special groups to built-in groups - Windows Server](/en-us/troubleshoot/windows-server/active-directory/add-special-groups-to-built-in-groups?source=recommendations)
-
-    Describes how to add special groups to built-in groups.
-
--   [Security Identifiers](/en-us/windows-server/identity/ad-ds/manage/understand-security-identifiers?source=recommendations)
-
-    Become familiar with unique identifiers for Windows Server accounts and groups, such as security identifiers (SIDs). See tables of well-known SIDs.
-
--   [Security Principals](/en-us/windows-server/identity/ad-ds/manage/understand-security-principals?source=recommendations)
-
-    This article discusses security principals for Windows Server accounts and security groups and how they work in Active Directory.
-
--   [\[MS-ADTS\]: Enterprise Domain Controllers](/en-us/openspecs/windows_protocols/ms-adts/9ec0405f-bab3-4a35-899f-a08ac734f2b7?source=recommendations)
-
-    name: Enterprise Domain Controllers parent: WellKnown Security Principals objectSid: S-1-5-9 By default all normal
-
--   [Back Up and Restore Group Policy in Windows](/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-backup-restore?source=recommendations)
-
-    Learn how to back up, restore, migrate, and copy Group Policy Objects by using the Group Policy Management Console in Windows.
-
-Training
-
-Module
-
-[Secure Windows Server user accounts - Training](/en-us/training/modules/secure-windows-server-user-accounts/?source=recommendations)
-
-Learn how to secure Active Directory user accounts using least privilege, Protected Users group, authentication policy silos, Windows Defender Credential Guard, NTLM blocking, and account remediation techniques.
-
-Certification
-
-[Microsoft Certified: Identity and Access Administrator Associate - Certifications](/en-us/credentials/certifications/identity-and-access-administrator/?source=recommendations)
-
-Demonstrate the features of Microsoft Entra ID to modernize identity solutions, implement hybrid solutions, and implement identity governance.
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
 
 ------------------------------------------------------------------------
 

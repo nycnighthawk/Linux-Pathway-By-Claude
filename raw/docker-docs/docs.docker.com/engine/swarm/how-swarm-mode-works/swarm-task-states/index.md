@@ -1,14 +1,6 @@
 ---
-{"title": "Swarm task states", "url": "https://docs.docker.com/engine/swarm/how-swarm-mode-works/swarm-task-states/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Swarm task states", "url": "https://docs.docker.com/engine/swarm/how-swarm-mode-works/swarm-task-states/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Swarm task states {#swarm-task-states pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Docker lets you create services, which can start tasks. A service is a description of a desired state, and a task does the work. Work is scheduled on swarm nodes in this sequence:
 
@@ -41,7 +33,7 @@ Tasks go through the states in the following order:
   `ORPHANED`    The node was down for too long.
   `REMOVE`      The task is not terminal but the associated service was removed or scaled down.
 
-## [View task state](#view-task-state) {#view-task-state .scroll-mt-20 .flex .items-center .gap-2}
+## [View task state](#view-task-state) {#view-task-state .flex .items-center .gap-2}
 
 Run `docker service ps <service-name>` to get the state of a task. The `CURRENT STATE` field shows the task\'s state and how long it\'s been there.
 
@@ -53,6 +45,6 @@ j91iahr8s74p    \_ webserver.1   nginx    UbuntuVM    Shutdown       Failed 50 s
 7dyaszg13mw2    \_ webserver.1   nginx    UbuntuVM    Shutdown       Failed 5 hours ago       "No such container: webserver.…"
 ```
 
-## [Where to go next](#where-to-go-next) {#where-to-go-next .scroll-mt-20 .flex .items-center .gap-2}
+## [Where to go next](#where-to-go-next) {#where-to-go-next .flex .items-center .gap-2}
 
 -   [Learn about swarm tasks](https://github.com/moby/swarmkit/blob/master/design/task_model.md)

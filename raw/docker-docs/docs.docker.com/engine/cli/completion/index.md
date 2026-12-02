@@ -1,28 +1,7 @@
 ---
-{"title": "Completion", "url": "https://docs.docker.com/engine/cli/completion/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Completion", "url": "https://docs.docker.com/engine/cli/completion/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Completion {#completion pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-You can generate a shell completion script for the Docker CLI using the `docker completion` command. The completion script gives you word completion for commands, flags, and Docker objects (such as container and volume names) when you hit `<Tab>` as you type into your terminal.
-
-You can generate completion scripts for the following shells:
-
--   [Bash](#bash)
--   [Zsh](#zsh)
--   [fish](#fish)
-
-## [Bash](#bash) {#bash .scroll-mt-20 .flex .items-center .gap-2}
-
-To get Docker CLI completion with Bash, you first need to install the `bash-completion` package which contains a number of Bash functions for shell completion.
-
-``` {.chroma tabindex="0"}
 # Install using APT:
 sudo apt install bash-completion
 
@@ -64,7 +43,7 @@ $ mkdir -p ~/.local/share/bash-completion/completions
 $ docker completion bash > ~/.local/share/bash-completion/completions/docker
 ```
 
-## [Zsh](#zsh) {#zsh .scroll-mt-20 .flex .items-center .gap-2}
+## [Zsh](#zsh) {#zsh .flex .items-center .gap-2}
 
 The Zsh [completion system](http://zsh.sourceforge.net/Doc/Release/Completion-System.html) takes care of things as long as the completion can be sourced using `FPATH`.
 
@@ -90,7 +69,7 @@ compinit
 EOT
 ```
 
-## [Fish](#fish) {#fish .scroll-mt-20 .flex .items-center .gap-2}
+## [Fish](#fish) {#fish .flex .items-center .gap-2}
 
 fish shell supports a [completion system](https://fishshell.com/docs/current/#tab-completion) natively. To activate completion for Docker commands, copy or symlink the completion script to your fish shell `completions/` directory:
 

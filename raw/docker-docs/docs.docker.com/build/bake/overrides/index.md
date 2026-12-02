@@ -1,158 +1,7 @@
 ---
-{"title": "Overriding configurations", "url": "https://docs.docker.com/build/bake/overrides/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Overriding configurations", "url": "https://docs.docker.com/build/bake/overrides/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Overriding configurations {#overriding-configurations pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-Bake supports loading build definitions from files, but sometimes you need even more flexibility to configure these definitions. For example, you might want to override an attribute when building in a particular environment or for a specific target.
-
-To override target attributes or the variables used to configure them, use:
-
--   [File overrides](#file-overrides)
--   [CLI overrides](#command-line)
--   [Variable overrides](#variables)
--   [Environment variable overrides](#environment-variables)
-
-## [File overrides](#file-overrides) {#file-overrides .scroll-mt-20 .flex .items-center .gap-2}
-
-You can load multiple Bake files that define build configurations for your targets. This is useful when you want to separate configurations into different files for better organization, or to conditionally override configurations based on which files are loaded.
-
-### [Default file lookup](#default-file-lookup) {#default-file-lookup .scroll-mt-20 .flex .items-center .gap-2}
-
-You can use the `--file` or `-f` flag to specify which files to load. If you don\'t specify any files, Bake will use the following lookup order:
-
-1.  `compose.yaml`
-2.  `compose.yml`
-3.  `docker-compose.yml`
-4.  `docker-compose.yaml`
-5.  `docker-bake.json`
-6.  `docker-bake.hcl`
-7.  `docker-bake.override.json`
-8.  `docker-bake.override.hcl`
-
-If more than one Bake file is found, all files are loaded and merged into a single definition. Files are merged according to the lookup order.
-
-``` {.chroma tabindex="0"}
-$ docker buildx bake --print
-[+] Building 0.0s (1/1) FINISHED                                                                                                                                                                                            
- => [internal] load local bake definitions                                                                                                                                                                             0.0s
- => => reading compose.yaml 45B / 45B                                                                                                                                                                                  0.0s
- => => reading docker-bake.hcl 113B / 113B                                                                                                                                                                             0.0s
- => => reading docker-bake.override.hcl 65B / 65B
-```
-
-If merged files contain duplicate attribute definitions, those definitions are either merged or overridden by the last occurrence, depending on the attribute.
-
-Bake will attempt to load all of the files in the order they are found. If multiple files define the same target, attributes are either merged or overridden. In the case of overrides, the last one loaded takes precedence.
-
-For example, given the following files:
-
-docker-bake.hcl
-
-``` {.chroma tabindex="0"}
-variable "TAG" {
-  default = "foo"
-}
-
-target "default" {
-  tags = ["username/my-app:${TAG}"]
-}
-```
-
-docker-bake.override.hcl
-
-``` {.chroma tabindex="0"}
-variable "TAG" {
-  default = "bar"
-}
-```
-
-Since `docker-bake.override.hcl` is loaded last in the default lookup order, the `TAG` variable is overridden with the value `bar`.
-
-``` {.chroma tabindex="0"}
-$ docker buildx bake --print
-{
-  "target": {
-    "default": {
-      "context": ".",
-      "dockerfile": "Dockerfile",
-      "tags": ["username/my-app:bar"]
-    }
-  }
-}
-```
-
-### [Manual file overrides](#manual-file-overrides) {#manual-file-overrides .scroll-mt-20 .flex .items-center .gap-2}
-
-You can use the `--file` flag to explicitly specify which files to load, and use this as a way to conditionally apply override files.
-
-For example, you can create a file that defines a set of configurations for a specific environment, and load it only when building for that environment. The following example shows how to load an `override.hcl` file that sets the `TAG` variable to `bar`. The `TAG` variable is then used in the `default` target.
-
-docker-bake.hcl
-
-``` {.chroma tabindex="0"}
-variable "TAG" {
-  default = "foo"
-}
-
-target "default" {
-  tags = ["username/my-app:${TAG}"]
-}
-```
-
-overrides.hcl
-
-``` {.chroma tabindex="0"}
-variable "TAG" {
-  default = "bar"
-}
-```
-
-Printing the build configuration without the `--file` flag shows the `TAG` variable is set to the default value `foo`.
-
-``` {.chroma tabindex="0"}
-$ docker buildx bake --print
-{
-  "target": {
-    "default": {
-      "context": ".",
-      "dockerfile": "Dockerfile",
-      "tags": [
-        "username/my-app:foo"
-      ]
-    }
-  }
-}
-```
-
-Using the `--file` flag to load the `overrides.hcl` file overrides the `TAG` variable with the value `bar`.
-
-``` {.chroma tabindex="0"}
-$ docker buildx bake -f docker-bake.hcl -f overrides.hcl --print
-{
-  "target": {
-    "default": {
-      "context": ".",
-      "dockerfile": "Dockerfile",
-      "tags": [
-        "username/my-app:bar"
-      ]
-    }
-  }
-}
-```
-
-## [Command line](#command-line) {#command-line .scroll-mt-20 .flex .items-center .gap-2}
-
-You can also override target configurations from the command line with the [`--set` flag](/reference/cli/docker/buildx/bake/#set):
-
-``` {.chroma tabindex="0"}
 # docker-bake.hcl
 target "app" {
   args = {
@@ -202,11 +51,11 @@ $ docker buildx bake --set '*.platform=linux/arm64'
 $ docker buildx bake --set 'foo*.no-cache'
 ```
 
-The first and third commands affect targets whose names start with `foo`. The second sets the platform for all targets. For the full list of override keys, aliases, pattern syntax, and fields supporting `+=`, see the [`--set` reference](/reference/cli/docker/buildx/bake/#set).
+The first and third commands affect targets whose names start with `foo`. The second sets the platform for all targets. For the full list of override keys, aliases, pattern syntax, and fields supporting `+=`, see the [`--set` reference](/reference/cli/docker/buildx/bake/#set) .
 
-### [Override list attributes](#override-list-attributes) {#override-list-attributes .scroll-mt-20 .flex .items-center .gap-2}
+### [Override list attributes](#override-list-attributes) {#override-list-attributes .flex .items-center .gap-2}
 
-Attributes such as `secret`, `ssh`, and `output` can use lists of objects in a Bake file. In a `--set` value, use the inline syntax of the corresponding build flag, rather than an HCL object or array. For example, `secret` uses the same `id=...,src=...` syntax as [`build --secret`](/reference/cli/docker/buildx/build/#secret).
+Attributes such as `secret`, `ssh`, and `output` can use lists of objects in a Bake file. In a `--set` value, use the inline syntax of the corresponding build flag, rather than an HCL object or array. For example, `secret` uses the same `id=...,src=...` syntax as [`build --secret`](/reference/cli/docker/buildx/build/#secret) .
 
 Use `=` to replace the secret list, `+=` to add a secret, or an empty value to clear the list:
 
@@ -218,7 +67,7 @@ $ docker buildx bake --set app.secret= app
 
 These operations affect the list as a whole. To change only the source of one declared secret while preserving the others, use `secret.<id>`.
 
-### [Override a secret source](#override-a-secret-source) {#override-a-secret-source .scroll-mt-20 .flex .items-center .gap-2}
+### [Override a secret source](#override-a-secret-source) {#override-a-secret-source .flex .items-center .gap-2}
 
 Use `--set <target>.secret.<id>=<source>` to change the source of an existing secret without replacing the target\'s secret list. The secret ID must already be declared by the target.
 
@@ -246,7 +95,7 @@ The build still receives the secret as `aws`. Other declared secrets keep their 
 
 Named source overrides are applied after secret list overrides, so the ID must exist in the resulting list. The value describes the complete source using `env=...` or `src=...`; it doesn\'t address an object field such as `secret.aws.env`.
 
-### [Override resource limits](#override-resource-limits) {#override-resource-limits .scroll-mt-20 .flex .items-center .gap-2}
+### [Override resource limits](#override-resource-limits) {#override-resource-limits .flex .items-center .gap-2}
 
 Use `--set <target>.resource.<name>=<value>` to change a resource limit for the containers that run build steps. For example, override memory and CPU limits for an `app` target:
 
@@ -259,7 +108,7 @@ Supported names are `memory`, `memory-swap`, `cpu-shares`, `cpu-period`, `cpu-qu
 
 These limits require a BuildKit daemon with per-step resource limit support and take effect on Linux. They control resources within a build step, rather than how many Bake targets run concurrently. See the [`--resource` reference](/reference/cli/docker/buildx/build/#resource) for units and supported values, and the [`resources` attribute](https://docs.docker.com/build/bake/reference/#targetresources) for file configuration.
 
-## [Variables](#variables) {#variables .scroll-mt-20 .flex .items-center .gap-2}
+## [Variables](#variables) {#variables .flex .items-center .gap-2}
 
 Use `--var NAME=value` to override a declared Bake variable for a single invocation. For example, set `TAG` without exporting it in your shell:
 
@@ -269,13 +118,13 @@ $ docker buildx bake --var TAG=dev webapp
 
 The value takes precedence over an environment variable with the same name. Unlike `--set webapp.tags=...`, this changes the variable wherever the Bake definition uses it. See [Override variable values](https://docs.docker.com/build/bake/variables/#override-variable-values) for precedence, types, and repeated flags.
 
-## [Environment variables](#environment-variables) {#environment-variables .scroll-mt-20 .flex .items-center .gap-2}
+## [Environment variables](#environment-variables) {#environment-variables .flex .items-center .gap-2}
 
 You can also use environment variables to override configurations.
 
 Bake lets you use environment variables to override the value of a `variable` block. Only `variable` blocks can be overridden with environment variables. This means you need to define the variables in the bake file and then set the environment variable with the same name to override it.
 
-To disable these lookups, set `BUILDX_BAKE_DISABLE_VARS_ENV_LOOKUP=1`; see the [variable reference](https://docs.docker.com/build/building/variables/#buildx_bake_disable_vars_env_lookup). You can still provide variable values explicitly with `--var NAME=value`.
+To disable these lookups, set `BUILDX_BAKE_DISABLE_VARS_ENV_LOOKUP=1`; see the [variable reference](https://docs.docker.com/build/building/variables/#buildx_bake_disable_vars_env_lookup) . You can still provide variable values explicitly with `--var NAME=value`.
 
 The following example shows how you can define a `TAG` variable with a default value in the Bake file, and override it with an environment variable.
 
@@ -315,7 +164,7 @@ The `TAG` variable is overridden with the value of the environment variable, whi
 }
 ```
 
-### [Type coercion](#type-coercion) {#type-coercion .scroll-mt-20 .flex .items-center .gap-2}
+### [Type coercion](#type-coercion) {#type-coercion .flex .items-center .gap-2}
 
 Overriding non-string variables with environment variables is supported. Values passed as environment variables are coerced into suitable types first.
 

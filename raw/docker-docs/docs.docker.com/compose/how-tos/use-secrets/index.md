@@ -1,14 +1,6 @@
 ---
-{"title": "Manage secrets securely in Docker Compose", "url": "https://docs.docker.com/compose/how-tos/use-secrets/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Manage secrets securely in Docker Compose", "url": "https://docs.docker.com/compose/how-tos/use-secrets/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Manage secrets securely in Docker Compose {#manage-secrets-securely-in-docker-compose pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 A secret is any piece of data, such as a password, certificate, or API key, that shouldn't be transmitted over a network or stored unencrypted in a Dockerfile or in your application's source code.
 
@@ -16,7 +8,7 @@ Docker Compose provides a way for you to use secrets without having to use envir
 
 Environment variables are often available to all processes, and it can be difficult to track access. They can also be printed in logs when debugging errors without your knowledge. Using secrets mitigates these risks.
 
-## [Use secrets](#use-secrets) {#use-secrets .scroll-mt-20 .flex .items-center .gap-2}
+## [Use secrets](#use-secrets) {#use-secrets .flex .items-center .gap-2}
 
 Secrets are mounted as a file in `/run/secrets/<secret_name>` inside the container.
 
@@ -24,13 +16,13 @@ Secrets are mounted as a file in `/run/secrets/<secret_name>` inside the contain
 >
 > Secrets are supported on Linux containers only. Compose delivers each secret by bind-mounting a single file into the container, and Windows containers support bind-mounting directories only.
 
-Getting a secret into a container is a two-step process. First, define the secret using the [top-level secrets element in your Compose file](https://docs.docker.com/reference/compose-file/secrets/). Next, update your service definitions to reference the secrets they require with the [secrets attribute](https://docs.docker.com/reference/compose-file/services/#secrets). Compose grants access to secrets on a per-service basis.
+Getting a secret into a container is a two-step process. First, define the secret using the [top-level secrets element in your Compose file](https://docs.docker.com/reference/compose-file/secrets/) . Next, update your service definitions to reference the secrets they require with the [secrets attribute](https://docs.docker.com/reference/compose-file/container-spec/#secrets) . Compose grants access to secrets on a per-service basis.
 
 Unlike the other methods, this permits granular access control within a service container via standard filesystem permissions.
 
-## [Examples](#examples) {#examples .scroll-mt-20 .flex .items-center .gap-2}
+## [Examples](#examples) {#examples .flex .items-center .gap-2}
 
-### [Single-service secret injection](#single-service-secret-injection) {#single-service-secret-injection .scroll-mt-20 .flex .items-center .gap-2}
+### [Single-service secret injection](#single-service-secret-injection) {#single-service-secret-injection .flex .items-center .gap-2}
 
 In the following example, the frontend service is given access to the `my_secret` secret. In the container, `/run/secrets/my_secret` is set to the contents of the file `./my_secret.txt`.
 
@@ -45,7 +37,7 @@ secrets:
     file: ./my_secret.txt
 ```
 
-### [Multi-service secret sharing and password management](#multi-service-secret-sharing-and-password-management) {#multi-service-secret-sharing-and-password-management .scroll-mt-20 .flex .items-center .gap-2}
+### [Multi-service secret sharing and password management](#multi-service-secret-sharing-and-password-management) {#multi-service-secret-sharing-and-password-management .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 services:
@@ -93,9 +85,9 @@ In the advanced example above:
 
 > Note
 >
-> The `_FILE` environment variables demonstrated here are a convention used by some images, including Docker Official Images like [mysql](https://hub.docker.com/_/mysql) and [postgres](https://hub.docker.com/_/postgres).
+> The `_FILE` environment variables demonstrated here are a convention used by some images, including Docker Official Images like [mysql](https://hub.docker.com/_/mysql) and [postgres](https://hub.docker.com/_/postgres) .
 
-### [Build secrets](#build-secrets) {#build-secrets .scroll-mt-20 .flex .items-center .gap-2}
+### [Build secrets](#build-secrets) {#build-secrets .flex .items-center .gap-2}
 
 In the following example, the `npm_token` secret is made available at build time. Its value is taken from the `NPM_TOKEN` environment variable.
 
@@ -112,9 +104,9 @@ secrets:
     environment: NPM_TOKEN
 ```
 
-## [Resources](#resources) {#resources .scroll-mt-20 .flex .items-center .gap-2}
+## [Resources](#resources) {#resources .flex .items-center .gap-2}
 
 -   [Familiarize yourself with Compose\'s trust model](https://docs.docker.com/compose/trust-model/)
 -   [Secrets top-level element](https://docs.docker.com/reference/compose-file/secrets/)
--   [Secrets attribute for services top-level element](https://docs.docker.com/reference/compose-file/services/#secrets)
+-   [Secrets attribute for services top-level element](https://docs.docker.com/reference/compose-file/container-spec/#secrets)
 -   [Build secrets](https://docs.docker.com/build/building/secrets/)

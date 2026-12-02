@@ -1,12 +1,6 @@
 ---
-{"title": "Drain a node on the swarm", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/drain-node/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Drain a node on the swarm", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/drain-node/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Drain a node on the swarm {#drain-a-node-on-the-swarm pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 In earlier steps of the tutorial, all the nodes have been running with `Active` availability. The swarm manager can assign tasks to any `Active` node, so up to now all nodes have been available to receive tasks.
 
@@ -115,7 +109,7 @@ Sometimes, such as planned maintenance times, you need to set a node to `Drain` 
     -   when you set another node to `Drain` availability
     -   when a task fails on another active node
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 Next, you\'ll learn how to use a Swarm mode routing mesh
 

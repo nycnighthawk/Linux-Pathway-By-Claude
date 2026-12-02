@@ -1,27 +1,19 @@
 ---
-{"title": "Docker Compose Quickstart", "url": "https://docs.docker.com/compose/gettingstarted", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Docker Compose Quickstart", "url": "https://docs.docker.com/compose/gettingstarted/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Docker Compose Quickstart {#docker-compose-quickstart pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 This tutorial aims to introduce fundamental concepts of Docker Compose by guiding you through the development of a basic Python web application.
 
 Using the Flask framework, the application features a hit counter in Redis, providing a practical example of how Docker Compose can be applied in web development scenarios. The concepts demonstrated here should be understandable even if you\'re not familiar with Python.
 
-## [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
+## [Prerequisites](#prerequisites) {#prerequisites .flex .items-center .gap-2}
 
 Make sure you have:
 
 -   [Installed the latest version of Docker Compose](https://docs.docker.com/compose/install/)
 -   A basic understanding of Docker concepts and how Docker works
 
-## [Step 1: Set up the project](#step-1-set-up-the-project) {#step-1-set-up-the-project .scroll-mt-20 .flex .items-center .gap-2}
+## [Step 1: Set up the project](#step-1-set-up-the-project) {#step-1-set-up-the-project .flex .items-center .gap-2}
 
 1.  Create a directory for the project:
 
@@ -95,7 +87,7 @@ Make sure you have:
     >
     > Make sure the file is named `Dockerfile` with no extension. Some editors add `.txt` automatically, which causes the build to fail.
 
-    For more information on how to write Dockerfiles, see the [Dockerfile reference](/reference/dockerfile/).
+    For more information on how to write Dockerfiles, see the [Dockerfile reference](/reference/dockerfile/) .
 
 5.  Create a `.env` file to hold configuration values:
 
@@ -122,7 +114,7 @@ Make sure you have:
 
     Docker sends everything in your project directory to the daemon when it builds an image. Without `.dockerignore`, that includes your `.env` file (which may contain secrets) and any cached Python bytecode. Excluding them keeps builds fast and avoids accidentally baking sensitive values into an image layer.
 
-## [Step 2: Define and start your services](#step-2-define-and-start-your-services) {#step-2-define-and-start-your-services .scroll-mt-20 .flex .items-center .gap-2}
+## [Step 2: Define and start your services](#step-2-define-and-start-your-services) {#step-2-define-and-start-your-services .flex .items-center .gap-2}
 
 Compose simplifies the control of your entire application stack, making it easy to manage services, networks, and volumes in a single YAML configuration file.
 
@@ -148,7 +140,7 @@ Compose simplifies the control of your entire application stack, making it easy 
 
     -   The `redis` service uses a public [Redis](https://registry.hub.docker.com/_/redis/) image pulled from the Docker Hub registry.
 
-    For more information on the `compose.yaml` file, see [How Compose works](https://docs.docker.com/compose/intro/compose-application-model/).
+    For more information on the `compose.yaml` file, see [How Compose works](https://docs.docker.com/compose/intro/compose-application-model/) .
 
 2.  Start up your application:
 
@@ -177,7 +169,7 @@ Compose simplifies the control of your entire application stack, making it easy 
     $ docker compose down
     ```
 
-## [Step 3: Fix the startup race with health checks](#step-3-fix-the-startup-race-with-health-checks) {#step-3-fix-the-startup-race-with-health-checks .scroll-mt-20 .flex .items-center .gap-2}
+## [Step 3: Fix the startup race with health checks](#step-3-fix-the-startup-race-with-health-checks) {#step-3-fix-the-startup-race-with-health-checks .flex .items-center .gap-2}
 
 To fix the startup race, Compose needs to wait until `redis` is confirmed healthy before starting `web`.
 
@@ -233,7 +225,7 @@ To fix the startup race, Compose needs to wait until `redis` is confirmed health
     $ docker compose down
     ```
 
-## [Step 4: Enable Compose Watch for live updates](#step-4-enable-compose-watch-for-live-updates) {#step-4-enable-compose-watch-for-live-updates .scroll-mt-20 .flex .items-center .gap-2}
+## [Step 4: Enable Compose Watch for live updates](#step-4-enable-compose-watch-for-live-updates) {#step-4-enable-compose-watch-for-live-updates .flex .items-center .gap-2}
 
 Without Compose Watch, every code change requires you to stop the stack, rebuild the image, and restart the containers. Compose Watch eliminates that cycle by automatically syncing changes into your running container as you save files.
 
@@ -300,9 +292,9 @@ Without Compose Watch, every code change requires you to stop the stack, rebuild
     $ docker compose down
     ```
 
-    For more information on how Compose Watch works, see [Use Compose Watch](https://docs.docker.com/compose/how-tos/file-watch/).
+    For more information on how Compose Watch works, see [Use Compose Watch](https://docs.docker.com/compose/how-tos/file-watch/) .
 
-## [Step 5: Persist data with named volumes](#step-5-persist-data-with-named-volumes) {#step-5-persist-data-with-named-volumes .scroll-mt-20 .flex .items-center .gap-2}
+## [Step 5: Persist data with named volumes](#step-5-persist-data-with-named-volumes) {#step-5-persist-data-with-named-volumes .flex .items-center .gap-2}
 
 Each time you stop and restart the stack the visit counter resets to zero. Redis data lives inside the container, so it disappears when the container is removed. A named volume fixes this by storing the data on the host, outside the container lifecycle.
 
@@ -355,7 +347,7 @@ Each time you stop and restart the stack the visit counter resets to zero. Redis
 
     The `-v` flag removes named volumes along with the containers. Use this intentionally --- it permanently deletes the stored data.
 
-## [Step 6: Structure your project with multiple Compose files](#step-6-structure-your-project-with-multiple-compose-files) {#step-6-structure-your-project-with-multiple-compose-files .scroll-mt-20 .flex .items-center .gap-2}
+## [Step 6: Structure your project with multiple Compose files](#step-6-structure-your-project-with-multiple-compose-files) {#step-6-structure-your-project-with-multiple-compose-files .flex .items-center .gap-2}
 
 As applications grow, a single `compose.yaml` becomes harder to maintain. The `include` top-level element lets you split services across multiple files while keeping them part of the same application.
 
@@ -413,7 +405,7 @@ This is especially useful when different teams own different parts of the stack,
 
     Compose merges both files at startup. The `web` service can still reference `redis` by name because all included services share the same default network.
 
-    This is a simplified example, but it demonstrates the basic principle of `include` and how it can make it easier to modularize complex applications into sub-Compose files. For more information on `include` and working with multiple Compose files, see [Working with multiple Compose files](https://docs.docker.com/compose/how-tos/multiple-compose-files/).
+    This is a simplified example, but it demonstrates the basic principle of `include` and how it can make it easier to modularize complex applications into sub-Compose files. For more information on `include` and working with multiple Compose files, see [Working with multiple Compose files](https://docs.docker.com/compose/how-tos/multiple-compose-files/) .
 
 4.  Stop the stack before moving on:
 
@@ -421,7 +413,7 @@ This is especially useful when different teams own different parts of the stack,
     $ docker compose down
     ```
 
-## [Step 7: Inspect and debug your running stack](#step-7-inspect-and-debug-your-running-stack) {#step-7-inspect-and-debug-your-running-stack .scroll-mt-20 .flex .items-center .gap-2}
+## [Step 7: Inspect and debug your running stack](#step-7-inspect-and-debug-your-running-stack) {#step-7-inspect-and-debug-your-running-stack .flex .items-center .gap-2}
 
 With a fully configured stack, you can observe what\'s happening inside your containers without stopping anything. This step covers the core commands for inspecting the resolved configuration, streaming logs, and running commands inside a running container.
 
@@ -446,7 +438,7 @@ Now start the stack in detached mode so the terminal stays free for the commands
 $ docker compose up -d
 ```
 
-### [Stream logs from all services](#stream-logs-from-all-services) {#stream-logs-from-all-services .scroll-mt-20 .flex .items-center .gap-2}
+### [Stream logs from all services](#stream-logs-from-all-services) {#stream-logs-from-all-services .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 $ docker compose logs -f
@@ -460,11 +452,11 @@ $ docker compose logs -f web
 
 Press `Ctrl+C` to stop following logs. The containers keep running.
 
-### [Run commands inside a running container](#run-commands-inside-a-running-container) {#run-commands-inside-a-running-container .scroll-mt-20 .flex .items-center .gap-2}
+### [Run commands inside a running container](#run-commands-inside-a-running-container) {#run-commands-inside-a-running-container .flex .items-center .gap-2}
 
 `docker compose exec` runs a command inside an already-running container without starting a new one. This is the primary tool for live debugging.
 
-#### [Verify environment variables are set correctly](#verify-environment-variables-are-set-correctly) {#verify-environment-variables-are-set-correctly .scroll-mt-20 .flex .items-center .gap-2}
+#### [Verify environment variables are set correctly](#verify-environment-variables-are-set-correctly) {#verify-environment-variables-are-set-correctly .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 $ docker compose exec web env | grep REDIS
@@ -475,7 +467,7 @@ REDIS_HOST=redis
 REDIS_PORT=6379
 ```
 
-#### [Test that the `web` container can reach Redis using the service name as the hostname](#test-that-the-web-container-can-reach-redis-using-the-service-name-as-the-hostname) {#test-that-the-web-container-can-reach-redis-using-the-service-name-as-the-hostname .scroll-mt-20 .flex .items-center .gap-2}
+#### [Test that the `web` container can reach Redis using the service name as the hostname](#test-that-the-web-container-can-reach-redis-using-the-service-name-as-the-hostname) {#test-that-the-web-container-can-reach-redis-using-the-service-name-as-the-hostname .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 $ docker compose exec web python -c "import redis; r = redis.Redis(host='redis'); print(r.ping())"
@@ -487,13 +479,13 @@ True
 
 This uses the same `redis` library your app uses, so a `True` response confirms that service discovery, networking, and the Redis connection are all working end to end.
 
-#### [Inspect the live value of the hit counter in Redis](#inspect-the-live-value-of-the-hit-counter-in-redis) {#inspect-the-live-value-of-the-hit-counter-in-redis .scroll-mt-20 .flex .items-center .gap-2}
+#### [Inspect the live value of the hit counter in Redis](#inspect-the-live-value-of-the-hit-counter-in-redis) {#inspect-the-live-value-of-the-hit-counter-in-redis .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 $ docker compose exec redis redis-cli GET hits
 ```
 
-## [Where to go next](#where-to-go-next) {#where-to-go-next .scroll-mt-20 .flex .items-center .gap-2}
+## [Where to go next](#where-to-go-next) {#where-to-go-next .flex .items-center .gap-2}
 
 -   [Explore the full list of Compose commands](/reference/cli/docker/compose/)
 -   [Explore the Compose file reference](https://docs.docker.com/reference/compose-file/)

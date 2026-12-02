@@ -1,5 +1,5 @@
 ---
-{"title": "How LDAP server cookies are handled", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/how-ldap-server-cookies-are-handled", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "How LDAP server cookies are handled", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/how-ldap-server-cookies-are-handled", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # How LDAP server cookies are handled
@@ -150,49 +150,7 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
-
-Documentation
-
--   [Active Directory Domain Services Replication Priority Boost](/en-us/windows-server/identity/ad-ds/manage/replication-priority-boost?source=recommendations)
-
-    Learn about what the Active Directory Domain Services Replication Priority Boost feature is and how to manage it.
-
--   [Managing RID Issuance](/en-us/windows-server/identity/ad-ds/manage/managing-rid-issuance?source=recommendations)
-
-    Learn more about: Managing RID Issuance
-
--   [Directory Services component updates](/en-us/windows-server/identity/ad-ds/manage/component-updates/directory-services-component-updates?source=recommendations)
-
-    Learn more about: Directory Services component updates
-
--   [Control Access Rights (AD DS) - Win32 apps](/en-us/windows/win32/ad/control-access-rights?source=recommendations)
-
-    All objects in Active Directory Domain Services support a standard set of access rights defined in the ADS\\\_RIGHTS\\\_ENUM enumeration.
-
--   [Advanced Active Directory Replication and Topology Management Using Windows PowerShell (Level 200)](/en-us/windows-server/identity/ad-ds/manage/powershell/advanced-active-directory-replication-and-topology-management-using-windows-powershell--level-200-?source=recommendations)
-
-    Learn more about: Advanced Active Directory Replication and Topology Management Using Windows PowerShell (Level 200)
-
--   [Active Directory Replication and Topology Management Using Windows PowerShell](/en-us/windows-server/identity/ad-ds/manage/powershell/active-directory-replication-and-topology-management-using-windows-powershell?source=recommendations)
-
-    Learn more about: Active Directory Replication and Topology Management Using Windows PowerShell
-
--   [Locating Active Directory Domain Controllers in Windows and Windows Server](/en-us/windows-server/identity/ad-ds/manage/dc-locator?source=recommendations)
-
-    Learn how domain controllers are located in Windows and Windows Server using the DC locator algorithm.
-
--   [Active Directory Replication Concepts](/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts?source=recommendations)
-
-    Learn more about: Active Directory Replication Concepts
-
-Training
-
-Module
-
-[Troubleshoot Active Directory - Training](/en-us/training/modules/troubleshoot-active-directory/?source=recommendations)
-
-Learn how to troubleshoot Active Directory including recovering deleted objects with AD Recycle Bin, managing the AD DS database with NtdsUtil, restoring SYSVOL, troubleshooting replication, and diagnosing hybrid authentication with Microsoft Entra Connect.
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
 
 ------------------------------------------------------------------------
 

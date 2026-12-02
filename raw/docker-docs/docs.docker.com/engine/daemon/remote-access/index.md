@@ -1,14 +1,6 @@
 ---
-{"title": "Configure remote access for Docker daemon", "url": "https://docs.docker.com/engine/daemon/remote-access/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Configure remote access for Docker daemon", "url": "https://docs.docker.com/engine/daemon/remote-access/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Configure remote access for Docker daemon {#configure-remote-access-for-docker-daemon pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 By default, the Docker daemon listens for connections on a Unix socket to accept requests from local clients. You can configure Docker to accept requests from remote clients by configuring it to listen on an IP address and port as well as the Unix socket.
 
@@ -18,15 +10,15 @@ By default, the Docker daemon listens for connections on a Unix socket to accept
 >
 > It\'s critically important that you understand the security implications of opening Docker to the network. If steps aren\'t taken to secure the connection, it\'s possible for remote non-root users to gain root access on the host.
 >
-> Remote access without TLS is **not recommended**, and will require explicit opt-in in a future release. For more information on how to use TLS certificates to secure this connection, see [Protect the Docker daemon socket](https://docs.docker.com/engine/security/protect-access/).
+> Remote access without TLS is **not recommended**, and will require explicit opt-in in a future release. For more information on how to use TLS certificates to secure this connection, see [Protect the Docker daemon socket](https://docs.docker.com/engine/security/protect-access/) .
 
-## [Enable remote access](#enable-remote-access) {#enable-remote-access .scroll-mt-20 .flex .items-center .gap-2}
+## [Enable remote access](#enable-remote-access) {#enable-remote-access .flex .items-center .gap-2}
 
 You can enable remote access to the daemon either using a `docker.service` systemd unit file for Linux distributions using systemd. Or you can use the `daemon.json` file, if your distribution doesn\'t use systemd.
 
 Configuring Docker to listen for connections using both the systemd unit file and the `daemon.json` file causes a conflict that prevents Docker from starting.
 
-### [Configuring remote access with systemd unit file](#configuring-remote-access-with-systemd-unit-file) {#configuring-remote-access-with-systemd-unit-file .scroll-mt-20 .flex .items-center .gap-2}
+### [Configuring remote access with systemd unit file](#configuring-remote-access-with-systemd-unit-file) {#configuring-remote-access-with-systemd-unit-file .flex .items-center .gap-2}
 
 1.  Use the command `sudo systemctl edit docker.service` to open an override file for `docker.service` in a text editor.
 
@@ -59,7 +51,7 @@ Configuring Docker to listen for connections using both the systemd unit file an
     tcp        0      0 127.0.0.1:2375          0.0.0.0:*               LISTEN      3758/dockerd
     ```
 
-### [Configuring remote access with `daemon.json`](#configuring-remote-access-with-daemonjson) {#configuring-remote-access-with-daemonjson .scroll-mt-20 .flex .items-center .gap-2}
+### [Configuring remote access with `daemon.json`](#configuring-remote-access-with-daemonjson) {#configuring-remote-access-with-daemonjson .flex .items-center .gap-2}
 
 > Important
 >
@@ -82,14 +74,14 @@ Configuring Docker to listen for connections using both the systemd unit file an
     tcp        0      0 127.0.0.1:2375          0.0.0.0:*               LISTEN      3758/dockerd
     ```
 
-### [Allow access to the remote API through a firewall](#allow-access-to-the-remote-api-through-a-firewall) {#allow-access-to-the-remote-api-through-a-firewall .scroll-mt-20 .flex .items-center .gap-2}
+### [Allow access to the remote API through a firewall](#allow-access-to-the-remote-api-through-a-firewall) {#allow-access-to-the-remote-api-through-a-firewall .flex .items-center .gap-2}
 
 If you run a firewall on the same host as you run Docker, and you want to access the Docker Remote API from another remote host, you must configure your firewall to allow incoming connections on the Docker port. The default port is `2376` if you\'re using TLS encrypted transport, or `2375` otherwise.
 
 Two common firewall daemons are:
 
--   [Uncomplicated Firewall (ufw)](https://help.ubuntu.com/community/UFW), often used for Ubuntu systems.
--   [firewalld](https://firewalld.org), often used for RPM-based systems.
+-   [Uncomplicated Firewall (ufw)](https://help.ubuntu.com/community/UFW) , often used for Ubuntu systems.
+-   [firewalld](https://firewalld.org) , often used for RPM-based systems.
 
 Consult the documentation for your OS and firewall. The following information might help you get started. The settings used in this instruction are permissive, and you may want to use a different configuration that locks your system down more.
 
@@ -106,6 +98,6 @@ Consult the documentation for your OS and firewall. The following information mi
 
     Make sure that the interface names and chain names are correct.
 
-## [Additional information](#additional-information) {#additional-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Additional information](#additional-information) {#additional-information .flex .items-center .gap-2}
 
-For more detailed information on configuration options for remote access to the daemon, refer to the [dockerd CLI reference](/reference/cli/dockerd/#bind-docker-to-another-hostport-or-a-unix-socket).
+For more detailed information on configuration options for remote access to the daemon, refer to the [dockerd CLI reference](/reference/cli/dockerd/#bind-docker-to-another-hostport-or-a-unix-socket) .

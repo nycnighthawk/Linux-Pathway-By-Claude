@@ -1,5 +1,5 @@
 ---
-{"title": "Troubleshoot domain controller deployment", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/troubleshooting-domain-controller-deployment", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Troubleshoot domain controller deployment", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/troubleshooting-domain-controller-deployment", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Troubleshoot domain controller deployment

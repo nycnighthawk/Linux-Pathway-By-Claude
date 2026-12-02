@@ -5,7 +5,7 @@ license_note: null
 mode: full
 reuse: link-only
 stream: Ref
-retrieved: '2026-11-14'
+retrieved: '2026-12-02'
 upstream:
 - https://man7.org/linux/man-pages/man2/
 - https://man7.org/linux/man-pages/man7/
@@ -14,8 +14,8 @@ upstream:
 - https://man7.org/linux/man-pages/man8/
 - https://man7.org/linux/man-pages/dir_section_2.html
 - https://man7.org/linux/man-pages/dir_section_7.html
-text_files: 4333
-pages: 4333
+text_files: 3956
+pages: 3956
 failed:
 - 404 https://man7.org/linux/man-pages/man8/nft.8.html
 - 404 https://man7.org/linux/man-pages/man5/sssd.conf.5.html
@@ -25,8 +25,8 @@ failed:
 - 404 https://man7.org/linux/man-pages/man5/.*
 - 404 https://man7.org/linux/man-pages/man1/o
 - 404 https://man7.org/linux/man-pages/man1/unit
-- 404 https://man7.org/linux/man-pages/man1/any|sys|base|none
+- 404 https://man7.org/linux/man-pages/man5/NAME[=VALUE]{,NAME[=VALUE]}
 blocked: []
 queue_left: 0
 cap_reached: false
-pin: 2026-11-14:pages=4333
+pin: 2026-12-02:pages=3956

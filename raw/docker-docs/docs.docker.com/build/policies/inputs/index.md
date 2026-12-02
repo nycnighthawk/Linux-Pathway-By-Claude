@@ -1,67 +1,14 @@
 ---
-{"title": "Input reference", "url": "https://docs.docker.com/build/policies/inputs/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Input reference", "url": "https://docs.docker.com/build/policies/inputs/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Input reference {#input-reference pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-When Buildx evaluates policies, it provides information about build inputs through the `input` object. The structure of `input` depends on the type of resource your Dockerfile references.
-
-## [Input types](#input-types) {#input-types .scroll-mt-20 .flex .items-center .gap-2}
-
-Build inputs correspond to Dockerfile instructions:
-
-  Dockerfile instruction                    Input type   Access pattern
-  ----------------------------------------- ------------ ----------------
-  `FROM alpine:latest`                      Image        `input.image`
-  `COPY --from=builder /app /app`           Image        `input.image`
-  `ADD https://example.com/file.tar.gz /`   HTTP         `input.http`
-  `RUN curl https://example.com/`           HTTP         `input.http`
-  `ADD git@github.com:user/repo.git /src`   Git          `input.git`
-  Build context (`.`)                       Local        `input.local`
-
-Each input type has specific fields available for policy evaluation.
-
-## [HTTP inputs](#http-inputs) {#http-inputs .scroll-mt-20 .flex .items-center .gap-2}
-
-HTTP inputs represent files downloaded over HTTP or HTTPS using the `ADD` instruction, or requests from `RUN` instructions when BuildKit\'s proxy is enabled. See [Block URLs in build steps](https://docs.docker.com/build/policies/usage/#block-urls-in-build-steps).
-
-### [Example Dockerfile](#example-dockerfile) {#example-dockerfile .scroll-mt-20 .flex .items-center .gap-2}
-
-``` {.chroma tabindex="0"}
-FROM alpine
-ADD --checksum=sha256:abc123... https://example.com/app.tar.gz /app.tar.gz
-```
-
-### [Available fields](#available-fields) {#available-fields .scroll-mt-20 .flex .items-center .gap-2}
-
-#### [`input.http.url`](#inputhttpurl) {#inputhttpurl .scroll-mt-20 .flex .items-center .gap-2}
-
-The complete URL of the resource.
-
-``` {.chroma tabindex="0"}
-allow if {
-    input.http.url == "https://example.com/app.tar.gz"
-}
-```
-
-#### [`input.http.schema`](#inputhttpschema) {#inputhttpschema .scroll-mt-20 .flex .items-center .gap-2}
-
-The URL scheme (`http` or `https`).
-
-``` {.chroma tabindex="0"}
 # Require HTTPS for all downloads
 allow if {
     input.http.schema == "https"
 }
 ```
 
-#### [`input.http.host`](#inputhttphost) {#inputhttphost .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.http.host`](#inputhttphost) {#inputhttphost .flex .items-center .gap-2}
 
 The hostname from the URL.
 
@@ -72,7 +19,7 @@ allow if {
 }
 ```
 
-#### [`input.http.path`](#inputhttppath) {#inputhttppath .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.http.path`](#inputhttppath) {#inputhttppath .flex .items-center .gap-2}
 
 The path component of the URL.
 
@@ -82,7 +29,7 @@ allow if {
 }
 ```
 
-#### [`input.http.checksum`](#inputhttpchecksum) {#inputhttpchecksum .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.http.checksum`](#inputhttpchecksum) {#inputhttpchecksum .flex .items-center .gap-2}
 
 The checksum specified with `ADD --checksum=...`, if present. Empty string if no checksum was provided.
 
@@ -93,7 +40,7 @@ allow if {
 }
 ```
 
-#### [`input.http.hasAuth`](#inputhttphasauth) {#inputhttphasauth .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.http.hasAuth`](#inputhttphasauth) {#inputhttphasauth .flex .items-center .gap-2}
 
 Boolean indicating if the request includes authentication (HTTP basic auth or bearer token).
 
@@ -105,20 +52,20 @@ allow if {
 }
 ```
 
-## [Image inputs](#image-inputs) {#image-inputs .scroll-mt-20 .flex .items-center .gap-2}
+## [Image inputs](#image-inputs) {#image-inputs .flex .items-center .gap-2}
 
 Image inputs represent container images from `FROM` instructions or `COPY --from` references.
 
-### [Example Dockerfile](#example-dockerfile-1) {#example-dockerfile-1 .scroll-mt-20 .flex .items-center .gap-2}
+### [Example Dockerfile](#example-dockerfile-1) {#example-dockerfile-1 .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 FROM alpine:3.19@sha256:abc123...
 COPY --from=builder:latest /app /app
 ```
 
-### [Available fields](#available-fields-1) {#available-fields-1 .scroll-mt-20 .flex .items-center .gap-2}
+### [Available fields](#available-fields-1) {#available-fields-1 .flex .items-center .gap-2}
 
-#### [`input.image.ref`](#inputimageref) {#inputimageref .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.image.ref`](#inputimageref) {#inputimageref .flex .items-center .gap-2}
 
 The complete image reference as written in the Dockerfile.
 
@@ -128,7 +75,7 @@ allow if {
 }
 ```
 
-#### [`input.image.host`](#inputimagehost) {#inputimagehost .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.image.host`](#inputimagehost) {#inputimagehost .flex .items-center .gap-2}
 
 The registry hostname. Docker Hub images use `"docker.io"`.
 
@@ -144,7 +91,7 @@ allow if {
 }
 ```
 
-#### [`input.image.repo`](#inputimagerepo) {#inputimagerepo .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.image.repo`](#inputimagerepo) {#inputimagerepo .flex .items-center .gap-2}
 
 The repository name without the registry host.
 
@@ -154,7 +101,7 @@ allow if {
 }
 ```
 
-#### [`input.image.fullRepo`](#inputimagefullrepo) {#inputimagefullrepo .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.image.fullRepo`](#inputimagefullrepo) {#inputimagefullrepo .flex .items-center .gap-2}
 
 The full repository path including registry host.
 
@@ -164,7 +111,7 @@ allow if {
 }
 ```
 
-#### [`input.image.tag`](#inputimagetag) {#inputimagetag .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.image.tag`](#inputimagetag) {#inputimagetag .flex .items-center .gap-2}
 
 The tag portion of the reference. Empty if using a digest reference.
 
@@ -175,7 +122,7 @@ allow if {
 }
 ```
 
-#### [`input.image.isCanonical`](#inputimageiscanonical) {#inputimageiscanonical .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.image.isCanonical`](#inputimageiscanonical) {#inputimageiscanonical .flex .items-center .gap-2}
 
 Boolean indicating if the reference uses a digest (`@sha256:...`).
 
@@ -186,7 +133,7 @@ allow if {
 }
 ```
 
-#### [`input.image.checksum`](#inputimagechecksum) {#inputimagechecksum .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.image.checksum`](#inputimagechecksum) {#inputimagechecksum .flex .items-center .gap-2}
 
 The SHA256 digest of the image manifest.
 
@@ -196,7 +143,7 @@ allow if {
 }
 ```
 
-#### [`input.image.platform`](#inputimageplatform) {#inputimageplatform .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.image.platform`](#inputimageplatform) {#inputimageplatform .flex .items-center .gap-2}
 
 The target platform for multi-platform images.
 
@@ -206,7 +153,7 @@ allow if {
 }
 ```
 
-#### [`input.image.os`](#inputimageos) {#inputimageos .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.image.os`](#inputimageos) {#inputimageos .flex .items-center .gap-2}
 
 The operating system from the image configuration.
 
@@ -216,7 +163,7 @@ allow if {
 }
 ```
 
-#### [`input.image.arch`](#inputimagearch) {#inputimagearch .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.image.arch`](#inputimagearch) {#inputimagearch .flex .items-center .gap-2}
 
 The CPU architecture from the image configuration.
 
@@ -226,7 +173,7 @@ allow if {
 }
 ```
 
-#### [`input.image.hasProvenance`](#inputimagehasprovenance) {#inputimagehasprovenance .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.image.hasProvenance`](#inputimagehasprovenance) {#inputimagehasprovenance .flex .items-center .gap-2}
 
 Boolean indicating if the image has provenance attestations.
 
@@ -237,7 +184,7 @@ allow if {
 }
 ```
 
-#### [`input.image.provenance`](#inputimageprovenance) {#inputimageprovenance .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.image.provenance`](#inputimageprovenance) {#inputimageprovenance .flex .items-center .gap-2}
 
 Metadata parsed from an image\'s SLSA provenance attestation. Buildx supports SLSA v0.2 and v1 predicates. Fields depend on what the attestation records; an absent field isn\'t equivalent to a Boolean value of `false`.
 
@@ -276,9 +223,9 @@ $ docker buildx policy eval --print --fields image.provenance \
     docker-image://registry.example.com/team/app:latest
 ```
 
-These fields describe claims in the attestation. To verify who produced it, also check the image\'s [attestation signatures](#inputimagesignatures).
+These fields describe claims in the attestation. To verify who produced it, also check the image\'s [attestation signatures](#inputimagesignatures) .
 
-#### [`input.image.labels`](#inputimagelabels) {#inputimagelabels .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.image.labels`](#inputimagelabels) {#inputimagelabels .flex .items-center .gap-2}
 
 A map of image labels from the image configuration.
 
@@ -289,7 +236,7 @@ allow if {
 }
 ```
 
-#### [`input.image.signatures`](#inputimagesignatures) {#inputimagesignatures .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.image.signatures`](#inputimagesignatures) {#inputimagesignatures .flex .items-center .gap-2}
 
 Array of attestation signatures. Each signature in the array has the following fields:
 
@@ -332,7 +279,7 @@ allow if {
 }
 ```
 
-### [Provenance materials](#provenance-materials) {#provenance-materials .scroll-mt-20 .flex .items-center .gap-2}
+### [Provenance materials](#provenance-materials) {#provenance-materials .flex .items-center .gap-2}
 
 `input.image.provenance.materials` contains the build dependencies recorded in an image\'s provenance. Each entry is an input object with the same `image`, `git`, or `http` fields used for direct build inputs.
 
@@ -358,19 +305,19 @@ $ docker buildx policy eval --print \
 
 The example requests Git metadata for the first material. Choose the index and field for the material you want to inspect.
 
-## [Git inputs](#git-inputs) {#git-inputs .scroll-mt-20 .flex .items-center .gap-2}
+## [Git inputs](#git-inputs) {#git-inputs .flex .items-center .gap-2}
 
 Git inputs represent Git repositories referenced in `ADD` instructions or used as build context.
 
-### [Example Dockerfile](#example-dockerfile-2) {#example-dockerfile-2 .scroll-mt-20 .flex .items-center .gap-2}
+### [Example Dockerfile](#example-dockerfile-2) {#example-dockerfile-2 .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 ADD git@github.com:moby/buildkit.git#v0.12.0 /src
 ```
 
-### [Available fields](#available-fields-2) {#available-fields-2 .scroll-mt-20 .flex .items-center .gap-2}
+### [Available fields](#available-fields-2) {#available-fields-2 .flex .items-center .gap-2}
 
-#### [`input.git.schema`](#inputgitschema) {#inputgitschema .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.git.schema`](#inputgitschema) {#inputgitschema .flex .items-center .gap-2}
 
 The URL scheme (`https`, `http`, `git`, or `ssh`).
 
@@ -381,7 +328,7 @@ allow if {
 }
 ```
 
-#### [`input.git.host`](#inputgithost) {#inputgithost .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.git.host`](#inputgithost) {#inputgithost .flex .items-center .gap-2}
 
 The Git host (e.g., `github.com`, `gitlab.com`).
 
@@ -391,7 +338,7 @@ allow if {
 }
 ```
 
-#### [`input.git.remote`](#inputgitremote) {#inputgitremote .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.git.remote`](#inputgitremote) {#inputgitremote .flex .items-center .gap-2}
 
 The complete Git URL.
 
@@ -401,7 +348,7 @@ allow if {
 }
 ```
 
-#### [`input.git.ref`](#inputgitref) {#inputgitref .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.git.ref`](#inputgitref) {#inputgitref .flex .items-center .gap-2}
 
 The Git reference.
 
@@ -411,7 +358,7 @@ allow if {
 }
 ```
 
-#### [`input.git.tagName`](#inputgittagname) {#inputgittagname .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.git.tagName`](#inputgittagname) {#inputgittagname .flex .items-center .gap-2}
 
 The tag name if the reference is a tag.
 
@@ -422,7 +369,7 @@ allow if {
 }
 ```
 
-#### [`input.git.branch`](#inputgitbranch) {#inputgitbranch .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.git.branch`](#inputgitbranch) {#inputgitbranch .flex .items-center .gap-2}
 
 The branch name if the reference is a branch.
 
@@ -432,7 +379,7 @@ allow if {
 }
 ```
 
-#### [`input.git.subDir`](#inputgitsubdir) {#inputgitsubdir .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.git.subDir`](#inputgitsubdir) {#inputgitsubdir .flex .items-center .gap-2}
 
 The subdirectory path within the repository, if specified.
 
@@ -443,7 +390,7 @@ allow if {
 }
 ```
 
-#### [`input.git.isCommitRef`](#inputgitiscommitref) {#inputgitiscommitref .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.git.isCommitRef`](#inputgitiscommitref) {#inputgitiscommitref .flex .items-center .gap-2}
 
 Boolean indicating if the reference is a commit SHA (as opposed to a branch or tag name).
 
@@ -455,7 +402,7 @@ allow if {
 }
 ```
 
-#### [`input.git.checksum`](#inputgitchecksum) {#inputgitchecksum .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.git.checksum`](#inputgitchecksum) {#inputgitchecksum .flex .items-center .gap-2}
 
 The checksum of the Git reference. For commit references and branches, this is the commit hash. For annotated tags, this is the tag object hash.
 
@@ -465,7 +412,7 @@ allow if {
 }
 ```
 
-#### [`input.git.commitChecksum`](#inputgitcommitchecksum) {#inputgitcommitchecksum .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.git.commitChecksum`](#inputgitcommitchecksum) {#inputgitcommitchecksum .flex .items-center .gap-2}
 
 The commit hash that the reference points to. For annotated tags, this differs from `checksum` (which is the tag object hash). For commit references and branches, this is the same as `checksum`.
 
@@ -475,7 +422,7 @@ allow if {
 }
 ```
 
-#### [`input.git.isAnnotatedTag`](#inputgitisannotatedtag) {#inputgitisannotatedtag .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.git.isAnnotatedTag`](#inputgitisannotatedtag) {#inputgitisannotatedtag .flex .items-center .gap-2}
 
 Boolean indicating if the reference is an annotated tag (as opposed to a lightweight tag).
 
@@ -487,7 +434,7 @@ allow if {
 }
 ```
 
-#### [`input.git.commit`](#inputgitcommit) {#inputgitcommit .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.git.commit`](#inputgitcommit) {#inputgitcommit .flex .items-center .gap-2}
 
 Object containing commit metadata:
 
@@ -504,7 +451,7 @@ allow if {
 }
 ```
 
-#### [`input.git.tag`](#inputgittag) {#inputgittag .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.git.tag`](#inputgittag) {#inputgittag .flex .items-center .gap-2}
 
 Object containing tag metadata for annotated tags:
 
@@ -520,13 +467,13 @@ allow if {
 }
 ```
 
-## [Local inputs](#local-inputs) {#local-inputs .scroll-mt-20 .flex .items-center .gap-2}
+## [Local inputs](#local-inputs) {#local-inputs .flex .items-center .gap-2}
 
 Local inputs represent the build context directory.
 
-### [Available fields](#available-fields-3) {#available-fields-3 .scroll-mt-20 .flex .items-center .gap-2}
+### [Available fields](#available-fields-3) {#available-fields-3 .flex .items-center .gap-2}
 
-#### [`input.local.name`](#inputlocalname) {#inputlocalname .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.local.name`](#inputlocalname) {#inputlocalname .flex .items-center .gap-2}
 
 The name or path of the local context.
 
@@ -538,13 +485,13 @@ allow if {
 
 Local inputs are typically less restricted than remote inputs, but you can still write policies to enforce context requirements.
 
-## [Environment fields](#environment-fields) {#environment-fields .scroll-mt-20 .flex .items-center .gap-2}
+## [Environment fields](#environment-fields) {#environment-fields .flex .items-center .gap-2}
 
 The `input.env` object provides build configuration information set by user on invoking the build, not specific to a resource type.
 
-### [Available fields](#available-fields-4) {#available-fields-4 .scroll-mt-20 .flex .items-center .gap-2}
+### [Available fields](#available-fields-4) {#available-fields-4 .flex .items-center .gap-2}
 
-#### [`input.env.filename`](#inputenvfilename) {#inputenvfilename .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.env.filename`](#inputenvfilename) {#inputenvfilename .flex .items-center .gap-2}
 
 The name of the Dockerfile being built.
 
@@ -561,7 +508,7 @@ allow if {
 }
 ```
 
-#### [`input.env.target`](#inputenvtarget) {#inputenvtarget .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.env.target`](#inputenvtarget) {#inputenvtarget .flex .items-center .gap-2}
 
 The build target from multi-stage builds.
 
@@ -574,11 +521,11 @@ allow if {
 }
 ```
 
-#### [`input.env.depth`](#inputenvdepth) {#inputenvdepth .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.env.depth`](#inputenvdepth) {#inputenvdepth .flex .items-center .gap-2}
 
 The input\'s depth in the provenance material tree. A direct build input has depth `0`, its materials have depth `1`, and each nested material increases the depth by one. For example, access `material.env.depth` when iterating over `input.image.provenance.materials`.
 
-#### [`input.env.args`](#inputenvargs) {#inputenvargs .scroll-mt-20 .flex .items-center .gap-2}
+#### [`input.env.args`](#inputenvargs) {#inputenvargs .flex .items-center .gap-2}
 
 Build arguments passed with `--build-arg`. Access specific arguments by key.
 
@@ -590,7 +537,7 @@ allow if {
 }
 ```
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 -   See [Built-in functions](https://docs.docker.com/build/policies/built-ins/) for built-in helper functions to check and validate input properties
 -   Browse [Example policies](https://docs.docker.com/build/policies/examples/) for common patterns

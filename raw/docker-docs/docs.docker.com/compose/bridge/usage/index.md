@@ -1,14 +1,6 @@
 ---
-{"title": "Use the default Compose Bridge transformation", "url": "https://docs.docker.com/compose/bridge/usage/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Use the default Compose Bridge transformation", "url": "https://docs.docker.com/compose/bridge/usage/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Use the default Compose Bridge transformation {#use-the-default-compose-bridge-transformation pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Requires: Docker Desktop 4.43.0 and later
 
@@ -47,9 +39,9 @@ The default transformation generates two different overlays - one for Docker Des
   Docker Desktop   `http://host.docker.internal:12434/engines/v1/`
   Kubernetes       `http://model-runner/engines/v1/`
 
-For more details, see [Use Model Runner](https://docs.docker.com/compose/bridge/use-model-runner/).
+For more details, see [Use Model Runner](https://docs.docker.com/compose/bridge/use-model-runner/) .
 
-## [Use the default Compose Bridge transformation](#use-the-default-compose-bridge-transformation) {#use-the-default-compose-bridge-transformation .scroll-mt-20 .flex .items-center .gap-2}
+## [Use the default Compose Bridge transformation](#use-the-default-compose-bridge-transformation) {#use-the-default-compose-bridge-transformation .flex .items-center .gap-2}
 
 To convert your Compose file using the default transformation:
 
@@ -86,7 +78,7 @@ Kubernetes resource kustomization.yaml created
 
 All generated files are stored in the `/out` directory in your project.
 
-## [Deploy the generated manifests](#deploy-the-generated-manifests) {#deploy-the-generated-manifests .scroll-mt-20 .flex .items-center .gap-2}
+## [Deploy the generated manifests](#deploy-the-generated-manifests) {#deploy-the-generated-manifests .flex .items-center .gap-2}
 
 > Important
 >
@@ -104,7 +96,7 @@ $ kubectl apply -k out/overlays/desktop/
 >
 > Make sure you are signed in to your Docker account, navigate to your container in the **Containers** view, and in the top-right corner select **View configurations** and then **Convert and Deploy to Kubernetes**.
 
-## [Additional commands](#additional-commands) {#additional-commands .scroll-mt-20 .flex .items-center .gap-2}
+## [Additional commands](#additional-commands) {#additional-commands .flex .items-center .gap-2}
 
 Convert a `compose.yaml` file located in another directory:
 
@@ -118,7 +110,7 @@ To see all available flags, run:
 $ docker compose bridge convert --help
 ```
 
-## [What\'s next?](#whats-next) {#whats-next .scroll-mt-20 .flex .items-center .gap-2}
+## [What\'s next?](#whats-next) {#whats-next .flex .items-center .gap-2}
 
 -   [Explore how you can customize Compose Bridge](https://docs.docker.com/compose/bridge/customize/)
--   [Use Model Runner](https://docs.docker.com/compose/bridge/use-model-runner/).
+-   [Use Model Runner](https://docs.docker.com/compose/bridge/use-model-runner/) .

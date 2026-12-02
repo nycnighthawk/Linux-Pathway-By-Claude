@@ -1,22 +1,14 @@
 ---
-{"title": "Access authorization plugin", "url": "https://docs.docker.com/engine/extend/plugins_authorization/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Access authorization plugin", "url": "https://docs.docker.com/engine/extend/plugins_authorization/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Access authorization plugin {#access-authorization-plugin pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-This document describes the Docker Engine plugins available in Docker Engine. To view information on plugins managed by Docker Engine, refer to [Docker Engine plugin system](https://docs.docker.com/engine/extend/).
+This document describes the Docker Engine plugins available in Docker Engine. To view information on plugins managed by Docker Engine, refer to [Docker Engine plugin system](https://docs.docker.com/engine/extend/) .
 
 Docker\'s out-of-the-box authorization model is all or nothing. Any user with permission to access the Docker daemon can run any Docker client command. The same is true for callers using Docker\'s Engine API to contact the daemon. If you require greater access control, you can create authorization plugins and add them to your Docker daemon configuration. Using an authorization plugin, a Docker administrator can configure granular access policies for managing access to the Docker daemon.
 
 Anyone with the appropriate skills can develop an authorization plugin. These skills, at their most basic, are knowledge of Docker, understanding of REST, and sound programming knowledge. This document describes the architecture, state, and methods information available to an authorization plugin developer.
 
-## [Basic principles](#basic-principles) {#basic-principles .scroll-mt-20 .flex .items-center .gap-2}
+## [Basic principles](#basic-principles) {#basic-principles .flex .items-center .gap-2}
 
 Docker\'s [plugin infrastructure](https://docs.docker.com/engine/extend/plugin_api/) enables extending Docker by loading, removing and communicating with third-party components using a generic API. The access authorization subsystem was built using this mechanism.
 
@@ -24,17 +16,17 @@ Using this subsystem, you don\'t need to rebuild the Docker daemon to add an aut
 
 An authorization plugin approves or denies requests to the Docker daemon based on both the current authentication context and the command context. The authentication context contains all user details and the authentication method. The command context contains all the relevant request data.
 
-Authorization plugins must follow the rules described in [Docker Plugin API](https://docs.docker.com/engine/extend/plugin_api/). Each plugin must reside within directories described under the [Plugin discovery](https://docs.docker.com/engine/extend/plugin_api/#plugin-discovery) section.
+Authorization plugins must follow the rules described in [Docker Plugin API](https://docs.docker.com/engine/extend/plugin_api/) . Each plugin must reside within directories described under the [Plugin discovery](https://docs.docker.com/engine/extend/plugin_api/#plugin-discovery) section.
 
 > Note
 >
 > The abbreviations `AuthZ` and `AuthN` mean authorization and authentication respectively.
 
-## [Default user authorization mechanism](#default-user-authorization-mechanism) {#default-user-authorization-mechanism .scroll-mt-20 .flex .items-center .gap-2}
+## [Default user authorization mechanism](#default-user-authorization-mechanism) {#default-user-authorization-mechanism .flex .items-center .gap-2}
 
-If TLS is enabled in the [Docker daemon](https://docs.docker.com/engine/security/https/), the default user authorization flow extracts the user details from the certificate subject name. That is, the `User` field is set to the client certificate subject common name, and the `AuthenticationMethod` field is set to `TLS`.
+If TLS is enabled in the [Docker daemon](https://docs.docker.com/engine/security/https/) , the default user authorization flow extracts the user details from the certificate subject name. That is, the `User` field is set to the client certificate subject common name, and the `AuthenticationMethod` field is set to `TLS`.
 
-## [Basic architecture](#basic-architecture) {#basic-architecture .scroll-mt-20 .flex .items-center .gap-2}
+## [Basic architecture](#basic-architecture) {#basic-architecture .flex .items-center .gap-2}
 
 You are responsible for registering your plugin as part of the Docker daemon startup. You can install multiple plugins and chain them together. This chain can be ordered. Each request to the daemon passes in order through the chain. Only when all the plugins grant access to the resource, is the access granted.
 
@@ -42,13 +34,9 @@ When an HTTP request is made to the Docker daemon through the CLI or via the Eng
 
 The sequence diagrams below depict an allow and deny authorization flow:
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
+[](https://docs.docker.com/engine/extend/images/authz_allow.png)
 
-![Authorization Allow flow](https://docs.docker.com/engine/extend/images/authz_allow.png)
-
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Authorization Deny flow](https://docs.docker.com/engine/extend/images/authz_deny.png)
+[](https://docs.docker.com/engine/extend/images/authz_deny.png)
 
 Each request sent to the plugin includes the authenticated user, the HTTP headers, and the request/response body. Only the user name and the authentication method used are passed to the plugin. Most importantly, no user credentials or tokens are passed.
 
@@ -62,23 +50,23 @@ The Engine\'s authorization middleware fails closed: when a plugin returns an er
 
 > Warning
 >
-> Because the plugin receives the [**raw** request body](#authzpluginauthzreq) from the daemon, it must apply the same decoding semantics as the daemon to be sure it evaluates the request the daemon will act on. The daemon decodes JSON with Go\'s [`encoding/json.Unmarshal`](https://pkg.go.dev/encoding/json#Unmarshal).
+> Because the plugin receives the [**raw** request body](#authzpluginauthzreq) from the daemon, it must apply the same decoding semantics as the daemon to be sure it evaluates the request the daemon will act on. The daemon decodes JSON with Go\'s [`encoding/json.Unmarshal`](https://pkg.go.dev/encoding/json#Unmarshal) .
 >
 > The same requirement applies to the response body. Plugins that depend on `ResponseBody` inspection for redaction or content-filtering should restrict their policies to endpoints whose response is produced as a single write (typical of REST-style API responses). For commands whose responses are streamed or are likely to exceed the [buffer](#response-body-size-and-partial-buffering) through multiple writes, do not rely on `ResponseBody` for security-relevant decisions; perform the filtering in a separate layer in front of the daemon.
 
-### [Response body size and partial buffering](#response-body-size-and-partial-buffering) {#response-body-size-and-partial-buffering .scroll-mt-20 .flex .items-center .gap-2}
+### [Response body size and partial buffering](#response-body-size-and-partial-buffering) {#response-body-size-and-partial-buffering .flex .items-center .gap-2}
 
-The internal buffer that holds the response body between the daemon\'s HTTP handler and the plugin\'s response authorization callback (`responseModifier`, defined in [`pkg/authorization/response.go`](https://github.com/moby/moby/blob/master/pkg/authorization/response.go)) has a fixed capacity of 64 KiB (`maxBufferSize`).
+The internal buffer that holds the response body between the daemon\'s HTTP handler and the plugin\'s response authorization callback (`responseModifier`, defined in [`pkg/authorization/response.go`](https://github.com/moby/moby/blob/master/pkg/authorization/response.go) ) has a fixed capacity of 64 KiB (`maxBufferSize`).
 
 For most non-streaming endpoints the full response is buffered for plugin inspection regardless of total size, because Go\'s `encoding/json` encoder serializes the complete payload into a single underlying write. The streaming-response exclusion noted above (for example, `logs` and `events`) is the practical effect of this 64 KiB threshold combined with the `io.WriteFlusher` write pattern used by streaming handlers, where each write is immediately drained to the client and is therefore no longer available for plugin inspection by the time the handler returns.
 
 During request/response processing, some authorization flows might need to do additional queries to the Docker daemon. To complete such flows, plugins can call the daemon API similar to a regular user. To enable these additional queries, the plugin must provide the means for an administrator to configure proper authentication and security policies.
 
-## [Docker client flows](#docker-client-flows) {#docker-client-flows .scroll-mt-20 .flex .items-center .gap-2}
+## [Docker client flows](#docker-client-flows) {#docker-client-flows .flex .items-center .gap-2}
 
 To enable and configure the authorization plugin, the plugin developer must support the Docker client interactions detailed in this section.
 
-### [Setting up Docker daemon](#setting-up-docker-daemon) {#setting-up-docker-daemon .scroll-mt-20 .flex .items-center .gap-2}
+### [Setting up Docker daemon](#setting-up-docker-daemon) {#setting-up-docker-daemon .flex .items-center .gap-2}
 
 Enable the authorization plugin with a dedicated command line flag in the `--authorization-plugin=PLUGIN_ID` format. The flag supplies a `PLUGIN_ID` value. This value can be the plugin's socket or a path to a specification file. Authorization plugins can be loaded without restarting the daemon. Refer to the [`dockerd` documentation](https://docs.docker.com/reference/cli/dockerd/#configuration-reload-behavior) for more information.
 
@@ -88,7 +76,7 @@ $ dockerd --authorization-plugin=plugin1 --authorization-plugin=plugin2,...
 
 Docker\'s authorization subsystem supports multiple `--authorization-plugin` parameters.
 
-### [Calling authorized command (allow)](#calling-authorized-command-allow) {#calling-authorized-command-allow .scroll-mt-20 .flex .items-center .gap-2}
+### [Calling authorized command (allow)](#calling-authorized-command-allow) {#calling-authorized-command-allow .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 $ docker pull centos
@@ -97,7 +85,7 @@ f1b10cd84249: Pull complete
 <...>
 ```
 
-### [Calling unauthorized command (deny)](#calling-unauthorized-command-deny) {#calling-unauthorized-command-deny .scroll-mt-20 .flex .items-center .gap-2}
+### [Calling unauthorized command (deny)](#calling-unauthorized-command-deny) {#calling-unauthorized-command-deny .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 $ docker pull centos
@@ -105,7 +93,7 @@ $ docker pull centos
 docker: Error response from daemon: authorization denied by plugin PLUGIN_NAME: volumes are not allowed.
 ```
 
-### [Error from plugins](#error-from-plugins) {#error-from-plugins .scroll-mt-20 .flex .items-center .gap-2}
+### [Error from plugins](#error-from-plugins) {#error-from-plugins .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 $ docker pull centos
@@ -113,7 +101,7 @@ $ docker pull centos
 docker: Error response from daemon: plugin PLUGIN_NAME failed with error: AuthZPlugin.AuthZReq: Cannot connect to the Docker daemon. Is the docker daemon running on this host?.
 ```
 
-## [API schema and implementation](#api-schema-and-implementation) {#api-schema-and-implementation .scroll-mt-20 .flex .items-center .gap-2}
+## [API schema and implementation](#api-schema-and-implementation) {#api-schema-and-implementation .flex .items-center .gap-2}
 
 In addition to Docker\'s standard plugin registration method, each plugin should implement the following two methods:
 
@@ -121,7 +109,7 @@ In addition to Docker\'s standard plugin registration method, each plugin should
 
 -   `/AuthZPlugin.AuthZRes` This authorize response method is called before the response is returned from Docker daemon to the client.
 
-#### [/AuthZPlugin.AuthZReq](#authzpluginauthzreq) {#authzpluginauthzreq .scroll-mt-20 .flex .items-center .gap-2}
+#### [/AuthZPlugin.AuthZReq](#authzpluginauthzreq) {#authzpluginauthzreq .flex .items-center .gap-2}
 
 Request
 
@@ -146,7 +134,7 @@ Response
 }
 ```
 
-#### [/AuthZPlugin.AuthZRes](#authzpluginauthzres) {#authzpluginauthzres .scroll-mt-20 .flex .items-center .gap-2}
+#### [/AuthZPlugin.AuthZRes](#authzpluginauthzres) {#authzpluginauthzres .flex .items-center .gap-2}
 
 Request:
 
@@ -174,11 +162,11 @@ Response:
 }
 ```
 
-### [Request authorization](#request-authorization) {#request-authorization .scroll-mt-20 .flex .items-center .gap-2}
+### [Request authorization](#request-authorization) {#request-authorization .flex .items-center .gap-2}
 
 Each plugin must support two request authorization messages formats, one from the daemon to the plugin and then from the plugin to the daemon. The tables below detail the content expected in each message.
 
-#### [Daemon -\> Plugin](#daemon---plugin) {#daemon---plugin .scroll-mt-20 .flex .items-center .gap-2}
+#### [Daemon -\> Plugin](#daemon---plugin) {#daemon---plugin .flex .items-center .gap-2}
 
   Name                    Type                  Description
   ----------------------- --------------------- --------------------------------------------------------------------------------------------------
@@ -189,7 +177,7 @@ Each plugin must support two request authorization messages formats, one from th
   Request headers         map\[string\]string   Request headers as key value pairs (without the authorization header)
   Request body            \[\]byte              Raw request body
 
-#### [Plugin -\> Daemon](#plugin---daemon) {#plugin---daemon .scroll-mt-20 .flex .items-center .gap-2}
+#### [Plugin -\> Daemon](#plugin---daemon) {#plugin---daemon .flex .items-center .gap-2}
 
   Name    Type     Description
   ------- -------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -197,11 +185,11 @@ Each plugin must support two request authorization messages formats, one from th
   Msg     string   Authorization message (will be returned to the client in case the access is denied)
   Err     string   Error message (will be returned to the client in case the plugin encounter an error. The string value supplied may appear in logs, so should not include confidential information)
 
-### [Response authorization](#response-authorization) {#response-authorization .scroll-mt-20 .flex .items-center .gap-2}
+### [Response authorization](#response-authorization) {#response-authorization .flex .items-center .gap-2}
 
 The plugin must support two authorization messages formats, one from the daemon to the plugin and then from the plugin to the daemon. The tables below detail the content expected in each message.
 
-#### [Daemon -\> Plugin](#daemon---plugin-1) {#daemon---plugin-1 .scroll-mt-20 .flex .items-center .gap-2}
+#### [Daemon -\> Plugin](#daemon---plugin-1) {#daemon---plugin-1 .flex .items-center .gap-2}
 
   Name                    Type                  Description
   ----------------------- --------------------- --------------------------------------------------------------------------------------------------
@@ -215,7 +203,7 @@ The plugin must support two authorization messages formats, one from the daemon 
   Response headers        map\[string\]string   Response headers as key value pairs
   Response body           \[\]byte              Raw Docker daemon response body
 
-#### [Plugin -\> Daemon](#plugin---daemon-1) {#plugin---daemon-1 .scroll-mt-20 .flex .items-center .gap-2}
+#### [Plugin -\> Daemon](#plugin---daemon-1) {#plugin---daemon-1 .flex .items-center .gap-2}
 
   Name    Type     Description
   ------- -------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

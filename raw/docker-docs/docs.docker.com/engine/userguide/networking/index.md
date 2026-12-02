@@ -1,14 +1,6 @@
 ---
-{"title": "Networking overview", "url": "https://docs.docker.com/engine/userguide/networking/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Networking overview", "url": "https://docs.docker.com/engine/userguide/networking/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Networking overview {#networking-overview pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Container networking refers to the ability for containers to connect to and communicate with each other, and with non-Docker network services.
 
@@ -32,7 +24,7 @@ PING docker.com (23.185.0.4): 56 data bytes
 round-trip min/avg/max = 6.564/6.564/6.564 ms
 ```
 
-## [User-defined networks](#user-defined-networks) {#user-defined-networks .scroll-mt-20 .flex .items-center .gap-2}
+## [User-defined networks](#user-defined-networks) {#user-defined-networks .flex .items-center .gap-2}
 
 With the default configuration, containers attached to the default bridge network have unrestricted network access to each other using container IP addresses. They cannot refer to each other by name.
 
@@ -47,7 +39,7 @@ $ docker network create -d bridge my-net
 $ docker run --network=my-net -it busybox
 ```
 
-### [Drivers](#drivers) {#drivers .scroll-mt-20 .flex .items-center .gap-2}
+### [Drivers](#drivers) {#drivers .flex .items-center .gap-2}
 
 Docker Engine has a number of network drivers, as well as the default \"bridge\". On Linux, the following built-in network drivers are available:
 
@@ -62,9 +54,9 @@ Docker Engine has a number of network drivers, as well as the default \"bridge\"
 
 More information can be found in the network driver specific pages, including their configuration options and details about their functionality.
 
-Native Windows containers have a different set of drivers, see [Windows container network drivers](https://learn.microsoft.com/en-us/virtualization/windowscontainers/container-networking/network-drivers-topologies).
+Native Windows containers have a different set of drivers, see [Windows container network drivers](https://learn.microsoft.com/en-us/virtualization/windowscontainers/container-networking/network-drivers-topologies) .
 
-### [Connecting to multiple networks](#connecting-to-multiple-networks) {#connecting-to-multiple-networks .scroll-mt-20 .flex .items-center .gap-2}
+### [Connecting to multiple networks](#connecting-to-multiple-networks) {#connecting-to-multiple-networks .flex .items-center .gap-2}
 
 Connecting a container to a network can be compared to connecting an Ethernet cable to a physical host. Just as a host can be connected to multiple Ethernet networks, a container can be connected to multiple Docker networks.
 
@@ -72,7 +64,7 @@ For example, a frontend container may be connected to a bridge network with exte
 
 A container may also be connected to different types of network. For example, an `ipvlan` network to provide internet access, and a `bridge` network for access to local services.
 
-Containers can also share networking stacks, see [Container networks](#container-networks).
+Containers can also share networking stacks, see [Container networks](#container-networks) .
 
 When sending packets, if the destination is an address in a directly connected network, packets are sent to that network. Otherwise, packets are sent to a default gateway for routing to their destination. In the example above, the `ipvlan` network\'s gateway must be the default gateway.
 
@@ -85,15 +77,15 @@ $ docker run --network name=gwnet,gw-priority=1 --network anet1 --name myctr myi
 $ docker network connect anet2 myctr
 ```
 
-## [Published ports](#published-ports) {#published-ports .scroll-mt-20 .flex .items-center .gap-2}
+## [Published ports](#published-ports) {#published-ports .flex .items-center .gap-2}
 
 When you create or run a container using `docker create` or `docker run`, all ports of containers on bridge networks are accessible from the Docker host and other containers connected to the same network. Ports are not accessible from outside the host or, with the default configuration, from containers in other networks.
 
 Use the `--publish` or `-p` flag to make a port available outside the host, and to containers in other bridge networks.
 
-For more information about port mapping, including how to disable it and use direct routing to containers, see [port publishing](https://docs.docker.com/engine/network/port-publishing/).
+For more information about port mapping, including how to disable it and use direct routing to containers, see [port publishing](https://docs.docker.com/engine/network/port-publishing/) .
 
-## [IP address and hostname](#ip-address-and-hostname) {#ip-address-and-hostname .scroll-mt-20 .flex .items-center .gap-2}
+## [IP address and hostname](#ip-address-and-hostname) {#ip-address-and-hostname .flex .items-center .gap-2}
 
 When creating a network, IPv4 address allocation is enabled by default, it can be disabled using `--ipv4=false`. IPv6 address allocation can be enabled using `--ipv6`.
 
@@ -107,11 +99,11 @@ You can connect a running container to multiple networks, either by passing the 
 
 In the same way, a container\'s hostname defaults to be the container\'s ID in Docker. You can override the hostname using `--hostname`. When connecting to an existing network using `docker network connect`, you can use the `--alias` flag to specify an additional network alias for the container on that network.
 
-### [Subnet allocation](#subnet-allocation) {#subnet-allocation .scroll-mt-20 .flex .items-center .gap-2}
+### [Subnet allocation](#subnet-allocation) {#subnet-allocation .flex .items-center .gap-2}
 
 Docker networks can use either explicitly configured subnets or automatically allocated ones from default pools.
 
-#### [Explicit subnet configuration](#explicit-subnet-configuration) {#explicit-subnet-configuration .scroll-mt-20 .flex .items-center .gap-2}
+#### [Explicit subnet configuration](#explicit-subnet-configuration) {#explicit-subnet-configuration .flex .items-center .gap-2}
 
 You can specify exact subnets when creating a network:
 
@@ -119,7 +111,7 @@ You can specify exact subnets when creating a network:
 $ docker network create --ipv6 --subnet 192.0.2.0/24 --subnet 2001:db8::/64 mynet
 ```
 
-#### [Automatic subnet allocation](#automatic-subnet-allocation) {#automatic-subnet-allocation .scroll-mt-20 .flex .items-center .gap-2}
+#### [Automatic subnet allocation](#automatic-subnet-allocation) {#automatic-subnet-allocation .flex .items-center .gap-2}
 
 When no `--subnet` option is provided, Docker automatically selects a subnet from predefined \"default address pools\". These pools can be configured in `/etc/docker/daemon.json`. Docker\'s built-in default is equivalent to:
 
@@ -176,7 +168,7 @@ $ docker network inspect mynet -f '{{json .IPAM.Config}}' | jq .
 >
 > Support for unspecified addresses in `--subnet` was introduced in Docker 29.0.0. If Docker is downgraded to an older version, networks created in this way will become unusable. They can be removed and re-created, or will function again if the daemon is restored to 29.0.0 or later.
 
-## [DNS services](#dns-services) {#dns-services .scroll-mt-20 .flex .items-center .gap-2}
+## [DNS services](#dns-services) {#dns-services .flex .items-center .gap-2}
 
 Containers use the same DNS servers as the host by default, but you can override this with `--dns`.
 
@@ -195,11 +187,11 @@ You can configure DNS resolution on a per-container basis, using flags for the `
   `--dns-opt`      A key-value pair representing a DNS option and its value. See your operating system\'s documentation for `resolv.conf` for valid options.
   `--hostname`     The hostname a container uses for itself. Defaults to the container\'s ID if not specified.
 
-### [Custom hosts](#custom-hosts) {#custom-hosts .scroll-mt-20 .flex .items-center .gap-2}
+### [Custom hosts](#custom-hosts) {#custom-hosts .flex .items-center .gap-2}
 
 Your container will have lines in `/etc/hosts` which define the hostname of the container itself, as well as `localhost` and a few other common things. Custom hosts, defined in `/etc/hosts` on the host machine, aren\'t inherited by containers. To pass additional hosts into a container, refer to [add entries to container hosts file](/reference/cli/docker/container/run/#add-host) in the `docker run` reference documentation.
 
-## [Container networks](#container-networks) {#container-networks .scroll-mt-20 .flex .items-center .gap-2}
+## [Container networks](#container-networks) {#container-networks .flex .items-center .gap-2}
 
 In addition to user-defined networks, you can attach a container to another container\'s networking stack directly, using the `--network container:<name|id>` flag format.
 

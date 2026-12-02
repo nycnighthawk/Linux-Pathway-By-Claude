@@ -1,18 +1,7 @@
 ---
-{"title": "Building with Bake from a Compose file", "url": "https://docs.docker.com/build/bake/compose-file/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Building with Bake from a Compose file", "url": "https://docs.docker.com/build/bake/compose-file/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Building with Bake from a Compose file {#building-with-bake-from-a-compose-file pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-Bake supports the [Compose file format](https://docs.docker.com/reference/compose-file/) to parse a Compose file and translate each service to a [target](https://docs.docker.com/build/bake/reference/#target).
-
-``` {.chroma tabindex="0"}
 # compose.yaml
 services:
   webapp-dev:
@@ -100,7 +89,7 @@ The compose format has some limitations compared to the HCL format:
 -   Specifying variables or global scope attributes is not supported
 -   `inherits` service field is not supported, but you can use [YAML anchors](https://docs.docker.com/reference/compose-file/fragments/) to reference other services, as demonstrated in the previous example with `&build-dev`.
 
-## [Extend Compose builds with HCL](#extend-compose-builds-with-hcl) {#extend-compose-builds-with-hcl .scroll-mt-20 .flex .items-center .gap-2}
+## [Extend Compose builds with HCL](#extend-compose-builds-with-hcl) {#extend-compose-builds-with-hcl .flex .items-center .gap-2}
 
 You can keep development settings in Compose and layer release build settings in `docker-bake.hcl`. This is useful when release builds need different stages or platforms from local development builds. Compose can also build release images; separating the settings is a workflow choice.
 
@@ -143,7 +132,7 @@ target "app" {
 
 Bake automatically loads and merges both files. The HCL file replaces the `default` group\'s target list, so `docker buildx bake` builds only `app`. The `seed` target remains available with `docker buildx bake seed`. See [Default file lookup](https://docs.docker.com/build/bake/overrides/#default-file-lookup) for file precedence.
 
-The `app` target keeps its context and image tag from Compose, overrides the Dockerfile stage from `dev` to `release`, and inherits the shared platforms, attestations, and annotations. The application\'s Dockerfile must define both stages. Other release targets can inherit the same settings; see [Common reusable targets](https://docs.docker.com/build/bake/inheritance/#common-reusable-targets).
+The `app` target keeps its context and image tag from Compose, overrides the Dockerfile stage from `dev` to `release`, and inherits the shared platforms, attestations, and annotations. The application\'s Dockerfile must define both stages. Other release targets can inherit the same settings; see [Common reusable targets](https://docs.docker.com/build/bake/inheritance/#common-reusable-targets) .
 
 Inspect the merged configuration or select a target to inspect:
 
@@ -154,7 +143,7 @@ $ docker buildx bake --print app
 
 Check the `group.default.targets` list to see what runs by default. Omitting `seed` from that group doesn\'t delete its definition from the merged configuration. Selecting `app` limits the printed targets to that selection and its dependencies.
 
-## [`.env` file](#env-file) {#env-file .scroll-mt-20 .flex .items-center .gap-2}
+## [`.env` file](#env-file) {#env-file .flex .items-center .gap-2}
 
 You can declare default environment variables in an environment file named `.env`. This file will be loaded from the current working directory, where the command is executed and applied to compose definitions passed with `-f`.
 
@@ -197,7 +186,7 @@ $ docker buildx bake --print
 >
 > System environment variables take precedence over environment variables in `.env` file.
 
-## [Extension field with `x-bake`](#extension-field-with-x-bake) {#extension-field-with-x-bake .scroll-mt-20 .flex .items-center .gap-2}
+## [Extension field with `x-bake`](#extension-field-with-x-bake) {#extension-field-with-x-bake .flex .items-center .gap-2}
 
 Where some fields are not available in the compose specification, you can use the [special extension](https://docs.docker.com/reference/compose-file/extension/) field `x-bake` in your compose file to evaluate extra fields:
 

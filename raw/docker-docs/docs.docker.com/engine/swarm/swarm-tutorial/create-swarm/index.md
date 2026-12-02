@@ -1,12 +1,6 @@
 ---
-{"title": "Create a swarm", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/create-swarm/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Create a swarm", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/create-swarm/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Create a swarm {#create-a-swarm pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 After you complete the [tutorial setup](https://docs.docker.com/engine/swarm/swarm-tutorial/) steps, you\'re ready to create a swarm. Make sure the Docker Engine daemon is started on the host machines.
 
@@ -68,7 +62,7 @@ After you complete the [tutorial setup](https://docs.docker.com/engine/swarm/swa
 
     Docker Engine Swarm mode automatically names the node with the machine host name. The tutorial covers other columns in later steps.
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 Next, you\'ll add two more nodes to the cluster.
 

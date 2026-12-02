@@ -1,5 +1,5 @@
 ---
-{"title": "Active Directory Domain Services maximum limits and scalability", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/active-directory-domain-services-maximum-limits", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Active Directory Domain Services maximum limits and scalability", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/active-directory-domain-services-maximum-limits", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Active Directory Domain Services maximum limits and scalability
@@ -266,6 +266,8 @@ To change an attribute with a lot of data, you must store the new and old values
 
 The maximum size of the Active Directory transactions that you can perform also affects the limit of how many group members you can have before link-value replication and how many transactions in group membership changes exist.
 
+Reading mode disabled
+
 ------------------------------------------------------------------------
 
 ## Feedback {#ms--feedback .title .is-3}
@@ -280,7 +282,41 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
+
+Documentation
+
+-   [SAM-Account-Name attribute - Win32 apps](/en-us/windows/win32/adschema/a-samaccountname?source=recommendations)
+
+    The logon name used to support clients and servers running earlier versions of the operating system, such as Windows NT 4.0, Windows 95, Windows 98, and LAN Manager.
+
+-   [User Naming Attributes - Win32 apps](/en-us/windows/win32/ad/naming-properties?source=recommendations)
+
+    User naming attributes identify user objects, such as logon names and IDs used for security purposes.
+
+-   [Name computers, domains, sites, and OUs - Windows Server](/en-us/troubleshoot/windows-server/active-directory/naming-conventions-for-computer-domain-site-ou?source=recommendations)
+
+    Describes how to name computers, domains, sites, and organizational units in Active Directory.
+
+-   [Title attribute - Win32 apps](/en-us/windows/win32/adschema/a-title?source=recommendations)
+
+    Contains the user\'s job title. This property is commonly used to indicate the formal job title, such as Senior Programmer, rather than occupational class, such as programmer. It is not typically used for suffix titles such as Esq. or DDS.
+
+-   [How trusts work for Microsoft Entra Domain Services - Microsoft Entra ID](/en-us/entra/identity/domain-services/concepts-forest-trust?source=recommendations)
+
+    Learn how domain and forest trust relationships work in Active Directory and how they apply to Microsoft Entra Domain Services for cross-forest authentication.
+
+-   [Active Directory replication error 8453 - Windows Server](/en-us/troubleshoot/windows-server/active-directory/replication-error-8453?source=recommendations)
+
+    This article describes how to troubleshoot Active Directory replication error 8453.
+
+Training
+
+Module
+
+[Troubleshoot Active Directory - Training](/en-us/training/modules/troubleshoot-active-directory/?source=recommendations)
+
+Learn how to troubleshoot Active Directory including recovering deleted objects with AD Recycle Bin, managing the AD DS database with NtdsUtil, restoring SYSVOL, troubleshooting replication, and diagnosing hybrid authentication with Microsoft Entra Connect.
 
 ------------------------------------------------------------------------
 

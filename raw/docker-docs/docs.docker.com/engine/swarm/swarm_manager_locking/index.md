@@ -1,14 +1,6 @@
 ---
-{"title": "Lock your swarm to protect its encryption key", "url": "https://docs.docker.com/engine/swarm/swarm_manager_locking/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Lock your swarm to protect its encryption key", "url": "https://docs.docker.com/engine/swarm/swarm_manager_locking/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Lock your swarm to protect its encryption key {#lock-your-swarm-to-protect-its-encryption-key pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 The Raft logs used by swarm managers are encrypted on disk by default. This at-rest encryption protects your service\'s configuration and data from attackers who gain access to the encrypted Raft logs. One of the reasons this feature was introduced was in support of the [Docker secrets](https://docs.docker.com/engine/swarm/secrets/) feature.
 
@@ -20,7 +12,7 @@ When Docker restarts, you must [unlock the swarm](#unlock-a-swarm) first, using 
 >
 > You don\'t need to unlock the swarm when a new node joins the swarm, because the key is propagated to it over mutual TLS.
 
-## [Initialize a swarm with autolocking enabled](#initialize-a-swarm-with-autolocking-enabled) {#initialize-a-swarm-with-autolocking-enabled .scroll-mt-20 .flex .items-center .gap-2}
+## [Initialize a swarm with autolocking enabled](#initialize-a-swarm-with-autolocking-enabled) {#initialize-a-swarm-with-autolocking-enabled .flex .items-center .gap-2}
 
 When you initialize a new swarm, you can use the `--autolock` flag to enable autolocking of swarm manager nodes when Docker restarts.
 
@@ -45,7 +37,7 @@ command and provide the following key:
 
 Store the key in a safe place, such as in a password manager.
 
-When Docker restarts, you need to [unlock the swarm](#unlock-a-swarm). A locked swarm causes an error like the following when you try to start or restart a service:
+When Docker restarts, you need to [unlock the swarm](#unlock-a-swarm) . A locked swarm causes an error like the following when you try to start or restart a service:
 
 ``` {.chroma tabindex="0"}
 $ sudo service docker restart
@@ -55,7 +47,7 @@ $ docker service ls
 Error response from daemon: Swarm is encrypted and needs to be unlocked before it can be used. Use "docker swarm unlock" to unlock it.
 ```
 
-## [Enable or disable autolock on an existing swarm](#enable-or-disable-autolock-on-an-existing-swarm) {#enable-or-disable-autolock-on-an-existing-swarm .scroll-mt-20 .flex .items-center .gap-2}
+## [Enable or disable autolock on an existing swarm](#enable-or-disable-autolock-on-an-existing-swarm) {#enable-or-disable-autolock-on-an-existing-swarm .flex .items-center .gap-2}
 
 To enable autolock on an existing swarm, set the `autolock` flag to `true`.
 
@@ -80,7 +72,7 @@ $ docker swarm update --autolock=false
 
 Keep the unlock key around for a short time after disabling autolocking, in case a manager goes down while it is still configured to lock using the old key.
 
-## [Unlock a swarm](#unlock-a-swarm) {#unlock-a-swarm .scroll-mt-20 .flex .items-center .gap-2}
+## [Unlock a swarm](#unlock-a-swarm) {#unlock-a-swarm .flex .items-center .gap-2}
 
 To unlock a locked swarm, use `docker swarm unlock`.
 
@@ -92,7 +84,7 @@ Please enter unlock key:
 
 Enter the encryption key that was generated and shown in the command output when you locked the swarm or rotated the key, and the swarm unlocks.
 
-## [View the current unlock key for a running swarm](#view-the-current-unlock-key-for-a-running-swarm) {#view-the-current-unlock-key-for-a-running-swarm .scroll-mt-20 .flex .items-center .gap-2}
+## [View the current unlock key for a running swarm](#view-the-current-unlock-key-for-a-running-swarm) {#view-the-current-unlock-key-for-a-running-swarm .flex .items-center .gap-2}
 
 Consider a situation where your swarm is running as expected, then a manager node becomes unavailable. You troubleshoot the problem and bring the physical node back online, but you need to unlock the manager by providing the unlock key to read the encrypted credentials and Raft logs.
 
@@ -112,7 +104,7 @@ will not be able to restart the manager.
 
 If the key was rotated after the swarm node became unavailable and you do not have a record of the previous key, you may need to force the manager to leave the swarm and join it back to the swarm as a new manager.
 
-## [Rotate the unlock key](#rotate-the-unlock-key) {#rotate-the-unlock-key .scroll-mt-20 .flex .items-center .gap-2}
+## [Rotate the unlock key](#rotate-the-unlock-key) {#rotate-the-unlock-key .flex .items-center .gap-2}
 
 You should rotate the locked swarm\'s unlock key on a regular schedule.
 

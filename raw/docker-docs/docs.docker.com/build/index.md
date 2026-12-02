@@ -1,16 +1,12 @@
 ---
-{"title": "Docker Build", "url": "https://docs.docker.com/build/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Docker Build", "url": "https://docs.docker.com/build/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Docker Build {#docker-build pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 Docker Build is one of Docker Engine\'s most used features. Whenever you are creating an image you are using Docker Build. Build is a key part of your software development life cycle allowing you to package and bundle your code and ship it anywhere.
 
 Docker Build is more than a command for building images, and it\'s not only about packaging your code. It\'s a whole ecosystem of tools and features that support not only common workflow tasks but also provides support for more complex and advanced scenarios.
+
+## [Explore the docs](#explore-the-docs) {#explore-the-docs .flex .items-center .gap-2}
 
 [](/build/concepts/overview/)
 
@@ -65,3 +61,9 @@ Avoid unnecessary repetitions of costly operations, such as package installs.
 ### Bake {#bake .card-title}
 
 Orchestrate your builds with Bake.
+
+[](/reference/cli/docker/buildx/)
+
+### CLI reference {#cli-reference .card-title}
+
+Find Buildx commands and options for building images and managing builders.

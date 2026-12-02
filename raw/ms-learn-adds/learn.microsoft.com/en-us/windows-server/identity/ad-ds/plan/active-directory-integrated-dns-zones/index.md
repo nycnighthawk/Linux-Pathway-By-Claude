@@ -1,5 +1,5 @@
 ---
-{"title": "Active Directory-Integrated DNS Zones", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/active-directory-integrated-dns-zones", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Active Directory-Integrated DNS Zones", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/active-directory-integrated-dns-zones", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Active Directory-Integrated DNS Zones
@@ -23,6 +23,8 @@ For more information about how AD DS stores DNS information in application parti
 Note
 
 We recommend that you install DNS when you run the Active Directory Domain Services Installation Wizard (Dcpromo.exe). If you do this, the wizard creates the DNS zone delegation automatically. For more information, see [Deploying a Windows Server 2008 Forest Root Domain](/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc731174(v=ws.10)).
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

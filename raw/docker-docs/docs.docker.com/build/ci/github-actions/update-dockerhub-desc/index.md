@@ -1,12 +1,6 @@
 ---
-{"title": "Update Docker Hub description with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/update-dockerhub-desc/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Update Docker Hub description with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/update-dockerhub-desc/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Update Docker Hub description with GitHub Actions {#update-docker-hub-description-with-github-actions pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 You can update the Docker Hub repository description using a third party action called [Docker Hub Description](https://github.com/peter-evans/dockerhub-description) with this action:
 

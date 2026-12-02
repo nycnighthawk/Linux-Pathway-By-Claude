@@ -1,14 +1,6 @@
 ---
-{"title": "Build drivers", "url": "https://docs.docker.com/build/builders/drivers/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Build drivers", "url": "https://docs.docker.com/build/builders/drivers/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Build drivers {#build-drivers pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Build drivers are configurations for how and where the BuildKit backend runs. Driver settings are customizable and allow fine-grained control of the builder. Buildx supports the following drivers:
 
@@ -32,7 +24,7 @@ The following table outlines some differences between drivers.
 
 \* *The `docker` driver doesn\'t support all cache export options. See [Cache storage backends](https://docs.docker.com/build/cache/backends/) for more information.*
 
-## [Loading to local image store](#loading-to-local-image-store) {#loading-to-local-image-store .scroll-mt-20 .flex .items-center .gap-2}
+## [Loading to local image store](#loading-to-local-image-store) {#loading-to-local-image-store .flex .items-center .gap-2}
 
 The `docker` driver automatically loads images into the local image store. With Docker Build Cloud, an untagged result remains in the cloud build cache when you don\'t specify an output. Using `--tag` instead automatically loads the image when the build targets a single platform and runs on one cloud node. With other drivers, the build result remains in the build cache if you don\'t specify an output.
 
@@ -57,7 +49,7 @@ REPOSITORY                       TAG               IMAGE ID       CREATED       
 <image>                          latest            adf3eec768a1   2 minutes ago       197MB
 ```
 
-### [Load by default](#load-by-default) {#load-by-default .scroll-mt-20 .flex .items-center .gap-2}
+### [Load by default](#load-by-default) {#load-by-default .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.14.0](https://github.com/docker/buildx/releases/tag/v0.14.0) and later
 
@@ -69,7 +61,7 @@ $ docker buildx create --driver-opt default-load=true
 
 Note that, just like with the `docker` driver, if you specify a different output format with `--output`, the result will not be loaded to the image store unless you also explicitly specify `--output type=docker` or use the `--load` flag.
 
-## [What\'s next](#whats-next) {#whats-next .scroll-mt-20 .flex .items-center .gap-2}
+## [What\'s next](#whats-next) {#whats-next .flex .items-center .gap-2}
 
 Read about each driver:
 

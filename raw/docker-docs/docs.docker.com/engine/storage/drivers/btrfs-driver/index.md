@@ -1,14 +1,6 @@
 ---
-{"title": "BTRFS storage driver", "url": "https://docs.docker.com/engine/storage/drivers/btrfs-driver/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "BTRFS storage driver", "url": "https://docs.docker.com/engine/storage/drivers/btrfs-driver/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# BTRFS storage driver {#btrfs-storage-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 > Important
 >
@@ -26,7 +18,7 @@ This page refers to Docker\'s Btrfs storage driver as `btrfs` and the overall Bt
 >
 > The `btrfs` storage driver is only supported with Docker Engine CE on SLES, Ubuntu, and Debian systems.
 
-## [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
+## [Prerequisites](#prerequisites) {#prerequisites .flex .items-center .gap-2}
 
 `btrfs` is supported if you meet the following prerequisites:
 
@@ -46,7 +38,7 @@ This page refers to Docker\'s Btrfs storage driver as `btrfs` and the overall Bt
 
 -   To manage Btrfs filesystems at the level of the operating system, you need the `btrfs` command. If you don\'t have this command, install the `btrfsprogs` package (SLES) or `btrfs-tools` package (Ubuntu).
 
-## [Configure Docker to use the btrfs storage driver](#configure-docker-to-use-the-btrfs-storage-driver) {#configure-docker-to-use-the-btrfs-storage-driver .scroll-mt-20 .flex .items-center .gap-2}
+## [Configure Docker to use the btrfs storage driver](#configure-docker-to-use-the-btrfs-storage-driver) {#configure-docker-to-use-the-btrfs-storage-driver .flex .items-center .gap-2}
 
 This procedure is essentially identical on SLES and Ubuntu.
 
@@ -65,7 +57,7 @@ This procedure is essentially identical on SLES and Ubuntu.
     $ sudo mkfs.btrfs -f /dev/xvdf /dev/xvdg
     ```
 
-    There are many more options for Btrfs, including striping and RAID. See the [Btrfs documentation](https://btrfs.wiki.kernel.org/index.php/Using_Btrfs_with_Multiple_Devices).
+    There are many more options for Btrfs, including striping and RAID. See the [Btrfs documentation](https://btrfs.wiki.kernel.org/index.php/Using_Btrfs_with_Multiple_Devices) .
 
 4.  Mount the new Btrfs filesystem on the `/var/lib/docker/` mount point. You can specify any of the block devices used to create the Btrfs filesystem.
 
@@ -112,7 +104,7 @@ This procedure is essentially identical on SLES and Ubuntu.
 
 8.  When you are ready, remove the `/var/lib/docker.bk` directory.
 
-## [Manage a Btrfs volume](#manage-a-btrfs-volume) {#manage-a-btrfs-volume .scroll-mt-20 .flex .items-center .gap-2}
+## [Manage a Btrfs volume](#manage-a-btrfs-volume) {#manage-a-btrfs-volume .flex .items-center .gap-2}
 
 One of the benefits of Btrfs is the ease of managing Btrfs filesystems without the need to unmount the filesystem or restart Docker.
 
@@ -130,37 +122,29 @@ $ sudo btrfs filesystem balance /var/lib/docker
 >
 > While you can do these operations with Docker running, performance suffers. It might be best to plan an outage window to balance the Btrfs filesystem.
 
-## [How the `btrfs` storage driver works](#how-the-btrfs-storage-driver-works) {#how-the-btrfs-storage-driver-works .scroll-mt-20 .flex .items-center .gap-2}
+## [How the `btrfs` storage driver works](#how-the-btrfs-storage-driver-works) {#how-the-btrfs-storage-driver-works .flex .items-center .gap-2}
 
 The `btrfs` storage driver works differently from other storage drivers in that your entire `/var/lib/docker/` directory is stored on a Btrfs volume.
 
-### [Image and container layers on-disk](#image-and-container-layers-on-disk) {#image-and-container-layers-on-disk .scroll-mt-20 .flex .items-center .gap-2}
+### [Image and container layers on-disk](#image-and-container-layers-on-disk) {#image-and-container-layers-on-disk .flex .items-center .gap-2}
 
 Information about image layers and writable container layers is stored in `/var/lib/docker/btrfs/subvolumes/`. This subdirectory contains one directory per image or container layer, with the unified filesystem built from a layer plus all its parent layers. Subvolumes are natively copy-on-write and have space allocated to them on-demand from an underlying storage pool. They can also be nested and snapshotted. The diagram below shows 4 subvolumes. \'Subvolume 2\' and \'Subvolume 3\' are nested, whereas \'Subvolume 4\' shows its own internal directory tree.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Subvolume example](https://docs.docker.com/engine/storage/drivers/images/btfs_subvolume.webp)
+[](https://docs.docker.com/engine/storage/drivers/images/btfs_subvolume.webp?w=350&h=100)
 
 Only the base layer of an image is stored as a true subvolume. All the other layers are stored as snapshots, which only contain the differences introduced in that layer. You can create snapshots of snapshots as shown in the diagram below.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Snapshots diagram](https://docs.docker.com/engine/storage/drivers/images/btfs_snapshots.webp)
+[](https://docs.docker.com/engine/storage/drivers/images/btfs_snapshots.webp?w=350&h=100)
 
 On disk, snapshots look and feel just like subvolumes, but in reality they are much smaller and more space-efficient. Copy-on-write is used to maximize storage efficiency and minimize layer size, and writes in the container\'s writable layer are managed at the block level. The following image shows a subvolume and its snapshot sharing data.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Snapshot and subvolume sharing data](https://docs.docker.com/engine/storage/drivers/images/btfs_pool.webp)
+[](https://docs.docker.com/engine/storage/drivers/images/btfs_pool.webp?w=450&h=200)
 
 For maximum efficiency, when a container needs more space, it is allocated in chunks of roughly 1 GB in size.
 
 Docker\'s `btrfs` storage driver stores every image layer and container in its own Btrfs subvolume or snapshot. The base layer of an image is stored as a subvolume whereas child image layers and containers are stored as snapshots. This is shown in the diagram below.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Btrfs container layers](https://docs.docker.com/engine/storage/drivers/images/btfs_container_layer.webp)
+[](https://docs.docker.com/engine/storage/drivers/images/btfs_container_layer.webp?w=600)
 
 The high level process for creating images and containers on Docker hosts running the `btrfs` driver is as follows:
 
@@ -170,31 +154,31 @@ The high level process for creating images and containers on Docker hosts runnin
 
 3.  The container\'s writable layer is a Btrfs snapshot of the final image layer, with the differences introduced by the running container. These differences are stored at the block level.
 
-## [How container reads and writes work with `btrfs`](#how-container-reads-and-writes-work-with-btrfs) {#how-container-reads-and-writes-work-with-btrfs .scroll-mt-20 .flex .items-center .gap-2}
+## [How container reads and writes work with `btrfs`](#how-container-reads-and-writes-work-with-btrfs) {#how-container-reads-and-writes-work-with-btrfs .flex .items-center .gap-2}
 
-### [Reading files](#reading-files) {#reading-files .scroll-mt-20 .flex .items-center .gap-2}
+### [Reading files](#reading-files) {#reading-files .flex .items-center .gap-2}
 
 A container is a space-efficient snapshot of an image. Metadata in the snapshot points to the actual data blocks in the storage pool. This is the same as with a subvolume. Therefore, reads performed against a snapshot are essentially the same as reads performed against a subvolume.
 
-### [Writing files](#writing-files) {#writing-files .scroll-mt-20 .flex .items-center .gap-2}
+### [Writing files](#writing-files) {#writing-files .flex .items-center .gap-2}
 
 As a general caution, writing and updating a large number of small files with Btrfs can result in slow performance.
 
 Consider three scenarios where a container opens a file for write access with Btrfs.
 
-#### [Writing new files](#writing-new-files) {#writing-new-files .scroll-mt-20 .flex .items-center .gap-2}
+#### [Writing new files](#writing-new-files) {#writing-new-files .flex .items-center .gap-2}
 
 Writing a new file to a container invokes an allocate-on-demand operation to allocate new data block to the container\'s snapshot. The file is then written to this new space. The allocate-on-demand operation is native to all writes with Btrfs and is the same as writing new data to a subvolume. As a result, writing new files to a container\'s snapshot operates at native Btrfs speeds.
 
-#### [Modifying existing files](#modifying-existing-files) {#modifying-existing-files .scroll-mt-20 .flex .items-center .gap-2}
+#### [Modifying existing files](#modifying-existing-files) {#modifying-existing-files .flex .items-center .gap-2}
 
 Updating an existing file in a container is a copy-on-write operation (redirect-on-write is the Btrfs terminology). The original data is read from the layer where the file currently exists, and only the modified blocks are written into the container\'s writable layer. Next, the Btrfs driver updates the filesystem metadata in the snapshot to point to this new data. This behavior incurs minor overhead.
 
-#### [Deleting files or directories](#deleting-files-or-directories) {#deleting-files-or-directories .scroll-mt-20 .flex .items-center .gap-2}
+#### [Deleting files or directories](#deleting-files-or-directories) {#deleting-files-or-directories .flex .items-center .gap-2}
 
 If a container deletes a file or directory that exists in a lower layer, Btrfs masks the existence of the file or directory in the lower layer. If a container creates a file and then deletes it, this operation is performed in the Btrfs filesystem itself and the space is reclaimed.
 
-## [Btrfs and Docker performance](#btrfs-and-docker-performance) {#btrfs-and-docker-performance .scroll-mt-20 .flex .items-center .gap-2}
+## [Btrfs and Docker performance](#btrfs-and-docker-performance) {#btrfs-and-docker-performance .flex .items-center .gap-2}
 
 There are several factors that influence Docker\'s performance under the `btrfs` storage driver.
 
@@ -202,43 +186,43 @@ There are several factors that influence Docker\'s performance under the `btrfs`
 >
 > Many of these factors are mitigated by using Docker volumes for write-heavy workloads, rather than relying on storing data in the container\'s writable layer. However, in the case of Btrfs, Docker volumes still suffer from these drawbacks if `/var/lib/docker/volumes/` is backed by Btrfs.
 
-### [Page caching](#page-caching) {#page-caching .scroll-mt-20 .flex .items-center .gap-2}
+### [Page caching](#page-caching) {#page-caching .flex .items-center .gap-2}
 
 Btrfs doesn\'t support page cache sharing. This means that each process accessing the same file copies the file into the Docker host\'s memory. As a result, the `btrfs` driver may not be the best choice for high-density use cases such as PaaS.
 
-### [Small writes](#small-writes) {#small-writes .scroll-mt-20 .flex .items-center .gap-2}
+### [Small writes](#small-writes) {#small-writes .flex .items-center .gap-2}
 
 Containers performing lots of small writes (this usage pattern matches what happens when you start and stop many containers in a short period of time, as well) can lead to poor use of Btrfs chunks. This can prematurely fill the Btrfs filesystem and lead to out-of-space conditions on your Docker host. Use `btrfs filesys show` to closely monitor the amount of free space on your Btrfs device.
 
-### [Sequential writes](#sequential-writes) {#sequential-writes .scroll-mt-20 .flex .items-center .gap-2}
+### [Sequential writes](#sequential-writes) {#sequential-writes .flex .items-center .gap-2}
 
 Btrfs uses a journaling technique when writing to disk. This can impact the performance of sequential writes, reducing performance by up to 50%.
 
-### [Fragmentation](#fragmentation) {#fragmentation .scroll-mt-20 .flex .items-center .gap-2}
+### [Fragmentation](#fragmentation) {#fragmentation .flex .items-center .gap-2}
 
 Fragmentation is a natural byproduct of copy-on-write filesystems like Btrfs. Many small random writes can compound this issue. Fragmentation can manifest as CPU spikes when using SSDs or head thrashing when using spinning disks. Either of these issues can harm performance.
 
 If your Linux kernel version is 3.9 or higher, you can enable the `autodefrag` feature when mounting a Btrfs volume. Test this feature on your own workloads before deploying it into production, as some tests have shown a negative impact on performance.
 
-### [SSD performance](#ssd-performance) {#ssd-performance .scroll-mt-20 .flex .items-center .gap-2}
+### [SSD performance](#ssd-performance) {#ssd-performance .flex .items-center .gap-2}
 
 Btrfs includes native optimizations for SSD media. To enable these features, mount the Btrfs filesystem with the `-o ssd` mount option. These optimizations include enhanced SSD write performance by avoiding optimization such as seek optimizations that don\'t apply to solid-state media.
 
-### [Balance Btrfs filesystems often](#balance-btrfs-filesystems-often) {#balance-btrfs-filesystems-often .scroll-mt-20 .flex .items-center .gap-2}
+### [Balance Btrfs filesystems often](#balance-btrfs-filesystems-often) {#balance-btrfs-filesystems-often .flex .items-center .gap-2}
 
 Use operating system utilities such as a `cron` job to balance the Btrfs filesystem regularly, during non-peak hours. This reclaims unallocated blocks and helps to prevent the filesystem from filling up unnecessarily. You can\'t rebalance a totally full Btrfs filesystem unless you add additional physical block devices to the filesystem.
 
-See the [Btrfs Wiki](https://btrfs.wiki.kernel.org/index.php/Balance_Filters#Balancing_to_fix_filesystem_full_errors).
+See the [Btrfs Wiki](https://btrfs.wiki.kernel.org/index.php/Balance_Filters#Balancing_to_fix_filesystem_full_errors) .
 
-### [Use fast storage](#use-fast-storage) {#use-fast-storage .scroll-mt-20 .flex .items-center .gap-2}
+### [Use fast storage](#use-fast-storage) {#use-fast-storage .flex .items-center .gap-2}
 
 Solid-state drives (SSDs) provide faster reads and writes than spinning disks.
 
-### [Use volumes for write-heavy workloads](#use-volumes-for-write-heavy-workloads) {#use-volumes-for-write-heavy-workloads .scroll-mt-20 .flex .items-center .gap-2}
+### [Use volumes for write-heavy workloads](#use-volumes-for-write-heavy-workloads) {#use-volumes-for-write-heavy-workloads .flex .items-center .gap-2}
 
 Volumes provide the best and most predictable performance for write-heavy workloads. This is because they bypass the storage driver and don\'t incur any of the potential overheads introduced by thin provisioning and copy-on-write. Volumes have other benefits, such as allowing you to share data among containers and persisting even when no running container is using them.
 
-## [Related Information](#related-information) {#related-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Related Information](#related-information) {#related-information .flex .items-center .gap-2}
 
 -   [Volumes](https://docs.docker.com/engine/storage/volumes/)
 -   [Understand images, containers, and storage drivers](https://docs.docker.com/engine/storage/drivers/)

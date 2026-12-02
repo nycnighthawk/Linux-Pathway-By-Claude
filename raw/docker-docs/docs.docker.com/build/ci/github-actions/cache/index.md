@@ -1,56 +1,18 @@
 ---
-{"title": "Cache management with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/cache/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Cache management with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/cache/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Cache management with GitHub Actions {#cache-management-with-github-actions pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-This page contains examples on using the cache storage backends with GitHub Actions.
+Use Docker GitHub Builder with the GitHub Actions cache backend for reusable build workflows. The individual-action examples cover other cache backends and cache mounts.
 
 > Note
 >
 > See [Cache storage backends](https://docs.docker.com/build/cache/backends/) for more details about cache storage backends.
 
-## [Inline cache](#inline-cache) {#inline-cache .scroll-mt-20 .flex .items-center .gap-2}
+## [GitHub cache](#github-cache) {#github-cache .flex .items-center .gap-2}
 
-In most cases you want to use the [inline cache exporter](https://docs.docker.com/build/cache/backends/inline/). However, note that the `inline` cache exporter only supports `min` cache mode. To use `max` cache mode, push the image and the cache separately using the registry cache exporter with the `cache-to` option, as shown in the [registry cache example](#registry-cache).
+### [Enable cache with GitHub Builder](#enable-cache-with-builder) {#enable-cache-with-builder .flex .items-center .gap-2}
 
-``` {.chroma tabindex="0"}
-name: ci
-
-on:
-  push:
-
-jobs:
-  docker:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Login to Docker Hub
-        uses: docker/login-action@v4
-        with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
-      - name: Build and push
-        uses: docker/build-push-action@v7
-        with:
-          push: true
-          tags: user/app:latest
-          cache-from: type=registry,ref=user/app:latest
-          cache-to: type=inline
-```
-
-## [Registry cache](#registry-cache) {#registry-cache .scroll-mt-20 .flex .items-center .gap-2}
-
-You can import/export cache from a cache manifest or (special) image configuration on the registry with the [registry cache exporter](https://docs.docker.com/build/cache/backends/registry/).
+[Docker GitHub Builder](https://docs.docker.com/build/ci/github-actions/build-workflow/) disables caching by default. Set `cache: true` to import and export GitHub Actions cache. Set `cache-mode: max` to export intermediate layers, and use `cache-scope` to separate builds for different images. GitHub Builder adds the platform to the scope for distributed builds and makes cache export failures non-fatal.
 
 ``` {.chroma tabindex="0"}
 name: ci
@@ -59,30 +21,30 @@ on:
   push:
 
 jobs:
-  docker:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Login to Docker Hub
-        uses: docker/login-action@v4
-        with:
+  build:
+    uses: docker/github-builder/.github/workflows/build.yml@v1
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      output: image
+      push: true
+      cache: true
+      cache-mode: max
+      cache-scope: app
+      meta-images: user/app
+    secrets:
+      registry-auths: |
+        - registry: docker.io
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
-      - name: Build and push
-        uses: docker/build-push-action@v7
-        with:
-          push: true
-          tags: user/app:latest
-          cache-from: type=registry,ref=user/app:buildcache
-          cache-to: type=registry,ref=user/app:buildcache,mode=max
 ```
 
-## [GitHub cache](#github-cache) {#github-cache .scroll-mt-20 .flex .items-center .gap-2}
+The same cache inputs are available with the [Bake workflow](https://docs.docker.com/build/ci/github-actions/bake-workflow/) . See [cache write restrictions](#cache-write-restrictions) for event restrictions. GitHub Builder\'s `cache-mode` input selects the layers to export (`min` or `max`); it doesn\'t grant cache write access.
 
-### [Cache backend API](#cache-backend-api) {#cache-backend-api .scroll-mt-20 .flex .items-center .gap-2}
+### [Cache backend API](#cache-backend-api) {#cache-backend-api .flex .items-center .gap-2}
+
+The following examples configure the backend with individual actions.
 
 Availability: Experimental
 
@@ -118,7 +80,7 @@ jobs:
 
 > Important
 >
-> As of April 15th, 2025, [only GitHub Cache service API v2 is supported.](https://gh.io/gha-cache-sunset). The legacy v1 API has been shut down.
+> As of April 15th, 2025, [only GitHub Cache service API v2 is supported.](https://gh.io/gha-cache-sunset) . The legacy v1 API has been shut down.
 >
 > If you encounter the following error during your build:
 >
@@ -167,11 +129,11 @@ jobs:
 >       }
 > ```
 
-### [Cache write restrictions](#cache-write-restrictions) {#cache-write-restrictions .scroll-mt-20 .flex .items-center .gap-2}
+### [Cache write restrictions](#cache-write-restrictions) {#cache-write-restrictions .flex .items-center .gap-2}
 
 Cache export requires write access to the GitHub Actions cache. GitHub gives events such as `issue_comment` and `pull_request_target` read-only cache access by default when they run in the default-branch context. These workflows can restore existing cache entries, but exporting with `cache-to: type=gha` can fail with `error writing layer blob: failed to reserve cache`, even after the image has been built and pushed.
 
-This also affects `pull_request` workflows with `types: [closed]` when a pull request is merged into the default branch: the run uses the target branch ref instead of the pull request merge ref. Regular `pull_request` runs using a merge ref retain read-write cache access by default. See GitHub\'s [cache access policy](https://github.blog/changelog/2026-06-26-read-only-actions-cache-for-untrusted-triggers/).
+This also affects `pull_request` workflows with `types: [closed]` when a pull request is merged into the default branch: the run uses the target branch ref instead of the pull request merge ref. Regular `pull_request` runs using a merge ref retain read-write cache access by default. See GitHub\'s [cache access policy](https://github.blog/changelog/2026-06-26-read-only-actions-cache-for-untrusted-triggers/) .
 
 For workflows with read-only cache access, keep `cache-from: type=gha` and omit `cache-to`. Populate the cache from a workflow with write access, such as a `push` workflow on the default branch. For builds after a merge, use `push` on the target branch instead of `pull_request` with `types: [closed]`.
 
@@ -186,9 +148,9 @@ cache-to: type=gha,mode=max,ignore-error=true
 
 `ignore-error=true` suppresses all cache export errors, not only access errors. It doesn\'t grant write access or save the cache when writes are denied.
 
-### [Cache mounts](#cache-mounts) {#cache-mounts .scroll-mt-20 .flex .items-center .gap-2}
+### [Cache mounts](#cache-mounts) {#cache-mounts .flex .items-center .gap-2}
 
-BuildKit doesn\'t preserve cache mounts in the GitHub Actions cache by default. To put your cache mounts into GitHub Actions cache and reuse it between builds, you can use a workaround provided by [`reproducible-containers/buildkit-cache-dance`](https://github.com/reproducible-containers/buildkit-cache-dance).
+BuildKit doesn\'t preserve cache mounts in the GitHub Actions cache by default. To put your cache mounts into GitHub Actions cache and reuse it between builds, you can use a workaround provided by [`reproducible-containers/buildkit-cache-dance`](https://github.com/reproducible-containers/buildkit-cache-dance) .
 
 This GitHub Action creates temporary containers to extract and inject the cache mount data with your Docker build steps.
 
@@ -271,9 +233,9 @@ jobs:
           platforms: linux/amd64,linux/arm64
 ```
 
-For more information about this workaround, refer to the [GitHub repository](https://github.com/reproducible-containers/buildkit-cache-dance).
+For more information about this workaround, refer to the [GitHub repository](https://github.com/reproducible-containers/buildkit-cache-dance) .
 
-### [Local cache](#local-cache) {#local-cache .scroll-mt-20 .flex .items-center .gap-2}
+### [Local cache](#local-cache) {#local-cache .flex .items-center .gap-2}
 
 > Note
 >
@@ -315,4 +277,68 @@ jobs:
           tags: user/app:latest
           cache-from: type=local,src=${{ runner.temp }}/.buildx-cache
           cache-to: type=local,dest=${{ runner.temp }}/.buildx-cache,mode=max,reset=true
+```
+
+## [Inline cache](#inline-cache) {#inline-cache .flex .items-center .gap-2}
+
+Use individual actions for the [inline cache exporter](https://docs.docker.com/build/cache/backends/inline/) . However, note that the `inline` cache exporter only supports `min` cache mode. To use `max` cache mode, push the image and the cache separately using the registry cache exporter with the `cache-to` option, as shown in the [registry cache example](#registry-cache) .
+
+``` {.chroma tabindex="0"}
+name: ci
+
+on:
+  push:
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          push: true
+          tags: user/app:latest
+          cache-from: type=registry,ref=user/app:latest
+          cache-to: type=inline
+```
+
+## [Registry cache](#registry-cache) {#registry-cache .flex .items-center .gap-2}
+
+You can import/export cache from a cache manifest or (special) image configuration on the registry with the [registry cache exporter](https://docs.docker.com/build/cache/backends/registry/) .
+
+``` {.chroma tabindex="0"}
+name: ci
+
+on:
+  push:
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          push: true
+          tags: user/app:latest
+          cache-from: type=registry,ref=user/app:buildcache
+          cache-to: type=registry,ref=user/app:buildcache,mode=max
 ```

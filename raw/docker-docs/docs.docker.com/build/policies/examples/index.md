@@ -1,54 +1,6 @@
 ---
-{"title": "Policy templates and examples", "url": "https://docs.docker.com/build/policies/examples/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Policy templates and examples", "url": "https://docs.docker.com/build/policies/examples/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Policy templates and examples {#policy-templates-and-examples pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-This page provides complete, working policy examples you can copy and adapt. The examples are organized into two sections: getting started policies for quick adoption, and production templates for comprehensive security.
-
-If you\'re new to policies, start with the tutorials: [Introduction](https://docs.docker.com/build/policies/intro/), [Image validation](https://docs.docker.com/build/policies/validate-images/), and [Git validation](https://docs.docker.com/build/policies/validate-git/). Those pages teach individual techniques. This page shows complete policies combining those techniques.
-
-## [How to use these examples](#how-to-use-these-examples) {#how-to-use-these-examples .scroll-mt-20 .flex .items-center .gap-2}
-
-1.  Copy the policy code into a `Dockerfile.rego` file next to your Dockerfile
-2.  Customize any todo comments with your specific values
-3.  Test by running `docker build .` and verifying the policy works as expected
-4.  Refine based on your team\'s needs
-
-### [Using examples with bake](#using-examples-with-bake) {#using-examples-with-bake .scroll-mt-20 .flex .items-center .gap-2}
-
-These policies work with both `docker buildx build` and `docker buildx bake`. For bake, place the policy alongside your Dockerfile and it loads automatically. To use additional policies:
-
-``` {.chroma tabindex="0"}
-target "default" {
-  dockerfile = "Dockerfile"
-  policy = ["extra.rego"]
-}
-```
-
-See the [Usage guide](https://docs.docker.com/build/policies/usage/) for complete bake integration details.
-
-## [Getting started](#getting-started) {#getting-started .scroll-mt-20 .flex .items-center .gap-2}
-
-These policies work immediately with minimal or no customization. Use them to adopt policies quickly and demonstrate value to your team.
-
-### [Development-friendly baseline](#development-friendly-baseline) {#development-friendly-baseline .scroll-mt-20 .flex .items-center .gap-2}
-
-A permissive policy that allows typical development workflows while blocking obvious security issues.
-
-``` {.chroma tabindex="0"}
-package docker
-
-default allow := false
-
-allow if input.local
-allow if input.git
 
 # Allow common public registries
 allow if {
@@ -71,11 +23,11 @@ allow if {
 decision := {"allow": allow}
 ```
 
-This policy allows local and Git contexts, images from Docker Hub, GitHub Container Registry, and [Docker Hardened Images](/dhi/), and `ADD` downloads over HTTPS. It blocks HTTP downloads and non-standard registries.
+This policy allows local and Git contexts, images from Docker Hub, GitHub Container Registry, and [Docker Hardened Images](/dhi/) , and `ADD` downloads over HTTPS. It blocks HTTP downloads and non-standard registries.
 
 When to use: Starting point for teams new to policies. Provides basic security without disrupting development workflows.
 
-### [Registry allowlist](#registry-allowlist) {#registry-allowlist .scroll-mt-20 .flex .items-center .gap-2}
+### [Registry allowlist](#registry-allowlist) {#registry-allowlist .flex .items-center .gap-2}
 
 Control which registries your builds can pull images from.
 
@@ -113,7 +65,7 @@ This policy restricts image pulls to approved registries. Customize and add your
 
 When to use: Enforce corporate policies about approved image sources. Prevents developers from using arbitrary public registries.
 
-### [Pin base images to digests](#pin-base-images-to-digests) {#pin-base-images-to-digests .scroll-mt-20 .flex .items-center .gap-2}
+### [Pin base images to digests](#pin-base-images-to-digests) {#pin-base-images-to-digests .flex .items-center .gap-2}
 
 Require digest references for reproducible builds.
 
@@ -142,7 +94,7 @@ This policy requires images use digest references like `alpine@sha256:abc123...`
 
 When to use: Ensure build reproducibility. Prevents builds from breaking when upstream tags are updated. Required for compliance in some environments.
 
-### [Control external dependencies](#control-external-dependencies) {#control-external-dependencies .scroll-mt-20 .flex .items-center .gap-2}
+### [Control external dependencies](#control-external-dependencies) {#control-external-dependencies .flex .items-center .gap-2}
 
 Pin specific versions of dependencies downloaded during builds.
 
@@ -179,11 +131,11 @@ This policy creates allowlists for external dependencies. Add your Git repositor
 
 When to use: Control which external dependencies can be used in builds. Prevents builds from pulling arbitrary versions or unverified downloads.
 
-## [Production templates](#production-templates) {#production-templates .scroll-mt-20 .flex .items-center .gap-2}
+## [Production templates](#production-templates) {#production-templates .flex .items-center .gap-2}
 
 These templates demonstrate comprehensive security patterns. They require customization but show best practices for production environments.
 
-### [Image attestation and provenance](#image-attestation-and-provenance) {#image-attestation-and-provenance .scroll-mt-20 .flex .items-center .gap-2}
+### [Image attestation and provenance](#image-attestation-and-provenance) {#image-attestation-and-provenance .flex .items-center .gap-2}
 
 Require images have provenance attestations from trusted builders.
 
@@ -242,7 +194,7 @@ Customize:
 
 When to use: Enforce supply chain security for production deployments. Ensures images are built by trusted CI/CD pipelines with auditable provenance.
 
-### [Signed Git releases](#signed-git-releases) {#signed-git-releases .scroll-mt-20 .flex .items-center .gap-2}
+### [Signed Git releases](#signed-git-releases) {#signed-git-releases .flex .items-center .gap-2}
 
 Enforce signed tags from trusted maintainers for Git dependencies.
 
@@ -286,6 +238,7 @@ This template requires production release tags to be signed by trusted maintaine
 Setup:
 
 1.  Export maintainer PGP public keys to `maintainers.asc`:
+
     ``` {.chroma tabindex="0"}
     $ gpg --export --armor user1@example.com user2@example.com > maintainers.asc
     ```
@@ -299,7 +252,7 @@ Customize:
 
 When to use: Validate that production dependencies come from signed releases. Protects against compromised releases or unauthorized updates.
 
-### [Multi-registry policy](#multi-registry-policy) {#multi-registry-policy .scroll-mt-20 .flex .items-center .gap-2}
+### [Multi-registry policy](#multi-registry-policy) {#multi-registry-policy .flex .items-center .gap-2}
 
 Apply different validation rules for internal and external registries.
 
@@ -353,7 +306,7 @@ Customize:
 
 When to use: Organizations with internal registries that need different rules for internal and external sources. Balances security with practical workflow needs.
 
-### [Multi-environment policy](#multi-environment-policy) {#multi-environment-policy .scroll-mt-20 .flex .items-center .gap-2}
+### [Multi-environment policy](#multi-environment-policy) {#multi-environment-policy .flex .items-center .gap-2}
 
 Apply different rules based on the build target or stage. For example,
 
@@ -406,7 +359,7 @@ Customize:
 
 When to use: Teams with separate build configurations for different deployment stages. Allows flexibility in development while enforcing strict rules for production.
 
-### [Complete dependency pinning](#complete-dependency-pinning) {#complete-dependency-pinning .scroll-mt-20 .flex .items-center .gap-2}
+### [Complete dependency pinning](#complete-dependency-pinning) {#complete-dependency-pinning .flex .items-center .gap-2}
 
 Pin all external dependencies to specific versions across all input types.
 
@@ -483,7 +436,7 @@ Customize:
 
 When to use: Maximum reproducibility and security. Ensures builds always use exact versions of all dependencies. Required for high-security or regulated environments.
 
-### [Manual signature verification](#manual-signature-verification) {#manual-signature-verification .scroll-mt-20 .flex .items-center .gap-2}
+### [Manual signature verification](#manual-signature-verification) {#manual-signature-verification .flex .items-center .gap-2}
 
 Verify image signatures by inspecting signature metadata fields.
 
@@ -532,9 +485,9 @@ Customize:
 
 When to use: Enforce that images are built by CI/CD with verifiable signatures, not manually pushed by developers.
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 -   Write unit tests for your policies: [Test build policies](https://docs.docker.com/build/policies/testing/)
 -   Review [Built-in functions](https://docs.docker.com/build/policies/built-ins/) for signature verification and attestation checking
 -   Check the [Input reference](https://docs.docker.com/build/policies/inputs/) for all available fields you can validate
--   Read the tutorials for detailed explanations: [Introduction](https://docs.docker.com/build/policies/intro/), [Image validation](https://docs.docker.com/build/policies/validate-images/), [Git validation](https://docs.docker.com/build/policies/validate-git/)
+-   Read the tutorials for detailed explanations: [Introduction](https://docs.docker.com/build/policies/intro/) , [Image validation](https://docs.docker.com/build/policies/validate-images/) , [Git validation](https://docs.docker.com/build/policies/validate-git/)

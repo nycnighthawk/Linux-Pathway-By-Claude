@@ -1,14 +1,6 @@
 ---
-{"title": "History and development of Docker Compose", "url": "https://docs.docker.com/compose/intro/history/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "History and development of Docker Compose", "url": "https://docs.docker.com/compose/intro/history/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# History and development of Docker Compose {#history-and-development-of-docker-compose pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 This page provides:
 
@@ -16,25 +8,23 @@ This page provides:
 -   A clear explanation of the major versions and file formats that make up Compose v1, v2, and v5
 -   The main differences between Compose v1, v2, and v5
 
-## [Introduction](#introduction) {#introduction .scroll-mt-20 .flex .items-center .gap-2}
+## [Introduction](#introduction) {#introduction .flex .items-center .gap-2}
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
+[](https://docs.docker.com/compose/images/v1-versus-v2-versus-v5.png)
 
-![Image showing the main differences between Compose v1, Compose v2, and Compose v5](https://docs.docker.com/compose/images/v1-versus-v2-versus-v5.png)
-
-The diagram above highlights the key differences between Docker Compose v1, v2, and v5. Today, the supported Docker Compose CLI versions are Compose v2 and Compose v5, both of which are defined by the [Compose Specification](https://docs.docker.com/reference/compose-file/).
+The diagram above highlights the key differences between Docker Compose v1, v2, and v5. Today, the supported Docker Compose CLI versions are Compose v2 and Compose v5, both of which are defined by the [Compose Specification](https://docs.docker.com/reference/compose-file/) .
 
 The diagram provides a high-level comparison of file formats, command-line syntax, and supported top-level elements. This is covered in more detail in the following sections.
 
-### [Docker Compose CLI versioning](#docker-compose-cli-versioning) {#docker-compose-cli-versioning .scroll-mt-20 .flex .items-center .gap-2}
+### [Docker Compose CLI versioning](#docker-compose-cli-versioning) {#docker-compose-cli-versioning .flex .items-center .gap-2}
 
-Compose v1 was first released in 2014. It was written in Python and invoked with `docker-compose`. Typically, Compose v1 projects include a top-level `version` element in the `compose.yaml` file, with values ranging from `2.0` to `3.8`, which refer to the specific [file formats](#compose-file-format-versioning).
+Compose v1 was first released in 2014. It was written in Python and invoked with `docker-compose`. Typically, Compose v1 projects include a top-level `version` element in the `compose.yaml` file, with values ranging from `2.0` to `3.8`, which refer to the specific [file formats](#compose-file-format-versioning) .
 
 Compose v2, announced in 2020, is written in Go and is invoked with `docker compose`. Unlike v1, Compose v2 ignores the `version` top-level element in the `compose.yaml` file and relies entirely on the Compose Specification to interpret the file.
 
-Compose v5, released in 2025, is functionally identical to Compose v2. Its primary distinction is the introduction of an official [Go SDK](https://docs.docker.com/compose/compose-sdk/). This SDK provides a comprehensive API that lets you integrate Compose functionality directly into your applications, allowing you to load, validate, and manage multi-container environments without relying on the Compose CLI. To avoid confusion with the legacy Compose file formats labeled "v2" and "v3," the versioning was advanced directly to v5.
+Compose v5, released in 2025, is functionally identical to Compose v2. Its primary distinction is the introduction of an official [Go SDK](https://docs.docker.com/compose/compose-sdk/) . This SDK provides a comprehensive API that lets you integrate Compose functionality directly into your applications, allowing you to load, validate, and manage multi-container environments without relying on the Compose CLI. To avoid confusion with the legacy Compose file formats labeled "v2" and "v3," the versioning was advanced directly to v5.
 
-### [Compose file format versioning](#compose-file-format-versioning) {#compose-file-format-versioning .scroll-mt-20 .flex .items-center .gap-2}
+### [Compose file format versioning](#compose-file-format-versioning) {#compose-file-format-versioning .flex .items-center .gap-2}
 
 The Docker Compose CLIs are defined by specific file formats.
 
@@ -48,13 +38,13 @@ Compose file format 1 is substantially different to all the following formats as
 
 Compose file format 2.x and 3.x are very similar to each other, but the latter introduced many new options targeted at Swarm deployments.
 
-To address confusion around Compose CLI versioning, Compose file format versioning, and feature parity depending on whether Swarm mode was in use, file format 2.x and 3.x were merged into the [Compose Specification](https://docs.docker.com/reference/compose-file/).
+To address confusion around Compose CLI versioning, Compose file format versioning, and feature parity depending on whether Swarm mode was in use, file format 2.x and 3.x were merged into the [Compose Specification](https://docs.docker.com/reference/compose-file/) .
 
-Compose v2 and v5 uses the Compose Specification for project definition. Unlike the prior file formats, the Compose Specification is rolling and makes the `version` top-level element optional. Compose v2 and v5 also makes use of optional specifications - [Deploy](https://docs.docker.com/reference/compose-file/deploy/), [Develop](https://docs.docker.com/reference/compose-file/develop/), and [Build](https://docs.docker.com/reference/compose-file/build/).
+Compose v2 and v5 uses the Compose Specification for project definition. Unlike the prior file formats, the Compose Specification is rolling and makes the `version` top-level element optional. Compose v2 and v5 also makes use of optional specifications - [Deploy](https://docs.docker.com/reference/compose-file/deploy/) , [Develop](https://docs.docker.com/reference/compose-file/develop/) , and [Build](https://docs.docker.com/reference/compose-file/build/) .
 
 To make migration easier, Compose v2 and v5 has backwards compatibility for certain elements that have been deprecated or changed between Compose file format 2.x/3.x and the Compose Specification.
 
-## [What\'s next?](#whats-next) {#whats-next .scroll-mt-20 .flex .items-center .gap-2}
+## [What\'s next?](#whats-next) {#whats-next .flex .items-center .gap-2}
 
 -   [How Compose works](https://docs.docker.com/compose/intro/compose-application-model/)
 -   [Compose Specification reference](https://docs.docker.com/reference/compose-file/)

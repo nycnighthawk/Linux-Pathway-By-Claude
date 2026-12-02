@@ -1,5 +1,5 @@
 ---
-{"title": "OpenSSH Server configuration for Windows Server and Windows", "url": "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-server-configuration", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "OpenSSH Server configuration for Windows Server and Windows", "url": "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-server-configuration", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # OpenSSH Server configuration for Windows Server and Windows

@@ -1,5 +1,5 @@
 ---
-{"title": "Appendix F: Securing Domain Admins Groups in Active Directory", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-f--securing-domain-admins-groups-in-active-directory", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Appendix F: Securing Domain Admins Groups in Active Directory", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-f--securing-domain-admins-groups-in-active-directory", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Appendix F: Securing Domain Admins Groups in Active Directory

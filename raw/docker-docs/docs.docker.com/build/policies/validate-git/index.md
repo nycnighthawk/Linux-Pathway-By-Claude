@@ -1,28 +1,7 @@
 ---
-{"title": "Validating Git repositories", "url": "https://docs.docker.com/build/policies/validate-git/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Validating Git repositories", "url": "https://docs.docker.com/build/policies/validate-git/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Validating Git repositories {#validating-git-repositories pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-Git repositories often appear in Docker builds as source code inputs. The `ADD` instruction can clone repositories, and build contexts can reference Git URLs. Validating these inputs ensures you\'re building from trusted sources with verified versions.
-
-This guide teaches you to write policies that validate Git inputs, from basic version pinning to verifying signed commits and tags.
-
-## [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
-
-You should understand the policy basics from the [Introduction](https://docs.docker.com/build/policies/intro/): creating policy files, basic Rego syntax, and how policies evaluate during builds.
-
-## [What are Git inputs?](#what-are-git-inputs) {#what-are-git-inputs .scroll-mt-20 .flex .items-center .gap-2}
-
-Git inputs come from `ADD` instructions that reference Git repositories:
-
-``` {.chroma tabindex="0"}
 # Clone a specific tag
 ADD https://github.com/moby/buildkit.git#v0.26.1 /buildkit
 
@@ -41,7 +20,7 @@ $ docker build https://github.com/user/repo.git#main
 
 Each Git reference triggers a policy evaluation. Your policy can inspect repository URLs, validate versions, check commit metadata, and verify signatures.
 
-## [Match specific repositories](#match-specific-repositories) {#match-specific-repositories .scroll-mt-20 .flex .items-center .gap-2}
+## [Match specific repositories](#match-specific-repositories) {#match-specific-repositories .flex .items-center .gap-2}
 
 The simplest Git policy restricts which repositories can be used:
 
@@ -99,7 +78,7 @@ allow if {
 decision := {"allow": allow}
 ```
 
-## [Pin to specific versions](#pin-to-specific-versions) {#pin-to-specific-versions .scroll-mt-20 .flex .items-center .gap-2}
+## [Pin to specific versions](#pin-to-specific-versions) {#pin-to-specific-versions .flex .items-center .gap-2}
 
 Tags and branches can change over time. Pin to specific versions to ensure reproducible builds:
 
@@ -135,7 +114,7 @@ allow if {
 }
 ```
 
-## [Use version allowlists](#use-version-allowlists) {#use-version-allowlists .scroll-mt-20 .flex .items-center .gap-2}
+## [Use version allowlists](#use-version-allowlists) {#use-version-allowlists .flex .items-center .gap-2}
 
 For repositories you trust but want to control versions, maintain an allowlist:
 
@@ -184,7 +163,7 @@ allowed_versions = [
 ]
 ```
 
-## [Validate with regex patterns](#validate-with-regex-patterns) {#validate-with-regex-patterns .scroll-mt-20 .flex .items-center .gap-2}
+## [Validate with regex patterns](#validate-with-regex-patterns) {#validate-with-regex-patterns .flex .items-center .gap-2}
 
 Use pattern matching for semantic versioning:
 
@@ -215,7 +194,7 @@ allow if {
 }
 ```
 
-## [Inspect commit metadata](#inspect-commit-metadata) {#inspect-commit-metadata .scroll-mt-20 .flex .items-center .gap-2}
+## [Inspect commit metadata](#inspect-commit-metadata) {#inspect-commit-metadata .flex .items-center .gap-2}
 
 The `commit` object provides detailed information about commits:
 
@@ -262,7 +241,7 @@ allow if {
 }
 ```
 
-## [Require signed commits](#require-signed-commits) {#require-signed-commits .scroll-mt-20 .flex .items-center .gap-2}
+## [Require signed commits](#require-signed-commits) {#require-signed-commits .flex .items-center .gap-2}
 
 GPG-signed commits prove authenticity. Check for commit signatures:
 
@@ -291,7 +270,7 @@ allow if {
 }
 ```
 
-## [Require signed tags](#require-signed-tags) {#require-signed-tags .scroll-mt-20 .flex .items-center .gap-2}
+## [Require signed tags](#require-signed-tags) {#require-signed-tags .flex .items-center .gap-2}
 
 Annotated tags can be signed, providing a cryptographic guarantee of the release:
 
@@ -321,7 +300,7 @@ The `tag` object is only available for annotated tags. It includes:
 
 Lightweight tags don\'t have a `tag` object, so this policy effectively requires annotated, signed tags.
 
-## [Verify signatures with public keys](#verify-signatures-with-public-keys) {#verify-signatures-with-public-keys .scroll-mt-20 .flex .items-center .gap-2}
+## [Verify signatures with public keys](#verify-signatures-with-public-keys) {#verify-signatures-with-public-keys .flex .items-center .gap-2}
 
 Use the `verify_git_signature()` function to cryptographically verify Git signatures against trusted public keys:
 
@@ -344,6 +323,7 @@ decision := {"allow": allow}
 This verifies that Git tags are signed by keys in the `keys.asc` public key file. To set this up:
 
 1.  Export maintainer public keys:
+
     ``` {.chroma tabindex="0"}
     $ curl https://github.com/user.gpg > keys.asc
     ```
@@ -351,7 +331,7 @@ This verifies that Git tags are signed by keys in the `keys.asc` public key file
 
 The function verifies PGP signatures on commits or tags. See [Built-in functions](https://docs.docker.com/build/policies/built-ins/) for more details.
 
-## [Apply conditional rules](#apply-conditional-rules) {#apply-conditional-rules .scroll-mt-20 .flex .items-center .gap-2}
+## [Apply conditional rules](#apply-conditional-rules) {#apply-conditional-rules .flex .items-center .gap-2}
 
 Use different rules for different contexts. Allow unsigned refs during development but require signing for production:
 
@@ -407,7 +387,7 @@ Build the release target, and signing is enforced:
 $ docker buildx build --target=release .
 ```
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 You now understand how to validate Git repositories in build policies. To continue learning:
 

@@ -1,36 +1,28 @@
 ---
-{"title": "Annotations", "url": "https://docs.docker.com/build/metadata/annotations/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Annotations", "url": "https://docs.docker.com/build/metadata/annotations/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Annotations {#annotations pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Annotations provide descriptive metadata for images. Use annotations to record arbitrary information and attach it to your image, which helps consumers and tools understand the origin, contents, and how to use the image.
 
-Annotations are similar to, and in some sense overlap with, [labels](https://docs.docker.com/engine/manage-resources/labels/). Both serve the same purpose: to attach metadata to a resource. As a general principle, you can think of the difference between annotations and labels as follows:
+Annotations are similar to, and in some sense overlap with, [labels](https://docs.docker.com/engine/manage-resources/labels/) . Both serve the same purpose: to attach metadata to a resource. As a general principle, you can think of the difference between annotations and labels as follows:
 
--   Annotations describe OCI image components, such as [manifests](https://github.com/opencontainers/image-spec/blob/main/manifest.md), [indexes](https://github.com/opencontainers/image-spec/blob/main/image-index.md), and [descriptors](https://github.com/opencontainers/image-spec/blob/main/descriptor.md).
+-   Annotations describe OCI image components, such as [manifests](https://github.com/opencontainers/image-spec/blob/main/manifest.md) , [indexes](https://github.com/opencontainers/image-spec/blob/main/image-index.md) , and [descriptors](https://github.com/opencontainers/image-spec/blob/main/descriptor.md) .
 -   Labels describe Docker resources, such as images, containers, networks, and volumes.
 
 The OCI image [specification](https://github.com/opencontainers/image-spec/blob/main/annotations.md) defines the format of annotations, as well as a set of pre-defined annotation keys. Adhering to the specified standards ensures that metadata about images can be surfaced automatically and consistently, by tools like Docker Scout.
 
-Annotations are not to be confused with [attestations](https://docs.docker.com/build/metadata/attestations/):
+Annotations are not to be confused with [attestations](https://docs.docker.com/build/metadata/attestations/) :
 
 -   Attestations contain information about how an image was built and what it contains. An attestation is attached as a separate manifest on the image index. Attestations are not standardized by the Open Container Initiative.
 -   Annotations contain arbitrary metadata about an image. Annotations attach to the image [config](https://github.com/opencontainers/image-spec/blob/main/config.md) as labels, or on the image index or manifest as properties.
 
-## [Add annotations](#add-annotations) {#add-annotations .scroll-mt-20 .flex .items-center .gap-2}
+## [Add annotations](#add-annotations) {#add-annotations .flex .items-center .gap-2}
 
 You can add annotations to an image at build-time, or when creating the image manifest or index.
 
 > Note
 >
-> The Docker Engine image store doesn\'t support loading images with annotations. To build with annotations, make sure to push the image directly to a registry, using the `--push` CLI flag or the [registry exporter](https://docs.docker.com/build/exporters/image-registry/).
+> The Docker Engine image store doesn\'t support loading images with annotations. To build with annotations, make sure to push the image directly to a registry, using the `--push` CLI flag or the [registry exporter](https://docs.docker.com/build/exporters/image-registry/) .
 
 To specify annotations on the command line, use the `--annotation` flag for the `docker build` command:
 
@@ -38,7 +30,7 @@ To specify annotations on the command line, use the `--annotation` flag for the 
 $ docker build --push --annotation "foo=bar" .
 ```
 
-If you\'re using [Bake](https://docs.docker.com/build/bake/), you can use the `annotations` attribute to specify annotations for a given target:
+If you\'re using [Bake](https://docs.docker.com/build/bake/) , you can use the `annotations` attribute to specify annotations for a given target:
 
 ``` {.chroma tabindex="0"}
 target "default" {
@@ -49,9 +41,9 @@ target "default" {
 
 For examples on how to add annotations to images built with GitHub Actions, see [Add image annotations with GitHub Actions](https://docs.docker.com/build/ci/github-actions/annotations/)
 
-You can also add annotations to an image created using `docker buildx imagetools create`. This command only supports adding annotations to an index or manifest descriptors, see [CLI reference](/reference/cli/docker/buildx/imagetools/create/#annotation).
+You can also add annotations to an image created using `docker buildx imagetools create`. This command only supports adding annotations to an index or manifest descriptors, see [CLI reference](/reference/cli/docker/buildx/imagetools/create/#annotation) .
 
-## [Inspect annotations](#inspect-annotations) {#inspect-annotations .scroll-mt-20 .flex .items-center .gap-2}
+## [Inspect annotations](#inspect-annotations) {#inspect-annotations .flex .items-center .gap-2}
 
 To view annotations on an **image index**, use the `docker buildx imagetools inspect` command. This shows you any annotations for the index and descriptors (references to manifests) that the index contains. The following example shows an `org.opencontainers.image.documentation` annotation on a descriptor, and an `org.opencontainers.image.authors` annotation on the index.
 
@@ -111,7 +103,7 @@ $ docker buildx imagetools inspect IMAGE@sha256:d20246ef744b1d05a1dd69d0b3fa907d
 }
 ```
 
-## [Specify annotation level](#specify-annotation-level) {#specify-annotation-level .scroll-mt-20 .flex .items-center .gap-2}
+## [Specify annotation level](#specify-annotation-level) {#specify-annotation-level .flex .items-center .gap-2}
 
 By default, annotations are added to the image manifest. You can specify which level (OCI image component) to attach the annotation to by prefixing the annotation string with a special type declaration:
 
@@ -156,7 +148,7 @@ You can also specify a platform qualifier within square brackets in the type pre
 $ docker build --tag IMAGE --push --annotation "manifest[linux/amd64]:foo=bar" .
 ```
 
-## [Related information](#related-information) {#related-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Related information](#related-information) {#related-information .flex .items-center .gap-2}
 
 Related articles:
 

@@ -1,31 +1,23 @@
 ---
-{"title": "Install the Docker Compose plugin", "url": "https://docs.docker.com/compose/install/linux/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Install the Docker Compose plugin", "url": "https://docs.docker.com/compose/install/linux/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Install the Docker Compose plugin {#install-the-docker-compose-plugin pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 This page contains instructions on how to install the Docker Compose plugin on Linux from the command line.
 
 To install the Docker Compose plugin on Linux, you can either:
 
--   [Set up Docker\'s repository on your Linux system](#install-using-the-repository).
--   [Install manually](#install-the-plugin-manually).
+-   [Set up Docker\'s repository on your Linux system](#install-using-the-repository) .
+-   [Install manually](#install-the-plugin-manually) .
 
 > Note
 >
 > These instructions assume you already have Docker Engine and Docker CLI installed and now want to install the Docker Compose plugin.
 
-## [Install using the repository](#install-using-the-repository) {#install-using-the-repository .scroll-mt-20 .flex .items-center .gap-2}
+## [Install using the repository](#install-using-the-repository) {#install-using-the-repository .flex .items-center .gap-2}
 
 1.  Set up the repository. Find distribution-specific instructions in:
 
-    [Ubuntu](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository) \| [CentOS](https://docs.docker.com/engine/install/centos/#set-up-the-repository) \| [Debian](https://docs.docker.com/engine/install/debian/#install-using-the-repository) \| [Raspberry Pi OS](https://docs.docker.com/engine/install/raspberry-pi-os/#install-using-the-repository) \| [Fedora](https://docs.docker.com/engine/install/fedora/#set-up-the-repository) \| [RHEL](https://docs.docker.com/engine/install/rhel/#set-up-the-repository).
+    [Ubuntu](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository) \| [CentOS](https://docs.docker.com/engine/install/centos/#set-up-the-repository) \| [Debian](https://docs.docker.com/engine/install/debian/#install-using-the-repository) \| [Raspberry Pi OS](https://docs.docker.com/engine/install/raspberry-pi-os/#install-using-the-repository) \| [Fedora](https://docs.docker.com/engine/install/fedora/#set-up-the-repository) \| [RHEL](https://docs.docker.com/engine/install/rhel/#set-up-the-repository) \| [AlmaLinux](https://docs.docker.com/engine/install/almalinux/#set-up-the-repository) \| [Oracle Linux](https://docs.docker.com/engine/install/oraclelinux/#set-up-the-repository) \| [Rocky Linux](https://docs.docker.com/engine/install/rockylinux/#set-up-the-repository) .
 
 2.  Update the package index, and install the latest version of Docker Compose:
 
@@ -49,7 +41,7 @@ To install the Docker Compose plugin on Linux, you can either:
     $ docker compose version
     ```
 
-### [Update Docker Compose](#update-docker-compose) {#update-docker-compose .scroll-mt-20 .flex .items-center .gap-2}
+### [Update Docker Compose](#update-docker-compose) {#update-docker-compose .flex .items-center .gap-2}
 
 To update the Docker Compose plugin, run the following commands:
 
@@ -67,7 +59,7 @@ To update the Docker Compose plugin, run the following commands:
     $ sudo yum install docker-compose-plugin
     ```
 
-## [Install the plugin manually](#install-the-plugin-manually) {#install-the-plugin-manually .scroll-mt-20 .flex .items-center .gap-2}
+## [Install the plugin manually](#install-the-plugin-manually) {#install-the-plugin-manually .flex .items-center .gap-2}
 
 > Warning
 >
@@ -87,7 +79,7 @@ To update the Docker Compose plugin, run the following commands:
 
     -   Docker Compose for *all users* on your system, replace `~/.docker/cli-plugins` with `/usr/local/lib/docker/cli-plugins`.
     -   A different version of Compose, substitute `v5.6.0` with the version of Compose you want to use.
-    -   For a different architecture, substitute `x86_64` with the [architecture you want](https://github.com/docker/compose/releases).
+    -   For a different architecture, substitute `x86_64` with the [architecture you want](https://github.com/docker/compose/releases) .
 
 2.  Apply executable permissions to the binary:
 
@@ -107,7 +99,7 @@ To update the Docker Compose plugin, run the following commands:
     $ docker compose version
     ```
 
-## [What\'s next?](#whats-next) {#whats-next .scroll-mt-20 .flex .items-center .gap-2}
+## [What\'s next?](#whats-next) {#whats-next .flex .items-center .gap-2}
 
 -   [Understand how Compose works](https://docs.docker.com/compose/intro/compose-application-model/)
 -   [Try the Quickstart guide](https://docs.docker.com/compose/gettingstarted/)

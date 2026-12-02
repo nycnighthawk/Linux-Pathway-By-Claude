@@ -1,14 +1,6 @@
 ---
-{"title": "Using the Compose SDK", "url": "https://docs.docker.com/compose/compose-sdk/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Using the Compose SDK", "url": "https://docs.docker.com/compose/compose-sdk/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Using the Compose SDK {#using-the-compose-sdk pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Requires: Docker Compose [5.0.0](https://github.com/docker/compose/releases/tag/v5.0.0) and later
 
@@ -16,11 +8,11 @@ The `docker/compose` package can be used as a Go library by third-party applicat
 
 Whether you need to orchestrate containers as part of a deployment pipeline, build custom management tools, or embed container orchestration into your application, the Compose SDK offers the same powerful capabilities that drive the Docker Compose command-line tool.
 
-## [Set up the SDK](#set-up-the-sdk) {#set-up-the-sdk .scroll-mt-20 .flex .items-center .gap-2}
+## [Set up the SDK](#set-up-the-sdk) {#set-up-the-sdk .flex .items-center .gap-2}
 
 To get started, create an SDK instance using the `NewComposeService()` function, which initializes a service with the necessary configuration to interact with the Docker daemon and manage Compose projects. This service instance provides methods for all core Compose operations including creating, starting, stopping, and removing containers, as well as loading and validating Compose files. The service handles the underlying Docker API interactions and resource management, allowing you to focus on your application logic.
 
-### [Requirements](#requirements) {#requirements .scroll-mt-20 .flex .items-center .gap-2}
+### [Requirements](#requirements) {#requirements .flex .items-center .gap-2}
 
 Before using the SDK, make sure you\'re using a compatible version of the Docker CLI.
 
@@ -32,7 +24,7 @@ require (
 
 Docker CLI version 29.0.0 and later depends on the new `github.com/moby/moby` module, whereas Docker Compose v5 currently depends on `github.com/docker/docker`. This means you need to pin `docker/cli v28.5.2+incompatible` to ensure compatibility and avoid build errors.
 
-### [Example usage](#example-usage) {#example-usage .scroll-mt-20 .flex .items-center .gap-2}
+### [Example usage](#example-usage) {#example-usage .flex .items-center .gap-2}
 
 Here\'s a basic example demonstrating how to load a Compose project and start the services:
 
@@ -91,7 +83,7 @@ func main() {
 
 This example demonstrates the core workflow - creating a service instance, loading a project from a Compose file, and starting the services. The SDK provides many additional operations for managing the lifecycle of your containerized application.
 
-## [Customizing the SDK](#customizing-the-sdk) {#customizing-the-sdk .scroll-mt-20 .flex .items-center .gap-2}
+## [Customizing the SDK](#customizing-the-sdk) {#customizing-the-sdk .flex .items-center .gap-2}
 
 The `NewComposeService()` function accepts optional `compose.Option` parameters to customize the SDK behavior. These options allow you to configure I/O streams, concurrency limits, dry-run mode, and other advanced features.
 
@@ -108,7 +100,7 @@ The `NewComposeService()` function accepts optional `compose.Option` parameters 
     )
 ```
 
-### [Available options](#available-options) {#available-options .scroll-mt-20 .flex .items-center .gap-2}
+### [Available options](#available-options) {#available-options .flex .items-center .gap-2}
 
 -   `WithOutputStream(io.Writer)`: Redirect standard output to a custom writer
 -   `WithErrorStream(io.Writer)`: Redirect error output to a custom writer
@@ -123,11 +115,11 @@ The `NewComposeService()` function accepts optional `compose.Option` parameters 
 
 These options provide fine-grained control over the SDK\'s behavior, making it suitable for various integration scenarios including CLI tools, web services, automation scripts, and testing environments.
 
-## [Tracking operations with `EventProcessor`](#tracking-operations-with-eventprocessor) {#tracking-operations-with-eventprocessor .scroll-mt-20 .flex .items-center .gap-2}
+## [Tracking operations with `EventProcessor`](#tracking-operations-with-eventprocessor) {#tracking-operations-with-eventprocessor .flex .items-center .gap-2}
 
 The `EventProcessor` interface allows you to monitor Compose operations in real-time by receiving events about changes applied to Docker resources such as images, containers, volumes, and networks. This is particularly useful for building user interfaces, logging systems, or monitoring tools that need to track the progress of Compose operations.
 
-### [Understanding `EventProcessor`](#understanding-eventprocessor) {#understanding-eventprocessor .scroll-mt-20 .flex .items-center .gap-2}
+### [Understanding `EventProcessor`](#understanding-eventprocessor) {#understanding-eventprocessor .flex .items-center .gap-2}
 
 A Compose operation, such as `up`, `down`, `build`, performs a series of changes to Docker resources. The `EventProcessor` receives notifications about these changes through three key methods:
 
@@ -137,7 +129,7 @@ A Compose operation, such as `up`, `down`, `build`, performs a series of changes
 
 Each event contains information about the resource being modified, its current status, and progress indicators when applicable (such as download progress for image pulls).
 
-### [Event status types](#event-status-types) {#event-status-types .scroll-mt-20 .flex .items-center .gap-2}
+### [Event status types](#event-status-types) {#event-status-types .flex .items-center .gap-2}
 
 Events report resource changes with the following status types:
 
@@ -148,7 +140,7 @@ Events report resource changes with the following status types:
 
 Common status text values include: `Creating`, `Created`, `Starting`, `Started`, `Running`, `Stopping`, `Stopped`, `Removing`, `Removed`, `Building`, `Built`, `Pulling`, `Pulled`, and more.
 
-### [Built-in `EventProcessor` implementations](#built-in-eventprocessor-implementations) {#built-in-eventprocessor-implementations .scroll-mt-20 .flex .items-center .gap-2}
+### [Built-in `EventProcessor` implementations](#built-in-eventprocessor-implementations) {#built-in-eventprocessor-implementations .flex .items-center .gap-2}
 
 The SDK provides three ready-to-use `EventProcessor` implementations:
 

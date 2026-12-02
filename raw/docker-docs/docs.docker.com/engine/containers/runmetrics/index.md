@@ -1,16 +1,8 @@
 ---
-{"title": "Runtime metrics", "url": "https://docs.docker.com/engine/containers/runmetrics/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Runtime metrics", "url": "https://docs.docker.com/engine/containers/runmetrics/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Runtime metrics {#runtime-metrics pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-## [Docker stats](#docker-stats) {#docker-stats .scroll-mt-20 .flex .items-center .gap-2}
+## [Docker stats](#docker-stats) {#docker-stats .flex .items-center .gap-2}
 
 You can use the `docker stats` command to live stream a container\'s runtime metrics. The command supports CPU, memory usage, memory limit, and network IO metrics.
 
@@ -26,7 +18,7 @@ redis2              0.07%               2.746 MB / 64 MB      4.29%             
 
 The [`docker stats`](/reference/cli/docker/container/stats/) reference page has more details about the `docker stats` command.
 
-## [Control groups](#control-groups) {#control-groups .scroll-mt-20 .flex .items-center .gap-2}
+## [Control groups](#control-groups) {#control-groups .flex .items-center .gap-2}
 
 Linux Containers rely on [control groups](https://www.kernel.org/doc/Documentation/cgroup-v1/cgroups.txt) which not only track groups of processes, but also expose metrics about CPU, memory, and block I/O usage. You can access those metrics and obtain network usage metrics as well. This is relevant for \"pure\" LXC containers, as well as for Docker containers.
 
@@ -40,7 +32,7 @@ To figure out where your control groups are mounted, you can run:
 $ grep cgroup /proc/mounts
 ```
 
-### [Enumerate cgroups](#enumerate-cgroups) {#enumerate-cgroups .scroll-mt-20 .flex .items-center .gap-2}
+### [Enumerate cgroups](#enumerate-cgroups) {#enumerate-cgroups .flex .items-center .gap-2}
 
 The file layout of cgroups is significantly different between v1 and v2.
 
@@ -54,19 +46,19 @@ cgroup v2 is used by default on the following distributions:
 
 > Important
 >
-> The detailed metrics examples later in this page describe the cgroup v1 file layout. On cgroup v2 hosts, use this page to find the container\'s cgroup directory and then inspect the controller files in that directory (for example, `memory.*`, `cpu.*`, and `io.*`). For controller semantics, refer to the [cgroup v2 kernel documentation](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html).
+> The detailed metrics examples later in this page describe the cgroup v1 file layout. On cgroup v2 hosts, use this page to find the container\'s cgroup directory and then inspect the controller files in that directory (for example, `memory.*`, `cpu.*`, and `io.*`). For controller semantics, refer to the [cgroup v2 kernel documentation](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html) .
 
-#### [cgroup v1](#cgroup-v1) {#cgroup-v1 .scroll-mt-20 .flex .items-center .gap-2}
+#### [cgroup v1](#cgroup-v1) {#cgroup-v1 .flex .items-center .gap-2}
 
 You can look into `/proc/cgroups` to see the different control group subsystems known to the system, the hierarchy they belong to, and how many groups they contain.
 
 You can also look at `/proc/<pid>/cgroup` to see which control groups a process belongs to. The control group is shown as a path relative to the root of the hierarchy mountpoint. `/` means the process hasn\'t been assigned to a group, while `/lxc/pumpkin` indicates that the process is a member of a container named `pumpkin`.
 
-#### [cgroup v2](#cgroup-v2) {#cgroup-v2 .scroll-mt-20 .flex .items-center .gap-2}
+#### [cgroup v2](#cgroup-v2) {#cgroup-v2 .flex .items-center .gap-2}
 
 On cgroup v2 hosts, the content of `/proc/cgroups` isn\'t meaningful. See `/sys/fs/cgroup/cgroup.controllers` to the available controllers.
 
-### [Changing cgroup version](#changing-cgroup-version) {#changing-cgroup-version .scroll-mt-20 .flex .items-center .gap-2}
+### [Changing cgroup version](#changing-cgroup-version) {#changing-cgroup-version .flex .items-center .gap-2}
 
 Changing cgroup version requires rebooting the entire system.
 
@@ -80,7 +72,7 @@ $ sudo grubby --update-kernel=ALL --args="systemd.unified_cgroup_hierarchy=1"
 
 If `grubby` command isn\'t available, edit the `GRUB_CMDLINE_LINUX` line in `/etc/default/grub` and run `sudo update-grub`.
 
-### [Running Docker on cgroup v2](#running-docker-on-cgroup-v2) {#running-docker-on-cgroup-v2 .scroll-mt-20 .flex .items-center .gap-2}
+### [Running Docker on cgroup v2](#running-docker-on-cgroup-v2) {#running-docker-on-cgroup-v2 .flex .items-center .gap-2}
 
 Docker supports cgroup v2 since Docker 20.10. Running Docker on cgroup v2 also requires the following conditions to be satisfied:
 
@@ -94,7 +86,7 @@ Note that the cgroup v2 mode behaves slightly different from the cgroup v1 mode:
 -   The default cgroup namespace mode (`docker run --cgroupns`) is `private` on v2, `host` on v1.
 -   The `docker run` flag `--oom-kill-disable` is discarded on v2.
 
-### [Find the cgroup for a given container](#find-the-cgroup-for-a-given-container) {#find-the-cgroup-for-a-given-container .scroll-mt-20 .flex .items-center .gap-2}
+### [Find the cgroup for a given container](#find-the-cgroup-for-a-given-container) {#find-the-cgroup-for-a-given-container .flex .items-center .gap-2}
 
 For each container, one cgroup is created in each hierarchy. On older systems with older versions of the LXC userland tools, the name of the cgroup is the name of the container. With more recent versions of the LXC tools, the cgroup is `lxc/<container_name>.`
 
@@ -107,15 +99,15 @@ Putting everything together to look at the memory metrics for a Docker container
 -   `/sys/fs/cgroup/docker/<longid>/` on cgroup v2, `cgroupfs` driver
 -   `/sys/fs/cgroup/system.slice/docker-<longid>.scope/` on cgroup v2, `systemd` driver
 
-### [Metrics from cgroups: memory, CPU, block I/O (cgroup v1)](#metrics-from-cgroups-memory-cpu-block-io-cgroup-v1) {#metrics-from-cgroups-memory-cpu-block-io-cgroup-v1 .scroll-mt-20 .flex .items-center .gap-2}
+### [Metrics from cgroups: memory, CPU, block I/O (cgroup v1)](#metrics-from-cgroups-memory-cpu-block-io-cgroup-v1) {#metrics-from-cgroups-memory-cpu-block-io-cgroup-v1 .flex .items-center .gap-2}
 
 > Note
 >
-> This section documents the cgroup v1 metric files and formats. For cgroup v2, inspect the relevant controller files in the container\'s cgroup directory and refer to [the kernel documentation](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html).
+> This section documents the cgroup v1 metric files and formats. For cgroup v2, inspect the relevant controller files in the container\'s cgroup directory and refer to [the kernel documentation](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html) .
 
 For each subsystem (memory, CPU, and block I/O), one or more pseudo-files exist and contain statistics.
 
-#### [Memory metrics: `memory.stat`](#memory-metrics-memorystat) {#memory-metrics-memorystat .scroll-mt-20 .flex .items-center .gap-2}
+#### [Memory metrics: `memory.stat`](#memory-metrics-memorystat) {#memory-metrics-memorystat .flex .items-center .gap-2}
 
 Memory metrics are found in the `memory` cgroup. The memory control group adds a little overhead, because it does very fine-grained accounting of the memory usage on your host. Therefore, many distributions chose to not enable it by default. Generally, to enable it, all you have to do is to add some kernel command-line parameters: `cgroup_enable=memory swapaccount=1`.
 
@@ -183,7 +175,7 @@ Some metrics are \"gauges\", or values that can increase or decrease. For instan
 
 Accounting for memory in the page cache is very complex. If two processes in different control groups both read the same file (ultimately relying on the same blocks on disk), the corresponding memory charge is split between the control groups. It\'s nice, but it also means that when a cgroup is terminated, it could increase the memory usage of another cgroup, because they\'re not splitting the cost anymore for those memory pages.
 
-### [CPU metrics: `cpuacct.stat`](#cpu-metrics-cpuacctstat) {#cpu-metrics-cpuacctstat .scroll-mt-20 .flex .items-center .gap-2}
+### [CPU metrics: `cpuacct.stat`](#cpu-metrics-cpuacctstat) {#cpu-metrics-cpuacctstat .flex .items-center .gap-2}
 
 Now that we\'ve covered memory metrics, everything else is simple in comparison. CPU metrics are in the `cpuacct` controller.
 
@@ -194,7 +186,7 @@ For each container, a pseudo-file `cpuacct.stat` contains the CPU usage accumula
 
 Those times are expressed in ticks of 1/100th of a second, also called \"user jiffies\". There are `USER_HZ` *\"jiffies\"* per second, and on x86 systems, `USER_HZ` is 100. Historically, this mapped exactly to the number of scheduler \"ticks\" per second, but higher frequency scheduling and [tickless kernels](https://lwn.net/Articles/549580/) have made the number of ticks irrelevant.
 
-#### [Block I/O metrics](#block-io-metrics) {#block-io-metrics .scroll-mt-20 .flex .items-center .gap-2}
+#### [Block I/O metrics](#block-io-metrics) {#block-io-metrics .flex .items-center .gap-2}
 
 Block I/O is accounted in the `blkio` controller. Different metrics are scattered across different files. While you can find in-depth details in the [blkio-controller](https://www.kernel.org/doc/Documentation/cgroup-v1/blkio-controller.txt) file in the kernel documentation, here is a short list of the most relevant ones:
 
@@ -210,13 +202,13 @@ Block I/O is accounted in the `blkio` controller. Different metrics are scattere
 `blkio.io_queued`
 :   Indicates the number of I/O operations currently queued for this cgroup. In other words, if the cgroup isn\'t doing any I/O, this is zero. The opposite is not true. In other words, if there is no I/O queued, it doesn\'t mean that the cgroup is idle (I/O-wise). It could be doing purely synchronous reads on an otherwise quiescent device, which can therefore handle them immediately, without queuing. Also, while it\'s helpful to figure out which cgroup is putting stress on the I/O subsystem, keep in mind that it\'s a relative quantity. Even if a process group doesn\'t perform more I/O, its queue size can increase just because the device load increases because of other devices.
 
-### [Network metrics](#network-metrics) {#network-metrics .scroll-mt-20 .flex .items-center .gap-2}
+### [Network metrics](#network-metrics) {#network-metrics .flex .items-center .gap-2}
 
 Network metrics aren\'t exposed directly by control groups. There is a good explanation for that: network interfaces exist within the context of *network namespaces*. The kernel could probably accumulate metrics about packets and bytes sent and received by a group of processes, but those metrics wouldn\'t be very useful. You want per-interface metrics (because traffic happening on the local `lo` interface doesn\'t really count). But since processes in a single cgroup can belong to multiple network namespaces, those metrics would be harder to interpret: multiple network namespaces means multiple `lo` interfaces, potentially multiple `eth0` interfaces, etc.; so this is why there is no easy way to gather network metrics with control groups.
 
 Instead you can gather network metrics from other sources.
 
-#### [iptables](#iptables) {#iptables .scroll-mt-20 .flex .items-center .gap-2}
+#### [iptables](#iptables) {#iptables .flex .items-center .gap-2}
 
 iptables (or rather, the netfilter framework for which iptables is just an interface) can do some serious accounting.
 
@@ -240,7 +232,7 @@ Counters include packets and bytes. If you want to setup metrics for container t
 
 Then, you need to check those counters on a regular basis. If you happen to use `collectd`, there is a [nice plugin](https://collectd.org/wiki/index.php/Table_of_Plugins) to automate iptables counters collection.
 
-#### [Interface-level counters](#interface-level-counters) {#interface-level-counters .scroll-mt-20 .flex .items-center .gap-2}
+#### [Interface-level counters](#interface-level-counters) {#interface-level-counters .flex .items-center .gap-2}
 
 Since each container has a virtual Ethernet interface, you might want to check directly the TX and RX counters of this interface. Each container is associated to a virtual Ethernet interface in your host, with a name like `vethKk8Zqi`. Figuring out which interface corresponds to which container is, unfortunately, difficult.
 
@@ -282,7 +274,7 @@ $ ln -sf /proc/$PID/ns/net /var/run/netns/$CID
 $ ip netns exec $CID netstat -i
 ```
 
-## [Tips for high-performance metric collection](#tips-for-high-performance-metric-collection) {#tips-for-high-performance-metric-collection .scroll-mt-20 .flex .items-center .gap-2}
+## [Tips for high-performance metric collection](#tips-for-high-performance-metric-collection) {#tips-for-high-performance-metric-collection .flex .items-center .gap-2}
 
 Running a new process each time you want to update metrics is (relatively) expensive. If you want to collect metrics at high resolutions, and/or over a large number of containers (think 1000 containers on a single host), you don\'t want to fork a new process each time.
 
@@ -292,7 +284,7 @@ However, there is a catch: you must not keep this file descriptor open. If you d
 
 The right approach would be to keep track of the first PID of each container, and re-open the namespace pseudo-file each time.
 
-## [Collect metrics when a container exits](#collect-metrics-when-a-container-exits) {#collect-metrics-when-a-container-exits .scroll-mt-20 .flex .items-center .gap-2}
+## [Collect metrics when a container exits](#collect-metrics-when-a-container-exits) {#collect-metrics-when-a-container-exits .flex .items-center .gap-2}
 
 Sometimes, you don\'t care about real time metric collection, but when a container exits, you want to know how much CPU, memory, etc. it has used.
 

@@ -1,16 +1,10 @@
 ---
-{"title": "OpenTelemetry support", "url": "https://docs.docker.com/build/debug/opentelemetry/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "OpenTelemetry support", "url": "https://docs.docker.com/build/debug/opentelemetry/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# OpenTelemetry support {#opentelemetry-support pagefind-weight="10"}
+Both Buildx and BuildKit support [OpenTelemetry](https://opentelemetry.io/) .
 
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-Both Buildx and BuildKit support [OpenTelemetry](https://opentelemetry.io/).
-
-To capture the trace to [Jaeger](https://github.com/jaegertracing/jaeger), set `JAEGER_TRACE` environment variable to the collection address using a `driver-opt`.
+To capture the trace to [Jaeger](https://github.com/jaegertracing/jaeger) , set `JAEGER_TRACE` environment variable to the collection address using a `driver-opt`.
 
 First create a Jaeger container:
 
@@ -28,7 +22,7 @@ $ docker buildx create --use \
   --driver-opt "env.JAEGER_TRACE=localhost:6831"
 ```
 
-Boot and [inspect `mybuilder`](/reference/cli/docker/buildx/inspect/):
+Boot and [inspect `mybuilder`](/reference/cli/docker/buildx/inspect/) :
 
 ``` {.chroma tabindex="0"}
 $ docker buildx inspect --bootstrap
@@ -36,6 +30,4 @@ $ docker buildx inspect --bootstrap
 
 Buildx commands should be traced at `http://127.0.0.1:16686/`:
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![OpenTelemetry Buildx Bake](https://docs.docker.com/build/images/opentelemetry.png)
+[](https://docs.docker.com/build/images/opentelemetry.png)

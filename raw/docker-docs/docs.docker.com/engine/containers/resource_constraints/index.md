@@ -1,14 +1,6 @@
 ---
-{"title": "Resource constraints", "url": "https://docs.docker.com/engine/containers/resource_constraints/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Resource constraints", "url": "https://docs.docker.com/engine/containers/resource_constraints/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Resource constraints {#resource-constraints pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 By default, a container has no resource constraints and can use as much of a given resource as the host\'s kernel scheduler allows. Docker provides ways to control how much memory, or CPU a container can use, setting runtime configuration flags of the `docker run` command. This section provides details on when you should set such limits and the possible implications of setting them.
 
@@ -20,15 +12,15 @@ WARNING: No swap limit support
 
 Consult your operating system\'s documentation for enabling them. See also the [Docker Engine troubleshooting guide](https://docs.docker.com/engine/daemon/troubleshoot/#kernel-cgroup-swap-limit-capabilities) for more information.
 
-## [Memory](#memory) {#memory .scroll-mt-20 .flex .items-center .gap-2}
+## [Memory](#memory) {#memory .flex .items-center .gap-2}
 
-## [Understand the risks of running out of memory](#understand-the-risks-of-running-out-of-memory) {#understand-the-risks-of-running-out-of-memory .scroll-mt-20 .flex .items-center .gap-2}
+## [Understand the risks of running out of memory](#understand-the-risks-of-running-out-of-memory) {#understand-the-risks-of-running-out-of-memory .flex .items-center .gap-2}
 
 It\'s important not to allow a running container to consume too much of the host machine\'s memory. On Linux hosts, if the kernel detects that there isn\'t enough memory to perform important system functions, it throws an `OOME`, or `Out Of Memory Exception`, and starts killing processes to free up memory. Any process is subject to killing, including Docker and other important applications. This can effectively bring the entire system down if the wrong process is killed.
 
 Docker attempts to mitigate these risks by adjusting the OOM priority on the Docker daemon so that it\'s less likely to be killed than other processes on the system. The OOM priority on containers isn\'t adjusted. This makes it more likely for an individual container to be killed than for the Docker daemon or other system processes to be killed. You shouldn\'t try to circumvent these safeguards by manually setting `--oom-score-adj` to an extreme negative number on the daemon or a container, or by setting `--oom-kill-disable` on a container.
 
-For more information about the Linux kernel\'s OOM management, see [Out of Memory Management](https://www.kernel.org/doc/gorman/html/understand/understand016.html).
+For more information about the Linux kernel\'s OOM management, see [Out of Memory Management](https://www.kernel.org/doc/gorman/html/understand/understand016.html) .
 
 You can mitigate the risk of system instability due to OOME by:
 
@@ -36,9 +28,9 @@ You can mitigate the risk of system instability due to OOME by:
 -   Ensure that your application runs only on hosts with adequate resources.
 -   Limit the amount of memory your container can use, as described below.
 -   Be mindful when configuring swap on your Docker hosts. Swap is slower than memory but can provide a buffer against running out of system memory.
--   Consider converting your container to a [service](https://docs.docker.com/engine/swarm/services/), and using service-level constraints and node labels to ensure that the application runs only on hosts with enough memory
+-   Consider converting your container to a [service](https://docs.docker.com/engine/swarm/services/) , and using service-level constraints and node labels to ensure that the application runs only on hosts with enough memory
 
-### [Limit a container\'s access to memory](#limit-a-containers-access-to-memory) {#limit-a-containers-access-to-memory .scroll-mt-20 .flex .items-center .gap-2}
+### [Limit a container\'s access to memory](#limit-a-containers-access-to-memory) {#limit-a-containers-access-to-memory .flex .items-center .gap-2}
 
 Docker can enforce hard or soft memory limits.
 
@@ -52,14 +44,14 @@ Most of these options take a positive integer, followed by a suffix of `b`, `k`,
   Option                   Description
   ------------------------ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   `-m` or `--memory=`      The maximum amount of memory the container can use. If you set this option, the minimum allowed value is `6m` (6 megabytes). That is, you must set the value to at least 6 megabytes.
-  `--memory-swap`\*        The amount of memory this container is allowed to swap to disk. See [`--memory-swap` details](#--memory-swap-details).
-  `--memory-swappiness`    By default, the host kernel can swap out a percentage of anonymous pages used by a container. You can set `--memory-swappiness` to a value between 0 and 100, to tune this percentage. See [`--memory-swappiness` details](#--memory-swappiness-details).
+  `--memory-swap`\*        The amount of memory this container is allowed to swap to disk. See [`--memory-swap` details](#--memory-swap-details) .
+  `--memory-swappiness`    By default, the host kernel can swap out a percentage of anonymous pages used by a container. You can set `--memory-swappiness` to a value between 0 and 100, to tune this percentage. See [`--memory-swappiness` details](#--memory-swappiness-details) .
   `--memory-reservation`   Allows you to specify a soft limit smaller than `--memory` which is activated when Docker detects contention or low memory on the host machine. If you use `--memory-reservation`, it must be set lower than `--memory` for it to take precedence. Because it is a soft limit, it doesn\'t guarantee that the container doesn\'t exceed the limit.
   `--oom-kill-disable`     By default, if an out-of-memory (OOM) error occurs, the kernel kills processes in a container. To change this behavior, use the `--oom-kill-disable` option. Only disable the OOM killer on containers where you have also set the `-m/--memory` option. If the `-m` flag isn\'t set, the host can run out of memory and the kernel may need to kill the host system\'s processes to free memory.
 
-For more information about cgroups and memory in general, see the documentation for [Memory Resource Controller](https://www.kernel.org/doc/Documentation/cgroup-v1/memory.txt).
+For more information about cgroups and memory in general, see the documentation for [Memory Resource Controller](https://www.kernel.org/doc/Documentation/cgroup-v1/memory.txt) .
 
-### [`--memory-swap` details](#--memory-swap-details) {#--memory-swap-details .scroll-mt-20 .flex .items-center .gap-2}
+### [`--memory-swap` details](#--memory-swap-details) {#--memory-swap-details .flex .items-center .gap-2}
 
 `--memory-swap` is a modifier flag that only has meaning if `--memory` is also set. Using swap allows the container to write excess memory requirements to disk when the container has exhausted all the RAM that\'s available to it. There is a performance penalty for applications that swap memory to disk often.
 
@@ -69,7 +61,7 @@ Its setting can have complicated effects:
 
 -   If `--memory-swap` is set to `0`, the setting is ignored, and the value is treated as unset.
 
--   If `--memory-swap` is set to the same value as `--memory`, and `--memory` is set to a positive integer, **the container doesn\'t have access to swap**. See [Prevent a container from using swap](#prevent-a-container-from-using-swap).
+-   If `--memory-swap` is set to the same value as `--memory`, and `--memory` is set to a positive integer, **the container doesn\'t have access to swap**. See [Prevent a container from using swap](#prevent-a-container-from-using-swap) .
 
 -   If `--memory-swap` is unset, and `--memory` is set, the container can use as much swap as the `--memory` setting, if the host has swap memory configured. For instance, if `--memory="300m"` and `--memory-swap` is not set, the container can use 600m in total of memory and swap.
 
@@ -77,21 +69,21 @@ Its setting can have complicated effects:
 
 -   Inside the container, tools like `free` report the host\'s available swap, not what\'s available inside the container. Don\'t rely on the output of `free` or similar tools to determine whether swap is present.
 
-#### [Prevent a container from using swap](#prevent-a-container-from-using-swap) {#prevent-a-container-from-using-swap .scroll-mt-20 .flex .items-center .gap-2}
+#### [Prevent a container from using swap](#prevent-a-container-from-using-swap) {#prevent-a-container-from-using-swap .flex .items-center .gap-2}
 
 If `--memory` and `--memory-swap` are set to the same value, this prevents containers from using any swap. This is because `--memory-swap` is the amount of combined memory and swap that can be used, while `--memory` is only the amount of physical memory that can be used.
 
-### [`--memory-swappiness` details](#--memory-swappiness-details) {#--memory-swappiness-details .scroll-mt-20 .flex .items-center .gap-2}
+### [`--memory-swappiness` details](#--memory-swappiness-details) {#--memory-swappiness-details .flex .items-center .gap-2}
 
 -   A value of 0 turns off anonymous page swapping.
 -   A value of 100 sets all anonymous pages as swappable.
 -   By default, if you don\'t set `--memory-swappiness`, the value is inherited from the host machine.
 
-## [CPU](#cpu) {#cpu .scroll-mt-20 .flex .items-center .gap-2}
+## [CPU](#cpu) {#cpu .flex .items-center .gap-2}
 
-By default, each container\'s access to the host machine\'s CPU cycles is unlimited. You can set various constraints to limit a given container\'s access to the host machine\'s CPU cycles. Most users use and configure the [default CFS scheduler](#configure-the-default-cfs-scheduler). You can also configure the [real-time scheduler](#configure-the-real-time-scheduler).
+By default, each container\'s access to the host machine\'s CPU cycles is unlimited. You can set various constraints to limit a given container\'s access to the host machine\'s CPU cycles. Most users use and configure the [default CFS scheduler](#configure-the-default-cfs-scheduler) . You can also configure the [real-time scheduler](#configure-the-real-time-scheduler) .
 
-### [Configure the default CFS scheduler](#configure-the-default-cfs-scheduler) {#configure-the-default-cfs-scheduler .scroll-mt-20 .flex .items-center .gap-2}
+### [Configure the default CFS scheduler](#configure-the-default-cfs-scheduler) {#configure-the-default-cfs-scheduler .flex .items-center .gap-2}
 
 The CFS is the Linux kernel CPU scheduler for normal Linux processes. Several runtime flags let you configure the amount of access to CPU resources your container has. When you use these settings, Docker modifies the settings for the container\'s cgroup on the host machine.
 
@@ -115,23 +107,23 @@ Which is the equivalent to manually specifying `--cpu-period` and `--cpu-quota`;
 $ docker run -it --cpu-period=100000 --cpu-quota=50000 ubuntu /bin/bash
 ```
 
-### [Configure the real-time scheduler](#configure-the-real-time-scheduler) {#configure-the-real-time-scheduler .scroll-mt-20 .flex .items-center .gap-2}
+### [Configure the real-time scheduler](#configure-the-real-time-scheduler) {#configure-the-real-time-scheduler .flex .items-center .gap-2}
 
-You can configure your container to use the real-time scheduler, for tasks which can\'t use the CFS scheduler. You need to [make sure the host machine\'s kernel is configured correctly](#configure-the-host-machines-kernel) before you can [configure the Docker daemon](#configure-the-docker-daemon) or [configure individual containers](#configure-individual-containers).
+You can configure your container to use the real-time scheduler, for tasks which can\'t use the CFS scheduler. You need to [make sure the host machine\'s kernel is configured correctly](#configure-the-host-machines-kernel) before you can [configure the Docker daemon](#configure-the-docker-daemon) or [configure individual containers](#configure-individual-containers) .
 
 > Warning
 >
 > CPU scheduling and prioritization are advanced kernel-level features. Most users don\'t need to change these values from their defaults. Setting these values incorrectly can cause your host system to become unstable or unusable.
 
-#### [Configure the host machine\'s kernel](#configure-the-host-machines-kernel) {#configure-the-host-machines-kernel .scroll-mt-20 .flex .items-center .gap-2}
+#### [Configure the host machine\'s kernel](#configure-the-host-machines-kernel) {#configure-the-host-machines-kernel .flex .items-center .gap-2}
 
 Verify that `CONFIG_RT_GROUP_SCHED` is enabled in the Linux kernel by running `zcat /proc/config.gz | grep CONFIG_RT_GROUP_SCHED` or by checking for the existence of the file `/sys/fs/cgroup/cpu.rt_runtime_us`. For guidance on configuring the kernel real-time scheduler, consult the documentation for your operating system.
 
-#### [Configure the Docker daemon](#configure-the-docker-daemon) {#configure-the-docker-daemon .scroll-mt-20 .flex .items-center .gap-2}
+#### [Configure the Docker daemon](#configure-the-docker-daemon) {#configure-the-docker-daemon .flex .items-center .gap-2}
 
-To run containers using the real-time scheduler, run the Docker daemon with the `--cpu-rt-runtime` flag set to the maximum number of microseconds reserved for real-time tasks per runtime period. For instance, with the default period of 1000000 microseconds (1 second), setting `--cpu-rt-runtime=950000` ensures that containers using the real-time scheduler can run for 950000 microseconds for every 1000000-microsecond period, leaving at least 50000 microseconds available for non-real-time tasks. To make this configuration permanent on systems which use `systemd`, create a systemd unit file for the `docker` service. For example, see the instruction on how to configure the daemon to use a proxy with a [systemd unit file](https://docs.docker.com/engine/daemon/proxy/#systemd-unit-file).
+To run containers using the real-time scheduler, run the Docker daemon with the `--cpu-rt-runtime` flag set to the maximum number of microseconds reserved for real-time tasks per runtime period. For instance, with the default period of 1000000 microseconds (1 second), setting `--cpu-rt-runtime=950000` ensures that containers using the real-time scheduler can run for 950000 microseconds for every 1000000-microsecond period, leaving at least 50000 microseconds available for non-real-time tasks. To make this configuration permanent on systems which use `systemd`, create a systemd unit file for the `docker` service. For example, see the instruction on how to configure the daemon to use a proxy with a [systemd unit file](https://docs.docker.com/engine/daemon/proxy/#systemd-unit-file) .
 
-#### [Configure individual containers](#configure-individual-containers) {#configure-individual-containers .scroll-mt-20 .flex .items-center .gap-2}
+#### [Configure individual containers](#configure-individual-containers) {#configure-individual-containers .flex .items-center .gap-2}
 
 You can pass several flags to control a container\'s CPU priority when you start the container using `docker run`. Consult your operating system\'s documentation or the `ulimit` command for information on appropriate values.
 
@@ -153,6 +145,6 @@ $ docker run -it \
 
 If the kernel or Docker daemon isn\'t configured correctly, an error occurs.
 
-## [GPU](#gpu) {#gpu .scroll-mt-20 .flex .items-center .gap-2}
+## [GPU](#gpu) {#gpu .flex .items-center .gap-2}
 
-For information on how to access NVIDIA GPUs from a container, see [GPU access](https://docs.docker.com/engine/containers/gpu/).
+For information on how to access NVIDIA GPUs from a container, see [GPU access](https://docs.docker.com/engine/containers/gpu/) .

@@ -1,5 +1,5 @@
 ---
-{"title": "Active Directory Domain Services functional levels", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-functional-levels", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Active Directory Domain Services functional levels", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-functional-levels", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Active Directory Domain Services functional levels
@@ -135,6 +135,8 @@ If you want to identify functional levels for a previous version of Windows Serv
 -   Use the PowerShell command [Set-ADDomainMode](/en-us/powershell/module/activedirectory/set-addomainmode) to raise the domain functional level.
 
 -   To learn more about raising the domain and forest functional levels, see [How to raise Active Directory domain and forest functional levels](/en-us/troubleshoot/windows-server/active-directory/raise-active-directory-domain-forest-functional-levels).
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

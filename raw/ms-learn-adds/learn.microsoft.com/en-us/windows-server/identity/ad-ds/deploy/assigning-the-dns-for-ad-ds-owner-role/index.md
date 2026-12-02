@@ -1,5 +1,5 @@
 ---
-{"title": "DNS for AD DS Owner Role", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/assigning-the-dns-for-ad-ds-owner-role", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "DNS for AD DS Owner Role", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/assigning-the-dns-for-ad-ds-owner-role", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # DNS for AD DS Owner Role

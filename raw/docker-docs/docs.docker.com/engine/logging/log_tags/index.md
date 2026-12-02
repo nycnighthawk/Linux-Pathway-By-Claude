@@ -1,12 +1,6 @@
 ---
-{"title": "Customize log driver output", "url": "https://docs.docker.com/engine/logging/log_tags/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Customize log driver output", "url": "https://docs.docker.com/engine/logging/log_tags/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Customize log driver output {#customize-log-driver-output pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 The `tag` log option specifies how to format a tag that identifies the container\'s log messages. By default, the system uses the first 12 characters of the container ID. To override this behavior, specify a `tag` option:
 

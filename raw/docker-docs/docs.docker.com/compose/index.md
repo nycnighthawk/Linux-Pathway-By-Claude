@@ -1,12 +1,6 @@
 ---
-{"title": "Docker Compose", "url": "https://docs.docker.com/compose/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Docker Compose", "url": "https://docs.docker.com/compose/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Docker Compose {#docker-compose pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 Docker Compose is a tool for defining and running multi-container applications. It is the key to unlocking a streamlined and efficient development and deployment experience.
 
@@ -18,6 +12,8 @@ Compose works in all environments - production, staging, development, testing, a
 -   View the status of running services
 -   Stream the log output of running services
 -   Run a one-off command on a service
+
+## [Explore the docs](#explore-the-docs) {#explore-the-docs .flex .items-center .gap-2}
 
 [](/compose/intro/features-uses/)
 
@@ -66,3 +62,9 @@ Transform your Compose configuration file into configuration files for different
 ### Browse common FAQs {#browse-common-faqs .card-title}
 
 Explore general FAQs and find out how to give feedback.
+
+[](/reference/cli/docker/compose/)
+
+### CLI reference {#cli-reference .card-title}
+
+Find Compose commands and options for managing multi-container applications.

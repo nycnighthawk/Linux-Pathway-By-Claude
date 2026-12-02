@@ -1,56 +1,16 @@
 ---
-{"title": "Dockerfile reference", "url": "https://docs.docker.com/reference/dockerfile/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Dockerfile reference", "url": "https://docs.docker.com/reference/dockerfile/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Dockerfile reference {#dockerfile-reference pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-Docker can build images automatically by reading the instructions from a Dockerfile. A Dockerfile is a text document that contains all the commands a user could call on the command line to assemble an image. This page describes the commands you can use in a Dockerfile.
-
-## [Overview](#overview) {#overview .scroll-mt-20 .flex .items-center .gap-2}
-
-The Dockerfile supports the following instructions:
-
-  Instruction                              Description
-  ---------------------------------------- -------------------------------------------------------------
-  [`ADD`](#add)                            Add local or remote files and directories.
-  [`ARG`](#arg)                            Use build-time variables.
-  [`CMD`](#cmd)                            Specify default commands.
-  [`COPY`](#copy)                          Copy files and directories.
-  [`ENTRYPOINT`](#entrypoint)              Specify default executable.
-  [`ENV`](#env)                            Set environment variables.
-  [`EXPOSE`](#expose)                      Describe which ports your application is listening on.
-  [`FROM`](#from)                          Create a new build stage from a base image.
-  [`HEALTHCHECK`](#healthcheck)            Check a container\'s health on startup.
-  [`LABEL`](#label)                        Add metadata to an image.
-  [`MAINTAINER`](#maintainer-deprecated)   Specify the author of an image.
-  [`ONBUILD`](#onbuild)                    Specify instructions for when the image is used in a build.
-  [`RUN`](#run)                            Execute build commands.
-  [`SHELL`](#shell)                        Set the default shell of an image.
-  [`STOPSIGNAL`](#stopsignal)              Specify the system call signal for exiting a container.
-  [`USER`](#user)                          Set user and group ID.
-  [`VOLUME`](#volume)                      Create volume mounts.
-  [`WORKDIR`](#workdir)                    Change working directory.
-
-## [Format](#format) {#format .scroll-mt-20 .flex .items-center .gap-2}
-
-Here is the format of the Dockerfile:
-
-``` {.chroma tabindex="0"}
 # Comment
 INSTRUCTION arguments
 ```
 
 The instruction is not case-sensitive. However, convention is for them to be UPPERCASE to distinguish them from arguments more easily.
 
-Docker runs instructions in a Dockerfile in order. A Dockerfile **must begin with a `FROM` instruction**. This may be after [parser directives](#parser-directives), [comments](#format), and globally scoped [ARGs](#arg). The `FROM` instruction specifies the [base image](https://docs.docker.com/glossary/#base-image) from which you are building. `FROM` may only be preceded by one or more `ARG` instructions, which declare arguments that are used in `FROM` lines in the Dockerfile.
+Docker runs instructions in a Dockerfile in order. A Dockerfile **must begin with a `FROM` instruction**. This may be after [parser directives](#parser-directives) , [comments](#format) , and globally scoped [ARGs](#arg) . The `FROM` instruction specifies the base image from which you are building. `FROM` may only be preceded by one or more `ARG` instructions, which declare arguments that are used in `FROM` lines in the Dockerfile.
 
-BuildKit treats lines that begin with `#` as a comment, unless the line is a valid [parser directive](#parser-directives). A `#` marker anywhere else in a line is treated as an argument. This allows statements like:
+BuildKit treats lines that begin with `#` as a comment, unless the line is a valid [parser directive](#parser-directives) . A `#` marker anywhere else in a line is treated as an argument. This allows statements like:
 
 ``` {.chroma tabindex="0"}
 # Comment
@@ -100,7 +60,7 @@ Comments don\'t support line continuation characters.
 >      world"
 > ```
 
-## [Parser directives](#parser-directives) {#parser-directives .scroll-mt-20 .flex .items-center .gap-2}
+## [Parser directives](#parser-directives) {#parser-directives .flex .items-center .gap-2}
 
 Parser directives are optional, and affect the way in which subsequent lines in a Dockerfile are handled. Parser directives don\'t add layers to the build, and don\'t show up as build steps. Parser directives are written as a special type of comment in the form `# directive=value`. A single directive may only be used once.
 
@@ -164,7 +124,7 @@ Non line-breaking whitespace is permitted in a parser directive. Hence, the foll
 #    dIrEcTiVe=value
 ```
 
-### [syntax](#syntax) {#syntax .scroll-mt-20 .flex .items-center .gap-2}
+### [syntax](#syntax) {#syntax .flex .items-center .gap-2}
 
 Use the `syntax` parser directive to declare the Dockerfile syntax version to use for the build. If unspecified, BuildKit uses a bundled version of the Dockerfile frontend. Declaring a syntax version lets you automatically use the latest Dockerfile version without having to upgrade BuildKit or Docker Engine, or even use a custom Dockerfile implementation.
 
@@ -174,9 +134,9 @@ Most users will want to set this parser directive to `docker/dockerfile:1`, whic
 # syntax=docker/dockerfile:1
 ```
 
-For more information about how the parser directive works, see [Custom Dockerfile syntax](https://docs.docker.com/build/buildkit/dockerfile-frontend/).
+For more information about how the parser directive works, see [Custom Dockerfile syntax](https://docs.docker.com/build/buildkit/dockerfile-frontend/) .
 
-### [escape](#escape) {#escape .scroll-mt-20 .flex .items-center .gap-2}
+### [escape](#escape) {#escape .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # escape=\
@@ -192,7 +152,7 @@ The `escape` directive sets the character used to escape characters in a Dockerf
 
 The escape character is used both to escape characters in a line, and to escape a newline. This allows a Dockerfile instruction to span multiple lines. Note that regardless of whether the `escape` parser directive is included in a Dockerfile, escaping is not performed in a `RUN` command, except at the end of a line.
 
-Setting the escape character to `` ` `` is especially useful on `Windows`, where `\` is the directory path separator. `` ` `` is consistent with [Windows PowerShell](https://technet.microsoft.com/en-us/library/hh847755.aspx).
+Setting the escape character to `` ` `` is especially useful on `Windows`, where `\` is the directory path separator. `` ` `` is consistent with [Windows PowerShell](https://technet.microsoft.com/en-us/library/hh847755.aspx) .
 
 Consider the following example which would fail in a non-obvious way on Windows. The second `\` at the end of the second line would be interpreted as an escape for the newline, instead of a target of the escape from the first `\`. Similarly, the `\` at the end of the third line would, assuming it was actually handled as an instruction, cause it be treated as a line continuation. The result of this Dockerfile is that second and third lines are considered a single instruction:
 
@@ -259,7 +219,7 @@ Successfully built 01c7f3bef04f
 PS E:\myproject>
 ```
 
-### [check](#check) {#check .scroll-mt-20 .flex .items-center .gap-2}
+### [check](#check) {#check .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # check=skip=<checks|all>
@@ -292,11 +252,11 @@ To combine both the `skip` and `error` options, use a semi-colon to separate the
 # check=skip=JSONArgsRecommended;error=true
 ```
 
-To see all available checks, see the [build checks reference](https://docs.docker.com/reference/build-checks/). Note that the checks available depend on the Dockerfile syntax version. To make sure you\'re getting the most up-to-date checks, use the [`syntax`](#syntax) directive to specify the Dockerfile syntax version to the latest stable version.
+To see all available checks, see the [build checks reference](https://docs.docker.com/reference/build-checks/) . Note that the checks available depend on the Dockerfile syntax version. To make sure you\'re getting the most up-to-date checks, use the [`syntax`](#syntax) directive to specify the Dockerfile syntax version to the latest stable version.
 
-## [Environment replacement](#environment-replacement) {#environment-replacement .scroll-mt-20 .flex .items-center .gap-2}
+## [Environment replacement](#environment-replacement) {#environment-replacement .flex .items-center .gap-2}
 
-Environment variables (declared with [the `ENV` statement](#env)) can also be used in certain instructions as variables to be interpreted by the Dockerfile. Escapes are also handled for including variable-like syntax into a statement literally.
+Environment variables (declared with [the `ENV` statement](#env) ) can also be used in certain instructions as variables to be interpreted by the Dockerfile. Escapes are also handled for including variable-like syntax into a statement literally.
 
 Environment variables are notated in the Dockerfile either with `$variable_name` or `${variable_name}`. They are treated equivalently and the brace syntax is typically used to address issues with variable names with no whitespace, like `${foo}_bar`.
 
@@ -375,7 +335,7 @@ Environment variables are supported by the following list of instructions in the
 -   `WORKDIR`
 -   `ONBUILD` (when combined with one of the supported instructions above)
 
-You can also use environment variables with `RUN`, `CMD`, and `ENTRYPOINT` instructions, but in those cases the variable substitution is handled by the command shell, not the builder. Note that instructions using the exec form don\'t invoke a command shell automatically. See [Variable substitution](#variable-substitution).
+You can also use environment variables with `RUN`, `CMD`, and `ENTRYPOINT` instructions, but in those cases the variable substitution is handled by the command shell, not the builder. Note that instructions using the exec form don\'t invoke a command shell automatically. See [Variable substitution](#variable-substitution) .
 
 Environment variable substitution use the same value for each variable throughout the entire instruction. Changing the value of a variable only takes effect in subsequent instructions. Consider the following example:
 
@@ -388,11 +348,11 @@ ENV ghi=$abc
 -   The value of `def` becomes `hello`
 -   The value of `ghi` becomes `bye`
 
-## [.dockerignore file](#dockerignore-file) {#dockerignore-file .scroll-mt-20 .flex .items-center .gap-2}
+## [.dockerignore file](#dockerignore-file) {#dockerignore-file .flex .items-center .gap-2}
 
-You can use `.dockerignore` file to exclude files and directories from the build context. For more information, see [.dockerignore file](https://docs.docker.com/build/building/context/#dockerignore-files).
+You can use `.dockerignore` file to exclude files and directories from the build context. For more information, see [.dockerignore file](https://docs.docker.com/build/building/context/#dockerignore-files) .
 
-## [Shell and exec form](#shell-and-exec-form) {#shell-and-exec-form .scroll-mt-20 .flex .items-center .gap-2}
+## [Shell and exec form](#shell-and-exec-form) {#shell-and-exec-form .flex .items-center .gap-2}
 
 The `RUN`, `CMD`, and `ENTRYPOINT` instructions all have two possible forms:
 
@@ -403,7 +363,7 @@ The exec form makes it possible to avoid shell string munging, and to invoke com
 
 The shell form is more relaxed, and emphasizes ease of use, flexibility, and readability. The shell form automatically uses a command shell, whereas the exec form does not.
 
-### [Exec form](#exec-form) {#exec-form .scroll-mt-20 .flex .items-center .gap-2}
+### [Exec form](#exec-form) {#exec-form .flex .items-center .gap-2}
 
 The exec form is parsed as a JSON array, which means that you must use double-quotes (\") around words, not single-quotes (\').
 
@@ -411,15 +371,15 @@ The exec form is parsed as a JSON array, which means that you must use double-qu
 ENTRYPOINT ["/bin/bash", "-c", "echo hello"]
 ```
 
-The exec form is best used to specify an `ENTRYPOINT` instruction, combined with `CMD` for setting default arguments that can be overridden at runtime. For more information, see [ENTRYPOINT](#entrypoint).
+The exec form is best used to specify an `ENTRYPOINT` instruction, combined with `CMD` for setting default arguments that can be overridden at runtime. For more information, see [ENTRYPOINT](#entrypoint) .
 
-#### [Variable substitution](#variable-substitution) {#variable-substitution .scroll-mt-20 .flex .items-center .gap-2}
+#### [Variable substitution](#variable-substitution) {#variable-substitution .flex .items-center .gap-2}
 
 Using the exec form doesn\'t automatically invoke a command shell. This means that normal shell processing, such as variable substitution, doesn\'t happen. For example, `RUN [ "echo", "$HOME" ]` won\'t handle variable substitution for `$HOME`.
 
 If you want shell processing then either use the shell form or execute a shell directly with the exec form, for example: `RUN [ "sh", "-c", "echo $HOME" ]`. When using the exec form and executing a shell directly, as in the case for the shell form, it\'s the shell that\'s doing the environment variable substitution, not the builder.
 
-#### [Backslashes](#backslashes) {#backslashes .scroll-mt-20 .flex .items-center .gap-2}
+#### [Backslashes](#backslashes) {#backslashes .flex .items-center .gap-2}
 
 In exec form, you must escape backslashes. This is particularly relevant on Windows where the backslash is the path separator. The following line would otherwise be treated as shell form due to not being valid JSON, and fail in an unexpected way:
 
@@ -433,7 +393,7 @@ The correct syntax for this example is:
 RUN ["c:\\windows\\system32\\tasklist.exe"]
 ```
 
-### [Shell form](#shell-form) {#shell-form .scroll-mt-20 .flex .items-center .gap-2}
+### [Shell form](#shell-form) {#shell-form .flex .items-center .gap-2}
 
 Unlike the exec form, instructions using the shell form always use a command shell. The shell form doesn\'t use the JSON array format, instead it\'s a regular string. The shell form string lets you escape newlines using the [escape character](#escape) (backslash by default) to continue a single instruction onto the next line. This makes it easier to use with longer commands, because it lets you split them up into multiple lines. For example, consider these two lines:
 
@@ -457,9 +417,9 @@ RUN <<EOF
 EOF
 ```
 
-For more information about heredocs, see [Here-documents](#here-documents).
+For more information about heredocs, see [Here-documents](#here-documents) .
 
-### [Use a different shell](#use-a-different-shell) {#use-a-different-shell .scroll-mt-20 .flex .items-center .gap-2}
+### [Use a different shell](#use-a-different-shell) {#use-a-different-shell .flex .items-center .gap-2}
 
 You can change the default shell using the `SHELL` command. For example:
 
@@ -468,9 +428,9 @@ SHELL ["/bin/bash", "-c"]
 RUN echo hello
 ```
 
-For more information, see [SHELL](#shell).
+For more information, see [SHELL](#shell) .
 
-## [FROM](#from) {#from .scroll-mt-20 .flex .items-center .gap-2}
+## [FROM](#from) {#from .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 FROM [--platform=<platform>] <image> [AS <name>]
@@ -488,13 +448,13 @@ Or
 FROM [--platform=<platform>] <image>[@<digest>] [AS <name>]
 ```
 
-The `FROM` instruction initializes a new build stage and sets the [base image](https://docs.docker.com/glossary/#base-image) for subsequent instructions. As such, a valid Dockerfile must start with a `FROM` instruction. The image can be any valid image.
+The `FROM` instruction initializes a new build stage and sets the base image for subsequent instructions. As such, a valid Dockerfile must start with a `FROM` instruction. The image can be any valid image.
 
--   `ARG` is the only instruction that may precede `FROM` in the Dockerfile. See [Understand how ARG and FROM interact](#understand-how-arg-and-from-interact).
+-   `ARG` is the only instruction that may precede `FROM` in the Dockerfile. See [Understand how ARG and FROM interact](#understand-how-arg-and-from-interact) .
 
 -   `FROM` can appear multiple times within a single Dockerfile to create multiple images or use one build stage as a dependency for another. Simply make a note of the last image ID output by the commit before each new `FROM` instruction. Each `FROM` instruction clears any state created by previous instructions.
 
--   Optionally a name can be given to a new build stage by adding `AS name` to the `FROM` instruction. The name can be used in subsequent `FROM <name>`, [`COPY --from=<name>`](#copy---from), and [`RUN --mount=type=bind,from=<name>`](#run---mounttypebind) instructions to refer to the image built in this stage.
+-   Optionally a name can be given to a new build stage by adding `AS name` to the `FROM` instruction. The name can be used in subsequent `FROM <name>`, [`COPY --from=<name>`](#copy---from) , and [`RUN --mount=type=bind,from=<name>`](#run---mounttypebind) instructions to refer to the image built in this stage.
 
     Using a previous build stage as the base for a subsequent stage is a common pattern for sharing a common base environment:
 
@@ -513,7 +473,41 @@ The `FROM` instruction initializes a new build stage and sets the [base image](h
 
 The optional `--platform` flag can be used to specify the platform of the image in case `FROM` references a multi-platform image. For example, `linux/amd64`, `linux/arm64`, or `windows/amd64`. By default, the target platform of the build request is used. Global build arguments can be used in the value of this flag, for example [automatic platform ARGs](#automatic-platform-args-in-the-global-scope) allow you to force a stage to native build platform (`--platform=$BUILDPLATFORM`), and use it to cross-compile to the target platform inside the stage.
 
-### [Understand how ARG and FROM interact](#understand-how-arg-and-from-interact) {#understand-how-arg-and-from-interact .scroll-mt-20 .flex .items-center .gap-2}
+### [FROM \--reset](#from---reset) {#from---reset .flex .items-center .gap-2}
+
+> Note
+>
+> Not yet available in stable syntax, use [`docker/dockerfile:1-labs`](#syntax) version.
+
+``` {.chroma tabindex="0"}
+FROM --reset=<field>[,<field>...] <image> [AS <name>]
+```
+
+The `--reset` flag clears configuration inherited from the base image, so that changes in the base image don\'t affect these parts of your build. The base image can be an image or another build stage. The flag can be repeated, and its values aren\'t expanded with build arguments. The following fields can be reset:
+
+  Field           Effect
+  --------------- -------------------------------------------------------------------------------------------------------------
+  `cmd`           Removes the default command
+  `entrypoint`    Removes the entrypoint
+  `env`           Removes environment variables like [`ENV --unset`](#env---unset) , the default `PATH` is set again on Linux
+  `expose`        Removes exposed ports
+  `healthcheck`   Removes the health check
+  `label`         Removes labels
+  `onbuild`       Skips the [`ONBUILD`](#onbuild) triggers of the base image
+  `shell`         Restores the default shell
+  `stopsignal`    Removes the stop signal
+  `user`          Restores the default user
+  `volume`        Removes volumes
+  `workdir`       Restores the default working directory (`/`)
+  `all`           Resets all of the above, and any fields added in future versions
+
+``` {.chroma tabindex="0"}
+# syntax=docker/dockerfile:1-labs
+FROM --reset=onbuild,volume,label postgres
+LABEL org.opencontainers.image.title="my-postgres"
+```
+
+### [Understand how ARG and FROM interact](#understand-how-arg-and-from-interact) {#understand-how-arg-and-from-interact .flex .items-center .gap-2}
 
 `FROM` instructions support variables that are declared by any `ARG` instructions that occur before the first `FROM`.
 
@@ -535,7 +529,7 @@ ARG VERSION
 RUN echo $VERSION > image_version
 ```
 
-## [RUN](#run) {#run .scroll-mt-20 .flex .items-center .gap-2}
+## [RUN](#run) {#run .flex .items-center .gap-2}
 
 The `RUN` instruction will execute any commands to create a new layer on top of the current image. The added layer is used in the next step in the Dockerfile. `RUN` has two forms:
 
@@ -546,9 +540,9 @@ RUN [OPTIONS] <command> ...
 RUN [OPTIONS] [ "<command>", ... ]
 ```
 
-For more information about the differences between these two forms, see [shell or exec forms](#shell-and-exec-form).
+For more information about the differences between these two forms, see [shell or exec forms](#shell-and-exec-form) .
 
-The shell form is most commonly used, and lets you break up longer instructions into multiple lines, either using newline [escapes](#escape), or with [heredocs](#here-documents):
+The shell form is most commonly used, and lets you break up longer instructions into multiple lines, either using newline [escapes](#escape) , or with [heredocs](#here-documents) :
 
 ``` {.chroma tabindex="0"}
 RUN <<EOF
@@ -566,7 +560,7 @@ The available `[OPTIONS]` for the `RUN` instruction are:
   [`--network`](#run---network)     1.3
   [`--security`](#run---security)   1.20
 
-### [Cache invalidation for RUN instructions](#cache-invalidation-for-run-instructions) {#cache-invalidation-for-run-instructions .scroll-mt-20 .flex .items-center .gap-2}
+### [Cache invalidation for RUN instructions](#cache-invalidation-for-run-instructions) {#cache-invalidation-for-run-instructions .flex .items-center .gap-2}
 
 The cache for `RUN` instructions isn\'t invalidated automatically during the next build. The cache for an instruction like `RUN apt-get dist-upgrade -y` will be reused during the next build. The cache for `RUN` instructions can be invalidated by using the `--no-cache` flag, for example `docker build --no-cache`.
 
@@ -574,7 +568,7 @@ See the [Dockerfile Best Practices guide](https://docs.docker.com/engine/usergui
 
 The cache for `RUN` instructions can be invalidated by [`ADD`](#add) and [`COPY`](#copy) instructions.
 
-### [RUN \--device](#run---device) {#run---device .scroll-mt-20 .flex .items-center .gap-2}
+### [RUN \--device](#run---device) {#run---device .flex .items-center .gap-2}
 
 > Note
 >
@@ -588,7 +582,7 @@ RUN --device=name,[required]
 
 > Warning
 >
-> The use of `--device` is protected by the `device` entitlement, which needs to be enabled when starting the buildkitd daemon with `--allow-insecure-entitlement device` flag or in [buildkitd config](https://github.com/moby/buildkit/blob/master/docs/buildkitd.toml.md), and for a build request with [`--allow device` flag](https://docs.docker.com/engine/reference/commandline/buildx_build/#allow).
+> The use of `--device` is protected by the `device` entitlement, which needs to be enabled when starting the buildkitd daemon with `--allow-insecure-entitlement device` flag or in [buildkitd config](https://github.com/moby/buildkit/blob/master/docs/buildkitd.toml.md) , and for a build request with [`--allow device` flag](https://docs.docker.com/engine/reference/commandline/buildx_build/#allow) .
 
 The device `name` is provided by the CDI specification registered in BuildKit.
 
@@ -639,7 +633,7 @@ The device name format is flexible and accepts various patterns to support multi
 >
 > To automatically allow all devices registered in the CDI specification, you can set the `org.mobyproject.buildkit.device.autoallow` annotation. You can also set this annotation for a specific device.
 
-#### [Example: CUDA-Powered LLaMA Inference](#example-cuda-powered-llama-inference) {#example-cuda-powered-llama-inference .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example: CUDA-Powered LLaMA Inference](#example-cuda-powered-llama-inference) {#example-cuda-powered-llama-inference .flex .items-center .gap-2}
 
 In this example we use the `--device` flag to run `llama.cpp` inference using an NVIDIA GPU device through CDI:
 
@@ -665,7 +659,7 @@ RUN --device=nvidia.com/gpu=all \
     ./llama-cli -m /models/model.gguf -no-cnv -ngl 99 -f /tmp/prompt.txt
 ```
 
-### [RUN \--mount](#run---mount) {#run---mount .scroll-mt-20 .flex .items-center .gap-2}
+### [RUN \--mount](#run---mount) {#run---mount .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 RUN --mount=[type=TYPE][,option=<value>[,option=<value>]...]
@@ -687,7 +681,7 @@ The supported mount types are:
   [`secret`](#run---mounttypesecret)         Allow the build container to access secure files such as private keys without baking them into the image or build cache.
   [`ssh`](#run---mounttypessh)               Allow the build container to access SSH keys via SSH agents, with support for passphrases.
 
-### [RUN \--mount=type=bind](#run---mounttypebind) {#run---mounttypebind .scroll-mt-20 .flex .items-center .gap-2}
+### [RUN \--mount=type=bind](#run---mounttypebind) {#run---mounttypebind .flex .items-center .gap-2}
 
 This mount type allows binding files or directories to the build container. A bind mount is read-only by default.
 
@@ -698,7 +692,7 @@ This mount type allows binding files or directories to the build container. A bi
   `from`                                       Build stage, context, or image name for the root of the source. Defaults to the build context.
   `rw`,`readwrite`                             Allow writes on the mount. Written data will be discarded after the `RUN` instruction completes and will not be committed to the image layer.
 
-### [RUN \--mount=type=cache](#run---mounttypecache) {#run---mounttypecache .scroll-mt-20 .flex .items-center .gap-2}
+### [RUN \--mount=type=cache](#run---mounttypecache) {#run---mounttypecache .flex .items-center .gap-2}
 
 This mount type allows the build container to cache directories for compilers and package managers.
 
@@ -718,9 +712,9 @@ Contents of the cache directories persists between builder invocations without i
 
 > Note
 >
-> Cache mounts are stored in the builder\'s local storage. They are not included in [exported build cache](https://docs.docker.com/build/cache/backends/) (`--cache-to`), and are not restored by `--cache-from`. If each build runs on a new builder (e.g. on CI runners that provision a fresh machine for each job), cache mounts start empty on every build. For a workaround on GitHub Actions, see [Cache mounts](https://docs.docker.com/build/ci/github-actions/cache/#cache-mounts).
+> Cache mounts are stored in the builder\'s local storage. They are not included in [exported build cache](https://docs.docker.com/build/cache/backends/) (`--cache-to`), and are not restored by `--cache-from`. If each build runs on a new builder (e.g. on CI runners that provision a fresh machine for each job), cache mounts start empty on every build. For a workaround on GitHub Actions, see [Cache mounts](https://docs.docker.com/build/ci/github-actions/cache/#cache-mounts) .
 
-#### [Example: cache Go packages](#example-cache-go-packages) {#example-cache-go-packages .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example: cache Go packages](#example-cache-go-packages) {#example-cache-go-packages .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
@@ -729,7 +723,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
   go build ...
 ```
 
-#### [Example: cache apt packages](#example-cache-apt-packages) {#example-cache-apt-packages .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example: cache apt packages](#example-cache-apt-packages) {#example-cache-apt-packages .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
@@ -742,7 +736,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 
 Apt needs exclusive access to its data, so the caches use the option `sharing=locked`, which will make sure multiple parallel builds using the same cache mount will wait for each other and not access the same cache files at the same time. You could also use `sharing=private` if you prefer to have each build create another cache directory in this case.
 
-### [RUN \--mount=type=tmpfs](#run---mounttypetmpfs) {#run---mounttypetmpfs .scroll-mt-20 .flex .items-center .gap-2}
+### [RUN \--mount=type=tmpfs](#run---mounttypetmpfs) {#run---mounttypetmpfs .flex .items-center .gap-2}
 
 This mount type allows mounting `tmpfs` in the build container.
 
@@ -751,7 +745,7 @@ This mount type allows mounting `tmpfs` in the build container.
   `target`, `dst`, `destination`^[1](#fn:1)^   Mount path.
   `size`                                       Specify an upper limit on the size of the filesystem.
 
-### [RUN \--mount=type=secret](#run---mounttypesecret) {#run---mounttypesecret .scroll-mt-20 .flex .items-center .gap-2}
+### [RUN \--mount=type=secret](#run---mounttypesecret) {#run---mounttypesecret .flex .items-center .gap-2}
 
 This mount type allows the build container to access secret values, such as tokens or private keys, without baking them into the image.
 
@@ -771,7 +765,7 @@ By default, the secret is mounted as a file. You can also mount the secret as an
 >
 > On Windows containers, the secret is delivered as a single-file, read-only bind mount (there is no `tmpfs`). An explicit `target` is required because there is no default `/run/secrets/` location, e.g. `--mount=type=secret,id=mysecret,target=C:/path/to/secret`. Use forward slashes in the target: the Dockerfile escape character (default `\`) otherwise consumes the backslashes during parsing. The `mode`, `uid`, and `gid` options are not supported on Windows and are ignored. The secret is written to a temporary file restricted (via an explicit ACL) to SYSTEM, the Administrators group, and the BuildKit daemon account, then removed after the step; it is written in clear text, so consider BitLocker for at-rest encryption. Because the file is not granted to the container\'s default user, the `RUN` step must execute as an administrator (e.g. `USER ContainerAdministrator`) to read the secret. The secret value is not persisted in the image; however, an empty placeholder directory may remain at the `target` path in the resulting layer, which is an inherent property of Windows bind mounts.
 
-#### [Example: access to S3](#example-access-to-s3) {#example-access-to-s3 .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example: access to S3](#example-access-to-s3) {#example-access-to-s3 .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
@@ -785,7 +779,7 @@ RUN --mount=type=secret,id=aws,target=/root/.aws/credentials \
 $ docker buildx build --secret id=aws,src=$HOME/.aws/credentials .
 ```
 
-#### [Example: Mount as environment variable](#example-mount-as-environment-variable) {#example-mount-as-environment-variable .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example: Mount as environment variable](#example-mount-as-environment-variable) {#example-mount-as-environment-variable .flex .items-center .gap-2}
 
 The following example takes the secret `API_KEY` and mounts it as an environment variable with the same name.
 
@@ -802,7 +796,7 @@ Assuming that the `API_KEY` environment variable is set in the build environment
 $ docker buildx build --secret id=API_KEY .
 ```
 
-### [RUN \--mount=type=ssh](#run---mounttypessh) {#run---mounttypessh .scroll-mt-20 .flex .items-center .gap-2}
+### [RUN \--mount=type=ssh](#run---mounttypessh) {#run---mounttypessh .flex .items-center .gap-2}
 
 This mount type allows the build container to access SSH keys via SSH agents, with support for passphrases.
 
@@ -815,7 +809,7 @@ This mount type allows the build container to access SSH keys via SSH agents, wi
   `uid`                            User ID for socket. Default `0`.
   `gid`                            Group ID for socket. Default `0`.
 
-#### [Example: access to GitLab](#example-access-to-gitlab) {#example-access-to-gitlab .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example: access to GitLab](#example-access-to-gitlab) {#example-access-to-gitlab .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
@@ -837,7 +831,7 @@ $ docker buildx build --ssh default=$SSH_AUTH_SOCK .
 
 You can also specify a path to `*.pem` file on the host directly instead of `$SSH_AUTH_SOCK`. However, pem files with passphrases are not supported.
 
-### [RUN \--network](#run---network) {#run---network .scroll-mt-20 .flex .items-center .gap-2}
+### [RUN \--network](#run---network) {#run---network .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 RUN --network=TYPE
@@ -853,15 +847,15 @@ The supported network types are:
   [`none`](#run---networknone)                   Run with no network access.
   [`host`](#run---networkhost)                   Run in the host\'s network environment.
 
-### [RUN \--network=default](#run---networkdefault) {#run---networkdefault .scroll-mt-20 .flex .items-center .gap-2}
+### [RUN \--network=default](#run---networkdefault) {#run---networkdefault .flex .items-center .gap-2}
 
 Equivalent to not supplying a flag at all, the command is run in the default network for the build.
 
-### [RUN \--network=none](#run---networknone) {#run---networknone .scroll-mt-20 .flex .items-center .gap-2}
+### [RUN \--network=none](#run---networknone) {#run---networknone .flex .items-center .gap-2}
 
 The command is run with no network access (`lo` is still available, but is isolated to this process)
 
-#### [Example: isolating external effects](#example-isolating-external-effects) {#example-isolating-external-effects .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example: isolating external effects](#example-isolating-external-effects) {#example-isolating-external-effects .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
@@ -872,15 +866,15 @@ RUN --network=none pip install --find-links wheels mypackage
 
 `pip` will only be able to install the packages provided in the tarfile, which can be controlled by an earlier build stage.
 
-### [RUN \--network=host](#run---networkhost) {#run---networkhost .scroll-mt-20 .flex .items-center .gap-2}
+### [RUN \--network=host](#run---networkhost) {#run---networkhost .flex .items-center .gap-2}
 
 The command is run in the host\'s network environment (similar to `docker build --network=host`, but on a per-instruction basis)
 
 > Warning
 >
-> The use of `--network=host` is protected by the `network.host` entitlement, which needs to be enabled when starting the buildkitd daemon with `--allow-insecure-entitlement network.host` flag or in [buildkitd config](https://github.com/moby/buildkit/blob/master/docs/buildkitd.toml.md), and for a build request with [`--allow network.host` flag](https://docs.docker.com/engine/reference/commandline/buildx_build/#allow).
+> The use of `--network=host` is protected by the `network.host` entitlement, which needs to be enabled when starting the buildkitd daemon with `--allow-insecure-entitlement network.host` flag or in [buildkitd config](https://github.com/moby/buildkit/blob/master/docs/buildkitd.toml.md) , and for a build request with [`--allow network.host` flag](https://docs.docker.com/engine/reference/commandline/buildx_build/#allow) .
 
-### [RUN \--security](#run---security) {#run---security .scroll-mt-20 .flex .items-center .gap-2}
+### [RUN \--security](#run---security) {#run---security .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 RUN --security=<sandbox|insecure>
@@ -890,11 +884,11 @@ The default security mode is `sandbox`. With `--security=insecure`, the builder 
 
 > Warning
 >
-> In order to access this feature, entitlement `security.insecure` should be enabled when starting the buildkitd daemon with `--allow-insecure-entitlement security.insecure` flag or in [buildkitd config](https://github.com/moby/buildkit/blob/master/docs/buildkitd.toml.md), and for a build request with [`--allow security.insecure` flag](https://docs.docker.com/engine/reference/commandline/buildx_build/#allow).
+> In order to access this feature, entitlement `security.insecure` should be enabled when starting the buildkitd daemon with `--allow-insecure-entitlement security.insecure` flag or in [buildkitd config](https://github.com/moby/buildkit/blob/master/docs/buildkitd.toml.md) , and for a build request with [`--allow security.insecure` flag](https://docs.docker.com/engine/reference/commandline/buildx_build/#allow) .
 
 Default sandbox mode can be activated via `--security=sandbox`, but that is no-op.
 
-#### [Example: check entitlements](#example-check-entitlements) {#example-check-entitlements .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example: check entitlements](#example-check-entitlements) {#example-check-entitlements .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
@@ -903,14 +897,14 @@ RUN --security=insecure cat /proc/self/status | grep CapEff
 ```
 
 ``` {.chroma tabindex="0"}
-#84 0.093 CapEff:   0000003fffffffff
+#84 0.093 CapEff:    0000003fffffffff
 ```
 
-## [CMD](#cmd) {#cmd .scroll-mt-20 .flex .items-center .gap-2}
+## [CMD](#cmd) {#cmd .flex .items-center .gap-2}
 
 The `CMD` instruction sets the command to be executed when running a container from an image.
 
-You can specify `CMD` instructions using [shell or exec forms](#shell-and-exec-form):
+You can specify `CMD` instructions using [shell or exec forms](#shell-and-exec-form) :
 
 -   `CMD ["executable","param1","param2"]` (exec form)
 -   `CMD ["param1","param2"]` (exec form, as default parameters to `ENTRYPOINT`)
@@ -920,15 +914,15 @@ There can only be one `CMD` instruction in a Dockerfile. If you list more than o
 
 The purpose of a `CMD` is to provide defaults for an executing container. These defaults can include an executable, or they can omit the executable, in which case you must specify an `ENTRYPOINT` instruction as well.
 
-If you would like your container to run the same executable every time, then you should consider using `ENTRYPOINT` in combination with `CMD`. See [`ENTRYPOINT`](#entrypoint). If the user specifies arguments to `docker run` then they will override the default specified in `CMD`, but still use the default `ENTRYPOINT`.
+If you would like your container to run the same executable every time, then you should consider using `ENTRYPOINT` in combination with `CMD`. See [`ENTRYPOINT`](#entrypoint) . If the user specifies arguments to `docker run` then they will override the default specified in `CMD`, but still use the default `ENTRYPOINT`.
 
-If `CMD` is used to provide default arguments for the `ENTRYPOINT` instruction, both the `CMD` and `ENTRYPOINT` instructions should be specified in the [exec form](#exec-form).
+If `CMD` is used to provide default arguments for the `ENTRYPOINT` instruction, both the `CMD` and `ENTRYPOINT` instructions should be specified in the [exec form](#exec-form) .
 
 > Note
 >
 > Don\'t confuse `RUN` with `CMD`. `RUN` actually runs a command and commits the result; `CMD` doesn\'t execute anything at build time, but specifies the intended command for the image.
 
-## [LABEL](#label) {#label .scroll-mt-20 .flex .items-center .gap-2}
+## [LABEL](#label) {#label .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 LABEL <key>=<value> [<key>=<value>...]
@@ -982,7 +976,25 @@ $ docker image inspect --format='{{json .Config.Labels}}' myimage
 }
 ```
 
-## [MAINTAINER (deprecated)](#maintainer-deprecated) {#maintainer-deprecated .scroll-mt-20 .flex .items-center .gap-2}
+### [LABEL \--unset](#label---unset) {#label---unset .flex .items-center .gap-2}
+
+> Note
+>
+> Not yet available in stable syntax, use [`docker/dockerfile:1-labs`](#syntax) version.
+
+``` {.chroma tabindex="0"}
+LABEL --unset <key> [<key>...]
+```
+
+The `--unset` flag removes labels from the image, including labels inherited from the base image. Removing a label that isn\'t set is not an error.
+
+``` {.chroma tabindex="0"}
+# syntax=docker/dockerfile:1-labs
+FROM alpine
+LABEL --unset org.opencontainers.image.description org.opencontainers.image.url
+```
+
+## [MAINTAINER (deprecated)](#maintainer-deprecated) {#maintainer-deprecated .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 MAINTAINER <name>
@@ -996,7 +1008,7 @@ LABEL org.opencontainers.image.authors="SvenDowideit@home.org.au"
 
 This will then be visible from `docker inspect` with the other labels.
 
-## [EXPOSE](#expose) {#expose .scroll-mt-20 .flex .items-center .gap-2}
+## [EXPOSE](#expose) {#expose .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 EXPOSE <port> [<port>/<protocol>...]
@@ -1027,9 +1039,9 @@ Regardless of the `EXPOSE` settings, you can override them at runtime by using t
 $ docker run -p 80:80/tcp -p 80:80/udp ...
 ```
 
-To set up port redirection on the host system, see [using the -P flag](https://docs.docker.com/reference/cli/docker/container/run/#publish). The `docker network` command supports creating networks for communication among containers without the need to expose or publish specific ports, because the containers connected to the network can communicate with each other over any port. For detailed information, see the [overview of this feature](https://docs.docker.com/engine/userguide/networking/).
+To set up port redirection on the host system, see [using the -P flag](https://docs.docker.com/reference/cli/docker/container/run/#publish) . The `docker network` command supports creating networks for communication among containers without the need to expose or publish specific ports, because the containers connected to the network can communicate with each other over any port. For detailed information, see the [overview of this feature](https://docs.docker.com/engine/userguide/networking/) .
 
-## [ENV](#env) {#env .scroll-mt-20 .flex .items-center .gap-2}
+## [ENV](#env) {#env .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 ENV <key>=<value> [<key>=<value>...]
@@ -1064,7 +1076,7 @@ If an environment variable is only needed during build, and not in the final ima
 RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt-get install -y ...
 ```
 
-Or using [`ARG`](#arg), which is not persisted in the final image:
+Or using [`ARG`](#arg) , which is not persisted in the final image:
 
 ``` {.chroma tabindex="0"}
 ARG DEBIAN_FRONTEND=noninteractive
@@ -1089,7 +1101,29 @@ RUN apt-get update && apt-get install -y ...
 >
 > The alternative syntax is supported for backward compatibility, but discouraged for the reasons outlined above, and may be removed in a future release.
 
-## [ADD](#add) {#add .scroll-mt-20 .flex .items-center .gap-2}
+### [ENV \--unset](#env---unset) {#env---unset .flex .items-center .gap-2}
+
+> Note
+>
+> Not yet available in stable syntax, use [`docker/dockerfile:1-labs`](#syntax) version.
+
+``` {.chroma tabindex="0"}
+ENV --unset <key> [<key>...]
+```
+
+The `--unset` flag removes environment variables, including variables inherited from the base image. The variables are removed from the image configuration and from the environment of subsequent build steps. A build argument with the same name is removed as well. Declare the build argument again with [`ARG`](#arg) to make it available to later build steps. Removing a variable that isn\'t set is not an error. Values set by earlier instructions remain in the image history.
+
+When `PATH` is removed, `RUN` instructions on Linux use the default `PATH`, and stages based on this stage add the default `PATH` back to their image configuration.
+
+``` {.chroma tabindex="0"}
+# syntax=docker/dockerfile:1-labs
+FROM busybox
+ENV TEMP_TOKEN_PATH=/tmp/token
+RUN ./setup.sh
+ENV --unset TEMP_TOKEN_PATH
+```
+
+## [ADD](#add) {#add .flex .items-center .gap-2}
 
 ADD has two forms. The latter form is required for paths containing whitespace.
 
@@ -1112,9 +1146,9 @@ The available `[OPTIONS]` are:
 
 The `ADD` instruction copies new files or directories from `<src>` and adds them to the filesystem of the image at the path `<dest>`. Files and directories can be copied from the build context, a remote URL, or a Git repository.
 
-The `ADD` and `COPY` instructions are functionally similar, but serve slightly different purposes. Learn more about the [differences between `ADD` and `COPY`](https://docs.docker.com/build/building/best-practices/#add-or-copy).
+The `ADD` and `COPY` instructions are functionally similar, but serve slightly different purposes. Learn more about the [differences between `ADD` and `COPY`](https://docs.docker.com/build/building/best-practices/#add-or-copy) .
 
-### [Source](#source) {#source .scroll-mt-20 .flex .items-center .gap-2}
+### [Source](#source) {#source .flex .items-center .gap-2}
 
 You can specify multiple source files or directories with `ADD`. The last argument must always be the destination. For example, to add two files, `file1.txt` and `file2.txt`, from the build context to `/usr/src/things/` in the build container:
 
@@ -1133,12 +1167,12 @@ ADD git@github.com:user/repo.git /usr/src/things/
 
 BuildKit detects the type of `<src>` and processes it accordingly.
 
--   If `<src>` is a local file or directory, the contents of the directory are copied to the specified destination. See [Adding files from the build context](#adding-files-from-the-build-context).
--   If `<src>` is a local tar archive, it is decompressed and extracted to the specified destination. See [Adding local tar archives](#adding-local-tar-archives).
--   If `<src>` is a URL, the contents of the URL are downloaded and placed at the specified destination. See [Adding files from a URL](#adding-files-from-a-url).
--   If `<src>` is a Git repository, the repository is cloned to the specified destination. See [Adding files from a Git repository](#adding-files-from-a-git-repository).
+-   If `<src>` is a local file or directory, the contents of the directory are copied to the specified destination. See [Adding files from the build context](#adding-files-from-the-build-context) .
+-   If `<src>` is a local tar archive, it is decompressed and extracted to the specified destination. See [Adding local tar archives](#adding-local-tar-archives) .
+-   If `<src>` is a URL, the contents of the URL are downloaded and placed at the specified destination. See [Adding files from a URL](#adding-files-from-a-url) .
+-   If `<src>` is a Git repository, the repository is cloned to the specified destination. See [Adding files from a Git repository](#adding-files-from-a-git-repository) .
 
-#### [Adding files from the build context](#adding-files-from-the-build-context) {#adding-files-from-the-build-context .scroll-mt-20 .flex .items-center .gap-2}
+#### [Adding files from the build context](#adding-files-from-the-build-context) {#adding-files-from-the-build-context .flex .items-center .gap-2}
 
 Any relative or local path that doesn\'t begin with a `http://`, `https://`, or `git@` protocol prefix is considered a local file path. The local file path is relative to the build context. For example, if the build context is the current directory, `ADD file.txt /` adds the file at `./file.txt` to the root of the filesystem in the build container.
 
@@ -1150,7 +1184,7 @@ If the source is a file, the file and its metadata are copied to the destination
 
 If you pass a Dockerfile through stdin to the build (`docker build - < Dockerfile`), there is no build context. In this case, you can only use the `ADD` instruction to copy remote files. You can also pass a tar archive through stdin: (`docker build - < archive.tar`), the Dockerfile at the root of the archive and the rest of the archive will be used as the context of the build.
 
-##### [Pattern matching](#pattern-matching) {#pattern-matching .scroll-mt-20 .flex .items-center .gap-2}
+##### [Pattern matching](#pattern-matching) {#pattern-matching .flex .items-center .gap-2}
 
 For local files, each `<src>` may contain wildcards and matching will be done using Go\'s [filepath.Match](https://golang.org/pkg/path/filepath#Match) rules.
 
@@ -1172,7 +1206,7 @@ When adding files or directories that contain special characters (such as `[` an
 ADD arr[[]0].txt /dest/
 ```
 
-#### [Adding local tar archives](#adding-local-tar-archives) {#adding-local-tar-archives .scroll-mt-20 .flex .items-center .gap-2}
+#### [Adding local tar archives](#adding-local-tar-archives) {#adding-local-tar-archives .flex .items-center .gap-2}
 
 When using a local tar archive as the source for `ADD`, and the archive is in a recognized compression format (`gzip`, `bzip2`, `xz` or `zstd`, or uncompressed), the archive is decompressed and extracted into the specified destination. Local tar archives are extracted by default, see the \[`ADD --unpack` flag\].
 
@@ -1185,7 +1219,7 @@ When a directory is extracted, it has the same behavior as `tar -x`. The result 
 >
 > Whether a file is identified as a recognized compression format or not is done solely based on the contents of the file, not the name of the file. For example, if an empty file happens to end with `.tar.gz` this isn\'t recognized as a compressed file and doesn\'t generate any kind of decompression error message, rather the file will simply be copied to the destination.
 
-#### [Adding files from a URL](#adding-files-from-a-url) {#adding-files-from-a-url .scroll-mt-20 .flex .items-center .gap-2}
+#### [Adding files from a URL](#adding-files-from-a-url) {#adding-files-from-a-url .flex .items-center .gap-2}
 
 In the case where source is a remote file URL, the destination will have permissions of 600. If the HTTP response contains a `Last-Modified` header, the timestamp from that header will be used to set the `mtime` on the destination file. However, like any other file processed during an `ADD`, `mtime` isn\'t included in the determination of whether or not the file has changed and the cache should be updated.
 
@@ -1197,11 +1231,11 @@ If the destination doesn\'t end with a trailing slash, the destination path beco
 
 If your URL files are protected using authentication, you need to use `RUN wget`, `RUN curl` or use another tool from within the container as the `ADD` instruction doesn\'t support authentication.
 
-##### [Secrets](#secrets) {#secrets .scroll-mt-20 .flex .items-center .gap-2}
+##### [Secrets](#secrets) {#secrets .flex .items-center .gap-2}
 
-You can use the `HTTP_AUTH_HEADER_<host>` and `HTTP_AUTH_TOKEN_<host>` secrets to set credentials for remote sources. For more information, see [Build secrets](https://docs.docker.com/build/building/secrets/#http-authentication-for-add).
+You can use the `HTTP_AUTH_HEADER_<host>` and `HTTP_AUTH_TOKEN_<host>` secrets to set credentials for remote sources. For more information, see [Build secrets](https://docs.docker.com/build/building/secrets/#http-authentication-for-add) .
 
-#### [Adding files from a Git repository](#adding-files-from-a-git-repository) {#adding-files-from-a-git-repository .scroll-mt-20 .flex .items-center .gap-2}
+#### [Adding files from a Git repository](#adding-files-from-a-git-repository) {#adding-files-from-a-git-repository .flex .items-center .gap-2}
 
 To use a Git repository as the source for `ADD`, you can reference the repository\'s HTTP or SSH address as the source. The repository is cloned to the specified destination in the image.
 
@@ -1215,7 +1249,7 @@ You can use URL fragments to specify a specific branch, tag, commit, or subdirec
 ADD git@github.com:moby/buildkit.git#v0.14.1:docs /buildkit-docs
 ```
 
-For more information about Git URL fragments, see [URL fragments](https://docs.docker.com/build/building/context/#url-fragments).
+For more information about Git URL fragments, see [URL fragments](https://docs.docker.com/build/building/context/#url-fragments) .
 
 When adding from a Git repository, the permissions bits for files are 644. If a file in the repository has the executable bit set, it will have permissions set to 755. Directories have permissions set to 755.
 
@@ -1233,9 +1267,9 @@ To build this Dockerfile, pass the `--ssh` flag to the `docker build` to mount t
 $ docker build --ssh default .
 ```
 
-For more information about building with secrets, see [Build secrets](https://docs.docker.com/build/building/secrets/).
+For more information about building with secrets, see [Build secrets](https://docs.docker.com/build/building/secrets/) .
 
-### [Destination](#destination) {#destination .scroll-mt-20 .flex .items-center .gap-2}
+### [Destination](#destination) {#destination .flex .items-center .gap-2}
 
 If the destination path begins with a forward slash, it\'s interpreted as an absolute path, and the source files are copied into the specified destination relative to the root of the current build stage.
 
@@ -1258,7 +1292,7 @@ If destination doesn\'t exist, it\'s created, along with all missing directories
 
 If the source is a file, and the destination doesn\'t end with a trailing slash, the source file will be written to the destination path as a file.
 
-### [ADD \--keep-git-dir](#add---keep-git-dir) {#add---keep-git-dir .scroll-mt-20 .flex .items-center .gap-2}
+### [ADD \--keep-git-dir](#add---keep-git-dir) {#add---keep-git-dir .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 ADD [--keep-git-dir=<boolean>] <src> ... <dir>
@@ -1274,7 +1308,7 @@ FROM alpine
 ADD --keep-git-dir=true https://github.com/moby/buildkit.git#v0.10.1 /buildkit
 ```
 
-### [ADD \--checksum](#add---checksum) {#add---checksum .scroll-mt-20 .flex .items-center .gap-2}
+### [ADD \--checksum](#add---checksum) {#add---checksum .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 ADD [--checksum=<hash>] <src> ... <dir>
@@ -1290,19 +1324,19 @@ ADD --checksum=be1f38e https://github.com/moby/buildkit.git#v0.26.2 /
 ADD --checksum=sha256:24454f830cdb571e2c4ad15481119c43b3cafd48dd869a9b2945d1036d1dc68d https://mirrors.edge.kernel.org/pub/linux/kernel/Historic/linux-0.01.tar.gz /
 ```
 
-### [ADD \--chmod](#add---chmod) {#add---chmod .scroll-mt-20 .flex .items-center .gap-2}
+### [ADD \--chmod](#add---chmod) {#add---chmod .flex .items-center .gap-2}
 
-See [`COPY --chmod`](#copy---chmod).
+See [`COPY --chmod`](#copy---chmod) .
 
-### [ADD \--chown](#add---chown) {#add---chown .scroll-mt-20 .flex .items-center .gap-2}
+### [ADD \--chown](#add---chown) {#add---chown .flex .items-center .gap-2}
 
-See [`COPY --chown`](#copy---chown).
+See [`COPY --chown`](#copy---chown) .
 
-### [ADD \--link](#add---link) {#add---link .scroll-mt-20 .flex .items-center .gap-2}
+### [ADD \--link](#add---link) {#add---link .flex .items-center .gap-2}
 
-See [`COPY --link`](#copy---link).
+See [`COPY --link`](#copy---link) .
 
-### [ADD \--unpack](#add---unpack) {#add---unpack .scroll-mt-20 .flex .items-center .gap-2}
+### [ADD \--unpack](#add---unpack) {#add---unpack .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 ADD [--unpack=<bool>] <src> ... <dir>
@@ -1319,11 +1353,11 @@ ADD --unpack=true https://example.com/archive.tar.gz /download
 ADD --unpack=false my-archive.tar.gz .
 ```
 
-### [ADD \--exclude](#add---exclude) {#add---exclude .scroll-mt-20 .flex .items-center .gap-2}
+### [ADD \--exclude](#add---exclude) {#add---exclude .flex .items-center .gap-2}
 
-See [`COPY --exclude`](#copy---exclude).
+See [`COPY --exclude`](#copy---exclude) .
 
-## [COPY](#copy) {#copy .scroll-mt-20 .flex .items-center .gap-2}
+## [COPY](#copy) {#copy .flex .items-center .gap-2}
 
 COPY has two forms. The latter form is required for paths containing whitespace.
 
@@ -1345,9 +1379,9 @@ The available `[OPTIONS]` are:
 
 The `COPY` instruction copies new files or directories from `<src>` and adds them to the filesystem of the image at the path `<dest>`. Files and directories can be copied from the build context, build stage, named context, or an image.
 
-The `ADD` and `COPY` instructions are functionally similar, but serve slightly different purposes. Learn more about the [differences between `ADD` and `COPY`](https://docs.docker.com/build/building/best-practices/#add-or-copy).
+The `ADD` and `COPY` instructions are functionally similar, but serve slightly different purposes. Learn more about the [differences between `ADD` and `COPY`](https://docs.docker.com/build/building/best-practices/#add-or-copy) .
 
-### [Source](#source-1) {#source-1 .scroll-mt-20 .flex .items-center .gap-2}
+### [Source](#source-1) {#source-1 .flex .items-center .gap-2}
 
 You can specify multiple source files or directories with `COPY`. The last argument must always be the destination. For example, to copy two files, `file1.txt` and `file2.txt`, from the build context to `/usr/src/things/` in the build container:
 
@@ -1367,9 +1401,9 @@ RUN --mount=type=bind,target=. go build -o /myapp ./cmd
 COPY --from=build /myapp /usr/bin/
 ```
 
-For more information about copying from named sources, see the [`--from` flag](#copy---from).
+For more information about copying from named sources, see the [`--from` flag](#copy---from) .
 
-#### [Copying from the build context](#copying-from-the-build-context) {#copying-from-the-build-context .scroll-mt-20 .flex .items-center .gap-2}
+#### [Copying from the build context](#copying-from-the-build-context) {#copying-from-the-build-context .flex .items-center .gap-2}
 
 When copying source files from the build context, paths are interpreted as relative to the root of the context.
 
@@ -1379,11 +1413,11 @@ If the source is a directory, the contents of the directory are copied, includin
 
 If the source is a file, the file and its metadata are copied to the destination. File permissions are preserved. If the source is a file and a directory with the same name exists at the destination, an error is raised.
 
-If you pass a Dockerfile through stdin to the build (`docker build - < Dockerfile`), there is no build context. In this case, you can only use the `COPY` instruction to copy files from other stages, named contexts, or images, using the [`--from` flag](#copy---from). You can also pass a tar archive through stdin: (`docker build - < archive.tar`), the Dockerfile at the root of the archive and the rest of the archive will be used as the context of the build.
+If you pass a Dockerfile through stdin to the build (`docker build - < Dockerfile`), there is no build context. In this case, you can only use the `COPY` instruction to copy files from other stages, named contexts, or images, using the [`--from` flag](#copy---from) . You can also pass a tar archive through stdin: (`docker build - < archive.tar`), the Dockerfile at the root of the archive and the rest of the archive will be used as the context of the build.
 
 When using a Git repository as the build context, the permissions bits for copied files are 644. If a file in the repository has the executable bit set, it will have permissions set to 755. Directories have permissions set to 755.
 
-##### [Pattern matching](#pattern-matching-1) {#pattern-matching-1 .scroll-mt-20 .flex .items-center .gap-2}
+##### [Pattern matching](#pattern-matching-1) {#pattern-matching-1 .flex .items-center .gap-2}
 
 For local files, each `<src>` may contain wildcards and matching will be done using Go\'s [filepath.Match](https://golang.org/pkg/path/filepath#Match) rules.
 
@@ -1405,7 +1439,7 @@ When adding files or directories that contain special characters (such as `[` an
 COPY arr[[]0].txt /dest/
 ```
 
-### [Destination](#destination-1) {#destination-1 .scroll-mt-20 .flex .items-center .gap-2}
+### [Destination](#destination-1) {#destination-1 .flex .items-center .gap-2}
 
 If the destination path begins with a forward slash, it\'s interpreted as an absolute path, and the source files are copied into the specified destination relative to the root of the current build stage.
 
@@ -1428,7 +1462,7 @@ If destination doesn\'t exist, it\'s created, along with all missing directories
 
 If the source is a file, and the destination doesn\'t end with a trailing slash, the source file will be written to the destination path as a file.
 
-### [COPY \--from](#copy---from) {#copy---from .scroll-mt-20 .flex .items-center .gap-2}
+### [COPY \--from](#copy---from) {#copy---from .flex .items-center .gap-2}
 
 By default, the `COPY` instruction copies files from the build context. The `COPY --from` flag lets you copy files from an image, a build stage, or a named context instead.
 
@@ -1436,7 +1470,7 @@ By default, the `COPY` instruction copies files from the build context. The `COP
 COPY [--from=<image|stage|context>] <src> ... <dest>
 ```
 
-To copy from a build stage in a [multi-stage build](https://docs.docker.com/build/building/multi-stage/), specify the name of the stage you want to copy from. You specify stage names using the `AS` keyword with the `FROM` instruction.
+To copy from a build stage in a [multi-stage build](https://docs.docker.com/build/building/multi-stage/) , specify the name of the stage you want to copy from. You specify stage names using the `AS` keyword with the `FROM` instruction.
 
 ``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
@@ -1457,7 +1491,7 @@ COPY --from=nginx:latest /etc/nginx/nginx.conf /nginx.conf
 
 The source path of `COPY --from` is always resolved from filesystem root of the image or stage that you specify.
 
-### [COPY \--chmod](#copy---chmod) {#copy---chmod .scroll-mt-20 .flex .items-center .gap-2}
+### [COPY \--chmod](#copy---chmod) {#copy---chmod .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 COPY [--chmod=<perms>] <src> ... <dest>
@@ -1465,7 +1499,7 @@ COPY [--chmod=<perms>] <src> ... <dest>
 
 The `--chmod` flag supports octal notation (e.g., `755`, `644`) and symbolic notation (e.g., `+x`, `g=u`). Symbolic notation (added in Dockerfile version 1.14) is useful when octal isn\'t flexible enough. For example, `u=rwX,go=rX` sets directories to 755 and files to 644, while preserving the executable bit on files that already have it. (Capital `X` means \"executable only if it\'s a directory or already executable.\")
 
-For more information about symbolic notation syntax, see the [chmod(1) manual](https://man.freebsd.org/cgi/man.cgi?chmod).
+For more information about symbolic notation syntax, see the [chmod(1) manual](https://man.freebsd.org/cgi/man.cgi?chmod) .
 
 Examples using octal notation:
 
@@ -1486,7 +1520,7 @@ COPY --chmod=g=u config/ /config/
 
 The `--chmod` flag is not supported when building Windows containers.
 
-### [COPY \--chown](#copy---chown) {#copy---chown .scroll-mt-20 .flex .items-center .gap-2}
+### [COPY \--chown](#copy---chown) {#copy---chown .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 COPY [--chown=<user>:<group>] <src> ... <dest>
@@ -1505,11 +1539,11 @@ COPY --chown=10:11 files* /somedir/
 COPY --chown=myuser:mygroup --chmod=644 files* /somedir/
 ```
 
-When using names instead of numeric IDs, BuildKit resolves them using `/etc/passwd` and `/etc/group` in the container\'s root filesystem. If these files are missing or don\'t contain the specified names, the build fails. Numeric IDs don\'t require this lookup. When combined with [`--link`](#copy---link), files are copied into an empty filesystem, so names can\'t be resolved and `--chown` must use numeric IDs.
+When using names instead of numeric IDs, BuildKit resolves them using `/etc/passwd` and `/etc/group` in the container\'s root filesystem. If these files are missing or don\'t contain the specified names, the build fails. Numeric IDs don\'t require this lookup. When combined with [`--link`](#copy---link) , files are copied into an empty filesystem, so names can\'t be resolved and `--chown` must use numeric IDs.
 
 The `--chown` flag is not supported when building Windows containers.
 
-### [COPY \--link](#copy---link) {#copy---link .scroll-mt-20 .flex .items-center .gap-2}
+### [COPY \--link](#copy---link) {#copy---link .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 COPY [--link[=<boolean>]] <src> ... <dest>
@@ -1540,13 +1574,13 @@ COPY /foo /bar
 
 and merging all the layers of both images together.
 
-#### [Benefits of using `--link`](#benefits-of-using---link) {#benefits-of-using---link .scroll-mt-20 .flex .items-center .gap-2}
+#### [Benefits of using `--link`](#benefits-of-using---link) {#benefits-of-using---link .flex .items-center .gap-2}
 
 Use `--link` to reuse already built layers in subsequent builds with `--cache-from` even if the previous layers have changed. This is especially important for multi-stage builds where a `COPY --from` statement would previously get invalidated if any previous commands in the same stage changed, causing the need to rebuild the intermediate stages again. With `--link` the layer the previous build generated is reused and merged on top of the new layers. This also means you can easily rebase your images when the base images receive updates, without having to execute the whole build again. In backends that support it, BuildKit can do this rebase action without the need to push or pull any layers between the client and the registry. BuildKit will detect this case and only create new image manifest that contains the new layers and old layers in correct order.
 
 The same behavior where BuildKit can avoid pulling down the base image can also happen when using `--link` and no other commands that would require access to the files in the base image. In that case BuildKit will only build the layers for the `COPY` commands and push them to the registry directly on top of the layers of the base image.
 
-#### [Incompatibilities with `--link=false`](#incompatibilities-with---linkfalse) {#incompatibilities-with---linkfalse .scroll-mt-20 .flex .items-center .gap-2}
+#### [Incompatibilities with `--link=false`](#incompatibilities-with---linkfalse) {#incompatibilities-with---linkfalse .flex .items-center .gap-2}
 
 When using `--link` the `COPY/ADD` commands are not allowed to read any files from the previous state. This means that if in previous state the destination directory was a path that contained a symlink, `COPY/ADD` can not follow it. In the final image the destination path created with `--link` will always be a path containing only directories.
 
@@ -1554,7 +1588,7 @@ If you don\'t rely on the behavior of following symlinks in the destination path
 
 When copying a path into a subdirectory, `--link` will always copy from the root of the filesystem. When copying a directory, the existing mode is overridden with the new mode from the copied path. If you need a specific mode for a directory, such as the more permissive `/tmp` directory, you may need to either avoid using `--link`, unroll the copy into its base components, or use `--chmod` to ensure the overwriting directory contains the same permissions.
 
-### [COPY \--parents](#copy---parents) {#copy---parents .scroll-mt-20 .flex .items-center .gap-2}
+### [COPY \--parents](#copy---parents) {#copy---parents .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 COPY [--parents[=<boolean>]] <src> ... <dest>
@@ -1616,7 +1650,7 @@ Note that, without the `--parents` flag specified, any filename collision will f
 
 While it is possible to preserve the directory structure for `COPY` instructions consisting of only one `src` entry, usually it is more beneficial to keep the layer count in the resulting image as low as possible. Therefore, with the `--parents` flag, the Buildkit is capable of packing multiple `COPY` instructions together, keeping the directory structure intact.
 
-### [COPY \--exclude](#copy---exclude) {#copy---exclude .scroll-mt-20 .flex .items-center .gap-2}
+### [COPY \--exclude](#copy---exclude) {#copy---exclude .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 COPY [--exclude=<path> ...] <src> ... <dest>
@@ -1642,7 +1676,7 @@ FROM scratch
 COPY --exclude=*.txt --exclude=*.md hom* /mydir/
 ```
 
-## [ENTRYPOINT](#entrypoint) {#entrypoint .scroll-mt-20 .flex .items-center .gap-2}
+## [ENTRYPOINT](#entrypoint) {#entrypoint .flex .items-center .gap-2}
 
 An `ENTRYPOINT` allows you to configure a container that will run as an executable.
 
@@ -1660,7 +1694,7 @@ An `ENTRYPOINT` allows you to configure a container that will run as an executab
     ENTRYPOINT command param1 param2
     ```
 
-For more information about the different forms, see [Shell and exec form](#shell-and-exec-form).
+For more information about the different forms, see [Shell and exec form](#shell-and-exec-form) .
 
 The following command starts a container from the `nginx` with its default content, listening on port 80:
 
@@ -1676,11 +1710,11 @@ The shell form of `ENTRYPOINT` ignores any `CMD` or `docker run` command line ar
 
 Only the last `ENTRYPOINT` instruction in the Dockerfile will have an effect.
 
-### [Exec form ENTRYPOINT example](#exec-form-entrypoint-example) {#exec-form-entrypoint-example .scroll-mt-20 .flex .items-center .gap-2}
+### [Exec form ENTRYPOINT example](#exec-form-entrypoint-example) {#exec-form-entrypoint-example .flex .items-center .gap-2}
 
 You can use the exec form of `ENTRYPOINT` to set fairly stable default commands and arguments and then use `CMD` to set additional defaults that are more likely to be changed.
 
-When combining exec form `ENTRYPOINT` with `CMD`, use the exec form of `CMD` as well. Using the shell form of `CMD` causes it to be wrapped in `/bin/sh -c`, which means the `ENTRYPOINT` receives a shell invocation as its argument rather than the bare command and parameters. See [Understand how CMD and ENTRYPOINT interact](#understand-how-cmd-and-entrypoint-interact).
+When combining exec form `ENTRYPOINT` with `CMD`, use the exec form of `CMD` as well. Using the shell form of `CMD` causes it to be wrapped in `/bin/sh -c`, which means the `ENTRYPOINT` receives a shell invocation as its argument rather than the bare command and parameters. See [Understand how CMD and ENTRYPOINT interact](#understand-how-cmd-and-entrypoint-interact) .
 
 ``` {.chroma tabindex="0"}
 FROM ubuntu
@@ -1799,7 +1833,7 @@ sys   0m 0.03s
 >
 > You can override the `ENTRYPOINT` setting using `--entrypoint`, but this can only set the binary to exec (no `sh -c` will be used).
 
-### [Shell form ENTRYPOINT example](#shell-form-entrypoint-example) {#shell-form-entrypoint-example .scroll-mt-20 .flex .items-center .gap-2}
+### [Shell form ENTRYPOINT example](#shell-form-entrypoint-example) {#shell-form-entrypoint-example .flex .items-center .gap-2}
 
 You can specify a plain string for the `ENTRYPOINT` and it will execute in `/bin/sh -c`. This form will use shell processing to substitute shell environment variables, and will ignore any `CMD` or `docker run` command line arguments. To ensure that `docker stop` will signal any long running `ENTRYPOINT` executable correctly, you need to remember to start it with `exec`:
 
@@ -1875,7 +1909,7 @@ user  0m 0.04s
 sys   0m 0.03s
 ```
 
-### [Understand how CMD and ENTRYPOINT interact](#understand-how-cmd-and-entrypoint-interact) {#understand-how-cmd-and-entrypoint-interact .scroll-mt-20 .flex .items-center .gap-2}
+### [Understand how CMD and ENTRYPOINT interact](#understand-how-cmd-and-entrypoint-interact) {#understand-how-cmd-and-entrypoint-interact .flex .items-center .gap-2}
 
 Both `CMD` and `ENTRYPOINT` instructions define what command gets executed when running a container. There are few rules that describe their co-operation.
 
@@ -1899,7 +1933,7 @@ The table below shows what command is executed for different `ENTRYPOINT` / `CMD
 >
 > If `CMD` is defined from the base image, setting `ENTRYPOINT` will reset `CMD` to an empty value. In this scenario, `CMD` must be defined in the current image to have a value.
 
-## [VOLUME](#volume) {#volume .scroll-mt-20 .flex .items-center .gap-2}
+## [VOLUME](#volume) {#volume .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 VOLUME ["/data"]
@@ -1918,7 +1952,7 @@ VOLUME /myvol
 
 This Dockerfile results in an image that causes `docker run` to create a new mount point at `/myvol` and copy the `greeting` file into the newly created volume.
 
-### [Notes about specifying volumes](#notes-about-specifying-volumes) {#notes-about-specifying-volumes .scroll-mt-20 .flex .items-center .gap-2}
+### [Notes about specifying volumes](#notes-about-specifying-volumes) {#notes-about-specifying-volumes .flex .items-center .gap-2}
 
 Keep the following things in mind about volumes in the Dockerfile.
 
@@ -1933,7 +1967,26 @@ Keep the following things in mind about volumes in the Dockerfile.
 
 -   **The host directory is declared at container run-time**: The host directory (the mountpoint) is, by its nature, host-dependent. This is to preserve image portability, since a given host directory can\'t be guaranteed to be available on all hosts. For this reason, you can\'t mount a host directory from within the Dockerfile. The `VOLUME` instruction does not support specifying a `host-dir` parameter. You must specify the mountpoint when you create or run the container.
 
-## [USER](#user) {#user .scroll-mt-20 .flex .items-center .gap-2}
+### [VOLUME \--unset](#volume---unset) {#volume---unset .flex .items-center .gap-2}
+
+> Note
+>
+> Not yet available in stable syntax, use [`docker/dockerfile:1-labs`](#syntax) version.
+
+``` {.chroma tabindex="0"}
+VOLUME --unset ["/data"]
+VOLUME --unset /var/log /var/db
+```
+
+The `--unset` flag removes volumes from the image configuration, including volumes inherited from the base image. Trailing and duplicate slashes are ignored when comparing paths, so `/data/` matches a volume defined as `/data`. Removing a volume that isn\'t defined is not an error.
+
+``` {.chroma tabindex="0"}
+# syntax=docker/dockerfile:1-labs
+FROM postgres
+VOLUME --unset /var/lib/postgresql/data
+```
+
+## [USER](#user) {#user .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 USER <user>[:<group>]
@@ -1963,7 +2016,7 @@ RUN net user /add patrick
 USER patrick
 ```
 
-## [WORKDIR](#workdir) {#workdir .scroll-mt-20 .flex .items-center .gap-2}
+## [WORKDIR](#workdir) {#workdir .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 WORKDIR /path/to/workdir
@@ -1996,7 +2049,7 @@ If not specified, the default working directory is `/`. In practice, if you aren
 
 Therefore, to avoid unintended operations in unknown directories, it\'s best practice to set your `WORKDIR` explicitly.
 
-## [ARG](#arg) {#arg .scroll-mt-20 .flex .items-center .gap-2}
+## [ARG](#arg) {#arg .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 ARG <name>[=<default value>] [<name>[=<default value>]...]
@@ -2021,7 +2074,7 @@ ARG buildno
 # ...
 ```
 
-### [Default values](#default-values) {#default-values .scroll-mt-20 .flex .items-center .gap-2}
+### [Default values](#default-values) {#default-values .flex .items-center .gap-2}
 
 An `ARG` instruction can optionally include a default value:
 
@@ -2034,7 +2087,7 @@ ARG buildno=1
 
 If an `ARG` instruction has a default value and if there is no value passed at build-time, the builder uses the default.
 
-### [Scope](#scope) {#scope .scroll-mt-20 .flex .items-center .gap-2}
+### [Scope](#scope) {#scope .flex .items-center .gap-2}
 
 An `ARG` variable comes into effect from the line on which it is declared in the Dockerfile. For example, consider this Dockerfile:
 
@@ -2058,9 +2111,9 @@ $ docker build --build-arg username=what_user .
 
 An `ARG` variable declared within a build stage is automatically inherited by other stages based on that stage. Unrelated build stages do not have access to the variable. To use an argument in multiple distinct stages, each stage must include the `ARG` instruction, or they must both be based on a shared base stage in the same Dockerfile where the variable is declared.
 
-For more information, refer to [variable scoping](https://docs.docker.com/build/building/variables/#scoping).
+For more information, refer to [variable scoping](https://docs.docker.com/build/building/variables/#scoping) .
 
-### [Using ARG variables](#using-arg-variables) {#using-arg-variables .scroll-mt-20 .flex .items-center .gap-2}
+### [Using ARG variables](#using-arg-variables) {#using-arg-variables .flex .items-center .gap-2}
 
 You can use an `ARG` or an `ENV` instruction to specify variables that are available to the `RUN` instruction. Environment variables defined using the `ENV` instruction always override an `ARG` instruction of the same name. Consider this Dockerfile with an `ENV` and `ARG` instruction.
 
@@ -2098,7 +2151,7 @@ Using this Dockerfile example, `CONT_IMG_VER` is still persisted in the image bu
 
 The variable expansion technique in this example allows you to pass arguments from the command line and persist them in the final image by leveraging the `ENV` instruction. Variable expansion is only supported for [a limited set of Dockerfile instructions.](#environment-replacement)
 
-### [Predefined ARGs](#predefined-args) {#predefined-args .scroll-mt-20 .flex .items-center .gap-2}
+### [Predefined ARGs](#predefined-args) {#predefined-args .flex .items-center .gap-2}
 
 Docker has a set of predefined `ARG` variables that you can use without a corresponding `ARG` instruction in the Dockerfile.
 
@@ -2140,7 +2193,7 @@ RUN echo "Hello World"
 
 When building this Dockerfile, the `HTTP_PROXY` is preserved in the `docker history`, and changing its value invalidates the build cache.
 
-### [Automatic platform ARGs in the global scope](#automatic-platform-args-in-the-global-scope) {#automatic-platform-args-in-the-global-scope .scroll-mt-20 .flex .items-center .gap-2}
+### [Automatic platform ARGs in the global scope](#automatic-platform-args-in-the-global-scope) {#automatic-platform-args-in-the-global-scope .flex .items-center .gap-2}
 
 This feature is only available when using the [BuildKit](https://docs.docker.com/build/buildkit/) backend.
 
@@ -2167,21 +2220,23 @@ ARG TARGETPLATFORM
 RUN echo "I'm building for $TARGETPLATFORM"
 ```
 
-### [BuildKit built-in build args](#buildkit-built-in-build-args) {#buildkit-built-in-build-args .scroll-mt-20 .flex .items-center .gap-2}
+### [BuildKit built-in build args](#buildkit-built-in-build-args) {#buildkit-built-in-build-args .flex .items-center .gap-2}
 
   Arg                                   Type     Description
-  ------------------------------------- -------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  `BUILDKIT_BUILD_NAME`                 String   Override the build name shown in [`buildx history` command](https://docs.docker.com/reference/cli/docker/buildx/history/) and [Docker Desktop Builds view](https://docs.docker.com/desktop/use-desktop/builds/).
+  ------------------------------------- -------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  `BUILDKIT_BUILD_NAME`                 String   Override the build name shown in [`buildx history` command](https://docs.docker.com/reference/cli/docker/buildx/history/) and [Docker Desktop Builds view](https://docs.docker.com/desktop/use-desktop/builds/) .
   `BUILDKIT_CACHE_MOUNT_NS`             String   Set optional cache ID namespace.
   `BUILDKIT_CONTEXT_KEEP_GIT_DIR`       Bool     Trigger Git context to keep the `.git` directory.
+  `BUILDKIT_DISABLE_ONBUILD`            Bool     Skip the [`ONBUILD`](#onbuild) triggers of all base images and stages. This is not a security boundary: a custom frontend selected with `# syntax=` can ignore it.
   `BUILDKIT_GIT_ADVICE`                 Bool     Show Git advice messages from BuildKit-managed Git operations. Defaults to `false`.
+  `BUILDKIT_GIT_DEBUG_COMMANDS`         Bool     Print executed Git commands for Git contexts and `ADD` sources in the build log. Defaults to `false`.
   `BUILDKIT_INLINE_CACHE`^[2](#fn:2)^   Bool     Inline cache metadata to image config or not.
   `BUILDKIT_MULTI_PLATFORM`             Bool     Opt into deterministic output regardless of multi-platform output or not.
   `BUILDKIT_SANDBOX_HOSTNAME`           String   Set the hostname (default `buildkitsandbox`)
   `BUILDKIT_SYNTAX`                     String   Set frontend image. Set to `dockerfile.v0` to ignore the Dockerfile `# syntax=` directive and use the built-in frontend instead.
-  `SOURCE_DATE_EPOCH`                   Int      Set the Unix timestamp for created image and layers. More info from [reproducible builds](https://reproducible-builds.org/docs/source-date-epoch/). Supported since Dockerfile 1.5, BuildKit 0.11
+  `SOURCE_DATE_EPOCH`                   Int      Set the Unix timestamp for created image and layers. More info from [reproducible builds](https://reproducible-builds.org/docs/source-date-epoch/) . Supported since Dockerfile 1.5, BuildKit 0.11
 
-#### [Example: keep `.git` dir](#example-keep-git-dir) {#example-keep-git-dir .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example: keep `.git` dir](#example-keep-git-dir) {#example-keep-git-dir .flex .items-center .gap-2}
 
 When using a Git context, `.git` dir is not kept on checkouts. It can be useful to keep it around if you want to retrieve git information during your build:
 
@@ -2197,7 +2252,7 @@ RUN --mount=target=. \
 $ docker build --build-arg BUILDKIT_CONTEXT_KEEP_GIT_DIR=1 https://github.com/user/repo.git#main
 ```
 
-### [Impact on build caching](#impact-on-build-caching) {#impact-on-build-caching .scroll-mt-20 .flex .items-center .gap-2}
+### [Impact on build caching](#impact-on-build-caching) {#impact-on-build-caching .flex .items-center .gap-2}
 
 `ARG` variables are not persisted into the built image as `ENV` variables are. However, `ARG` variables do impact the build cache in similar ways. If a Dockerfile defines an `ARG` variable whose value is different from a previous build, then a \"cache miss\" occurs upon its first usage, not its definition. In particular, all `RUN` instructions following an `ARG` instruction use the `ARG` variable implicitly (as an environment variable), thus can cause a cache miss. All predefined `ARG` variables are exempt from caching unless there is a matching `ARG` statement in the Dockerfile.
 
@@ -2239,7 +2294,7 @@ RUN echo $CONT_IMG_VER
 
 Line 3 doesn\'t cause a cache miss because the value of `CONT_IMG_VER` is a constant (`hello`). As a result, the environment variables and values used on the `RUN` (line 4) doesn\'t change between builds.
 
-## [ONBUILD](#onbuild) {#onbuild .scroll-mt-20 .flex .items-center .gap-2}
+## [ONBUILD](#onbuild) {#onbuild .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 ONBUILD INSTRUCTION
@@ -2267,7 +2322,7 @@ ONBUILD ADD . /app/src
 ONBUILD RUN /usr/local/bin/python-build --dir /app/src
 ```
 
-### [Copy or mount from stage, image, or context](#copy-or-mount-from-stage-image-or-context) {#copy-or-mount-from-stage-image-or-context .scroll-mt-20 .flex .items-center .gap-2}
+### [Copy or mount from stage, image, or context](#copy-or-mount-from-stage-image-or-context) {#copy-or-mount-from-stage-image-or-context .flex .items-center .gap-2}
 
 As of Dockerfile syntax 1.11, you can use `ONBUILD` with instructions that copy or mount files from other stages, images, or build contexts. For example:
 
@@ -2280,12 +2335,12 @@ ONBUILD RUN --mount=from=config,target=/opt/appconfig ...
 
 If the source of `from` is a build stage, the stage must be defined in the Dockerfile where `ONBUILD` gets triggered. If it\'s a named context, that context must be passed to the downstream build.
 
-### [ONBUILD limitations](#onbuild-limitations) {#onbuild-limitations .scroll-mt-20 .flex .items-center .gap-2}
+### [ONBUILD limitations](#onbuild-limitations) {#onbuild-limitations .flex .items-center .gap-2}
 
 -   Chaining `ONBUILD` instructions using `ONBUILD ONBUILD` isn\'t allowed.
 -   The `ONBUILD` instruction may not trigger `FROM` or `MAINTAINER` instructions.
 
-## [STOPSIGNAL](#stopsignal) {#stopsignal .scroll-mt-20 .flex .items-center .gap-2}
+## [STOPSIGNAL](#stopsignal) {#stopsignal .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 STOPSIGNAL signal
@@ -2297,7 +2352,7 @@ The `STOPSIGNAL` instruction sets the system call signal that will be sent to th
 
 The image\'s default stopsignal can be overridden per container, using the `--stop-signal` flag on `docker run` and `docker create`.
 
-## [HEALTHCHECK](#healthcheck) {#healthcheck .scroll-mt-20 .flex .items-center .gap-2}
+## [HEALTHCHECK](#healthcheck) {#healthcheck .flex .items-center .gap-2}
 
 The `HEALTHCHECK` instruction has two forms:
 
@@ -2347,7 +2402,7 @@ To help debug failing probes, any output text (UTF-8 encoded) that the command w
 
 When the health status of a container changes, a `health_status` event is generated with the new status.
 
-## [SHELL](#shell) {#shell .scroll-mt-20 .flex .items-center .gap-2}
+## [SHELL](#shell) {#shell .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 SHELL ["executable", "parameters"]
@@ -2450,11 +2505,11 @@ The `SHELL` instruction could also be used to modify the way in which a shell op
 
 The `SHELL` instruction can also be used on Linux should an alternate shell be required such as `zsh`, `csh`, `tcsh` and others.
 
-## [Here-Documents](#here-documents) {#here-documents .scroll-mt-20 .flex .items-center .gap-2}
+## [Here-Documents](#here-documents) {#here-documents .flex .items-center .gap-2}
 
 Here-documents allow redirection of subsequent Dockerfile lines to the input of `RUN` or `COPY` commands. If such command contains a [here-document](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_07_04) the Dockerfile considers the next lines until the line only containing a here-doc delimiter as part of the same command.
 
-### [Example: Running a multi-line script](#example-running-a-multi-line-script) {#example-running-a-multi-line-script .scroll-mt-20 .flex .items-center .gap-2}
+### [Example: Running a multi-line script](#example-running-a-multi-line-script) {#example-running-a-multi-line-script .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
@@ -2501,7 +2556,7 @@ second
 FILE2
 ```
 
-### [Example: Creating inline files](#example-creating-inline-files) {#example-creating-inline-files .scroll-mt-20 .flex .items-center .gap-2}
+### [Example: Creating inline files](#example-creating-inline-files) {#example-creating-inline-files .flex .items-center .gap-2}
 
 With `COPY` instructions, you can replace the source parameter with a here-doc indicator to write the contents of the here-document directly to a file. The following example creates a `greeting.txt` file containing `hello world` using a `COPY` instruction.
 
@@ -2553,7 +2608,7 @@ $ docker run -e FOO=world heredoc
 hello world
 ```
 
-## [Dockerfile examples](#dockerfile-examples) {#dockerfile-examples .scroll-mt-20 .flex .items-center .gap-2}
+## [Dockerfile examples](#dockerfile-examples) {#dockerfile-examples .flex .items-center .gap-2}
 
 For examples of Dockerfiles, refer to:
 

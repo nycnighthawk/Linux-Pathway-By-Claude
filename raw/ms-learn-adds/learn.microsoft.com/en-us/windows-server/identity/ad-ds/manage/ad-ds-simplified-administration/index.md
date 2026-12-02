@@ -1,5 +1,5 @@
 ---
-{"title": "AD DS Simplified Administration", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-ds-simplified-administration", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "AD DS Simplified Administration", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-ds-simplified-administration", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # AD DS Simplified Administration

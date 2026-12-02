@@ -1,14 +1,56 @@
 ---
-{"title": "Multi-platform image with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/multi-platform/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Multi-platform image with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/multi-platform/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Multi-platform image with GitHub Actions {#multi-platform-image-with-github-actions pagefind-weight="10"}
+Use [Docker GitHub Builder](https://docs.docker.com/build/ci/github-actions/) to build multi-platform images across native runners and publish a combined image manifest.
 
-------------------------------------------------------------------------
+## [Distribute build across multiple runners](#distribute-build-across-multiple-runners) {#distribute-build-across-multiple-runners .flex .items-center .gap-2}
 
-Table of contents
+Building multiple platforms on the same runner can significantly extend build times, particularly when dealing with complex Dockerfiles or a high number of target platforms. If you want to split platform builds across multiple runners without maintaining a custom matrix and merge job, use the [Docker GitHub Builder](https://docs.docker.com/build/ci/github-actions/) . The reusable workflows compute the per-platform matrix, run each platform on its own runner, and create the final manifest for you.
 
-------------------------------------------------------------------------
+The following workflow uses the [`build.yml` reusable workflow](https://docs.docker.com/build/ci/github-actions/build-workflow/) to distribute a multi-platform Dockerfile build:
+
+``` {.chroma tabindex="0"}
+name: ci
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: docker/github-builder/.github/workflows/build.yml@v1
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      output: image
+      push: true
+      platforms: linux/amd64,linux/arm64
+      meta-images: user/app
+      meta-tags: |
+        type=ref,event=branch
+        type=ref,event=pr
+        type=semver,pattern={{version}}
+        type=semver,pattern={{major}}.{{minor}}
+    secrets:
+      registry-auths: |
+        - registry: docker.io
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+```
+
+With `distribute: true`, which is the default, the workflow splits the build into one platform per runner and assembles the final multi-platform image in its finalize phase. The default `runner` mapping selects native GitHub-hosted Linux runners for Arm and other platforms. To customize the mapping, see [runner selection](https://docs.docker.com/build/ci/github-actions/github-builder-architecture/#runner-selection) . If you need to control the Docker build inputs directly, see [Build with Docker GitHub Builder build.yml](https://docs.docker.com/build/ci/github-actions/build-workflow/) .
+
+### [With Bake](#with-bake) {#with-bake .flex .items-center .gap-2}
+
+For builds defined in a Bake file, use the [Bake reusable workflow](https://docs.docker.com/build/ci/github-actions/bake-workflow/#build-and-push-a-bake-target) . It distributes the target\'s platforms and publishes the combined manifest.
+
+## [Build with individual actions and QEMU](#build-with-individual-actions-and-qemu) {#build-with-individual-actions-and-qemu .flex .items-center .gap-2}
+
+Use individual actions when you need to configure the job\'s Docker Engine or run other steps alongside the build. The following example uses QEMU to build both platforms on one runner.
 
 You can build [multi-platform images](https://docs.docker.com/build/building/multi-platform/) using the `platforms` option, as shown in the following example:
 
@@ -47,7 +89,7 @@ jobs:
           tags: user/app:latest
 ```
 
-## [Build and load multi-platform images](#build-and-load-multi-platform-images) {#build-and-load-multi-platform-images .scroll-mt-20 .flex .items-center .gap-2}
+## [Build and load multi-platform images](#build-and-load-multi-platform-images) {#build-and-load-multi-platform-images .flex .items-center .gap-2}
 
 The default Docker setup for GitHub Actions runners supports building and pushing multi-platform images to registries. However, it does not support loading multi-platform images to the local image store of the runner after building them. To load a multi-platform image locally, you need to enable the containerd image store option for the Docker Engine.
 
@@ -91,113 +133,4 @@ jobs:
           platforms: linux/amd64,linux/arm64
           load: true
           tags: user/app:latest
-```
-
-## [Distribute build across multiple runners](#distribute-build-across-multiple-runners) {#distribute-build-across-multiple-runners .scroll-mt-20 .flex .items-center .gap-2}
-
-Building multiple platforms on the same runner can significantly extend build times, particularly when dealing with complex Dockerfiles or a high number of target platforms. If you want to split platform builds across multiple runners without maintaining a custom matrix and merge job, use the [Docker GitHub Builder](https://docs.docker.com/build/ci/github-actions/github-builder/). The reusable workflows compute the per-platform matrix, run each platform on its own runner, and create the final manifest for you.
-
-The following workflow uses the [`build.yml` reusable workflow](https://docs.docker.com/build/ci/github-actions/github-builder/build/) to distribute a multi-platform Dockerfile build:
-
-``` {.chroma tabindex="0"}
-name: ci
-
-on:
-  push:
-
-permissions:
-  contents: read
-
-jobs:
-  build:
-    uses: docker/github-builder/.github/workflows/build.yml@v1
-    permissions:
-      contents: read
-      id-token: write
-    with:
-      output: image
-      push: true
-      platforms: linux/amd64,linux/arm64
-      meta-images: user/app
-      meta-tags: |
-        type=ref,event=branch
-        type=ref,event=pr
-        type=semver,pattern={{version}}
-        type=semver,pattern={{major}}.{{minor}}
-    secrets:
-      registry-auths: |
-        - registry: docker.io
-          username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-```
-
-With `distribute: true`, which is the default, the workflow splits the build into one platform per runner and assembles the final multi-platform image in its finalize phase. The default `runner` mapping sends Linux Arm platforms to `ubuntu-24.04-arm` and uses `ubuntu-24.04` for other platforms. To customize the mapping, see [runner selection](https://docs.docker.com/build/ci/github-actions/github-builder/architecture/#runner-selection). If you need to control the Docker build inputs directly, see [Build with Docker GitHub Builder build.yml](https://docs.docker.com/build/ci/github-actions/github-builder/build/).
-
-### [With Bake](#with-bake) {#with-bake .scroll-mt-20 .flex .items-center .gap-2}
-
-You can use the [`bake.yml` reusable workflow](https://docs.docker.com/build/ci/github-actions/github-builder/bake/) for the same pattern when your build is defined in a Bake file. The workflow reads the target platforms from the Bake definition, distributes the per-platform builds, and publishes the final manifest without a separate prepare or merge job.
-
-``` {.chroma tabindex="0"}
-variable "DEFAULT_TAG" {
-  default = "app:local"
-}
-
-// Special target: https://github.com/docker/metadata-action#bake-definition
-target "docker-metadata-action" {
-  tags = ["${DEFAULT_TAG}"]
-}
-
-// Default target if none specified
-group "default" {
-  targets = ["image-local"]
-}
-
-target "image" {
-  inherits = ["docker-metadata-action"]
-}
-
-target "image-local" {
-  inherits = ["image"]
-  output = ["type=docker"]
-}
-
-target "image-all" {
-  inherits = ["image"]
-  platforms = [
-    "linux/amd64",
-    "linux/arm/v6",
-    "linux/arm/v7",
-    "linux/arm64"
-  ]
-}
-```
-
-``` {.chroma tabindex="0"}
-name: ci
-
-on:
-  push:
-
-permissions:
-  contents: read
-
-jobs:
-  bake:
-    uses: docker/github-builder/.github/workflows/bake.yml@v1
-    permissions:
-      contents: read
-      id-token: write
-    with:
-      output: image
-      push: true
-      target: image-all
-      meta-images: user/app
-      meta-tags: |
-        type=ref,event=branch
-        type=sha
-    secrets:
-      registry-auths: |
-        - registry: docker.io
-          username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
 ```

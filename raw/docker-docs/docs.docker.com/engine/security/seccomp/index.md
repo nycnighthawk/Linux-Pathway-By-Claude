@@ -1,14 +1,6 @@
 ---
-{"title": "Seccomp security profiles for Docker", "url": "https://docs.docker.com/engine/security/seccomp/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Seccomp security profiles for Docker", "url": "https://docs.docker.com/engine/security/seccomp/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Seccomp security profiles for Docker {#seccomp-security-profiles-for-docker pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Secure computing mode (`seccomp`) is a Linux kernel feature. You can use it to restrict the actions available within the container. The `seccomp()` system call operates on the seccomp state of the calling process. You can use this feature to restrict your application\'s access.
 
@@ -19,7 +11,7 @@ $ grep CONFIG_SECCOMP= /boot/config-$(uname -r)
 CONFIG_SECCOMP=y
 ```
 
-## [Pass a profile for a container](#pass-a-profile-for-a-container) {#pass-a-profile-for-a-container .scroll-mt-20 .flex .items-center .gap-2}
+## [Pass a profile for a container](#pass-a-profile-for-a-container) {#pass-a-profile-for-a-container .flex .items-center .gap-2}
 
 The [default `seccomp` profile](https://github.com/moby/profiles/blob/main/seccomp/default.json) provides a sane default for running containers with seccomp and disables around 44 system calls out of 300+. It is moderately protective while providing wide application compatibility.
 
@@ -38,12 +30,12 @@ $ docker run --rm \
 
 The Docker CLI resolves a relative profile path from the working directory where you invoke `docker`. The CLI reads the profile and sends its contents to the daemon, so the profile must be available on the client host when the client and daemon run on separate hosts.
 
-### [Significant syscalls blocked by the default profile](#significant-syscalls-blocked-by-the-default-profile) {#significant-syscalls-blocked-by-the-default-profile .scroll-mt-20 .flex .items-center .gap-2}
+### [Significant syscalls blocked by the default profile](#significant-syscalls-blocked-by-the-default-profile) {#significant-syscalls-blocked-by-the-default-profile .flex .items-center .gap-2}
 
 Docker\'s default seccomp profile is an allowlist which specifies the calls that are allowed. The table below lists the significant (but not all) syscalls that are effectively blocked because they are not on the allowlist. The table includes the reason each syscall is blocked rather than white-listed.
 
   Syscall               Description
-  --------------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  --------------------- -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   `acct`                Accounting syscall which could let containers disable their own resource limits or process accounting. Also gated by `CAP_SYS_PACCT`.
   `add_key`             Prevent containers from using the kernel keyring, which is not namespaced.
   `bpf`                 Deny loading potentially persistent BPF programs into kernel, already gated by `CAP_SYS_ADMIN`.
@@ -58,9 +50,9 @@ Docker\'s default seccomp profile is an allowlist which specifies the calls that
   `init_module`         Deny manipulation and functions on kernel modules. Also gated by `CAP_SYS_MODULE`.
   `ioperm`              Prevent containers from modifying kernel I/O privilege levels. Already gated by `CAP_SYS_RAWIO`.
   `iopl`                Prevent containers from modifying kernel I/O privilege levels. Already gated by `CAP_SYS_RAWIO`.
-  `io_uring_enter`      Blocked due to security vulnerabilities that can be exploited to break out of containers. See [moby/moby#46762](https://github.com/moby/moby/pull/46762).
-  `io_uring_register`   Blocked due to security vulnerabilities that can be exploited to break out of containers. See [moby/moby#46762](https://github.com/moby/moby/pull/46762).
-  `io_uring_setup`      Blocked due to security vulnerabilities that can be exploited to break out of containers. See [moby/moby#46762](https://github.com/moby/moby/pull/46762).
+  `io_uring_enter`      Blocked due to security vulnerabilities that can be exploited to break out of containers. See [moby/moby#46762](https://github.com/moby/moby/pull/46762) .
+  `io_uring_register`   Blocked due to security vulnerabilities that can be exploited to break out of containers. See [moby/moby#46762](https://github.com/moby/moby/pull/46762) .
+  `io_uring_setup`      Blocked due to security vulnerabilities that can be exploited to break out of containers. See [moby/moby#46762](https://github.com/moby/moby/pull/46762) .
   `kcmp`                Restrict process inspection capabilities, already blocked by dropping `CAP_SYS_PTRACE`.
   `kexec_file_load`     Sister syscall of `kexec_load` that does the same thing, slightly different arguments. Also gated by `CAP_SYS_BOOT`.
   `kexec_load`          Deny loading a new kernel for later execution. Also gated by `CAP_SYS_BOOT`.
@@ -85,7 +77,7 @@ Docker\'s default seccomp profile is an allowlist which specifies the calls that
   `setns`               Deny associating a thread with a namespace. Also gated by `CAP_SYS_ADMIN`.
   `settimeofday`        Time/date is not namespaced. Also gated by `CAP_SYS_TIME`.
   `stime`               Time/date is not namespaced. Also gated by `CAP_SYS_TIME`.
-  `socket`              Blocked for `AF_ALG` to prevent in-container privilege escalation via the kernel cryptographic API ([CVE-2026-31431](https://nvd.nist.gov/vuln/detail/CVE-2026-31431)). Also blocked for `AF_VSOCK`. Seccomp argument filtering doesn\'t cover `socketcall(2)`. The default AppArmor profile and SELinux policy module deny both address families through `socket(2)` and `socketcall(2)`. See [moby/moby#52494](https://github.com/moby/moby/pull/52494) and [moby/moby#53551](https://github.com/moby/moby/pull/53551).
+  `socket`              Blocked for `AF_ALG` to prevent in-container privilege escalation via the kernel cryptographic API ([CVE-2026-31431](https://nvd.nist.gov/vuln/detail/CVE-2026-31431) ). Also blocked for `AF_VSOCK`. Seccomp argument filtering doesn\'t cover `socketcall(2)`. The default AppArmor profile and SELinux policy module deny both address families through `socket(2)` and `socketcall(2)`. See [moby/moby#52494](https://github.com/moby/moby/pull/52494) and [moby/moby#53551](https://github.com/moby/moby/pull/53551) .
   `swapon`              Deny start/stop swapping to file/device. Also gated by `CAP_SYS_ADMIN`.
   `swapoff`             Deny start/stop swapping to file/device. Also gated by `CAP_SYS_ADMIN`.
   `sysfs`               Obsolete syscall.
@@ -103,7 +95,7 @@ Docker\'s default seccomp profile is an allowlist which specifies the calls that
 >
 > The SELinux rule that blocks `AF_VSOCK` requires SELinux userspace 3.6 or later, the `container-selinux` policy, and SELinux enabled for the Docker daemon. RHEL 8 ships an older SELinux userspace, so its standard packages can\'t apply this rule. On affected hosts, use AppArmor or a custom seccomp profile that denies `socketcall`. Denying `socketcall` can break networking for 32-bit programs that use it.
 
-## [Run without the default seccomp profile](#run-without-the-default-seccomp-profile) {#run-without-the-default-seccomp-profile .scroll-mt-20 .flex .items-center .gap-2}
+## [Run without the default seccomp profile](#run-without-the-default-seccomp-profile) {#run-without-the-default-seccomp-profile .flex .items-center .gap-2}
 
 You can pass `unconfined` to run a container without the default seccomp profile.
 

@@ -1,5 +1,5 @@
 ---
-{"title": "DC Locator performance counters", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/dc-locator-performance-counters", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "DC Locator performance counters", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/dc-locator-performance-counters", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # DC Locator performance counters
@@ -108,6 +108,8 @@ The following table shows the counters that can be added when using the DC Locat
 -   [How domain controllers are located in Windows](/en-us/troubleshoot/windows-server/active-directory/how-domain-controllers-are-located)
 
 -   [Active Directory DC locator changes](manage/dc-locator-changes)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

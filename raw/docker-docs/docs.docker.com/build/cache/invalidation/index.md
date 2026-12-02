@@ -1,18 +1,10 @@
 ---
-{"title": "Build cache invalidation", "url": "https://docs.docker.com/build/cache/invalidation/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Build cache invalidation", "url": "https://docs.docker.com/build/cache/invalidation/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Build cache invalidation {#build-cache-invalidation pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 When building an image, Docker steps through the instructions in your Dockerfile, executing each in the order specified. For each instruction, the [builder](https://docs.docker.com/build/builders/) checks whether it can reuse the instruction from the build cache.
 
-## [General rules](#general-rules) {#general-rules .scroll-mt-20 .flex .items-center .gap-2}
+## [General rules](#general-rules) {#general-rules .flex .items-center .gap-2}
 
 The basic rules of build cache invalidation are as follows:
 
@@ -30,7 +22,7 @@ Once the cache is invalidated, all subsequent Dockerfile commands generate new i
 
 If your build contains several layers and you want to ensure the build cache is reusable, order the instructions from less frequently changed to more frequently changed where possible.
 
-## [WORKDIR and SOURCE_DATE_EPOCH](#workdir-and-source_date_epoch) {#workdir-and-source_date_epoch .scroll-mt-20 .flex .items-center .gap-2}
+## [WORKDIR and SOURCE_DATE_EPOCH](#workdir-and-source_date_epoch) {#workdir-and-source_date_epoch .flex .items-center .gap-2}
 
 The `WORKDIR` instruction respects the `SOURCE_DATE_EPOCH` build argument when determining cache validity. Changing `SOURCE_DATE_EPOCH` between builds invalidates the cache for `WORKDIR` and all subsequent instructions.
 
@@ -42,7 +34,7 @@ For reproducible builds without frequent cache invalidation, use a fixed timesta
 $ docker build --build-arg SOURCE_DATE_EPOCH=0 .
 ```
 
-## [RUN instructions](#run-instructions) {#run-instructions .scroll-mt-20 .flex .items-center .gap-2}
+## [RUN instructions](#run-instructions) {#run-instructions .flex .items-center .gap-2}
 
 The cache for `RUN` instructions isn\'t invalidated automatically between builds. Suppose you have a step in your Dockerfile to install `curl`:
 
@@ -63,7 +55,7 @@ The `--no-cache-filter` option lets you specify a specific build stage to invali
 $ docker build --no-cache-filter install .
 ```
 
-## [Build secrets](#build-secrets) {#build-secrets .scroll-mt-20 .flex .items-center .gap-2}
+## [Build secrets](#build-secrets) {#build-secrets .flex .items-center .gap-2}
 
 The contents of build secrets are not part of the build cache. Changing the value of a secret doesn\'t result in cache invalidation.
 

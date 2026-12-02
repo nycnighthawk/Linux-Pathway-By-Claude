@@ -1,5 +1,5 @@
 ---
-{"title": "Determining Whether to Upgrade Existing Domains or Deploy New Domains", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/determining-whether-to-upgrade-existing-domains-or-deploy-new-domains", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Determining Whether to Upgrade Existing Domains or Deploy New Domains", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/determining-whether-to-upgrade-existing-domains-or-deploy-new-domains", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Determining Whether to Upgrade Existing Domains or Deploy New Domains
@@ -15,6 +15,8 @@ For more information about upgrading Active Directory domains to Windows Server 
 For more information about restructuring AD DS domains within and between forests, see [ADMT Guide: Migrating and Restructuring Active Directory Domains](/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc974332(v=ws.10)).
 
 For a worksheet to assist you in documenting your plans for new and upgraded domains, download Job_Aids_Designing_and_Deploying_Directory_and_Security_Services.zip from [Job Aids for Windows Server 2003 Deployment Kit](https://microsoft.com/download/details.aspx?id=9608) and open \"Domain Planning\" (DSSLOGI_5.doc).
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

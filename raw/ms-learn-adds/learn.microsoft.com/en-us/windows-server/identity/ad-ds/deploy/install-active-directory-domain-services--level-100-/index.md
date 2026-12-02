@@ -1,5 +1,5 @@
 ---
-{"title": "Install Active Directory Domain Services", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Install Active Directory Domain Services", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Install Active Directory Domain Services
@@ -480,6 +480,8 @@ After an RODC account is created, you can attach a server to account to complete
 -   [Install an Active Directory Child or Tree Domain](/en-us/windows-server/identity/ad-ds/deploy/install-a-new-windows-server-2012-active-directory-child-or-tree-domain--level-200-)
 
 -   [Install a Windows Server Active Directory Read-Only Domain Controller](/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

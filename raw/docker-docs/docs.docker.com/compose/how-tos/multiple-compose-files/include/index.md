@@ -1,14 +1,6 @@
 ---
-{"title": "Include", "url": "https://docs.docker.com/compose/how-tos/multiple-compose-files/include/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Include", "url": "https://docs.docker.com/compose/how-tos/multiple-compose-files/include/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Include {#include pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Requires: Docker Compose [2.20.3](https://github.com/docker/compose/releases/tag/v2.20.3) and later
 
@@ -24,7 +16,7 @@ Once the included Compose application loads, all resources are copied into the c
 >
 > `include` applies recursively so an included Compose file which declares its own `include` section, causes those files to also be included.
 
-## [Example](#example) {#example .scroll-mt-20 .flex .items-center .gap-2}
+## [Example](#example) {#example .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 include:
@@ -53,7 +45,7 @@ services:
 `include` allows you to reference Compose files from remote sources, such as OCI artifacts or Git repositories.\
 Here `serviceB` is defined in a Compose file stored on Docker Hub.
 
-## [Using overrides with included Compose files](#using-overrides-with-included-compose-files) {#using-overrides-with-included-compose-files .scroll-mt-20 .flex .items-center .gap-2}
+## [Using overrides with included Compose files](#using-overrides-with-included-compose-files) {#using-overrides-with-included-compose-files .flex .items-center .gap-2}
 
 Compose reports an error if any resource from `include` conflicts with resources from the included Compose file. This rule prevents unexpected conflicts with resources defined by the included compose file author. However, there may be some circumstances where you might want to customize the included model. This can be achieved by adding an override file to the include directive:
 
@@ -93,6 +85,6 @@ services:
 
 Combined together, this allows you to benefit from third-party reusable components, and adjust the Compose model for your needs.
 
-## [Reference information](#reference-information) {#reference-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Reference information](#reference-information) {#reference-information .flex .items-center .gap-2}
 
 [`include` top-level element](https://docs.docker.com/reference/compose-file/include/)

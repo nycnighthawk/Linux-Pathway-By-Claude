@@ -1,26 +1,18 @@
 ---
-{"title": "Using lifecycle hooks with Compose", "url": "https://docs.docker.com/compose/how-tos/lifecycle/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Using lifecycle hooks with Compose", "url": "https://docs.docker.com/compose/how-tos/lifecycle/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Using lifecycle hooks with Compose {#using-lifecycle-hooks-with-compose pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Requires: Docker Compose [2.30.0](https://github.com/docker/compose/releases/tag/v2.30.0) and later
 
-## [Services lifecycle hooks](#services-lifecycle-hooks) {#services-lifecycle-hooks .scroll-mt-20 .flex .items-center .gap-2}
+## [Services lifecycle hooks](#services-lifecycle-hooks) {#services-lifecycle-hooks .flex .items-center .gap-2}
 
-When Docker Compose runs a container, it uses two elements, [ENTRYPOINT and COMMAND](https://docs.docker.com/engine/containers/run/#default-command-and-options), to manage what happens when the container starts and stops.
+When Docker Compose runs a container, it uses two elements, [ENTRYPOINT and COMMAND](https://docs.docker.com/engine/containers/run/#default-command-and-options) , to manage what happens when the container starts and stops.
 
 However, it can sometimes be easier to handle these tasks separately with lifecycle hooks - commands that run right after the container starts or just before it stops.
 
 Lifecycle hooks are particularly useful because they can have special privileges (like running as the root user), even when the container itself runs with lower privileges for security. This means that certain tasks requiring higher permissions can be done without compromising the overall security of the container.
 
-### [Post-start hooks](#post-start-hooks) {#post-start-hooks .scroll-mt-20 .flex .items-center .gap-2}
+### [Post-start hooks](#post-start-hooks) {#post-start-hooks .flex .items-center .gap-2}
 
 Post-start hooks are commands that run after the container has started, but there\'s no set time for when exactly they will execute. The hook execution timing is not assured during the execution of the container\'s `entrypoint`.
 
@@ -38,7 +30,7 @@ services:
         user: root
 ```
 
-### [Pre-stop hooks](#pre-stop-hooks) {#pre-stop-hooks .scroll-mt-20 .flex .items-center .gap-2}
+### [Pre-stop hooks](#pre-stop-hooks) {#pre-stop-hooks .flex .items-center .gap-2}
 
 Pre-stop hooks are commands that run before the container is stopped by a specific command (like `docker compose down` or stopping it manually with `Ctrl+C`). These hooks won\'t run if the container stops by itself or gets killed suddenly.
 
@@ -59,7 +51,7 @@ volumes:
   data: {} # a Docker volume is created with root ownership
 ```
 
-## [Reference information](#reference-information) {#reference-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Reference information](#reference-information) {#reference-information .flex .items-center .gap-2}
 
 -   [`post_start`](https://docs.docker.com/reference/compose-file/services/#post_start)
 -   [`pre_stop`](https://docs.docker.com/reference/compose-file/services/#pre_stop)

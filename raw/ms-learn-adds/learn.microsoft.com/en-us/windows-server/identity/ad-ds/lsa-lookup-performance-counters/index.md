@@ -1,5 +1,5 @@
 ---
-{"title": "LSA Lookup performance counters", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/lsa-lookup-performance-counters", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "LSA Lookup performance counters", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/lsa-lookup-performance-counters", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # LSA Lookup performance counters
@@ -166,6 +166,8 @@ Negative Isolated name cache isn\'t configurable. The maximum size is 8,000 entr
 -   [Configure added LSA protection](../../security/credentials-protection-and-management/configuring-additional-lsa-protection)
 -   [Windows Logon and Authentication Technical Overview](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dn169029(v=ws.10))
 -   [Security identifiers](manage/understand-security-identifiers)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

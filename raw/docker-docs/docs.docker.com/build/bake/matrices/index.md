@@ -1,22 +1,14 @@
 ---
-{"title": "Matrix targets", "url": "https://docs.docker.com/build/bake/matrices/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Matrix targets", "url": "https://docs.docker.com/build/bake/matrices/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Matrix targets {#matrix-targets pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-A matrix strategy lets you fork a single target into multiple different variants, based on parameters that you specify. This works in a similar way to [Matrix strategies for GitHub Actions](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs). You can use this to reduce duplication in your Bake definition.
+A matrix strategy lets you fork a single target into multiple different variants, based on parameters that you specify. This works in a similar way to [Matrix strategies for GitHub Actions](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs) . You can use this to reduce duplication in your Bake definition.
 
 The matrix attribute is a map of parameter names to lists of values. Bake builds each possible combination of values as a separate target.
 
 Each generated target must have a unique name. To specify how target names should resolve, use the name attribute.
 
-The following example resolves the app target to `app-foo` and `app-bar`. It also uses the matrix value to define the [target build stage](/build/bake/reference/#targettarget).
+The following example resolves the app target to `app-foo` and `app-bar`. It also uses the matrix value to define the [target build stage](/build/bake/reference/#targettarget) .
 
 docker-bake.hcl
 
@@ -62,7 +54,7 @@ $ docker buildx bake --print app
 }
 ```
 
-## [Release and debug variants](#release-and-debug-variants) {#release-and-debug-variants .scroll-mt-20 .flex .items-center .gap-2}
+## [Release and debug variants](#release-and-debug-variants) {#release-and-debug-variants .flex .items-center .gap-2}
 
 Use a matrix value in build arguments and tags to produce distinct image variants. For a Dockerfile that accepts a `BUILD_MODE` argument:
 
@@ -81,7 +73,7 @@ target "app" {
 }
 ```
 
-For file exports, also give each variant a separate output directory to avoid overwriting files from another variant. Using the `bin` target and Dockerfile from [Export build artifacts](https://docs.docker.com/build/bake/targets/#export-build-artifacts), add:
+For file exports, also give each variant a separate output directory to avoid overwriting files from another variant. Using the `bin` target and Dockerfile from [Export build artifacts](https://docs.docker.com/build/bake/targets/#export-build-artifacts) , add:
 
 docker-bake.hcl
 
@@ -106,7 +98,7 @@ $ docker buildx bake bin-all
 
 The `app-release` and `app-debug` targets use the tags `docker.io/username/app:release` and `docker.io/username/app:debug`, respectively. The artifact targets write `build/bin/release/app` and `build/bin/debug/app`.
 
-## [Multiple axes](#multiple-axes) {#multiple-axes .scroll-mt-20 .flex .items-center .gap-2}
+## [Multiple axes](#multiple-axes) {#multiple-axes .flex .items-center .gap-2}
 
 You can specify multiple keys in your matrix to fork a target on multiple axes. When using multiple matrix keys, Bake builds every possible variant.
 
@@ -133,7 +125,7 @@ target "app" {
 }
 ```
 
-## [Multiple values per matrix target](#multiple-values-per-matrix-target) {#multiple-values-per-matrix-target .scroll-mt-20 .flex .items-center .gap-2}
+## [Multiple values per matrix target](#multiple-values-per-matrix-target) {#multiple-values-per-matrix-target .flex .items-center .gap-2}
 
 If you want to differentiate the matrix on more than just a single value, you can use maps as matrix values. Bake creates a target for each map, and you can access the nested values using dot notation.
 

@@ -1,5 +1,5 @@
 ---
-{"title": "Identifying the Deployment Project Participants", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/identifying-the-deployment-project-participants", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Identifying the Deployment Project Participants", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/identifying-the-deployment-project-participants", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Identifying the Deployment Project Participants
@@ -288,6 +288,8 @@ The deployment team works with the service and data administrators during the de
 ### Documenting the design and deployment teams {#documenting-the-design-and-deployment-teams .heading-anchor}
 
 Document the names and contact information for the people who will participate in the design and deployment of AD DS. Identify who will be responsible for each role on the design and deployment teams. Initially, this list includes the potential forest owners, the project manager, and the project architect. When you determine the number of forests that you will deploy, you might need to create new design teams for additional forests. Note that you will need to update your documentation as team memberships change and as you identify the various Active Directory owners during the design process. For a worksheet to assist you in documenting the design and deployment teams for each forest, download Job_Aids_Designing_and_Deploying_Directory_and_Security_Services.zip from [Job Aids for Windows Server 2003 Deployment Kit](https://microsoft.com/download/details.aspx?id=9608) and open \"Design and Deployment Team Information\" (DSSLOGI_1.doc).
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

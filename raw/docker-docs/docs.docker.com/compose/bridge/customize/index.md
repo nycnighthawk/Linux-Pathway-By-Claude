@@ -1,54 +1,14 @@
 ---
-{"title": "Customize Compose Bridge", "url": "https://docs.docker.com/compose/bridge/customize/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Customize Compose Bridge", "url": "https://docs.docker.com/compose/bridge/customize/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Customize Compose Bridge {#customize-compose-bridge pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-Requires: Docker Desktop 4.43.0 and later
-
-You can customize how Compose Bridge converts your Docker Compose files into platform-specific formats.
-
-This page explains how Compose Bridge uses templating to generate Kubernetes manifests and how you can customize these templates for your specific requirements and needs, or how you can build your own transformation.
-
-## [How it works](#how-it-works) {#how-it-works .scroll-mt-20 .flex .items-center .gap-2}
-
-Compose bridge uses transformations to let you convert a Compose model into another form.
-
-A transformation is packaged as a Docker image that receives the fully-resolved Compose model as `/in/compose.yaml` and can produce any target format file under `/out`.
-
-Compose Bridge includes a default Kubernetes transformation using Go templates, which you can customize by replacing or extending templates.
-
-### [Template syntax](#template-syntax) {#template-syntax .scroll-mt-20 .flex .items-center .gap-2}
-
-Compose Bridge makes use of templates to transform a Compose configuration file into Kubernetes manifests. Templates are plain text files that use the [Go templating syntax](https://pkg.go.dev/text/template). This enables the insertion of logic and data, making the templates dynamic and adaptable according to the Compose model.
-
-When a template is executed, it must produce a YAML file which is the standard format for Kubernetes manifests. Multiple files can be generated as long as they are separated by `---`
-
-Each YAML output file begins with custom header notation, for example:
-
-``` {.chroma tabindex="0"}
-#! manifest.yaml
-```
-
-In the following example, a template iterates over services defined in a `compose.yaml` file. For each service, a dedicated Kubernetes manifest file is generated, named according to the service and containing specified configurations.
-
-``` {.chroma tabindex="0"}
-{{ range $name, $service := .services }}
----
-#! {{ $name }}-manifest.yaml
 # Generated code, do not edit
 key: value
 ## ...
 {{ end }}
 ```
 
-### [Input model](#input-model) {#input-model .scroll-mt-20 .flex .items-center .gap-2}
+### [Input model](#input-model) {#input-model .flex .items-center .gap-2}
 
 You can generate the input model by running `docker compose config`.
 
@@ -66,7 +26,7 @@ kind: DaemonSet
 
 You can check the [Compose Specification JSON schema](https://github.com/compose-spec/compose-go/blob/main/schema/compose-spec.json) for a full overview of the Compose model. This schema outlines all possible configurations and their data types in the Compose model.
 
-### [Helper functions](#helper-functions) {#helper-functions .scroll-mt-20 .flex .items-center .gap-2}
+### [Helper functions](#helper-functions) {#helper-functions .flex .items-center .gap-2}
 
 As part of the Go templating syntax, Compose Bridge offers a set of YAML helper functions designed to manipulate data within the templates efficiently:
 
@@ -91,11 +51,11 @@ In the following example, the template checks if a healthcheck interval is speci
 {{ end }}
 ```
 
-## [Customize the default templates](#customize-the-default-templates) {#customize-the-default-templates .scroll-mt-20 .flex .items-center .gap-2}
+## [Customize the default templates](#customize-the-default-templates) {#customize-the-default-templates .flex .items-center .gap-2}
 
 As Kubernetes is a versatile platform, there are many ways to map Compose concepts into Kubernetes resource definitions. Compose Bridge lets you customize the transformation to match your own infrastructure decisions and preferences, with varying level of flexibility and effort.
 
-### [Modify the default templates](#modify-the-default-templates) {#modify-the-default-templates .scroll-mt-20 .flex .items-center .gap-2}
+### [Modify the default templates](#modify-the-default-templates) {#modify-the-default-templates .flex .items-center .gap-2}
 
 You can extract templates used by the default transformation `docker/compose-bridge-kubernetes`:
 
@@ -108,7 +68,7 @@ The templates are extracted into a directory named after your template name, in 
 -   A Dockerfile that lets you create your own image to distribute your template
 -   A directory containing the templating files
 
-Edit, [add](#add-your-own-templates), or remove templates as needed.
+Edit, [add](#add-your-own-templates) , or remove templates as needed.
 
 You can then use the generated Dockerfile to package your changes into a new transformation image, which you can then use with Compose Bridge:
 
@@ -122,7 +82,7 @@ Use your transformation as a replacement:
 $ docker compose bridge convert --transformations mycompany/transform 
 ```
 
-#### [Model Runner templates](#model-runner-templates) {#model-runner-templates .scroll-mt-20 .flex .items-center .gap-2}
+#### [Model Runner templates](#model-runner-templates) {#model-runner-templates .flex .items-center .gap-2}
 
 The default transformation also includes templates for applications that use LLMs:
 
@@ -139,9 +99,9 @@ Common customization scenarios:
 -   Expose Model Runner outside the cluster by switching the service type in `model-runner-service.tmpl` or adding ingress annotations in the model-runner overlay.
 -   Align cluster policies by adding labels, annotations, or NetworkPolicies through `/overlays/model-runner/kustomization.yaml`.
 
-For more details, see [Use Model Runner](https://docs.docker.com/compose/bridge/use-model-runner/).
+For more details, see [Use Model Runner](https://docs.docker.com/compose/bridge/use-model-runner/) .
 
-### [Add your own templates](#add-your-own-templates) {#add-your-own-templates .scroll-mt-20 .flex .items-center .gap-2}
+### [Add your own templates](#add-your-own-templates) {#add-your-own-templates .flex .items-center .gap-2}
 
 For resources that are not managed by Compose Bridge\'s default transformation, you can build your own templates.
 
@@ -183,11 +143,11 @@ $ docker compose bridge convert \
     --transformation mycompany/transform 
 ```
 
-### [Build your own transformation](#build-your-own-transformation) {#build-your-own-transformation .scroll-mt-20 .flex .items-center .gap-2}
+### [Build your own transformation](#build-your-own-transformation) {#build-your-own-transformation .flex .items-center .gap-2}
 
 While Compose Bridge templates make it easy to customize with minimal changes, you may want to make significant changes, or rely on an existing conversion tool.
 
-A Compose Bridge transformation is a Docker image that is designed to get a Compose model from `/in/compose.yaml` and produce platform manifests under `/out`. This simple contract makes it easy to bundle an alternate transformation using [Kompose](https://kompose.io/):
+A Compose Bridge transformation is a Docker image that is designed to get a Compose model from `/in/compose.yaml` and produce platform manifests under `/out`. This simple contract makes it easy to bundle an alternate transformation using [Kompose](https://kompose.io/) :
 
 ``` {.chroma tabindex="0"}
 FROM alpine

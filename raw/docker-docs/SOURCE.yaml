@@ -5,16 +5,35 @@ license_note: null
 mode: full
 reuse: adapt
 stream: Permissive
-retrieved: '2026-11-01'
+retrieved: '2026-12-02'
 upstream:
 - https://docs.docker.com/engine/
 - https://docs.docker.com/build/
 - https://docs.docker.com/compose/
 - https://docs.docker.com/reference/dockerfile/
-text_files: 279
-pages: 279
-failed: []
+text_files: 300
+pages: 300
+failed:
+- empty https://docs.docker.com/engine/storage/drivers/images/container-layers.webp
+- empty https://docs.docker.com/engine/storage/drivers/images/sharing-layers.webp
+- empty https://docs.docker.com/build/images/hub-official-images.webp
+- empty https://docs.docker.com/compose/images/compose-application.webp
+- empty https://docs.docker.com/engine/storage/images/volumes-shared-storage.webp
+- empty https://docs.docker.com/engine/storage/drivers/images/btfs_subvolume.webp
+- empty https://docs.docker.com/engine/storage/drivers/images/btfs_snapshots.webp
+- empty https://docs.docker.com/engine/storage/drivers/images/btfs_pool.webp
+- empty https://docs.docker.com/engine/storage/drivers/images/btfs_container_layer.webp
+- empty https://docs.docker.com/engine/storage/drivers/images/two_dm_container.webp
+- empty https://docs.docker.com/engine/storage/drivers/images/dm_container.webp
+- empty https://docs.docker.com/engine/storage/drivers/images/overlay_constructs.webp
+- empty https://docs.docker.com/engine/storage/drivers/images/zfs_clones.webp
+- empty https://docs.docker.com/engine/storage/drivers/images/zfs_zpool.webp
+- empty https://docs.docker.com/engine/storage/drivers/images/zpool_blocks.webp
+- empty https://docs.docker.com/engine/network/drivers/images/ipvlan_l2_simple.png
+- empty https://docs.docker.com/engine/network/drivers/images/macvlan-bridge-ipvlan-l2.webp
+- empty https://docs.docker.com/engine/network/drivers/images/vlans-deeper-look.webp
+- empty https://docs.docker.com/engine/network/drivers/images/ipvlan-l3.webp
 blocked: []
-queue_left: 0
-cap_reached: false
-pin: 2026-11-01:pages=279
+queue_left: 268
+cap_reached: true
+pin: 2026-12-02:pages=300

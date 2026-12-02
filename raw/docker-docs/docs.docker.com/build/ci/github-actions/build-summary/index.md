@@ -1,24 +1,14 @@
 ---
-{"title": "GitHub Actions build summary", "url": "https://docs.docker.com/build/ci/github-actions/build-summary/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "GitHub Actions build summary", "url": "https://docs.docker.com/build/ci/github-actions/build-summary/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# GitHub Actions build summary {#github-actions-build-summary pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Docker\'s GitHub Actions for building and pushing images generate a job summary for your build that outlines the execution and materials used:
 
 -   A summary showing the Dockerfile used, the build duration, and cache utilization
 -   Inputs for the build, such as build arguments, tags, labels, and build contexts
--   For builds with [Bake](https://docs.docker.com/build/bake/), the full bake definition for the build
+-   For builds with [Bake](https://docs.docker.com/build/bake/) , the full bake definition for the build
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![A GitHub Actions build summary](https://docs.docker.com/build/ci/images/gha_build_summary.png)
+[](https://docs.docker.com/build/ci/images/gha_build_summary.png)
 
 Job summaries for Docker builds appear automatically if you use the following versions of the [Build and push Docker images](https://github.com/marketplace/actions/build-and-push-docker-images) or [Docker Buildx Bake](https://github.com/marketplace/actions/docker-buildx-bake) GitHub Actions:
 
@@ -27,17 +17,15 @@ Job summaries for Docker builds appear automatically if you use the following ve
 
 To view the job summary, open the details page for the job in GitHub after the job has finished. The summary is available for both failed and successful builds. In the case of a failed build, the summary also displays the error message that caused the build to fail:
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
+[](https://docs.docker.com/build/ci/images/build_summary_error.png)
 
-![Builds summary error message](https://docs.docker.com/build/ci/images/build_summary_error.png)
+## [Import build records to Docker Desktop](#import-build-records-to-docker-desktop) {#import-build-records-to-docker-desktop .flex .items-center .gap-2}
 
-## [Import build records to Docker Desktop](#import-build-records-to-docker-desktop) {#import-build-records-to-docker-desktop .scroll-mt-20 .flex .items-center .gap-2}
-
-The job summary includes a link for downloading a build record archive for the run. The build record archive is a ZIP file containing the details about a build (or builds, if you use `docker/bake-action` to build multiple targets). You can import this build record archive into Docker Desktop, which gives you a powerful, graphical interface for further analyzing the build\'s performance via the [Docker Desktop **Builds** view](https://docs.docker.com/desktop/use-desktop/builds/).
+The job summary includes a link for downloading a build record archive for the run. The build record archive is a ZIP file containing the details about a build (or builds, if you use `docker/bake-action` to build multiple targets). You can import this build record archive into Docker Desktop, which gives you a powerful, graphical interface for further analyzing the build\'s performance via the [Docker Desktop **Builds** view](https://docs.docker.com/desktop/use-desktop/builds/) .
 
 To import the build record archive into Docker Desktop:
 
-1.  Download and install [Docker Desktop](https://docs.docker.com/get-started/get-docker/).
+1.  Download and install [Docker Desktop](https://docs.docker.com/get-docker/) .
 
 2.  Download the build record archive from the job summary in GitHub Actions.
 
@@ -49,7 +37,7 @@ To import the build record archive into Docker Desktop:
 
 After a few seconds, the builds from the GitHub Actions run appear under the **Completed builds** tab in the Builds view. To inspect a build and see a detailed view of all the inputs, results, build steps, and cache utilization, select the item in the list.
 
-## [Disable job summary](#disable-job-summary) {#disable-job-summary .scroll-mt-20 .flex .items-center .gap-2}
+## [Disable job summary](#disable-job-summary) {#disable-job-summary .flex .items-center .gap-2}
 
 To disable job summaries, set the `DOCKER_BUILD_SUMMARY` environment variable in the YAML configuration for your build step:
 
@@ -63,7 +51,7 @@ To disable job summaries, set the `DOCKER_BUILD_SUMMARY` environment variable in
           labels: ${{ steps.meta.outputs.labels }}
 ```
 
-## [Disable build record upload](#disable-build-record-upload) {#disable-build-record-upload .scroll-mt-20 .flex .items-center .gap-2}
+## [Disable build record upload](#disable-build-record-upload) {#disable-build-record-upload .flex .items-center .gap-2}
 
 To disable the upload of the build record archive to GitHub, set the `DOCKER_BUILD_RECORD_UPLOAD` environment variable in the YAML configuration for your build step:
 
@@ -79,7 +67,7 @@ To disable the upload of the build record archive to GitHub, set the `DOCKER_BUI
 
 With this configuration, the build summary is still generated, but does not contain a link to download the build record archive.
 
-## [Limitations](#limitations) {#limitations .scroll-mt-20 .flex .items-center .gap-2}
+## [Limitations](#limitations) {#limitations .flex .items-center .gap-2}
 
 Build summaries are currently not supported for:
 

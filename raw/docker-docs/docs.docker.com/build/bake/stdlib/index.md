@@ -1,127 +1,7 @@
 ---
-{"title": "Bake standard library functions", "url": "https://docs.docker.com/build/bake/stdlib/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Bake standard library functions", "url": "https://docs.docker.com/build/bake/stdlib/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Bake standard library functions {#bake-standard-library-functions pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-  Name                                                  Description
-  ----------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  [`absolute`](#absolute)                               If the given number is negative then returns its positive equivalent, or otherwise returns the given number unchanged.
-  [`add`](#add)                                         Returns the sum of the two given numbers.
-  [`and`](#and)                                         Applies the logical AND operation to the given boolean values.
-  [`base64decode`](#base64decode)                       Decodes a string containing a base64 sequence.
-  [`base64encode`](#base64encode)                       Encodes a string to a base64 sequence.
-  [`basename`](#basename)                               Returns the last element of a path.
-  [`bcrypt`](#bcrypt)                                   Computes a hash of the given string using the Blowfish cipher.
-  [`byteslen`](#byteslen)                               Returns the total number of bytes in the given buffer.
-  [`bytesslice`](#bytesslice)                           Extracts a subslice from the given buffer.
-  [`can`](#can)                                         Tries to evaluate the expression given in its first argument.
-  [`ceil`](#ceil)                                       Returns the smallest whole number that is greater than or equal to the given value.
-  [`chomp`](#chomp)                                     Removes one or more newline characters from the end of the given string.
-  [`chunklist`](#chunklist)                             Splits a single list into multiple lists where each has at most the given number of elements.
-  [`cidrhost`](#cidrhost)                               Calculates a full host IP address within a given IP network address prefix.
-  [`cidrnetmask`](#cidrnetmask)                         Converts an IPv4 address prefix given in CIDR notation into a subnet mask address.
-  [`cidrsubnet`](#cidrsubnet)                           Calculates a subnet address within a given IP network address prefix.
-  [`cidrsubnets`](#cidrsubnets)                         Calculates many consecutive subnet addresses at once, rather than just a single subnet extension.
-  [`coalesce`](#coalesce)                               Returns the first of the given arguments that isn\'t null, or raises an error if there are no non-null arguments.
-  [`coalescelist`](#coalescelist)                       Returns the first of the given sequences that has a length greater than zero.
-  [`compact`](#compact)                                 Removes all empty string elements from the given list of strings.
-  [`concat`](#concat)                                   Concatenates together all of the given lists or tuples into a single sequence, preserving the input order.
-  [`contains`](#contains)                               Returns true if the given value is a value in the given list, tuple, or set, or false otherwise.
-  [`convert`](#convert)                                 Converts a value to a specified type constraint, using HCL\'s customdecode extension for type expression support.
-  [`csvdecode`](#csvdecode)                             Parses the given string as Comma Separated Values (as defined by RFC 4180) and returns a map of objects representing the table of data, using the first row as a header row to define the object attributes.
-  [`dirname`](#dirname)                                 Returns the directory of a path.
-  [`distinct`](#distinct)                               Removes any duplicate values from the given list, preserving the order of remaining elements.
-  [`divide`](#divide)                                   Divides the first given number by the second.
-  [`element`](#element)                                 Returns the element with the given index from the given list or tuple, applying the modulo operation to the given index if it\'s greater than the number of elements.
-  [`equal`](#equal)                                     Returns true if the two given values are equal, or false otherwise.
-  [`flatten`](#flatten)                                 Transforms a list, set, or tuple value into a tuple by replacing any given elements that are themselves sequences with a flattened tuple of all of the nested elements concatenated together.
-  [`floor`](#floor)                                     Returns the greatest whole number that is less than or equal to the given value.
-  [`format`](#format)                                   Constructs a string by applying formatting verbs to a series of arguments, using a similar syntax to the C function \"printf\".
-  [`formatdate`](#formatdate)                           Deprecated: use formattimestamp instead. Formats a timestamp given in RFC 3339 syntax into another timestamp in some other machine-oriented time syntax, as described in the format string.
-  [`formatlist`](#formatlist)                           Constructs a list of strings by applying formatting verbs to a series of arguments, using a similar syntax to the C function \"printf\".
-  [`formattimestamp`](#formattimestamp)                 Formats a timestamp string in RFC 3339 syntax or a unix timestamp integer into another timestamp in some other machine-oriented time syntax, as described in the format string. The special format string \"X\" returns the unix timestamp in seconds.
-  [`greaterthan`](#greaterthan)                         Returns true if and only if the second number is greater than the first.
-  [`greaterthanorequalto`](#greaterthanorequalto)       Returns true if and only if the second number is greater than or equal to the first.
-  [`hasindex`](#hasindex)                               Returns true if if the given collection can be indexed with the given key without producing an error, or false otherwise.
-  [`homedir`](#homedir)                                 Returns the current user\'s home directory.
-  [`indent`](#indent)                                   Adds a given number of spaces after each newline character in the given string.
-  [`index`](#index)                                     Returns the element with the given key from the given collection, or raises an error if there is no such element.
-  [`indexof`](#indexof)                                 Finds the element index for a given value in a list.
-  [`int`](#int)                                         Discards any fractional portion of the given number.
-  [`join`](#join)                                       Concatenates together the elements of all given lists with a delimiter, producing a single string.
-  [`jsondecode`](#jsondecode)                           Parses the given string as JSON and returns a value corresponding to what the JSON document describes.
-  [`jsonencode`](#jsonencode)                           Returns a string containing a JSON representation of the given value.
-  [`keys`](#keys)                                       Returns a list of the keys of the given map in lexicographical order.
-  [`length`](#length)                                   Returns the number of elements in the given collection.
-  [`lessthan`](#lessthan)                               Returns true if and only if the second number is less than the first.
-  [`lessthanorequalto`](#lessthanorequalto)             Returns true if and only if the second number is less than or equal to the first.
-  [`log`](#log)                                         Returns the logarithm of the given number in the given base.
-  [`lookup`](#lookup)                                   Returns the value of the element with the given key from the given map, or returns the default value if there is no such element.
-  [`lower`](#lower)                                     Returns the given string with all Unicode letters translated to their lowercase equivalents.
-  [`max`](#max)                                         Returns the numerically greatest of all of the given numbers.
-  [`md5`](#md5)                                         Computes the MD5 hash of a given string and encodes it with hexadecimal digits.
-  [`merge`](#merge)                                     Merges all of the elements from the given maps into a single map, or the attributes from given objects into a single object.
-  [`min`](#min)                                         Returns the numerically smallest of all of the given numbers.
-  [`modulo`](#modulo)                                   Divides the first given number by the second and then returns the remainder.
-  [`multiply`](#multiply)                               Returns the product of the two given numbers.
-  [`negate`](#negate)                                   Multiplies the given number by -1.
-  [`not`](#not)                                         Applies the logical NOT operation to the given boolean value.
-  [`notequal`](#notequal)                               Returns false if the two given values are equal, or true otherwise.
-  [`or`](#or)                                           Applies the logical OR operation to the given boolean values.
-  [`parseint`](#parseint)                               Parses the given string as a number of the given base, or raises an error if the string contains invalid characters.
-  [`pow`](#pow)                                         Returns the given number raised to the given power (exponentiation).
-  [`range`](#range)                                     Returns a list of numbers spread evenly over a particular range.
-  [`regex`](#regex)                                     Applies the given regular expression pattern to the given string and returns information about a single match, or raises an error if there is no match.
-  [`regex_replace`](#regex_replace)                     Applies the given regular expression pattern to the given string and replaces all matches with the given replacement string.
-  [`regexall`](#regexall)                               Applies the given regular expression pattern to the given string and returns a list of information about all non-overlapping matches, or an empty list if there are no matches.
-  [`replace`](#replace)                                 Replaces all instances of the given substring in the given string with the given replacement string.
-  [`reverse`](#reverse)                                 Returns the given string with all of its Unicode characters in reverse order.
-  [`reverselist`](#reverselist)                         Returns the given list with its elements in reverse order.
-  [`rsadecrypt`](#rsadecrypt)                           Decrypts an RSA-encrypted ciphertext.
-  [`sanitize`](#sanitize)                               Replaces all non-alphanumeric characters with a underscore, leaving only characters that are valid for a Bake target name.
-  [`semvercmp`](#semvercmp)                             Returns true if version satisfies a constraint.
-  [`sethaselement`](#sethaselement)                     Returns true if the given set contains the given element, or false otherwise.
-  [`setintersection`](#setintersection)                 Returns the intersection of all given sets.
-  [`setproduct`](#setproduct)                           Calculates the cartesian product of two or more sets.
-  [`setsubtract`](#setsubtract)                         Returns the relative complement of the two given sets.
-  [`setsymmetricdifference`](#setsymmetricdifference)   Returns the symmetric difference of the two given sets.
-  [`setunion`](#setunion)                               Returns the union of all given sets.
-  [`sha1`](#sha1)                                       Computes the SHA1 hash of a given string and encodes it with hexadecimal digits.
-  [`sha256`](#sha256)                                   Computes the SHA256 hash of a given string and encodes it with hexadecimal digits.
-  [`sha512`](#sha512)                                   Computes the SHA512 hash of a given string and encodes it with hexadecimal digits.
-  [`signum`](#signum)                                   Returns 0 if the given number is zero, 1 if the given number is positive, or -1 if the given number is negative.
-  [`slice`](#slice)                                     Extracts a subslice of the given list or tuple value.
-  [`sort`](#sort)                                       Applies a lexicographic sort to the elements of the given list.
-  [`split`](#split)                                     Produces a list of one or more strings by splitting the given string at all instances of a given separator substring.
-  [`strlen`](#strlen)                                   Returns the number of Unicode characters (technically: grapheme clusters) in the given string.
-  [`substr`](#substr)                                   Extracts a substring from the given string.
-  [`subtract`](#subtract)                               Returns the difference between the two given numbers.
-  [`timeadd`](#timeadd)                                 Adds the duration represented by the given duration string to the given RFC 3339 timestamp string, returning another RFC 3339 timestamp.
-  [`timestamp`](#timestamp)                             Returns a string representation of the current date and time.
-  [`title`](#title)                                     Replaces one letter after each non-letter and non-digit character with its uppercase equivalent.
-  [`trim`](#trim)                                       Removes consecutive sequences of characters in \"cutset\" from the start and end of the given string.
-  [`trimprefix`](#trimprefix)                           Removes the given prefix from the start of the given string, if present.
-  [`trimspace`](#trimspace)                             Removes any consecutive space characters (as defined by Unicode) from the start and end of the given string.
-  [`trimsuffix`](#trimsuffix)                           Removes the given suffix from the start of the given string, if present.
-  [`try`](#try)                                         Variadic function that tries to evaluate all of is arguments in sequence until one succeeds, in which case it returns that result, or returns an error if none of them succeed.
-  [`unixtimestampparse`](#unixtimestampparse)           Given a unix timestamp integer, will parse and return an object representation of that date and time. A unix timestamp is the number of seconds elapsed since January 1, 1970 UTC.
-  [`upper`](#upper)                                     Returns the given string with all Unicode letters translated to their uppercase equivalents.
-  [`urlencode`](#urlencode)                             Applies URL encoding to a given string.
-  [`uuidv4`](#uuidv4)                                   Generates and returns a Type-4 UUID in the standard hexadecimal string format.
-  [`uuidv5`](#uuidv5)                                   Generates and returns a Type-5 UUID in the standard hexadecimal string format.
-  [`values`](#values)                                   Returns the values of elements of a given map, or the values of attributes of a given object, in lexicographic order by key or attribute name.
-  [`zipmap`](#zipmap)                                   Constructs a map from a list of keys and a corresponding list of values, which must both be of the same length.
-
-## [`absolute`](#absolute) {#absolute .scroll-mt-20 .flex .items-center .gap-2}
-
-``` {.chroma tabindex="0"}
 # docker-bake.hcl
 target "webapp-dev" {
   dockerfile = "Dockerfile.webapp"
@@ -132,7 +12,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`add`](#add) {#add .scroll-mt-20 .flex .items-center .gap-2}
+## [`add`](#add) {#add .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -145,7 +25,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`and`](#and) {#and .scroll-mt-20 .flex .items-center .gap-2}
+## [`and`](#and) {#and .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -158,7 +38,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`base64decode`](#base64decode) {#base64decode .scroll-mt-20 .flex .items-center .gap-2}
+## [`base64decode`](#base64decode) {#base64decode .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -171,7 +51,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`base64encode`](#base64encode) {#base64encode .scroll-mt-20 .flex .items-center .gap-2}
+## [`base64encode`](#base64encode) {#base64encode .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -184,7 +64,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`basename`](#basename) {#basename .scroll-mt-20 .flex .items-center .gap-2}
+## [`basename`](#basename) {#basename .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -197,7 +77,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`bcrypt`](#bcrypt) {#bcrypt .scroll-mt-20 .flex .items-center .gap-2}
+## [`bcrypt`](#bcrypt) {#bcrypt .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -210,7 +90,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`byteslen`](#byteslen) {#byteslen .scroll-mt-20 .flex .items-center .gap-2}
+## [`byteslen`](#byteslen) {#byteslen .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -223,7 +103,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`bytesslice`](#bytesslice) {#bytesslice .scroll-mt-20 .flex .items-center .gap-2}
+## [`bytesslice`](#bytesslice) {#bytesslice .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -236,7 +116,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`can`](#can) {#can .scroll-mt-20 .flex .items-center .gap-2}
+## [`can`](#can) {#can .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -249,7 +129,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`ceil`](#ceil) {#ceil .scroll-mt-20 .flex .items-center .gap-2}
+## [`ceil`](#ceil) {#ceil .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -262,7 +142,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`chomp`](#chomp) {#chomp .scroll-mt-20 .flex .items-center .gap-2}
+## [`chomp`](#chomp) {#chomp .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -275,7 +155,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`chunklist`](#chunklist) {#chunklist .scroll-mt-20 .flex .items-center .gap-2}
+## [`chunklist`](#chunklist) {#chunklist .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -288,7 +168,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`cidrhost`](#cidrhost) {#cidrhost .scroll-mt-20 .flex .items-center .gap-2}
+## [`cidrhost`](#cidrhost) {#cidrhost .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -301,7 +181,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`cidrnetmask`](#cidrnetmask) {#cidrnetmask .scroll-mt-20 .flex .items-center .gap-2}
+## [`cidrnetmask`](#cidrnetmask) {#cidrnetmask .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -314,7 +194,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`cidrsubnet`](#cidrsubnet) {#cidrsubnet .scroll-mt-20 .flex .items-center .gap-2}
+## [`cidrsubnet`](#cidrsubnet) {#cidrsubnet .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -327,7 +207,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`cidrsubnets`](#cidrsubnets) {#cidrsubnets .scroll-mt-20 .flex .items-center .gap-2}
+## [`cidrsubnets`](#cidrsubnets) {#cidrsubnets .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -340,7 +220,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`coalesce`](#coalesce) {#coalesce .scroll-mt-20 .flex .items-center .gap-2}
+## [`coalesce`](#coalesce) {#coalesce .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -353,7 +233,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`coalescelist`](#coalescelist) {#coalescelist .scroll-mt-20 .flex .items-center .gap-2}
+## [`coalescelist`](#coalescelist) {#coalescelist .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -366,7 +246,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`compact`](#compact) {#compact .scroll-mt-20 .flex .items-center .gap-2}
+## [`compact`](#compact) {#compact .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -379,7 +259,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`concat`](#concat) {#concat .scroll-mt-20 .flex .items-center .gap-2}
+## [`concat`](#concat) {#concat .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -392,7 +272,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`contains`](#contains) {#contains .scroll-mt-20 .flex .items-center .gap-2}
+## [`contains`](#contains) {#contains .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -405,7 +285,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`convert`](#convert) {#convert .scroll-mt-20 .flex .items-center .gap-2}
+## [`convert`](#convert) {#convert .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -418,7 +298,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`csvdecode`](#csvdecode) {#csvdecode .scroll-mt-20 .flex .items-center .gap-2}
+## [`csvdecode`](#csvdecode) {#csvdecode .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -431,7 +311,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`dirname`](#dirname) {#dirname .scroll-mt-20 .flex .items-center .gap-2}
+## [`dirname`](#dirname) {#dirname .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -444,7 +324,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`distinct`](#distinct) {#distinct .scroll-mt-20 .flex .items-center .gap-2}
+## [`distinct`](#distinct) {#distinct .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -457,7 +337,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`divide`](#divide) {#divide .scroll-mt-20 .flex .items-center .gap-2}
+## [`divide`](#divide) {#divide .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -470,7 +350,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`element`](#element) {#element .scroll-mt-20 .flex .items-center .gap-2}
+## [`element`](#element) {#element .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -483,7 +363,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`equal`](#equal) {#equal .scroll-mt-20 .flex .items-center .gap-2}
+## [`equal`](#equal) {#equal .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -496,7 +376,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`flatten`](#flatten) {#flatten .scroll-mt-20 .flex .items-center .gap-2}
+## [`flatten`](#flatten) {#flatten .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -509,7 +389,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`floor`](#floor) {#floor .scroll-mt-20 .flex .items-center .gap-2}
+## [`floor`](#floor) {#floor .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -522,7 +402,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`format`](#format) {#format .scroll-mt-20 .flex .items-center .gap-2}
+## [`format`](#format) {#format .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -535,7 +415,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`formatdate`](#formatdate) {#formatdate .scroll-mt-20 .flex .items-center .gap-2}
+## [`formatdate`](#formatdate) {#formatdate .flex .items-center .gap-2}
 
 > Warning
 >
@@ -552,7 +432,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`formattimestamp`](#formattimestamp) {#formattimestamp .scroll-mt-20 .flex .items-center .gap-2}
+## [`formattimestamp`](#formattimestamp) {#formattimestamp .flex .items-center .gap-2}
 
 Formats either an RFC3339 timestamp string or a unix timestamp integer. The special format `X` returns the unix timestamp in seconds.
 
@@ -574,7 +454,7 @@ target "default" {
 }
 ```
 
-## [`formatlist`](#formatlist) {#formatlist .scroll-mt-20 .flex .items-center .gap-2}
+## [`formatlist`](#formatlist) {#formatlist .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -587,7 +467,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`greaterthan`](#greaterthan) {#greaterthan .scroll-mt-20 .flex .items-center .gap-2}
+## [`greaterthan`](#greaterthan) {#greaterthan .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -600,7 +480,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`greaterthanorequalto`](#greaterthanorequalto) {#greaterthanorequalto .scroll-mt-20 .flex .items-center .gap-2}
+## [`greaterthanorequalto`](#greaterthanorequalto) {#greaterthanorequalto .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -613,7 +493,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`hasindex`](#hasindex) {#hasindex .scroll-mt-20 .flex .items-center .gap-2}
+## [`hasindex`](#hasindex) {#hasindex .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -627,7 +507,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`homedir`](#homedir) {#homedir .scroll-mt-20 .flex .items-center .gap-2}
+## [`homedir`](#homedir) {#homedir .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -640,7 +520,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`indent`](#indent) {#indent .scroll-mt-20 .flex .items-center .gap-2}
+## [`indent`](#indent) {#indent .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -654,7 +534,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`index`](#index) {#index .scroll-mt-20 .flex .items-center .gap-2}
+## [`index`](#index) {#index .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -667,7 +547,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`indexof`](#indexof) {#indexof .scroll-mt-20 .flex .items-center .gap-2}
+## [`indexof`](#indexof) {#indexof .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -680,7 +560,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`int`](#int) {#int .scroll-mt-20 .flex .items-center .gap-2}
+## [`int`](#int) {#int .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -693,7 +573,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`join`](#join) {#join .scroll-mt-20 .flex .items-center .gap-2}
+## [`join`](#join) {#join .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -706,7 +586,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`jsondecode`](#jsondecode) {#jsondecode .scroll-mt-20 .flex .items-center .gap-2}
+## [`jsondecode`](#jsondecode) {#jsondecode .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -719,7 +599,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`jsonencode`](#jsonencode) {#jsonencode .scroll-mt-20 .flex .items-center .gap-2}
+## [`jsonencode`](#jsonencode) {#jsonencode .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -732,7 +612,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`keys`](#keys) {#keys .scroll-mt-20 .flex .items-center .gap-2}
+## [`keys`](#keys) {#keys .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -746,7 +626,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`length`](#length) {#length .scroll-mt-20 .flex .items-center .gap-2}
+## [`length`](#length) {#length .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -759,7 +639,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`lessthan`](#lessthan) {#lessthan .scroll-mt-20 .flex .items-center .gap-2}
+## [`lessthan`](#lessthan) {#lessthan .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -772,7 +652,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`lessthanorequalto`](#lessthanorequalto) {#lessthanorequalto .scroll-mt-20 .flex .items-center .gap-2}
+## [`lessthanorequalto`](#lessthanorequalto) {#lessthanorequalto .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -785,7 +665,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`log`](#log) {#log .scroll-mt-20 .flex .items-center .gap-2}
+## [`log`](#log) {#log .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -798,7 +678,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`lookup`](#lookup) {#lookup .scroll-mt-20 .flex .items-center .gap-2}
+## [`lookup`](#lookup) {#lookup .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -812,7 +692,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`lower`](#lower) {#lower .scroll-mt-20 .flex .items-center .gap-2}
+## [`lower`](#lower) {#lower .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -825,7 +705,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`max`](#max) {#max .scroll-mt-20 .flex .items-center .gap-2}
+## [`max`](#max) {#max .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -838,7 +718,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`md5`](#md5) {#md5 .scroll-mt-20 .flex .items-center .gap-2}
+## [`md5`](#md5) {#md5 .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -851,7 +731,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`merge`](#merge) {#merge .scroll-mt-20 .flex .items-center .gap-2}
+## [`merge`](#merge) {#merge .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -864,7 +744,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`min`](#min) {#min .scroll-mt-20 .flex .items-center .gap-2}
+## [`min`](#min) {#min .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -877,7 +757,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`modulo`](#modulo) {#modulo .scroll-mt-20 .flex .items-center .gap-2}
+## [`modulo`](#modulo) {#modulo .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -890,7 +770,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`multiply`](#multiply) {#multiply .scroll-mt-20 .flex .items-center .gap-2}
+## [`multiply`](#multiply) {#multiply .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -903,7 +783,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`negate`](#negate) {#negate .scroll-mt-20 .flex .items-center .gap-2}
+## [`negate`](#negate) {#negate .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -916,7 +796,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`not`](#not) {#not .scroll-mt-20 .flex .items-center .gap-2}
+## [`not`](#not) {#not .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -929,7 +809,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`notequal`](#notequal) {#notequal .scroll-mt-20 .flex .items-center .gap-2}
+## [`notequal`](#notequal) {#notequal .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -942,7 +822,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`or`](#or) {#or .scroll-mt-20 .flex .items-center .gap-2}
+## [`or`](#or) {#or .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -955,7 +835,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`parseint`](#parseint) {#parseint .scroll-mt-20 .flex .items-center .gap-2}
+## [`parseint`](#parseint) {#parseint .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -968,7 +848,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`pow`](#pow) {#pow .scroll-mt-20 .flex .items-center .gap-2}
+## [`pow`](#pow) {#pow .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -981,7 +861,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`range`](#range) {#range .scroll-mt-20 .flex .items-center .gap-2}
+## [`range`](#range) {#range .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -994,7 +874,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`regex`](#regex) {#regex .scroll-mt-20 .flex .items-center .gap-2}
+## [`regex`](#regex) {#regex .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1007,7 +887,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`regex_replace`](#regex_replace) {#regex_replace .scroll-mt-20 .flex .items-center .gap-2}
+## [`regex_replace`](#regex_replace) {#regex_replace .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1020,7 +900,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`regexall`](#regexall) {#regexall .scroll-mt-20 .flex .items-center .gap-2}
+## [`regexall`](#regexall) {#regexall .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1033,7 +913,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`replace`](#replace) {#replace .scroll-mt-20 .flex .items-center .gap-2}
+## [`replace`](#replace) {#replace .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1046,7 +926,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`reverse`](#reverse) {#reverse .scroll-mt-20 .flex .items-center .gap-2}
+## [`reverse`](#reverse) {#reverse .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1059,7 +939,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`reverselist`](#reverselist) {#reverselist .scroll-mt-20 .flex .items-center .gap-2}
+## [`reverselist`](#reverselist) {#reverselist .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1072,7 +952,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`rsadecrypt`](#rsadecrypt) {#rsadecrypt .scroll-mt-20 .flex .items-center .gap-2}
+## [`rsadecrypt`](#rsadecrypt) {#rsadecrypt .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1085,7 +965,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`sanitize`](#sanitize) {#sanitize .scroll-mt-20 .flex .items-center .gap-2}
+## [`sanitize`](#sanitize) {#sanitize .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1098,7 +978,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`semvercmp`](#semvercmp) {#semvercmp .scroll-mt-20 .flex .items-center .gap-2}
+## [`semvercmp`](#semvercmp) {#semvercmp .flex .items-center .gap-2}
 
 This function checks if a semantic version fits within a set of constraints. See [Checking Version Constraints](https://github.com/Masterminds/semver?tab=readme-ov-file#checking-version-constraints) for details.
 
@@ -1121,7 +1001,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`sethaselement`](#sethaselement) {#sethaselement .scroll-mt-20 .flex .items-center .gap-2}
+## [`sethaselement`](#sethaselement) {#sethaselement .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1134,7 +1014,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`setintersection`](#setintersection) {#setintersection .scroll-mt-20 .flex .items-center .gap-2}
+## [`setintersection`](#setintersection) {#setintersection .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1147,7 +1027,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`setproduct`](#setproduct) {#setproduct .scroll-mt-20 .flex .items-center .gap-2}
+## [`setproduct`](#setproduct) {#setproduct .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1160,7 +1040,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`setsubtract`](#setsubtract) {#setsubtract .scroll-mt-20 .flex .items-center .gap-2}
+## [`setsubtract`](#setsubtract) {#setsubtract .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1173,7 +1053,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`setsymmetricdifference`](#setsymmetricdifference) {#setsymmetricdifference .scroll-mt-20 .flex .items-center .gap-2}
+## [`setsymmetricdifference`](#setsymmetricdifference) {#setsymmetricdifference .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1186,7 +1066,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`setunion`](#setunion) {#setunion .scroll-mt-20 .flex .items-center .gap-2}
+## [`setunion`](#setunion) {#setunion .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1199,7 +1079,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`sha1`](#sha1) {#sha1 .scroll-mt-20 .flex .items-center .gap-2}
+## [`sha1`](#sha1) {#sha1 .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1212,7 +1092,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`sha256`](#sha256) {#sha256 .scroll-mt-20 .flex .items-center .gap-2}
+## [`sha256`](#sha256) {#sha256 .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1225,7 +1105,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`sha512`](#sha512) {#sha512 .scroll-mt-20 .flex .items-center .gap-2}
+## [`sha512`](#sha512) {#sha512 .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1238,7 +1118,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`signum`](#signum) {#signum .scroll-mt-20 .flex .items-center .gap-2}
+## [`signum`](#signum) {#signum .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1253,7 +1133,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`slice`](#slice) {#slice .scroll-mt-20 .flex .items-center .gap-2}
+## [`slice`](#slice) {#slice .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1266,7 +1146,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`sort`](#sort) {#sort .scroll-mt-20 .flex .items-center .gap-2}
+## [`sort`](#sort) {#sort .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1279,7 +1159,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`split`](#split) {#split .scroll-mt-20 .flex .items-center .gap-2}
+## [`split`](#split) {#split .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1292,7 +1172,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`strlen`](#strlen) {#strlen .scroll-mt-20 .flex .items-center .gap-2}
+## [`strlen`](#strlen) {#strlen .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1305,7 +1185,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`substr`](#substr) {#substr .scroll-mt-20 .flex .items-center .gap-2}
+## [`substr`](#substr) {#substr .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1318,7 +1198,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`subtract`](#subtract) {#subtract .scroll-mt-20 .flex .items-center .gap-2}
+## [`subtract`](#subtract) {#subtract .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1331,7 +1211,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`timeadd`](#timeadd) {#timeadd .scroll-mt-20 .flex .items-center .gap-2}
+## [`timeadd`](#timeadd) {#timeadd .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1344,7 +1224,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`timestamp`](#timestamp) {#timestamp .scroll-mt-20 .flex .items-center .gap-2}
+## [`timestamp`](#timestamp) {#timestamp .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1357,7 +1237,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`title`](#title) {#title .scroll-mt-20 .flex .items-center .gap-2}
+## [`title`](#title) {#title .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1370,7 +1250,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`trim`](#trim) {#trim .scroll-mt-20 .flex .items-center .gap-2}
+## [`trim`](#trim) {#trim .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1383,7 +1263,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`trimprefix`](#trimprefix) {#trimprefix .scroll-mt-20 .flex .items-center .gap-2}
+## [`trimprefix`](#trimprefix) {#trimprefix .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1396,7 +1276,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`trimspace`](#trimspace) {#trimspace .scroll-mt-20 .flex .items-center .gap-2}
+## [`trimspace`](#trimspace) {#trimspace .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1409,7 +1289,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`trimsuffix`](#trimsuffix) {#trimsuffix .scroll-mt-20 .flex .items-center .gap-2}
+## [`trimsuffix`](#trimsuffix) {#trimsuffix .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1422,7 +1302,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`try`](#try) {#try .scroll-mt-20 .flex .items-center .gap-2}
+## [`try`](#try) {#try .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1439,7 +1319,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`unixtimestampparse`](#unixtimestampparse) {#unixtimestampparse .scroll-mt-20 .flex .items-center .gap-2}
+## [`unixtimestampparse`](#unixtimestampparse) {#unixtimestampparse .flex .items-center .gap-2}
 
 The returned object has the following attributes:
 
@@ -1474,7 +1354,7 @@ target "default" {
 }
 ```
 
-## [`upper`](#upper) {#upper .scroll-mt-20 .flex .items-center .gap-2}
+## [`upper`](#upper) {#upper .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1487,7 +1367,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`urlencode`](#urlencode) {#urlencode .scroll-mt-20 .flex .items-center .gap-2}
+## [`urlencode`](#urlencode) {#urlencode .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1500,7 +1380,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`uuidv4`](#uuidv4) {#uuidv4 .scroll-mt-20 .flex .items-center .gap-2}
+## [`uuidv4`](#uuidv4) {#uuidv4 .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1513,7 +1393,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`uuidv5`](#uuidv5) {#uuidv5 .scroll-mt-20 .flex .items-center .gap-2}
+## [`uuidv5`](#uuidv5) {#uuidv5 .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1529,7 +1409,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`values`](#values) {#values .scroll-mt-20 .flex .items-center .gap-2}
+## [`values`](#values) {#values .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl
@@ -1542,7 +1422,7 @@ target "webapp-dev" {
 }
 ```
 
-## [`zipmap`](#zipmap) {#zipmap .scroll-mt-20 .flex .items-center .gap-2}
+## [`zipmap`](#zipmap) {#zipmap .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 # docker-bake.hcl

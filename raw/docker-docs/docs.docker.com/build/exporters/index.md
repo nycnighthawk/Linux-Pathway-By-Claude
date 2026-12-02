@@ -1,16 +1,8 @@
 ---
-{"title": "Exporters overview", "url": "https://docs.docker.com/build/exporters/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Exporters overview", "url": "https://docs.docker.com/build/exporters/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Exporters overview {#exporters-overview pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-Exporters save your build results to a specified output type. You specify the exporter to use with the [`--output` CLI option](/reference/cli/docker/buildx/build/#output). Buildx supports the following exporters:
+Exporters save your build results to a specified output type. You specify the exporter to use with the [`--output` CLI option](/reference/cli/docker/buildx/build/#output) . Buildx supports the following exporters:
 
 -   `image`: exports the build result to a container image.
 -   `registry`: exports the build result into a container image, and pushes it to the specified registry.
@@ -20,7 +12,7 @@ Exporters save your build results to a specified output type. You specify the ex
 -   `docker`: exports the build result to the local filesystem in the [Docker Image Specification v1.2.0](https://github.com/moby/moby/blob/v25.0.0/image/spec/v1.2.md) format.
 -   `cacheonly`: doesn\'t export a build output, but runs the build and creates a cache.
 
-## [Using exporters](#using-exporters) {#using-exporters .scroll-mt-20 .flex .items-center .gap-2}
+## [Using exporters](#using-exporters) {#using-exporters .flex .items-center .gap-2}
 
 To specify an exporter, use the following command syntax:
 
@@ -35,11 +27,11 @@ For example, if you use the `--push` option in combination with `--tag`, Buildx 
 
 To get the full flexibility out of the various exporters BuildKit has to offer, you use the `--output` flag that lets you configure exporter options.
 
-## [Use cases](#use-cases) {#use-cases .scroll-mt-20 .flex .items-center .gap-2}
+## [Use cases](#use-cases) {#use-cases .flex .items-center .gap-2}
 
 Each exporter type is designed for different use cases. The following sections describe some common scenarios, and how you can use exporters to generate the output that you need.
 
-### [Load to image store](#load-to-image-store) {#load-to-image-store .scroll-mt-20 .flex .items-center .gap-2}
+### [Load to image store](#load-to-image-store) {#load-to-image-store .flex .items-center .gap-2}
 
 Buildx is often used to build container images that can be loaded to an image store. That\'s where the `docker` exporter comes in. The following example shows how to build an image using the `docker` exporter, and have that image loaded to the local image store, using the `--output` option:
 
@@ -58,7 +50,7 @@ Building images using the `docker` driver are automatically loaded to the local 
 
 Images loaded to the image store are available to `docker run` immediately after the build finishes, and you\'ll see them in the list of images when you run the `docker images` command.
 
-#### [Load results from Docker Build Cloud](#load-results-from-docker-build-cloud) {#load-results-from-docker-build-cloud .scroll-mt-20 .flex .items-center .gap-2}
+#### [Load results from Docker Build Cloud](#load-results-from-docker-build-cloud) {#load-results-from-docker-build-cloud .flex .items-center .gap-2}
 
 Builds that use the [cloud driver](https://docs.docker.com/build/builders/drivers/cloud/) run on remote Docker Build Cloud workers. You can still load an image into Docker Engine so that it\'s available to `docker run` and `docker images` without first pushing it to a registry.
 
@@ -70,7 +62,7 @@ To leave a tagged result in the build cache, use `--output type=cacheonly`. Sett
 
 Buildx uses the standard exporter path when direct loading isn\'t available. This includes multi-node or multi-platform builds, requests for more than one distinct image output, outputs targeting different Docker contexts, and outputs written to a file, standard output, or a directory. The standard path also applies if the target context doesn\'t support direct loading.
 
-### [Push to registry](#push-to-registry) {#push-to-registry .scroll-mt-20 .flex .items-center .gap-2}
+### [Push to registry](#push-to-registry) {#push-to-registry .flex .items-center .gap-2}
 
 To push a built image to a container registry, you can use the `registry` or `image` exporters.
 
@@ -94,7 +86,7 @@ $ docker buildx build \
   --output type=registry,name=<registry>/<image> .
 ```
 
-### [Export image layout to file](#export-image-layout-to-file) {#export-image-layout-to-file .scroll-mt-20 .flex .items-center .gap-2}
+### [Export image layout to file](#export-image-layout-to-file) {#export-image-layout-to-file .flex .items-center .gap-2}
 
 You can use either the `oci` or `docker` exporters to save the build results to image layout on your local filesystem. Both of these exporters generate a tar archive file containing the corresponding image layout. The `dest` parameter defines the target output path for the tarball.
 
@@ -122,7 +114,7 @@ out
 └── oci-layout
 ```
 
-### [Export filesystem](#export-filesystem) {#export-filesystem .scroll-mt-20 .flex .items-center .gap-2}
+### [Export filesystem](#export-filesystem) {#export-filesystem .flex .items-center .gap-2}
 
 If you don\'t want to build an image from your build results, but instead export the filesystem that was built, you can use the `local` and `tar` exporters.
 
@@ -134,7 +126,7 @@ $ docker buildx build --output type=local,dest=<path/to/output> .
 
 The `local` exporter is useful in [multi-stage builds](https://docs.docker.com/build/building/multi-stage/) since it allows you to export only a minimal number of build artifacts, such as self-contained binaries.
 
-### [Cache-only export](#cache-only-export) {#cache-only-export .scroll-mt-20 .flex .items-center .gap-2}
+### [Cache-only export](#cache-only-export) {#cache-only-export .flex .items-center .gap-2}
 
 The `cacheonly` exporter can be used if you just want to run a build, without exporting any output. This can be useful if, for example, you want to run a test build. Or, if you want to run the build first, and create exports using subsequent commands. The `cacheonly` exporter creates a build cache, so any successive builds are instant.
 
@@ -154,7 +146,7 @@ WARNING: No output specified with docker-container driver.
          to load image into docker use --load
 ```
 
-## [Multiple exporters](#multiple-exporters) {#multiple-exporters .scroll-mt-20 .flex .items-center .gap-2}
+## [Multiple exporters](#multiple-exporters) {#multiple-exporters .flex .items-center .gap-2}
 
 Requires: Docker Buildx [0.13.0](https://github.com/docker/buildx/releases/tag/v0.13.0) and later
 
@@ -173,7 +165,7 @@ $ docker buildx build \
   --load .
 ```
 
-## [Configuration options](#configuration-options) {#configuration-options .scroll-mt-20 .flex .items-center .gap-2}
+## [Configuration options](#configuration-options) {#configuration-options .flex .items-center .gap-2}
 
 This section describes some configuration options available for exporters.
 
@@ -184,7 +176,7 @@ The common parameters described here are:
 -   [Compression](#compression)
 -   [OCI media type](#oci-media-types)
 
-### [Compression](#compression) {#compression .scroll-mt-20 .flex .items-center .gap-2}
+### [Compression](#compression) {#compression .flex .items-center .gap-2}
 
 When you export a compressed output, you can configure the exact compression algorithm and level to use. While the default values provide a good out-of-the-box experience, you can tweak the parameters to optimize for storage versus compute costs. Changing the compression parameters can reduce storage space required, and improve image download times, but will increase build times.
 
@@ -206,9 +198,9 @@ Use the `force-compression=true` option to force re-compressing layers imported 
 
 > Note
 >
-> The `gzip` and `estargz` compression methods use the [`compress/gzip` package](https://pkg.go.dev/compress/gzip), while `zstd` uses the [`github.com/klauspost/compress/zstd` package](https://github.com/klauspost/compress/tree/master/zstd).
+> The `gzip` and `estargz` compression methods use the [`compress/gzip` package](https://pkg.go.dev/compress/gzip) , while `zstd` uses the [`github.com/klauspost/compress/zstd` package](https://github.com/klauspost/compress/tree/master/zstd) .
 
-#### [zstd compression levels](#zstd-compression-levels) {#zstd-compression-levels .scroll-mt-20 .flex .items-center .gap-2}
+#### [zstd compression levels](#zstd-compression-levels) {#zstd-compression-levels .flex .items-center .gap-2}
 
 When you specify `compression=zstd`, the `compression-level` parameter accepts values from 0 to 22. BuildKit maps these values to four internal compression levels:
 
@@ -221,21 +213,28 @@ When you specify `compression=zstd`, the `compression-level` parameter accepts v
 
 For example, setting `compression-level=5` and `compression-level=6` produces the same compression output, since both map to the \"Default\" internal level.
 
-### [OCI media types](#oci-media-types) {#oci-media-types .scroll-mt-20 .flex .items-center .gap-2}
+### [OCI media types](#oci-media-types) {#oci-media-types .flex .items-center .gap-2}
 
-The `image`, `registry`, `oci` and `docker` exporters create container images. These exporters support both Docker media types (default) and OCI media types
+The `image`, `registry`, `oci` and `docker` exporters create container images. The `image`, `registry`, and `oci` exporters default to OCI media types, while the `docker` exporter defaults to Docker media types.
 
-To export images with OCI media types set, use the `oci-mediatypes` property.
+Use `oci-mediatypes=false` to request Docker media types for an image export:
+
+``` {.chroma tabindex="0"}
+$ docker buildx build \
+  --output type=image,name=<registry>/<image>,push=true,oci-mediatypes=false .
+```
+
+To explicitly request OCI media types, set `oci-mediatypes=true`.
 
 ``` {.chroma tabindex="0"}
 $ docker buildx build \
   --output type=image,name=<registry>/<image>,push=true,oci-mediatypes=true .
 ```
 
-## [What\'s next](#whats-next) {#whats-next .scroll-mt-20 .flex .items-center .gap-2}
+## [What\'s next](#whats-next) {#whats-next .flex .items-center .gap-2}
 
 Read about each of the exporters to learn about how they work and how to use them:
 
 -   [Image and registry exporters](https://docs.docker.com/build/exporters/image-registry/)
--   [OCI and Docker exporters](https://docs.docker.com/build/exporters/oci-docker/).
+-   [OCI and Docker exporters](https://docs.docker.com/build/exporters/oci-docker/) .
 -   [Local and tar exporters](https://docs.docker.com/build/exporters/local-tar/)

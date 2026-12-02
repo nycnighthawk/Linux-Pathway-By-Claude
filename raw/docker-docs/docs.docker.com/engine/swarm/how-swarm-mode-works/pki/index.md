@@ -1,14 +1,6 @@
 ---
-{"title": "Manage swarm security with public key infrastructure (PKI)", "url": "https://docs.docker.com/engine/swarm/how-swarm-mode-works/pki/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Manage swarm security with public key infrastructure (PKI)", "url": "https://docs.docker.com/engine/swarm/how-swarm-mode-works/pki/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Manage swarm security with public key infrastructure (PKI) {#manage-swarm-security-with-public-key-infrastructure-pki pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 The Swarm mode public key infrastructure (PKI) system built into Docker makes it simple to securely deploy a container orchestration system. The nodes in a swarm use mutual Transport Layer Security (TLS) to authenticate, authorize, and encrypt the communications with other nodes in the swarm.
 
@@ -20,9 +12,7 @@ Each time a new node joins the swarm, the manager issues a certificate to the no
 
 The diagram below illustrates how manager nodes and worker nodes encrypt communications using a minimum of TLS 1.2.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![TLS diagram](/engine/swarm/images/tls.webp?w=600)
+[](/engine/swarm/images/tls.webp?w=600)
 
 The example below shows the information from a certificate from a worker node:
 
@@ -43,7 +33,7 @@ Certificate:
 
 By default, each node in the swarm renews its certificate every three months. You can configure this interval by running the `docker swarm update --cert-expiry <TIME PERIOD>` command. The minimum rotation value is 1 hour. Refer to the [docker swarm update](/reference/cli/docker/swarm/update/) CLI reference for details.
 
-## [Rotating the CA certificate](#rotating-the-ca-certificate) {#rotating-the-ca-certificate .scroll-mt-20 .flex .items-center .gap-2}
+## [Rotating the CA certificate](#rotating-the-ca-certificate) {#rotating-the-ca-certificate .flex .items-center .gap-2}
 
 > Note
 >
@@ -65,7 +55,7 @@ When you issue the `docker swarm ca --rotate` command, the following things happ
 
 From this point on, all new node certificates issued are signed with the new root CA, and do not contain any intermediates.
 
-## [Learn More](#learn-more) {#learn-more .scroll-mt-20 .flex .items-center .gap-2}
+## [Learn More](#learn-more) {#learn-more .flex .items-center .gap-2}
 
 -   Read about how [nodes](https://docs.docker.com/engine/swarm/how-swarm-mode-works/nodes/) work.
 -   Learn how Swarm mode [services](https://docs.docker.com/engine/swarm/how-swarm-mode-works/services/) work.

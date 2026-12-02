@@ -1,98 +1,8 @@
 ---
-{"title": "Container Device Interface (CDI)", "url": "https://docs.docker.com/build/building/cdi/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Container Device Interface (CDI)", "url": "https://docs.docker.com/build/building/cdi/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Container Device Interface (CDI) {#container-device-interface-cdi pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-The [Container Device Interface (CDI)](https://github.com/cncf-tags/container-device-interface/blob/main/SPEC.md) is a specification designed to standardize how devices (like GPUs, FPGAs, and other hardware accelerators) are exposed to and used by containers. The aim is to provide a more consistent and secure mechanism for using hardware devices in containerized environments, addressing the challenges associated with device-specific setups and configurations.
-
-In addition to enabling the container to interact with the device node, CDI also lets you specify additional configuration for the device, such as environment variables, host mounts (such as shared objects), and executable hooks.
-
-## [Getting started](#getting-started) {#getting-started .scroll-mt-20 .flex .items-center .gap-2}
-
-To get started with CDI, you need to have a compatible environment set up. This includes having Docker v27+ installed with [CDI configured](https://docs.docker.com/reference/cli/dockerd/#configure-cdi-devices) and Buildx v0.22+.
-
-You also need to create the [device specifications using JSON or YAML files](https://github.com/cncf-tags/container-device-interface/blob/main/SPEC.md#cdi-json-specification) in one of the following locations:
-
--   `/etc/cdi`
--   `/var/run/cdi`
--   `/etc/buildkit/cdi`
-
-> Note
->
-> Location can be changed by setting the `specDirs` option in the `cdi` section of the [`buildkitd.toml` configuration file](https://docs.docker.com/build/buildkit/configure/) if you are using BuildKit directly. If you\'re building using the Docker Daemon with the `docker` driver, see [Configure CDI devices](https://docs.docker.com/reference/cli/dockerd/#configure-cdi-devices) documentation.
-
-> Note
->
-> If you are creating a container builder on WSL, you need to ensure that [Docker Desktop](https://docs.docker.com/desktop/) is installed and [WSL 2 GPU Paravirtualization](https://docs.docker.com/desktop/features/gpu/#prerequisites) is enabled. Buildx v0.27+ is also required to mount the WSL libraries in the container.
-
-## [Building with a simple CDI specification](#building-with-a-simple-cdi-specification) {#building-with-a-simple-cdi-specification .scroll-mt-20 .flex .items-center .gap-2}
-
-Let\'s start with a simple CDI specification that injects an environment variable into the build environment and write it to `/etc/cdi/foo.yaml`:
-
-/etc/cdi/foo.yaml
-
-``` {.chroma tabindex="0"}
-cdiVersion: "0.6.0"
-kind: "vendor1.com/device"
-devices:
-- name: foo
-  containerEdits:
-    env:
-    - FOO=injected
-```
-
-Inspect the `default` builder to verify that `vendor1.com/device` is detected as a device:
-
-``` {.chroma tabindex="0"}
-$ docker buildx inspect
-Name:   default
-Driver: docker
-
-Nodes:
-Name:             default
-Endpoint:         default
-Status:           running
-BuildKit version: v0.23.2
-Platforms:        linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/amd64/v4, linux/386
-Labels:
- org.mobyproject.buildkit.worker.moby.host-gateway-ip: 172.17.0.1
-Devices:
- Name:                  vendor1.com/device=foo
- Automatically allowed: false
-GC Policy rule#0:
- All:            false
- Filters:        type==source.local,type==exec.cachemount,type==source.git.checkout
- Keep Duration:  48h0m0s
- Max Used Space: 658.9MiB
-GC Policy rule#1:
- All:            false
- Keep Duration:  1440h0m0s
- Reserved Space: 4.657GiB
- Max Used Space: 953.7MiB
- Min Free Space: 2.794GiB
-GC Policy rule#2:
- All:            false
- Reserved Space: 4.657GiB
- Max Used Space: 953.7MiB
- Min Free Space: 2.794GiB
-GC Policy rule#3:
- All:            true
- Reserved Space: 4.657GiB
- Max Used Space: 953.7MiB
- Min Free Space: 2.794GiB
-```
-
-Now let\'s create a Dockerfile to use this device:
-
-``` {.chroma tabindex="0"}
-# syntax=docker/dockerfile:1-labs
+# syntax=docker/dockerfile:1
 FROM busybox
 RUN --device=vendor1.com/device \
   env | grep ^FOO=
@@ -102,7 +12,7 @@ Here we use the [`RUN --device` command](https://docs.docker.com/reference/docke
 
 > Note
 >
-> [`RUN --device` command](https://docs.docker.com/reference/dockerfile/#run---device) is only featured in [`labs` channel](https://docs.docker.com/build/buildkit/frontend/#labs-channel) since [Dockerfile frontend v1.14.0-labs](https://github.com/moby/buildkit/releases/tag/dockerfile%2F1.14.0-labs) and not yet available in stable syntax.
+> The build logs below show output from the `labs` channel. The examples use the stable Dockerfile syntax, which supports `RUN --device`.
 
 Now let\'s build this Dockerfile:
 
@@ -182,7 +92,7 @@ $ docker buildx build --progress=plain --allow device .
 
 The build is successful and the output shows that the `FOO` environment variable was injected into the build environment as specified in the CDI specification.
 
-## [Set up a container builder with GPU support](#set-up-a-container-builder-with-gpu-support) {#set-up-a-container-builder-with-gpu-support .scroll-mt-20 .flex .items-center .gap-2}
+## [Set up a container builder with GPU support](#set-up-a-container-builder-with-gpu-support) {#set-up-a-container-builder-with-gpu-support .flex .items-center .gap-2}
 
 In this section, we will show you how to set up a [container builder](https://docs.docker.com/build/builders/drivers/docker-container/) using NVIDIA GPUs. Since Buildx v0.22, when creating a new container builder, a GPU request is automatically added to the container builder if the host has GPU drivers installed in the kernel. This is similar to using [`--gpus=all` with the `docker run`](/reference/cli/docker/container/run/#gpus) command.
 
@@ -261,12 +171,12 @@ $ docker exec -it buildx_buildkit_gpubuilder0 nvidia-smi -L
 GPU 0: Tesla T4 (UUID: GPU-6cf00fa7-59ac-16f2-3e83-d24ccdc56f84)
 ```
 
-## [Building with GPU support](#building-with-gpu-support) {#building-with-gpu-support .scroll-mt-20 .flex .items-center .gap-2}
+## [Building with GPU support](#building-with-gpu-support) {#building-with-gpu-support .flex .items-center .gap-2}
 
 Let\'s create a simple Dockerfile that will use the GPU device:
 
 ``` {.chroma tabindex="0"}
-# syntax=docker/dockerfile:1-labs
+# syntax=docker/dockerfile:1
 FROM ubuntu
 RUN --device=nvidia.com/gpu nvidia-smi -L
 ```

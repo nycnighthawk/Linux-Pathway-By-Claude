@@ -1,5 +1,5 @@
 ---
-{"title": "Read-Only Domain Controller Updates", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/read-only-domain-controller-updates", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Read-Only Domain Controller Updates", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/read-only-domain-controller-updates", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Read-Only Domain Controller Updates

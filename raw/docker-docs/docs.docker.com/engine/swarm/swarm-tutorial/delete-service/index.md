@@ -1,12 +1,6 @@
 ---
-{"title": "Delete the service running on the swarm", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/delete-service/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Delete the service running on the swarm", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/delete-service/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Delete the service running on the swarm {#delete-the-service-running-on-the-swarm pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 The remaining steps in the tutorial don\'t use the `helloworld` service, so now you can delete the service from the swarm.
 
@@ -44,7 +38,7 @@ The remaining steps in the tutorial don\'t use the `helloworld` service, so now 
     CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS     NAMES
     ```
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 Next, you\'ll set up a new service and apply a rolling update.
 

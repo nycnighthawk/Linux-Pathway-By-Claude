@@ -1,5 +1,5 @@
 ---
-{"title": "Group Policy processing", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Group Policy processing", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Group Policy processing
@@ -150,7 +150,45 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
+
+Documentation
+
+-   [Group Policy preferences in Windows](/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-preferences?source=recommendations)
+
+    Group Policy Preferences allow administrators to configure, deploy, and manage user and computer settings in Active Directory with greater flexibility in Windows.
+
+-   [Group Policy Management Console in Windows](/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-management-console?source=recommendations)
+
+    Learn how to create, edit, link, and manage Group Policy Objects using the Group Policy Management Console.
+
+-   [Back Up and Restore Group Policy in Windows](/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-backup-restore?source=recommendations)
+
+    Learn how to back up, restore, migrate, and copy Group Policy Objects by using the Group Policy Management Console in Windows.
+
+-   [Group Policy overview for Windows Server](/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview?source=recommendations)
+
+    Learn about what Group Policy does and how it works with Active Directory Domain Services in Windows.
+
+-   [Group Policy Modeling and Results in Windows](/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-modeling-results?source=recommendations)
+
+    Learn how to model group policy results and evaluate group policy settings using the Group Policy Management Console in Windows Server.
+
+-   [Group Policy scope in Windows](/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope?source=recommendations)
+
+    Learn about how Group Policy scope defines specific users, computers, and organizational units within an Active Directory environment in Windows.
+
+-   [Applying Group Policy troubleshooting guidance - Windows Server](/en-us/troubleshoot/windows-server/group-policy/applying-group-policy-troubleshooting-guidance?source=recommendations)
+
+    Provides guidance to troubleshoot Group Policy.
+
+Training
+
+Module
+
+[Implement Group Policy Objects - Training](/en-us/training/modules/implement-group-policy-objects/?source=recommendations)
+
+Implement Group Policy Objects
 
 ------------------------------------------------------------------------
 

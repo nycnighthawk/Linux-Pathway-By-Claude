@@ -1,32 +1,7 @@
 ---
-{"title": "Storage drivers", "url": "https://docs.docker.com/engine/storage/drivers/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Storage drivers", "url": "https://docs.docker.com/engine/storage/drivers/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Storage drivers {#storage-drivers pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-> Note
->
-> This page describes the classic storage drivers, such as `overlay2`. Docker Engine 29.0 and later uses the [containerd image store](https://docs.docker.com/engine/storage/containerd/) by default for fresh installations, which uses snapshotters instead of classic storage drivers. If you\'re running a fresh installation of Docker Engine 29.0 or later, or if you\'ve migrated to the containerd image store, the concepts on this page still explain how image layers work, but the commands and examples won\'t reflect how your system stores images. For operational guidance, see [containerd image store](https://docs.docker.com/engine/storage/containerd/).
-
-To use storage drivers effectively, you need to know how Docker builds and stores images, and how these images are used by containers. You can use this information to make informed choices about the best way to persist data from your applications and avoid performance problems along the way.
-
-## [Storage drivers versus Docker volumes](#storage-drivers-versus-docker-volumes) {#storage-drivers-versus-docker-volumes .scroll-mt-20 .flex .items-center .gap-2}
-
-Docker uses storage drivers to store image layers, and to store data in the writable layer of a container. The container\'s writable layer doesn\'t persist after the container is deleted, but is suitable for storing ephemeral data that is generated at runtime. Storage drivers are optimized for space efficiency, but (depending on the storage driver) write speeds are lower than native file system performance, especially for storage drivers that use a copy-on-write filesystem. Write-intensive applications, such as database storage, are impacted by a performance overhead, particularly if pre-existing data exists in the read-only layer.
-
-Use Docker volumes for write-intensive data, data that must persist beyond the container\'s lifespan, and data that must be shared between containers. Refer to the [volumes section](https://docs.docker.com/engine/storage/volumes/) to learn how to use volumes to persist data and improve performance.
-
-## [Images and layers](#images-and-layers) {#images-and-layers .scroll-mt-20 .flex .items-center .gap-2}
-
-A Docker image is built up from a series of layers. Each layer represents an instruction in the image\'s Dockerfile. Each layer except the very last one is read-only. Consider the following Dockerfile:
-
-``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
 
 FROM ubuntu:22.04
@@ -43,21 +18,17 @@ Each layer is only a set of differences from the layer before it. Note that both
 
 The layers are stacked on top of each other. When you create a new container, you add a new writable layer on top of the underlying layers. This layer is often called the \"container layer\". All changes made to the running container, such as writing new files, modifying existing files, and deleting files, are written to this thin writable container layer. The diagram below shows a container based on an `ubuntu:15.04` image.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Layers of a container based on the Ubuntu image](https://docs.docker.com/engine/storage/drivers/images/container-layers.webp)
+[](https://docs.docker.com/engine/storage/drivers/images/container-layers.webp?w=450&h=300)
 
 A storage driver handles the details about the way these layers interact with each other. Different storage drivers are available, which have advantages and disadvantages in different situations.
 
-## [Container and layers](#container-and-layers) {#container-and-layers .scroll-mt-20 .flex .items-center .gap-2}
+## [Container and layers](#container-and-layers) {#container-and-layers .flex .items-center .gap-2}
 
 The major difference between a container and an image is the top writable layer. All writes to the container that add new or modify existing data are stored in this writable layer. When the container is deleted, the writable layer is also deleted. The underlying image remains unchanged.
 
 Because each container has its own writable container layer, and all changes are stored in this container layer, multiple containers can share access to the same underlying image and yet have their own data state. The diagram below shows multiple containers sharing the same Ubuntu 15.04 image.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Containers sharing the same image](https://docs.docker.com/engine/storage/drivers/images/sharing-layers.webp)
+[](https://docs.docker.com/engine/storage/drivers/images/sharing-layers.webp?w=600&h=300)
 
 Docker uses storage drivers to manage the contents of the image layers and the writable container layer. Each storage driver handles the implementation differently, but all drivers use stackable image layers and the copy-on-write (CoW) strategy.
 
@@ -65,7 +36,7 @@ Docker uses storage drivers to manage the contents of the image layers and the w
 >
 > Use Docker volumes if you need multiple containers to have shared access to the exact same data. Refer to the [volumes section](https://docs.docker.com/engine/storage/volumes/) to learn about volumes.
 
-## [Container size on disk](#container-size-on-disk) {#container-size-on-disk .scroll-mt-20 .flex .items-center .gap-2}
+## [Container size on disk](#container-size-on-disk) {#container-size-on-disk .flex .items-center .gap-2}
 
 To view the approximate size of a running container, you can use the `docker ps -s` command. Two different columns relate to size.
 
@@ -76,17 +47,17 @@ The total disk space used by all of the running containers on disk is some combi
 
 This also doesn\'t count the following additional ways a container can take up disk space:
 
--   Disk space used for log files stored by the [logging-driver](https://docs.docker.com/engine/logging/). This can be non-trivial if your container generates a large amount of logging data and log rotation isn\'t configured.
+-   Disk space used for log files stored by the [logging-driver](https://docs.docker.com/engine/logging/) . This can be non-trivial if your container generates a large amount of logging data and log rotation isn\'t configured.
 -   Volumes and bind mounts used by the container.
 -   Disk space used for the container\'s configuration files, which are typically small.
 -   Memory written to disk (if swapping is enabled).
 -   Checkpoints, if you\'re using the experimental checkpoint/restore feature.
 
-## [The copy-on-write (CoW) strategy](#the-copy-on-write-cow-strategy) {#the-copy-on-write-cow-strategy .scroll-mt-20 .flex .items-center .gap-2}
+## [The copy-on-write (CoW) strategy](#the-copy-on-write-cow-strategy) {#the-copy-on-write-cow-strategy .flex .items-center .gap-2}
 
 Copy-on-write is a strategy of sharing and copying files for maximum efficiency. If a file or directory exists in a lower layer within the image, and another layer (including the writable layer) needs read access to it, it just uses the existing file. The first time another layer needs to modify the file (when building the image or running the container), the file is copied into that layer and modified. This minimizes I/O and the size of each of the subsequent layers. These advantages are explained in more depth below.
 
-### [Sharing promotes smaller images](#sharing-promotes-smaller-images) {#sharing-promotes-smaller-images .scroll-mt-20 .flex .items-center .gap-2}
+### [Sharing promotes smaller images](#sharing-promotes-smaller-images) {#sharing-promotes-smaller-images .flex .items-center .gap-2}
 
 When you use `docker pull` to pull down an image from a repository, or when you create a container from an image that doesn\'t yet exist locally, each layer is pulled down separately, and stored in Docker\'s local storage area, which is usually `/var/lib/docker/` on Linux hosts. You can see these layers being pulled in this example:
 
@@ -268,9 +239,9 @@ If you build images from the two Dockerfiles, you can use `docker image ls` and 
     >
     > Format output of Docker commands with the `--format` option.
     >
-    > The examples above use the `docker image inspect` command with the `--format` option to view the layer IDs, formatted as a JSON array. The `--format` option on Docker commands can be a powerful feature that allows you to extract and format specific information from the output, without requiring additional tools such as `awk` or `sed`. To learn more about formatting the output of docker commands using the `--format` flag, refer to the [format command and log output section](https://docs.docker.com/engine/cli/formatting/). We also pretty-printed the JSON output using the [`jq` utility](https://stedolan.github.io/jq/) for readability.
+    > The examples above use the `docker image inspect` command with the `--format` option to view the layer IDs, formatted as a JSON array. The `--format` option on Docker commands can be a powerful feature that allows you to extract and format specific information from the output, without requiring additional tools such as `awk` or `sed`. To learn more about formatting the output of docker commands using the `--format` flag, refer to the [format command and log output section](https://docs.docker.com/engine/cli/formatting/) . We also pretty-printed the JSON output using the [`jq` utility](https://stedolan.github.io/jq/) for readability.
 
-### [Copying makes containers efficient](#copying-makes-containers-efficient) {#copying-makes-containers-efficient .scroll-mt-20 .flex .items-center .gap-2}
+### [Copying makes containers efficient](#copying-makes-containers-efficient) {#copying-makes-containers-efficient .flex .items-center .gap-2}
 
 When you start a container, a thin writable container layer is added on top of the other layers. Any changes the container makes to the filesystem are stored here. Any files the container doesn\'t change don\'t get copied to this writable layer. This means that the writable layer is as small as possible.
 
@@ -327,6 +298,8 @@ To verify the way that copy-on-write works, the following procedure spins up 5 c
 
     The output above shows that all containers share the image\'s read-only layers (7.75MB), but no data was written to the container\'s filesystem, so no additional storage is used for the containers.
 
+    Advanced: metadata and logs storage used for containers
+
     > Note
     >
     > This step requires a Linux machine, and doesn\'t work on Docker Desktop, as it requires access to the Docker Daemon\'s file storage.
@@ -372,7 +345,7 @@ The previous examples illustrate how copy-on-write filesystems help make contain
 
 If Docker had to make an entire copy of the underlying image stack each time it created a new container, container creation times and disk space used would be significantly increased. This would be similar to the way that virtual machines work, with one or more virtual disks per virtual machine. The [`vfs` storage](https://docs.docker.com/engine/storage/drivers/vfs-driver/) doesn\'t provide a CoW filesystem or other optimizations. When using this storage driver, a full copy of the image\'s data is created for each container.
 
-## [Related information](#related-information) {#related-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Related information](#related-information) {#related-information .flex .items-center .gap-2}
 
 -   [Volumes](https://docs.docker.com/engine/storage/volumes/)
 -   [Select a storage driver](https://docs.docker.com/engine/storage/drivers/select-storage-driver/)

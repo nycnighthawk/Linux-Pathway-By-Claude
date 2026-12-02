@@ -1,5 +1,5 @@
 ---
-{"title": "Appendix M: Document Links and Recommended Reading", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/appendix-m--document-links-and-recommended-reading", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Appendix M: Document Links and Recommended Reading", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/appendix-m--document-links-and-recommended-reading", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Appendix M: Document Links and Recommended Reading
@@ -200,6 +200,8 @@ Microsoft, Active Directory, BitLocker, Hyper-V, Internet Explorer, Windows Vist
 The example companies, organizations, products, domain names, e-mail addresses, logos, people, places, and events depicted herein are fictitious. No association with any real company, organization, product, domain name, e-mail address, logo, person, place, or event is intended or should be inferred.
 
 2013 Microsoft Corporation. All rights reserved.
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

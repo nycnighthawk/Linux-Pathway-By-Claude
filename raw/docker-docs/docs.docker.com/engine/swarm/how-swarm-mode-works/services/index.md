@@ -1,14 +1,6 @@
 ---
-{"title": "How services work", "url": "https://docs.docker.com/engine/swarm/how-swarm-mode-works/services/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "How services work", "url": "https://docs.docker.com/engine/swarm/how-swarm-mode-works/services/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# How services work {#how-services-work pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 To deploy an application image when Docker Engine is in Swarm mode, you create a service. Frequently a service is the image for a microservice within the context of some larger application. Examples of services might include an HTTP server, a database, or any other type of executable program that you wish to run in a distributed environment.
 
@@ -20,19 +12,17 @@ When you create a service, you specify which container image to use and which co
 -   A rolling update policy
 -   The number of replicas of the image to run in the swarm
 
-## [Services, tasks, and containers](#services-tasks-and-containers) {#services-tasks-and-containers .scroll-mt-20 .flex .items-center .gap-2}
+## [Services, tasks, and containers](#services-tasks-and-containers) {#services-tasks-and-containers .flex .items-center .gap-2}
 
 When you deploy the service to the swarm, the swarm manager accepts your service definition as the desired state for the service. Then it schedules the service on nodes in the swarm as one or more replica tasks. The tasks run independently of each other on nodes in the swarm.
 
 For example, imagine you want to load balance between three instances of an HTTP listener. The diagram below shows an HTTP listener service with three replicas. Each of the three instances of the listener is a task in the swarm.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![HTTP listener service with three replicas](https://docs.docker.com/engine/swarm/images/services-diagram.webp)
+[](https://docs.docker.com/engine/swarm/images/services-diagram.webp?w=550)
 
 A container is an isolated process. In the Swarm mode model, each task invokes exactly one container. A task is analogous to a "slot" where the scheduler places a container. Once the container is live, the scheduler recognizes that the task is in a running state. If the container fails health checks or terminates, the task terminates.
 
-## [Tasks and scheduling](#tasks-and-scheduling) {#tasks-and-scheduling .scroll-mt-20 .flex .items-center .gap-2}
+## [Tasks and scheduling](#tasks-and-scheduling) {#tasks-and-scheduling .flex .items-center .gap-2}
 
 A task is the atomic unit of scheduling within a swarm. When you declare a desired service state by creating or updating a service, the orchestrator realizes the desired state by scheduling tasks. For instance, you define a service that instructs the orchestrator to keep three instances of an HTTP listener running at all times. The orchestrator responds by creating three tasks. Each task is a slot that the scheduler fills by spawning a container. The container is the instantiation of the task. If an HTTP listener task subsequently fails its health check or crashes, the orchestrator creates a new replica task that spawns a new container.
 
@@ -42,11 +32,9 @@ The underlying logic of Docker\'s Swarm mode is a general purpose scheduler and 
 
 The diagram below shows how Swarm mode accepts service create requests and schedules tasks to worker nodes.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
+[](https://docs.docker.com/engine/swarm/images/service-lifecycle.webp?w=700)
 
-![Services flow](https://docs.docker.com/engine/swarm/images/service-lifecycle.webp)
-
-### [Pending services](#pending-services) {#pending-services .scroll-mt-20 .flex .items-center .gap-2}
+### [Pending services](#pending-services) {#pending-services .flex .items-center .gap-2}
 
 A service may be configured in such a way that no node currently in the swarm can run its tasks. In this case, the service remains in state `pending`. Here are a few examples of when a service might remain in state `pending`.
 
@@ -62,7 +50,7 @@ A service may be configured in such a way that no node currently in the swarm ca
 
 This behavior illustrates that the requirements and configuration of your tasks are not tightly tied to the current state of the swarm. As the administrator of a swarm, you declare the desired state of your swarm, and the manager works with the nodes in the swarm to create that state. You do not need to micro-manage the tasks on the swarm.
 
-## [Replicated and global services](#replicated-and-global-services) {#replicated-and-global-services .scroll-mt-20 .flex .items-center .gap-2}
+## [Replicated and global services](#replicated-and-global-services) {#replicated-and-global-services .flex .items-center .gap-2}
 
 There are two types of service deployments, replicated and global.
 
@@ -72,11 +60,9 @@ A global service is a service that runs one task on every node. There is no pre-
 
 The diagram below shows a three-service replica in gray and a global service in black.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
+[](https://docs.docker.com/engine/swarm/images/replicated-vs-global.webp?w=450)
 
-![Global vs replicated services](https://docs.docker.com/engine/swarm/images/replicated-vs-global.webp)
-
-## [Learn more](#learn-more) {#learn-more .scroll-mt-20 .flex .items-center .gap-2}
+## [Learn more](#learn-more) {#learn-more .flex .items-center .gap-2}
 
 -   Read about how Swarm mode [nodes](https://docs.docker.com/engine/swarm/how-swarm-mode-works/nodes/) work.
 -   Learn how [PKI](https://docs.docker.com/engine/swarm/how-swarm-mode-works/pki/) works in Swarm mode.

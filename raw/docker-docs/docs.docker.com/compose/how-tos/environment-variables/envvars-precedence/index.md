@@ -1,14 +1,6 @@
 ---
-{"title": "Environment variables precedence in Docker Compose", "url": "https://docs.docker.com/compose/how-tos/environment-variables/envvars-precedence/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Environment variables precedence in Docker Compose", "url": "https://docs.docker.com/compose/how-tos/environment-variables/envvars-precedence/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Environment variables precedence in Docker Compose {#environment-variables-precedence-in-docker-compose pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 When the same environment variable is set in multiple sources, Docker Compose follows a precedence rule to determine the value for that variable in your container\'s environment.
 
@@ -16,17 +8,17 @@ This page explains how Docker Compose determines the final value of an environme
 
 The order of precedence (highest to lowest) is as follows:
 
-1.  Set using [`docker compose run -e` in the CLI](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/#set-environment-variables-with-docker-compose-run---env).
-2.  Set with either the `environment` or `env_file` attribute but with the value interpolated from your [shell](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/#substitute-from-the-shell) or an environment file. (either your default [`.env` file](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/#env-file), or with the [`--env-file` argument](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/#substitute-with---env-file) in the CLI).
+1.  Set using [`docker compose run -e` in the CLI](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/#set-environment-variables-with-docker-compose-run---env) .
+2.  Set with either the `environment` or `env_file` attribute but with the value interpolated from your [shell](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/#substitute-from-the-shell) or an environment file. (either your default [`.env` file](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/#env-file) , or with the [`--env-file` argument](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/#substitute-with---env-file) in the CLI).
 3.  Set using just the [`environment` attribute](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/#use-the-environment-attribute) in the Compose file.
 4.  Use of the [`env_file` attribute](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/#use-the-env_file-attribute) in the Compose file.
-5.  Set in a container image in the [ENV directive](https://docs.docker.com/reference/dockerfile/#env). Having any `ARG` or `ENV` setting in a `Dockerfile` evaluates only if there is no Docker Compose entry for `environment`, `env_file` or `run --env`.
+5.  Set in a container image in the [ENV directive](https://docs.docker.com/reference/dockerfile/#env) . Having any `ARG` or `ENV` setting in a `Dockerfile` evaluates only if there is no Docker Compose entry for `environment`, `env_file` or `run --env`.
 
 > Note
 >
-> When `--env-file` is not set, Compose may load up to two `.env` files. It first loads one from the project directory (determined by `--project-directory` if set, otherwise the directory of the first `-f`/`--file` Compose file, otherwise `PWD`). If that file sets `COMPOSE_FILE` to a path in a different directory, Compose loads a second `.env` file from that directory with lower precedence. For more information, see [local `.env` file versus project directory `.env` file](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/#local-env-file-versus-project-directory-env-file).
+> When `--env-file` is not set, Compose may load up to two `.env` files. It first loads one from the project directory (determined by `--project-directory` if set, otherwise the directory of the first `-f`/`--file` Compose file, otherwise `PWD`). If that file sets `COMPOSE_FILE` to a path in a different directory, Compose loads a second `.env` file from that directory with lower precedence. For more information, see [local `.env` file versus project directory `.env` file](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/#local-env-file-versus-project-directory-env-file) .
 
-## [Simple example](#simple-example) {#simple-example .scroll-mt-20 .flex .items-center .gap-2}
+## [Simple example](#simple-example) {#simple-example .flex .items-center .gap-2}
 
 In the following example, a different value for the same environment variable in an `.env` file and with the `environment` attribute in the Compose file:
 
@@ -51,11 +43,11 @@ $ docker compose run webapp env | grep NODE_ENV
 NODE_ENV=production
 ```
 
-## [Advanced example](#advanced-example) {#advanced-example .scroll-mt-20 .flex .items-center .gap-2}
+## [Advanced example](#advanced-example) {#advanced-example .flex .items-center .gap-2}
 
 The following table uses `VALUE`, an environment variable defining the version for an image, as an example.
 
-### [How the table works](#how-the-table-works) {#how-the-table-works .scroll-mt-20 .flex .items-center .gap-2}
+### [How the table works](#how-the-table-works) {#how-the-table-works .flex .items-center .gap-2}
 
 Each column represents a context from where you can set a value, or substitute in a value for `VALUE`.
 
@@ -81,7 +73,7 @@ Each row represents a combination of contexts where `VALUE` is set, substituted,
    14    `--env VALUE=1.8`               \-                  `VALUE=1.6`        `VALUE=1.5`        `VALUE=1.4`        `VALUE=1.3`   **`VALUE=1.8`**
    15    `--env VALUE=1.8`           `VALUE=1.7`             `VALUE=1.6`        `VALUE=1.5`        `VALUE=1.4`        `VALUE=1.3`   **`VALUE=1.8`**
 
-### [Understanding precedence results](#understanding-precedence-results) {#understanding-precedence-results .scroll-mt-20 .flex .items-center .gap-2}
+### [Understanding precedence results](#understanding-precedence-results) {#understanding-precedence-results .flex .items-center .gap-2}
 
 Result 1: The local environment takes precedence, but the Compose file is not set to replicate this inside the container, so no such variable is set.
 
@@ -109,7 +101,7 @@ Result 12: The `--env` flag has higher precedence than the `environment` and `en
 
 Results 13 to 15: The `--env` flag has higher precedence than the `environment` and `env_file` attributes and so sets the value.
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 -   [Set environment variables in Compose](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/)
 -   [Use variable interpolation in Compose files](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/)

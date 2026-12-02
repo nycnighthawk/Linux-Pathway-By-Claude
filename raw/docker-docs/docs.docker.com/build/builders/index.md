@@ -1,28 +1,20 @@
 ---
-{"title": "Builders", "url": "https://docs.docker.com/build/builders/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Builders", "url": "https://docs.docker.com/build/builders/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Builders {#builders pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 A builder is a BuildKit daemon that you can use to run your builds. BuildKit is the build engine that solves the build steps in a Dockerfile to produce a container image or other artifacts.
 
 You can create and manage builders, inspect them, and even connect to builders running remotely. You interact with builders using the Docker CLI.
 
-## [Default builder](#default-builder) {#default-builder .scroll-mt-20 .flex .items-center .gap-2}
+## [Default builder](#default-builder) {#default-builder .flex .items-center .gap-2}
 
 Docker Engine automatically creates a builder that becomes the default backend for your builds. This builder uses the BuildKit library bundled with the daemon. This builder requires no configuration.
 
-The default builder is directly bound to the Docker daemon and its [context](https://docs.docker.com/engine/manage-resources/contexts/). If you change the Docker context, your `default` builder refers to the new Docker context.
+The default builder is directly bound to the Docker daemon and its [context](https://docs.docker.com/engine/manage-resources/contexts/) . If you change the Docker context, your `default` builder refers to the new Docker context.
 
-## [Build drivers](#build-drivers) {#build-drivers .scroll-mt-20 .flex .items-center .gap-2}
+## [Build drivers](#build-drivers) {#build-drivers .flex .items-center .gap-2}
 
-Buildx implements a concept of [build drivers](https://docs.docker.com/build/builders/drivers/) to refer to different builder configurations. The default builder created by the daemon uses the [`docker` driver](https://docs.docker.com/build/builders/drivers/docker/).
+Buildx implements a concept of [build drivers](https://docs.docker.com/build/builders/drivers/) to refer to different builder configurations. The default builder created by the daemon uses the [`docker` driver](https://docs.docker.com/build/builders/drivers/docker/) .
 
 Buildx supports the following build drivers:
 
@@ -31,11 +23,11 @@ Buildx supports the following build drivers:
 -   `kubernetes`: creates BuildKit pods in a Kubernetes cluster.
 -   `remote`: connects directly to a manually managed BuildKit daemon.
 
-## [Selected builder](#selected-builder) {#selected-builder .scroll-mt-20 .flex .items-center .gap-2}
+## [Selected builder](#selected-builder) {#selected-builder .flex .items-center .gap-2}
 
 Selected builder refers to the builder that\'s used by default when you run build commands.
 
-When you run a build, or interact with builders in some way using the CLI, you can use the optional `--builder` flag, or the `BUILDX_BUILDER` [environment variable](https://docs.docker.com/build/building/variables/#buildx_builder), to specify a builder by name. If you don\'t specify a builder, the selected builder is used.
+When you run a build, or interact with builders in some way using the CLI, you can use the optional `--builder` flag, or the `BUILDX_BUILDER` [environment variable](https://docs.docker.com/build/building/variables/#buildx_builder) , to specify a builder by name. If you don\'t specify a builder, the selected builder is used.
 
 Use the `docker buildx ls` command to see the available builder instances. The asterisk (`*`) next to a builder name indicates the selected builder.
 
@@ -48,13 +40,13 @@ my_builder      docker-container
   my_builder0   default              running  v0.11.6  linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/386
 ```
 
-### [Select a different builder](#select-a-different-builder) {#select-a-different-builder .scroll-mt-20 .flex .items-center .gap-2}
+### [Select a different builder](#select-a-different-builder) {#select-a-different-builder .flex .items-center .gap-2}
 
 To switch between builders, use the `docker buildx use <name>` command.
 
 After running this command, the builder you specify is automatically selected when you invoke builds.
 
-### [Difference between `docker build` and `docker buildx build`](#difference-between-docker-build-and-docker-buildx-build) {#difference-between-docker-build-and-docker-buildx-build .scroll-mt-20 .flex .items-center .gap-2}
+### [Difference between `docker build` and `docker buildx build`](#difference-between-docker-build-and-docker-buildx-build) {#difference-between-docker-build-and-docker-buildx-build .flex .items-center .gap-2}
 
 Even though `docker build` is an alias for `docker buildx build`, there are subtle differences between the two commands. With Buildx, the build client and the daemon (BuildKit) are decoupled. This means you can use multiple builders from a single client, even remote ones.
 
@@ -76,7 +68,7 @@ To use the `docker build` command with a non-default builder, you must either sp
 
 In general, we recommend that you use the `docker buildx build` command when you want to use custom builders. This ensures that your [selected builder](#selected-builder) configuration is interpreted correctly.
 
-## [Additional information](#additional-information) {#additional-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Additional information](#additional-information) {#additional-information .flex .items-center .gap-2}
 
 -   For information about how to interact with and manage builders, see [Manage builders](https://docs.docker.com/build/builders/manage/)
 -   To learn about different types of builders, see [Build drivers](https://docs.docker.com/build/builders/drivers/)

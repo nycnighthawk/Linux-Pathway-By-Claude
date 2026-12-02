@@ -1,5 +1,5 @@
 ---
-{"title": "Active Directory Forest Recovery - Prerequisites", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-prerequisites", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Active Directory Forest Recovery - Prerequisites", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-prerequisites", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Active Directory Forest Recovery - Prerequisites
@@ -82,6 +82,8 @@ You should have backed up and restored AD DS and SYSVOL in a lab environment on 
 -   [AD Forest Recovery - Redeploy remaining DCs](ad-forest-recovery-restore-additional-dcs)
 -   [AD Forest Recovery - Virtualization](ad-forest-recovery-virtualization)
 -   [AD Forest Recovery - Cleanup](ad-forest-recovery-cleanup)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

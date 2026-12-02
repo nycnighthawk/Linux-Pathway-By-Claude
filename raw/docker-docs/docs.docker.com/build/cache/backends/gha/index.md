@@ -1,22 +1,14 @@
 ---
-{"title": "GitHub Actions cache", "url": "https://docs.docker.com/build/cache/backends/gha/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "GitHub Actions cache", "url": "https://docs.docker.com/build/cache/backends/gha/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# GitHub Actions cache {#github-actions-cache pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Availability: Experimental
 
-The GitHub Actions cache utilizes the [GitHub-provided Action\'s cache](https://github.com/actions/cache) or other cache services supporting the GitHub Actions cache protocol. This is the recommended cache to use inside your GitHub Actions workflows, as long as your use case falls within the [size and usage limits set by GitHub](https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows#usage-limits-and-eviction-policy).
+The GitHub Actions cache utilizes the [GitHub-provided Action\'s cache](https://github.com/actions/cache) or other cache services supporting the GitHub Actions cache protocol. This is the recommended cache to use inside your GitHub Actions workflows, as long as your use case falls within the [size and usage limits set by GitHub](https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows#usage-limits-and-eviction-policy) .
 
 This cache storage backend works with the default `docker` driver only when the [containerd image store](https://docs.docker.com/desktop/features/containerd/) is enabled. If the containerd image store isn\'t enabled, use a different driver. See [Build drivers](https://docs.docker.com/build/builders/drivers/) for more information.
 
-## [Synopsis](#synopsis) {#synopsis .scroll-mt-20 .flex .items-center .gap-2}
+## [Synopsis](#synopsis) {#synopsis .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 $ docker buildx build --push -t <registry>/<image> \
@@ -27,23 +19,23 @@ $ docker buildx build --push -t <registry>/<image> \
 The following table describes the available CSV parameters that you can pass to `--cache-to` and `--cache-from`.
 
   Name             Option                    Type          Default                                          Description
-  ---------------- ------------------------- ------------- ------------------------------------------------ -----------------------------------------------------------------------------------------------------
-  `url`            `cache-to`,`cache-from`   String        `$ACTIONS_CACHE_URL` or `$ACTIONS_RESULTS_URL`   Cache server URL, see [authentication](#authentication) and [version](#version).
-  `url_v2`         `cache-to`,`cache-from`   String        `$ACTIONS_RESULTS_URL`                           Cache v2 server URL, see [authentication](#authentication).
-  `token`          `cache-to`,`cache-from`   String        `$ACTIONS_RUNTIME_TOKEN`                         Access token, see [authentication](#authentication).
+  ---------------- ------------------------- ------------- ------------------------------------------------ ------------------------------------------------------------------------------------------------------
+  `url`            `cache-to`,`cache-from`   String        `$ACTIONS_CACHE_URL` or `$ACTIONS_RESULTS_URL`   Cache server URL, see [authentication](#authentication) and [version](#version) .
+  `url_v2`         `cache-to`,`cache-from`   String        `$ACTIONS_RESULTS_URL`                           Cache v2 server URL, see [authentication](#authentication) .
+  `token`          `cache-to`,`cache-from`   String        `$ACTIONS_RUNTIME_TOKEN`                         Access token, see [authentication](#authentication) .
   `scope`          `cache-to`,`cache-from`   String        `buildkit`                                       Which scope cache object belongs to, see [scope](#scope)
-  `mode`           `cache-to`                `min`,`max`   `min`                                            Cache layers to export, see [cache mode](https://docs.docker.com/build/cache/backends/#cache-mode).
+  `mode`           `cache-to`                `min`,`max`   `min`                                            Cache layers to export, see [cache mode](https://docs.docker.com/build/cache/backends/#cache-mode) .
   `ignore-error`   `cache-to`                Boolean       `false`                                          Ignore errors caused by failed cache exports.
   `timeout`        `cache-to`,`cache-from`   String        `10m`                                            Max duration for importing or exporting cache before it\'s timed out.
   `repository`     `cache-to`                String                                                         GitHub repository used for cache storage.
   `ghtoken`        `cache-to`                String                                                         GitHub token required for accessing the GitHub API.
   `version`        `cache-to`,`cache-from`   String        Inferred from the cache server URL               Selects GitHub Actions cache version, see [version](#version)
 
-## [Authentication](#authentication) {#authentication .scroll-mt-20 .flex .items-center .gap-2}
+## [Authentication](#authentication) {#authentication .flex .items-center .gap-2}
 
-If the `url`, `url_v2` or `token` parameters are left unspecified, the `gha` cache backend will fall back to using environment variables. If you invoke the `docker buildx` command manually from an inline step, then the variables must be manually exposed. Consider using the [`crazy-max/ghaction-github-runtime`](https://github.com/crazy-max/ghaction-github-runtime), GitHub Action as a helper for exposing the variables.
+If the `url`, `url_v2` or `token` parameters are left unspecified, the `gha` cache backend will fall back to using environment variables. If you invoke the `docker buildx` command manually from an inline step, then the variables must be manually exposed. Consider using the [`crazy-max/ghaction-github-runtime`](https://github.com/crazy-max/ghaction-github-runtime) , GitHub Action as a helper for exposing the variables.
 
-## [Scope](#scope) {#scope .scroll-mt-20 .flex .items-center .gap-2}
+## [Scope](#scope) {#scope .flex .items-center .gap-2}
 
 Scope is a key used to identify the cache object. By default, it is set to `buildkit`. If you build multiple images, each build will overwrite the cache of the previous, leaving only the final cache.
 
@@ -58,11 +50,11 @@ $ docker buildx build --push -t <registry>/<image2> \
   --cache-from type=gha,url=...,token=...,scope=image2 .
 ```
 
-GitHub\'s [cache access restrictions](https://docs.github.com/en/actions/advanced-guides/caching-dependencies-to-speed-up-workflows#restrictions-for-accessing-a-cache), still apply. Only the cache for the current branch, the base branch and the default branch is accessible by a workflow.
+GitHub\'s [cache access restrictions](https://docs.github.com/en/actions/advanced-guides/caching-dependencies-to-speed-up-workflows#restrictions-for-accessing-a-cache) , still apply. Only the cache for the current branch, the base branch and the default branch is accessible by a workflow.
 
 Cache writes also depend on the workflow\'s cache access. Some events receive read-only access in the default-branch context. See [Cache write restrictions](https://docs.docker.com/build/ci/github-actions/cache/#cache-write-restrictions) for affected triggers and how to configure cache imports and exports.
 
-## [Version](#version) {#version .scroll-mt-20 .flex .items-center .gap-2}
+## [Version](#version) {#version .flex .items-center .gap-2}
 
 If you set `version` explicitly, BuildKit uses that version. Otherwise it selects the version from the cache server URL:
 
@@ -73,9 +65,9 @@ Inside a workflow, Buildx fills unspecified URL parameters from the environment.
 
 Only one URL applies to a build. With v2, BuildKit uses `url_v2`, falling back to `url` when `url_v2` isn\'t set. With v1, it uses `url`.
 
-### [Using `docker/build-push-action`](#using-dockerbuild-push-action) {#using-dockerbuild-push-action .scroll-mt-20 .flex .items-center .gap-2}
+### [Using `docker/build-push-action`](#using-dockerbuild-push-action) {#using-dockerbuild-push-action .flex .items-center .gap-2}
 
-When using the [`docker/build-push-action`](https://github.com/docker/build-push-action), the `url` and `token` parameters are automatically populated. No need to manually specify them, or include any additional workarounds.
+When using the [`docker/build-push-action`](https://github.com/docker/build-push-action) , the `url` and `token` parameters are automatically populated. No need to manually specify them, or include any additional workarounds.
 
 For example:
 
@@ -90,7 +82,7 @@ For example:
     cache-to: type=gha,mode=max
 ```
 
-## [Avoid GitHub Actions cache API throttling](#avoid-github-actions-cache-api-throttling) {#avoid-github-actions-cache-api-throttling .scroll-mt-20 .flex .items-center .gap-2}
+## [Avoid GitHub Actions cache API throttling](#avoid-github-actions-cache-api-throttling) {#avoid-github-actions-cache-api-throttling .flex .items-center .gap-2}
 
 GitHub\'s [usage limits and eviction policy](https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows#usage-limits-and-eviction-policy) causes stale cache entries to be removed after a certain period of time. By default, the `gha` cache backend uses the GitHub Actions cache API to check the status of cache entries.
 
@@ -127,10 +119,10 @@ The `ghtoken` parameter is automatically set to the value of `secrets.GITHUB_TOK
     github-token: ${{ secrets.MY_CUSTOM_TOKEN }}
 ```
 
-## [Further reading](#further-reading) {#further-reading .scroll-mt-20 .flex .items-center .gap-2}
+## [Further reading](#further-reading) {#further-reading .flex .items-center .gap-2}
 
-For an introduction to caching see [Docker build cache](https://docs.docker.com/build/cache/).
+For an introduction to caching see [Docker build cache](https://docs.docker.com/build/cache/) .
 
-For more information on the `gha` cache backend, see the [BuildKit README](https://github.com/moby/buildkit#github-actions-cache-experimental).
+For more information on the `gha` cache backend, see the [BuildKit README](https://github.com/moby/buildkit#github-actions-cache-experimental) .
 
 For more information about using GitHub Actions with Docker, see [Introduction to GitHub Actions](https://docs.docker.com/build/ci/github-actions/)

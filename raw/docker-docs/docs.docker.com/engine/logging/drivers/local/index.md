@@ -1,14 +1,6 @@
 ---
-{"title": "Local file logging driver", "url": "https://docs.docker.com/engine/logging/drivers/local/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Local file logging driver", "url": "https://docs.docker.com/engine/logging/drivers/local/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Local file logging driver {#local-file-logging-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 The `local` logging driver captures output from container\'s stdout/stderr and writes them to an internal storage that\'s optimized for performance and disk use.
 
@@ -18,13 +10,13 @@ By default, the `local` driver preserves 100MB of log messages per container and
 >
 > The `local` logging driver uses file-based storage. These files are designed to be exclusively accessed by the Docker daemon. Interacting with these files with external tools may interfere with Docker\'s logging system and result in unexpected behavior, and should be avoided.
 
-## [Usage](#usage) {#usage .scroll-mt-20 .flex .items-center .gap-2}
+## [Usage](#usage) {#usage .flex .items-center .gap-2}
 
-To use the `local` driver as the default logging driver, set the `log-driver` and `log-opt` keys to appropriate values in the `daemon.json` file. For more about configuring Docker using `daemon.json`, see [daemon.json](https://docs.docker.com/reference/cli/dockerd/#daemon-configuration-file).
+To use the `local` driver as the default logging driver, set the `log-driver` and `log-opt` keys to appropriate values in the `daemon.json` file. For more about configuring Docker using `daemon.json`, see [daemon.json](https://docs.docker.com/reference/cli/dockerd/#daemon-configuration-file) .
 
 > Note
 >
-> If you\'re using Docker Desktop, edit the daemon configuration through the Docker Desktop Dashboard. Open **Settings** and select **Docker Engine**. For details, see [Docker Engine settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/#docker-engine).
+> If you\'re using Docker Desktop, edit the daemon configuration through the Docker Desktop Dashboard. Open **Settings** and select **Docker Engine**. For details, see [Docker Engine settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/#docker-engine) .
 
 The following example sets the log driver to `local` and sets the `max-size` option.
 
@@ -49,7 +41,7 @@ $ docker run \
 
 Note that `local` is a bash reserved keyword, so you may need to quote it in scripts.
 
-### [Options](#options) {#options .scroll-mt-20 .flex .items-center .gap-2}
+### [Options](#options) {#options .flex .items-center .gap-2}
 
 The `local` logging driver supports the following logging options:
 
@@ -59,7 +51,7 @@ The `local` logging driver supports the following logging options:
   `max-file`   The maximum number of log files that can be present. If rolling the logs creates excess files, the oldest file is removed. A positive integer. Defaults to 5.   `--log-opt max-file=3`
   `compress`   Toggle compression of rotated log files. Enabled by default.                                                                                                    `--log-opt compress=false`
 
-### [Examples](#examples) {#examples .scroll-mt-20 .flex .items-center .gap-2}
+### [Examples](#examples) {#examples .flex .items-center .gap-2}
 
 This example starts an `alpine` container which can have a maximum of 3 log files no larger than 10 megabytes each.
 

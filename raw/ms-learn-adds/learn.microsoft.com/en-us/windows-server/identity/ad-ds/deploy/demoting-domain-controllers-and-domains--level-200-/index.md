@@ -1,5 +1,5 @@
 ---
-{"title": "Demote domain controllers and domains", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/demoting-domain-controllers-and-domains--level-200-", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Demote domain controllers and domains", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/demoting-domain-controllers-and-domains--level-200-", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Demote domain controllers and domains

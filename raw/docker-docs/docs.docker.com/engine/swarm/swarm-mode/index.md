@@ -1,29 +1,21 @@
 ---
-{"title": "Run Docker Engine in swarm mode", "url": "https://docs.docker.com/engine/swarm/swarm-mode/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Run Docker Engine in swarm mode", "url": "https://docs.docker.com/engine/swarm/swarm-mode/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Run Docker Engine in swarm mode {#run-docker-engine-in-swarm-mode pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 When you first install and start working with Docker Engine, Swarm mode is disabled by default. When you enable Swarm mode, you work with the concept of services managed through the `docker service` command.
 
 There are two ways to run the engine in Swarm mode:
 
 -   Create a new swarm, covered in this article.
--   [Join an existing swarm](https://docs.docker.com/engine/swarm/join-nodes/).
+-   [Join an existing swarm](https://docs.docker.com/engine/swarm/join-nodes/) .
 
 When you run the engine in Swarm mode on your local machine, you can create and test services based upon images you\'ve created or other available images. In your production environment, Swarm mode provides a fault-tolerant platform with cluster management features to keep your services running and available.
 
 These instructions assume you have installed the Docker Engine on a machine to serve as a manager node in your swarm.
 
-If you haven\'t already, read through the [Swarm mode key concepts](https://docs.docker.com/engine/swarm/key-concepts/) and try the [Swarm mode tutorial](https://docs.docker.com/engine/swarm/swarm-tutorial/).
+If you haven\'t already, read through the [Swarm mode key concepts](https://docs.docker.com/engine/swarm/key-concepts/) and try the [Swarm mode tutorial](https://docs.docker.com/engine/swarm/swarm-tutorial/) .
 
-## [Create a swarm](#create-a-swarm) {#create-a-swarm .scroll-mt-20 .flex .items-center .gap-2}
+## [Create a swarm](#create-a-swarm) {#create-a-swarm .flex .items-center .gap-2}
 
 When you run the command to create a swarm, Docker Engine starts running in Swarm mode.
 
@@ -56,7 +48,7 @@ To add a worker to this swarm, run the following command:
 To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
 ```
 
-### [Configuring default address pools](#configuring-default-address-pools) {#configuring-default-address-pools .scroll-mt-20 .flex .items-center .gap-2}
+### [Configuring default address pools](#configuring-default-address-pools) {#configuring-default-address-pools .flex .items-center .gap-2}
 
 By default Swarm mode uses a default address pool `10.0.0.0/8` for global scope (overlay) networks. Every network that does not have a subnet specified will have a subnet sequentially allocated from this pool. In some circumstances it may be desirable to use a different default IP address pool for networks.
 
@@ -93,7 +85,7 @@ Refer to the following pages for more information:
 -   [Swarm networking](https://docs.docker.com/engine/swarm/networking/) for more information about the default address pool usage
 -   `docker swarm init` [CLI reference](/reference/cli/docker/swarm/init/) for more detail on the `--default-addr-pool` flag.
 
-### [Configure the advertise address](#configure-the-advertise-address) {#configure-the-advertise-address .scroll-mt-20 .flex .items-center .gap-2}
+### [Configure the advertise address](#configure-the-advertise-address) {#configure-the-advertise-address .flex .items-center .gap-2}
 
 Manager nodes use an advertise address to allow other nodes in the swarm access to the Swarmkit API and overlay networking. The other nodes on the swarm must be able to access the manager node on its advertise address.
 
@@ -107,7 +99,7 @@ You must also specify the `--advertise-addr` if the address where other nodes re
 
 Refer to the `docker swarm init` [CLI reference](/reference/cli/docker/swarm/init/) for more detail on the advertise address.
 
-### [View the join command or update a swarm join token](#view-the-join-command-or-update-a-swarm-join-token) {#view-the-join-command-or-update-a-swarm-join-token .scroll-mt-20 .flex .items-center .gap-2}
+### [View the join command or update a swarm join token](#view-the-join-command-or-update-a-swarm-join-token) {#view-the-join-command-or-update-a-swarm-join-token .flex .items-center .gap-2}
 
 Nodes require a secret token to join the swarm. The token for worker nodes is different from the token for manager nodes. Nodes only use the join-token at the moment they join the swarm. Rotating the join token after a node has already joined a swarm does not affect the node\'s swarm membership. Token rotation ensures an old token cannot be used by any new nodes attempting to join the swarm.
 
@@ -167,7 +159,7 @@ To add a worker to this swarm, run the following command:
     192.168.99.100:2377
 ```
 
-## [Learn more](#learn-more) {#learn-more .scroll-mt-20 .flex .items-center .gap-2}
+## [Learn more](#learn-more) {#learn-more .flex .items-center .gap-2}
 
 -   [Join nodes to a swarm](https://docs.docker.com/engine/swarm/join-nodes/)
 -   `swarm init` [command line reference](/reference/cli/docker/swarm/init/)

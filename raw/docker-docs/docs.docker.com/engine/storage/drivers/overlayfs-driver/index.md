@@ -1,14 +1,6 @@
 ---
-{"title": "OverlayFS storage driver", "url": "https://docs.docker.com/engine/storage/drivers/overlayfs-driver/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "OverlayFS storage driver", "url": "https://docs.docker.com/engine/storage/drivers/overlayfs-driver/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# OverlayFS storage driver {#overlayfs-storage-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 OverlayFS is a union filesystem.
 
@@ -16,13 +8,13 @@ This page refers to the Linux kernel driver as `OverlayFS` and to the Docker sto
 
 > Note
 >
-> This page covers the classic `overlay2` storage driver. For the `overlayfs` snapshotter used by the containerd image store, see [containerd image store](https://docs.docker.com/engine/storage/containerd/).
+> This page covers the classic `overlay2` storage driver. For the `overlayfs` snapshotter used by the containerd image store, see [containerd image store](https://docs.docker.com/engine/storage/containerd/) .
 
 > Note
 >
-> For `fuse-overlayfs` driver, check [Rootless mode documentation](https://docs.docker.com/engine/security/rootless/).
+> For `fuse-overlayfs` driver, check [Rootless mode documentation](https://docs.docker.com/engine/security/rootless/) .
 
-## [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
+## [Prerequisites](#prerequisites) {#prerequisites .flex .items-center .gap-2}
 
 The `overlay2` driver is supported if you meet the following prerequisites:
 
@@ -34,9 +26,9 @@ The `overlay2` driver is supported if you meet the following prerequisites:
 
 -   Changing the storage driver makes existing containers and images inaccessible on the local system. Use `docker save` to save any images you have built or push them to Docker Hub or a private registry before changing the storage driver, so that you don\'t need to re-create them later.
 
-## [Configure Docker with the `overlay2` storage driver](#configure-docker-with-the-overlay2-storage-driver) {#configure-docker-with-the-overlay2-storage-driver .scroll-mt-20 .flex .items-center .gap-2}
+## [Configure Docker with the `overlay2` storage driver](#configure-docker-with-the-overlay2-storage-driver) {#configure-docker-with-the-overlay2-storage-driver .flex .items-center .gap-2}
 
-Before following this procedure, you must first meet all the [prerequisites](#prerequisites).
+Before following this procedure, you must first meet all the [prerequisites](#prerequisites) .
 
 The following steps outline how to configure the `overlay2` storage driver.
 
@@ -88,13 +80,13 @@ Docker is now using the `overlay2` storage driver and has automatically created 
 
 Continue reading for details about how OverlayFS works within your Docker containers, as well as performance advice and information about limitations of its compatibility with different backing filesystems.
 
-## [How the `overlay2` driver works](#how-the-overlay2-driver-works) {#how-the-overlay2-driver-works .scroll-mt-20 .flex .items-center .gap-2}
+## [How the `overlay2` driver works](#how-the-overlay2-driver-works) {#how-the-overlay2-driver-works .flex .items-center .gap-2}
 
 OverlayFS layers two directories on a single Linux host and presents them as a single directory. These directories are called layers, and the unification process is referred to as a union mount. OverlayFS refers to the lower directory as `lowerdir` and the upper directory as `upperdir`. The unified view is exposed through its own directory called `merged`.
 
 The `overlay2` driver natively supports up to 128 lower OverlayFS layers. This capability provides better performance for layer-related Docker commands such as `docker build` and `docker commit`, and consumes fewer inodes on the backing filesystem.
 
-### [Image and container layers on-disk](#image-and-container-layers-on-disk) {#image-and-container-layers-on-disk .scroll-mt-20 .flex .items-center .gap-2}
+### [Image and container layers on-disk](#image-and-container-layers-on-disk) {#image-and-container-layers-on-disk .flex .items-center .gap-2}
 
 After downloading a five-layer image using `docker pull ubuntu`, you can see six directories under `/var/lib/docker/overlay2`.
 
@@ -175,15 +167,13 @@ The `rw` on the second line shows that the `overlay` mount is read-write.
 
 The following diagram shows how a Docker image and a Docker container are layered. The image layer is the `lowerdir` and the container layer is the `upperdir`. If the image has multiple layers, multiple `lowerdir` directories are used. The unified view is exposed through a directory called `merged` which is effectively the containers mount point.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![How Docker constructs map to OverlayFS constructs](https://docs.docker.com/engine/storage/drivers/images/overlay_constructs.webp)
+[](https://docs.docker.com/engine/storage/drivers/images/overlay_constructs.webp)
 
 Where the image layer and the container layer contain the same files, the container layer (`upperdir`) takes precedence and obscures the existence of the same files in the image layer.
 
 To create a container, the `overlay2` driver combines the directory representing the image\'s top layer plus a new directory for the container. The image\'s layers are the `lowerdirs` in the overlay and are read-only. The new directory for the container is the `upperdir` and is writable.
 
-### [Image and container layers on-disk (legacy overlay driver)](#image-and-container-layers-on-disk-legacy-overlay-driver) {#image-and-container-layers-on-disk-legacy-overlay-driver .scroll-mt-20 .flex .items-center .gap-2}
+### [Image and container layers on-disk (legacy overlay driver)](#image-and-container-layers-on-disk-legacy-overlay-driver) {#image-and-container-layers-on-disk-legacy-overlay-driver .flex .items-center .gap-2}
 
 The following `docker pull` command shows a Docker host downloading a Docker image comprising five layers.
 
@@ -202,7 +192,7 @@ Digest: sha256:46fb5d001b88ad904c5c732b086b596b92cfb4a4840a3abd0e35dbb6870585e4
 Status: Downloaded newer image for ubuntu:latest
 ```
 
-#### [The image layers](#the-image-layers) {#the-image-layers .scroll-mt-20 .flex .items-center .gap-2}
+#### [The image layers](#the-image-layers) {#the-image-layers .flex .items-center .gap-2}
 
 Each image layer has its own directory within `/var/lib/docker/overlay/`, which contains its contents, as shown in the following example. The image layer IDs don\'t correspond to the directory IDs.
 
@@ -233,7 +223,7 @@ $ ls -i /var/lib/docker/overlay2/55f1e14c361b90570df46371b20ce6d480c434981cbda5f
 19793696 /var/lib/docker/overlay2/55f1e14c361b90570df46371b20ce6d480c434981cbda5fd68c6ff61aa0a5358/root/bin/ls
 ```
 
-#### [The container layer](#the-container-layer) {#the-container-layer .scroll-mt-20 .flex .items-center .gap-2}
+#### [The container layer](#the-container-layer) {#the-container-layer .flex .items-center .gap-2}
 
 Containers also exist on-disk in the Docker host\'s filesystem under `/var/lib/docker/overlay/`. If you list a running container\'s subdirectory using the `ls -l` command, three directories and one file exist:
 
@@ -274,29 +264,29 @@ workdir=/var/lib/docker/overlay2/l/ec444863a55a.../work)
 
 The `rw` on the second line shows that the `overlay` mount is read-write.
 
-## [How container reads and writes work with `overlay2`](#how-container-reads-and-writes-work-with-overlay2) {#how-container-reads-and-writes-work-with-overlay2 .scroll-mt-20 .flex .items-center .gap-2}
+## [How container reads and writes work with `overlay2`](#how-container-reads-and-writes-work-with-overlay2) {#how-container-reads-and-writes-work-with-overlay2 .flex .items-center .gap-2}
 
-### [Reading files](#reading-files) {#reading-files .scroll-mt-20 .flex .items-center .gap-2}
+### [Reading files](#reading-files) {#reading-files .flex .items-center .gap-2}
 
 Consider three scenarios where a container opens a file for read access with overlay.
 
-#### [The file does not exist in the container layer](#the-file-does-not-exist-in-the-container-layer) {#the-file-does-not-exist-in-the-container-layer .scroll-mt-20 .flex .items-center .gap-2}
+#### [The file does not exist in the container layer](#the-file-does-not-exist-in-the-container-layer) {#the-file-does-not-exist-in-the-container-layer .flex .items-center .gap-2}
 
 If a container opens a file for read access and the file does not already exist in the container (`upperdir`) it is read from the image (`lowerdir`). This incurs very little performance overhead.
 
-#### [The file only exists in the container layer](#the-file-only-exists-in-the-container-layer) {#the-file-only-exists-in-the-container-layer .scroll-mt-20 .flex .items-center .gap-2}
+#### [The file only exists in the container layer](#the-file-only-exists-in-the-container-layer) {#the-file-only-exists-in-the-container-layer .flex .items-center .gap-2}
 
 If a container opens a file for read access and the file exists in the container (`upperdir`) and not in the image (`lowerdir`), it\'s read directly from the container.
 
-#### [The file exists in both the container layer and the image layer](#the-file-exists-in-both-the-container-layer-and-the-image-layer) {#the-file-exists-in-both-the-container-layer-and-the-image-layer .scroll-mt-20 .flex .items-center .gap-2}
+#### [The file exists in both the container layer and the image layer](#the-file-exists-in-both-the-container-layer-and-the-image-layer) {#the-file-exists-in-both-the-container-layer-and-the-image-layer .flex .items-center .gap-2}
 
 If a container opens a file for read access and the file exists in the image layer and the container layer, the file\'s version in the container layer is read. Files in the container layer (`upperdir`) obscure files with the same name in the image layer (`lowerdir`).
 
-### [Modifying files or directories](#modifying-files-or-directories) {#modifying-files-or-directories .scroll-mt-20 .flex .items-center .gap-2}
+### [Modifying files or directories](#modifying-files-or-directories) {#modifying-files-or-directories .flex .items-center .gap-2}
 
 Consider some scenarios where files in a container are modified.
 
-#### [Writing to a file for the first time](#writing-to-a-file-for-the-first-time) {#writing-to-a-file-for-the-first-time .scroll-mt-20 .flex .items-center .gap-2}
+#### [Writing to a file for the first time](#writing-to-a-file-for-the-first-time) {#writing-to-a-file-for-the-first-time .flex .items-center .gap-2}
 
 The first time a container writes to an existing file, that file does not exist in the container (`upperdir`). The `overlay2` driver performs a `copy_up` operation to copy the file from the image (`lowerdir`) to the container (`upperdir`). The container then writes the changes to the new copy of the file in the container layer.
 
@@ -306,41 +296,41 @@ However, OverlayFS works at the file level rather than the block level. This mea
 
 -   OverlayFS works with multiple layers. This means that performance can be impacted when searching for files in images with many layers.
 
-#### [Deleting files and directories](#deleting-files-and-directories) {#deleting-files-and-directories .scroll-mt-20 .flex .items-center .gap-2}
+#### [Deleting files and directories](#deleting-files-and-directories) {#deleting-files-and-directories .flex .items-center .gap-2}
 
 -   When a *file* is deleted within a container, a *whiteout* file is created in the container (`upperdir`). The version of the file in the image layer (`lowerdir`) is not deleted (because the `lowerdir` is read-only). However, the whiteout file prevents it from being available to the container.
 
 -   When a *directory* is deleted within a container, an *opaque directory* is created within the container (`upperdir`). This works in the same way as a whiteout file and effectively prevents the directory from being accessed, even though it still exists in the image (`lowerdir`).
 
-#### [Renaming directories](#renaming-directories) {#renaming-directories .scroll-mt-20 .flex .items-center .gap-2}
+#### [Renaming directories](#renaming-directories) {#renaming-directories .flex .items-center .gap-2}
 
 Calling `rename(2)` for a directory is allowed only when both the source and the destination path are on the top layer. Otherwise, it returns `EXDEV` error (\"cross-device link not permitted\"). Your application needs to be designed to handle `EXDEV` and fall back to a \"copy and unlink\" strategy.
 
-## [OverlayFS and Docker Performance](#overlayfs-and-docker-performance) {#overlayfs-and-docker-performance .scroll-mt-20 .flex .items-center .gap-2}
+## [OverlayFS and Docker Performance](#overlayfs-and-docker-performance) {#overlayfs-and-docker-performance .flex .items-center .gap-2}
 
 `overlay2` may perform better than `btrfs`. However, be aware of the following details:
 
-### [Page caching](#page-caching) {#page-caching .scroll-mt-20 .flex .items-center .gap-2}
+### [Page caching](#page-caching) {#page-caching .flex .items-center .gap-2}
 
 OverlayFS supports page cache sharing. Multiple containers accessing the same file share a single page cache entry for that file. This makes the `overlay2` drivers efficient with memory and a good option for high-density use cases such as PaaS.
 
-### [Copyup](#copyup) {#copyup .scroll-mt-20 .flex .items-center .gap-2}
+### [Copyup](#copyup) {#copyup .flex .items-center .gap-2}
 
 As with other copy-on-write filesystems, OverlayFS performs copy-up operations whenever a container writes to a file for the first time. This can add latency into the write operation, especially for large files. However, once the file has been copied up, all subsequent writes to that file occur in the upper layer, without the need for further copy-up operations.
 
-### [Performance best practices](#performance-best-practices) {#performance-best-practices .scroll-mt-20 .flex .items-center .gap-2}
+### [Performance best practices](#performance-best-practices) {#performance-best-practices .flex .items-center .gap-2}
 
 The following generic performance best practices apply to OverlayFS.
 
-#### [Use fast storage](#use-fast-storage) {#use-fast-storage .scroll-mt-20 .flex .items-center .gap-2}
+#### [Use fast storage](#use-fast-storage) {#use-fast-storage .flex .items-center .gap-2}
 
 Solid-state drives (SSDs) provide faster reads and writes than spinning disks.
 
-#### [Use volumes for write-heavy workloads](#use-volumes-for-write-heavy-workloads) {#use-volumes-for-write-heavy-workloads .scroll-mt-20 .flex .items-center .gap-2}
+#### [Use volumes for write-heavy workloads](#use-volumes-for-write-heavy-workloads) {#use-volumes-for-write-heavy-workloads .flex .items-center .gap-2}
 
 Volumes provide the best and most predictable performance for write-heavy workloads. This is because they bypass the storage driver and don\'t incur any of the potential overheads introduced by thin provisioning and copy-on-write. Volumes have other benefits, such as allowing you to share data among containers and persisting your data even if no running container is using them.
 
-## [Limitations on OverlayFS compatibility](#limitations-on-overlayfs-compatibility) {#limitations-on-overlayfs-compatibility .scroll-mt-20 .flex .items-center .gap-2}
+## [Limitations on OverlayFS compatibility](#limitations-on-overlayfs-compatibility) {#limitations-on-overlayfs-compatibility .flex .items-center .gap-2}
 
 To summarize the OverlayFS\'s aspect which is incompatible with other filesystems:
 

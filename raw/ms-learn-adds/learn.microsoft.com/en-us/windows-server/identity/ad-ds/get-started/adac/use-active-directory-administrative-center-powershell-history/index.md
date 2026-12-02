@@ -1,5 +1,5 @@
 ---
-{"title": "Use the Active Directory Administrative Center Windows PowerShell History Viewer", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/use-active-directory-administrative-center-powershell-history", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Use the Active Directory Administrative Center Windows PowerShell History Viewer", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/use-active-directory-administrative-center-powershell-history", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Use the Active Directory Administrative Center Windows PowerShell History Viewer
@@ -57,6 +57,8 @@ You can repeat this process for other tasks in Active Directory Administrative C
 ## Related content {#related-content .heading-anchor}
 
 -   [Advanced AD DS Management Using Active Directory Administrative Center (Level 200)](advanced-ad-ds-management-using-active-directory-administrative-center--level-200-)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

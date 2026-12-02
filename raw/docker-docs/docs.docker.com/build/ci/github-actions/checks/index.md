@@ -1,18 +1,10 @@
 ---
-{"title": "Validating build configuration with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/checks/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Validating build configuration with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/checks/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Validating build configuration with GitHub Actions {#validating-build-configuration-with-github-actions pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 [Build checks](https://docs.docker.com/build/checks/) let you validate your `docker build` configuration without actually running the build.
 
-## [Run checks with `docker/build-push-action`](#run-checks-with-dockerbuild-push-action) {#run-checks-with-dockerbuild-push-action .scroll-mt-20 .flex .items-center .gap-2}
+## [Run checks with `docker/build-push-action`](#run-checks-with-dockerbuild-push-action) {#run-checks-with-dockerbuild-push-action .flex .items-center .gap-2}
 
 To run build checks in a GitHub Actions workflow with the `build-push-action`, set the `call` input parameter to `check`. With this set, the workflow fails if any check warnings are detected for your build\'s configuration.
 
@@ -47,7 +39,7 @@ jobs:
           tags: user/app:latest
 ```
 
-## [Run checks with `docker/bake-action`](#run-checks-with-dockerbake-action) {#run-checks-with-dockerbake-action .scroll-mt-20 .flex .items-center .gap-2}
+## [Run checks with `docker/bake-action`](#run-checks-with-dockerbake-action) {#run-checks-with-dockerbake-action .flex .items-center .gap-2}
 
 If you\'re using Bake and `docker/bake-action` to run your builds, you don\'t need to specify any special inputs in your GitHub Actions workflow configuration. Instead, define a Bake target that calls the `check` method, and invoke that target in your CI.
 
@@ -98,7 +90,7 @@ jobs:
           push: true
 ```
 
-### [Using the `call` input directly](#using-the-call-input-directly) {#using-the-call-input-directly .scroll-mt-20 .flex .items-center .gap-2}
+### [Using the `call` input directly](#using-the-call-input-directly) {#using-the-call-input-directly .flex .items-center .gap-2}
 
 You can also set the build method with the `call` input which is equivalent to using the `--call` flag with `docker buildx bake`
 

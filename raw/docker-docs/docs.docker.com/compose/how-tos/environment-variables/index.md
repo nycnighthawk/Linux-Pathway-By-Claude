@@ -1,12 +1,6 @@
 ---
-{"title": "Environment variables in Compose", "url": "https://docs.docker.com/compose/how-tos/environment-variables/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Environment variables in Compose", "url": "https://docs.docker.com/compose/how-tos/environment-variables/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Environment variables in Compose {#environment-variables-in-compose pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 Environment variables and interpolation in Docker Compose help you create reusable, flexible configurations. This makes Dockerized applications easier to manage and deploy across environments.
 
@@ -16,11 +10,11 @@ Environment variables and interpolation in Docker Compose help you create reusab
 
 This section covers:
 
--   [How to set environment variables within your container\'s environment](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/).
--   [How environment variable precedence works within your container\'s environment](https://docs.docker.com/compose/how-tos/environment-variables/envvars-precedence/).
--   [Pre-defined environment variables](https://docs.docker.com/compose/how-tos/environment-variables/envvars/).
+-   [How to set environment variables within your container\'s environment](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/) .
+-   [How environment variable precedence works within your container\'s environment](https://docs.docker.com/compose/how-tos/environment-variables/envvars-precedence/) .
+-   [Pre-defined environment variables](https://docs.docker.com/compose/how-tos/environment-variables/envvars/) .
 
 It also covers:
 
 -   How [interpolation](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) can be used to set variables within your Compose file and how it relates to a container\'s environment.
--   Some [best practices](https://docs.docker.com/compose/how-tos/environment-variables/best-practices/).
+-   Some [best practices](https://docs.docker.com/compose/how-tos/environment-variables/best-practices/) .

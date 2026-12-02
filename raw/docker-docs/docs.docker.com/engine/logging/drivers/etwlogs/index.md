@@ -1,20 +1,12 @@
 ---
-{"title": "ETW logging driver", "url": "https://docs.docker.com/engine/logging/drivers/etwlogs/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "ETW logging driver", "url": "https://docs.docker.com/engine/logging/drivers/etwlogs/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# ETW logging driver {#etw-logging-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 The Event Tracing for Windows (ETW) logging driver forwards container logs as ETW events. ETW stands for Event Tracing in Windows, and is the common framework for tracing applications in Windows. Each ETW event contains a message with both the log and its context information. A client can then create an ETW listener to listen to these events.
 
 The ETW provider that this logging driver registers with Windows, has the GUID identifier of: `{a3693192-9ed6-46d2-a981-f8226c8363bd}`. A client creates an ETW listener and registers to listen to events from the logging driver\'s provider. It doesn\'t matter the order in which the provider and listener are created. A client can create their ETW listener and start listening for events from the provider, before the provider has been registered with the system.
 
-## [Usage](#usage) {#usage .scroll-mt-20 .flex .items-center .gap-2}
+## [Usage](#usage) {#usage .flex .items-center .gap-2}
 
 Here is an example of how to listen to these events using the logman utility program included in most installations of Windows:
 

@@ -1,24 +1,18 @@
 ---
-{"title": "Docker Engine", "url": "https://docs.docker.com/engine/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Docker Engine", "url": "https://docs.docker.com/engine/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Docker Engine {#docker-engine pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
+[Explore the Docker Engine API 1.57 →](/reference/api/engine/version/v1.57/)
 
 Docker Engine is an open source containerization technology for building and containerizing your applications. Docker Engine acts as a client-server application with:
 
--   A server with a long-running daemon process [`dockerd`](/reference/cli/dockerd).
+-   A server with a long-running daemon process [`dockerd`](/reference/cli/dockerd) .
 -   APIs which specify interfaces that programs can use to talk to and instruct the Docker daemon.
--   A command line interface (CLI) client [`docker`](/reference/cli/docker/).
+-   A command line interface (CLI) client [`docker`](/reference/cli/docker/) .
 
 The CLI uses [Docker APIs](https://docs.docker.com/reference/api/engine/) to control or interact with the Docker daemon through scripting or direct CLI commands. Many other Docker applications use the underlying API and CLI. The daemon creates and manages Docker objects, such as images, containers, networks, and volumes.
 
-For more details, see [Docker Architecture](https://docs.docker.com/get-started/docker-overview/#docker-architecture).
+## [Explore the docs](#explore-the-docs) {#explore-the-docs .flex .items-center .gap-2}
 
 [](/engine/install)
 
@@ -74,6 +68,18 @@ Find out what features of Docker Engine you should stop using.
 
 Read the release notes for the latest version.
 
-## [Licensing](#licensing) {#licensing .scroll-mt-20 .flex .items-center .gap-2}
+[](/reference/cli/docker/)
 
-Commercial use of Docker Engine obtained via Docker Desktop within larger enterprises (exceeding 250 employees OR with annual revenue surpassing \$10 million USD), requires a [paid subscription](https://www.docker.com/pricing?ref=Docs&refAction=DocsEngine). Apache License, Version 2.0. See [LICENSE](https://github.com/moby/moby/blob/master/LICENSE) for the full license.
+### CLI reference {#cli-reference .card-title}
+
+Find commands and options for managing images, containers, networks, and volumes.
+
+[](/reference/cli/dockerd/)
+
+### Daemon reference {#daemon-reference .card-title}
+
+Find startup options and configuration settings for `dockerd`.
+
+## [Licensing](#licensing) {#licensing .flex .items-center .gap-2}
+
+Commercial use of Docker Engine obtained via Docker Desktop within larger enterprises (exceeding 250 employees OR with annual revenue surpassing \$10 million USD), requires a [paid subscription](https://www.docker.com/pricing?ref=Docs&refAction=DocsEngine) . Apache License, Version 2.0. See [LICENSE](https://github.com/moby/moby/blob/master/LICENSE) for the full license.

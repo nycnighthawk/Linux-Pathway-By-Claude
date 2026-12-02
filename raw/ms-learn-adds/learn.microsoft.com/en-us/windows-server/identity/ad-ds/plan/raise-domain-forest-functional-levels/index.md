@@ -1,5 +1,5 @@
 ---
-{"title": "Raise domain and forest functional levels in Active Directory Domain Services", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/raise-domain-forest-functional-levels", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Raise domain and forest functional levels in Active Directory Domain Services", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/raise-domain-forest-functional-levels", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Raise domain and forest functional levels in Active Directory Domain Services
@@ -119,43 +119,7 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
-
-Documentation
-
--   [How to raise Active Directory domain and forest functional levels - Windows Server](/en-us/troubleshoot/windows-server/active-directory/raise-active-directory-domain-forest-functional-levels?source=recommendations)
-
-    Describes how to raise Active Directory domain and forest functional levels.
-
--   [Active Directory Domain Services Functional Levels](/en-us/windows-server/identity/ad-ds/active-directory-functional-levels?source=recommendations)
-
-    Discover the capabilities of Active Directory Domain Services functional levels and learn how they impact domain controllers and Windows Server compatibility.
-
--   [Learn about upgrading your domain and forest functional levels in Active Directory Domain Services.](/en-us/windows-server/identity/ad-ds/plan/identifying-your-functional-level-upgrade?source=recommendations)
-
-    Upgrade your domain and forest functional level in Active Director Domain Services for Windows Server
-
--   [Diagnose AD replication failures - Windows Server](/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures?source=recommendations)
-
-    Describes how to diagnose Active Directory replication failures.
-
--   [Upgrade domain controllers to a newer version of Windows Server](/en-us/windows-server/identity/ad-ds/deploy/upgrade-domain-controllers?source=recommendations)
-
-    This article describes how to upgrade from an earlier version of Windows Server to a later version.
-
-Training
-
-Module
-
-[Active Directory Domain Services migration - Training](/en-us/training/modules/active-directory-domain-services-migration/?source=recommendations)
-
-Determine the best approach to moving domain controllers to Windows Server 2025.
-
-Certification
-
-[Microsoft Certified: Identity and Access Administrator Associate - Certifications](/en-us/credentials/certifications/identity-and-access-administrator/?source=recommendations)
-
-Demonstrate the features of Microsoft Entra ID to modernize identity solutions, implement hybrid solutions, and implement identity governance.
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
 
 ------------------------------------------------------------------------
 

@@ -1,14 +1,6 @@
 ---
-{"title": "ZFS storage driver", "url": "https://docs.docker.com/engine/storage/drivers/zfs-driver/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "ZFS storage driver", "url": "https://docs.docker.com/engine/storage/drivers/zfs-driver/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# ZFS storage driver {#zfs-storage-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 ZFS is a next generation filesystem that supports many advanced storage technologies such as volume management, snapshots, checksumming, compression and deduplication, replication and more.
 
@@ -20,7 +12,7 @@ The ZFS on Linux (ZoL) port is healthy and maturing. However, at this point in t
 >
 > There is also a FUSE implementation of ZFS on the Linux platform. This is not recommended. The native ZFS driver (ZoL) is more tested, has better performance, and is more widely used. The remainder of this document refers to the native ZoL port.
 
-## [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
+## [Prerequisites](#prerequisites) {#prerequisites .flex .items-center .gap-2}
 
 -   ZFS requires one or more dedicated block devices, preferably solid-state drives (SSDs).
 -   The `/var/lib/docker/` directory must be mounted on a ZFS-formatted filesystem.
@@ -30,7 +22,7 @@ The ZFS on Linux (ZoL) port is healthy and maturing. However, at this point in t
 >
 > There is no need to use `MountFlags=slave` because `dockerd` and `containerd` are in different mount namespaces.
 
-## [Configure Docker with the `zfs` storage driver](#configure-docker-with-the-zfs-storage-driver) {#configure-docker-with-the-zfs-storage-driver .scroll-mt-20 .flex .items-center .gap-2}
+## [Configure Docker with the `zfs` storage driver](#configure-docker-with-the-zfs-storage-driver) {#configure-docker-with-the-zfs-storage-driver .flex .items-center .gap-2}
 
 1.  Stop Docker.
 
@@ -88,9 +80,9 @@ The ZFS on Linux (ZoL) port is healthy and maturing. However, at this point in t
     <...>
     ```
 
-## [Manage `zfs`](#manage-zfs) {#manage-zfs .scroll-mt-20 .flex .items-center .gap-2}
+## [Manage `zfs`](#manage-zfs) {#manage-zfs .flex .items-center .gap-2}
 
-### [Increase capacity on a running device](#increase-capacity-on-a-running-device) {#increase-capacity-on-a-running-device .scroll-mt-20 .flex .items-center .gap-2}
+### [Increase capacity on a running device](#increase-capacity-on-a-running-device) {#increase-capacity-on-a-running-device .flex .items-center .gap-2}
 
 To increase the size of the `zpool`, you need to add a dedicated block device to the Docker host, and then add it to the `zpool` using the `zpool add` command:
 
@@ -98,7 +90,7 @@ To increase the size of the `zpool`, you need to add a dedicated block device to
 $ sudo zpool add zpool-docker /dev/xvdh
 ```
 
-### [Limit a container\'s writable storage quota](#limit-a-containers-writable-storage-quota) {#limit-a-containers-writable-storage-quota .scroll-mt-20 .flex .items-center .gap-2}
+### [Limit a container\'s writable storage quota](#limit-a-containers-writable-storage-quota) {#limit-a-containers-writable-storage-quota .flex .items-center .gap-2}
 
 If you want to implement a quota on a per-image/dataset basis, you can set the `size` storage option to limit the amount of space a single container can use for its writable layer.
 
@@ -115,7 +107,7 @@ See all storage options for each storage driver in the [daemon reference documen
 
 Save and close the file, and restart Docker.
 
-## [How the `zfs` storage driver works](#how-the-zfs-storage-driver-works) {#how-the-zfs-storage-driver-works .scroll-mt-20 .flex .items-center .gap-2}
+## [How the `zfs` storage driver works](#how-the-zfs-storage-driver-works) {#how-the-zfs-storage-driver-works .flex .items-center .gap-2}
 
 ZFS uses the following objects:
 
@@ -125,28 +117,24 @@ ZFS uses the following objects:
 
 The process of creating a clone:
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![ZFS snapshots and clones](https://docs.docker.com/engine/storage/drivers/images/zfs_clones.webp)
+[](https://docs.docker.com/engine/storage/drivers/images/zfs_clones.webp?w=450)
 
 1.  A read-only snapshot is created from the filesystem.
 2.  A writable clone is created from the snapshot. This contains any differences from the parent layer.
 
 Filesystems, snapshots, and clones all allocate space from the underlying `zpool`.
 
-### [Image and container layers on-disk](#image-and-container-layers-on-disk) {#image-and-container-layers-on-disk .scroll-mt-20 .flex .items-center .gap-2}
+### [Image and container layers on-disk](#image-and-container-layers-on-disk) {#image-and-container-layers-on-disk .flex .items-center .gap-2}
 
 Each running container\'s unified filesystem is mounted on a mount point in `/var/lib/docker/zfs/graph/`. Continue reading for an explanation of how the unified filesystem is composed.
 
-### [Image layering and sharing](#image-layering-and-sharing) {#image-layering-and-sharing .scroll-mt-20 .flex .items-center .gap-2}
+### [Image layering and sharing](#image-layering-and-sharing) {#image-layering-and-sharing .flex .items-center .gap-2}
 
 The base layer of an image is a ZFS filesystem. Each child layer is a ZFS clone based on a ZFS snapshot of the layer below it. A container is a ZFS clone based on a ZFS Snapshot of the top layer of the image it\'s created from.
 
 The diagram below shows how this is put together with a running container based on a two-layer image.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![ZFS pool for Docker container](https://docs.docker.com/engine/storage/drivers/images/zfs_zpool.webp)
+[](https://docs.docker.com/engine/storage/drivers/images/zfs_zpool.webp?w=600)
 
 When you start a container, the following steps happen in order:
 
@@ -162,17 +150,15 @@ When you start a container, the following steps happen in order:
 
 4.  As the container modifies the contents of its writable layer, space is allocated for the blocks that are changed. By default, these blocks are 128k.
 
-## [How container reads and writes work with `zfs`](#how-container-reads-and-writes-work-with-zfs) {#how-container-reads-and-writes-work-with-zfs .scroll-mt-20 .flex .items-center .gap-2}
+## [How container reads and writes work with `zfs`](#how-container-reads-and-writes-work-with-zfs) {#how-container-reads-and-writes-work-with-zfs .flex .items-center .gap-2}
 
-### [Reading files](#reading-files) {#reading-files .scroll-mt-20 .flex .items-center .gap-2}
+### [Reading files](#reading-files) {#reading-files .flex .items-center .gap-2}
 
 Each container\'s writable layer is a ZFS clone which shares all its data with the dataset it was created from (the snapshots of its parent layers). Read operations are fast, even if the data being read is from a deep layer. This diagram illustrates how block sharing works:
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
+[](https://docs.docker.com/engine/storage/drivers/images/zpool_blocks.webp?w=450)
 
-![ZFS block sharing](https://docs.docker.com/engine/storage/drivers/images/zpool_blocks.webp)
-
-### [Writing files](#writing-files) {#writing-files .scroll-mt-20 .flex .items-center .gap-2}
+### [Writing files](#writing-files) {#writing-files .flex .items-center .gap-2}
 
 **Writing a new file**: space is allocated on demand from the underlying `zpool` and the blocks are written directly into the container\'s writable layer.
 
@@ -183,7 +169,7 @@ Each container\'s writable layer is a ZFS clone which shares all its data with t
 -   When you delete a file or directory that exists in a lower layer, the ZFS driver masks the existence of the file or directory in the container\'s writable layer, even though the file or directory still exists in the lower read-only layers.
 -   If you create and then delete a file or directory within the container\'s writable layer, the blocks are reclaimed by the `zpool`.
 
-## [ZFS and Docker performance](#zfs-and-docker-performance) {#zfs-and-docker-performance .scroll-mt-20 .flex .items-center .gap-2}
+## [ZFS and Docker performance](#zfs-and-docker-performance) {#zfs-and-docker-performance .flex .items-center .gap-2}
 
 There are several factors that influence the performance of Docker using the `zfs` storage driver.
 
@@ -197,7 +183,7 @@ There are several factors that influence the performance of Docker using the `zf
 
 -   **Use the native ZFS driver for Linux**: The ZFS FUSE implementation is not recommended, due to poor performance.
 
-### [Performance best practices](#performance-best-practices) {#performance-best-practices .scroll-mt-20 .flex .items-center .gap-2}
+### [Performance best practices](#performance-best-practices) {#performance-best-practices .flex .items-center .gap-2}
 
 -   **Use fast storage**: Solid-state drives (SSDs) provide faster reads and writes than spinning disks.
 

@@ -1,5 +1,5 @@
 ---
-{"title": "Creating a DNS Infrastructure Design", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/creating-a-dns-infrastructure-design", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Creating a DNS Infrastructure Design", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/creating-a-dns-infrastructure-design", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Creating a DNS Infrastructure Design
@@ -29,6 +29,8 @@ Before you design your DNS infrastructure to support AD DS, it can be helpful to
 -   [DNS and AD DS](dns-and-ad-ds)
 -   [DNS for AD DS Owner Role](../deploy/assigning-the-dns-for-ad-ds-owner-role)
 -   [Integrating AD DS into an Existing DNS Infrastructure](integrating-ad-ds-into-an-existing-dns-infrastructure)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

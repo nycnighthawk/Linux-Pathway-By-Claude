@@ -1,30 +1,22 @@
 ---
-{"title": "Docker with nftables", "url": "https://docs.docker.com/engine/network/firewall-nftables", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Docker with nftables", "url": "https://docs.docker.com/engine/network/firewall-nftables/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Docker with nftables {#docker-with-nftables pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 > Warning
 >
 > Support for nftables introduced in Docker 29.0.0 is experimental, configuration options, behavior and implementation may all change in future releases. The rules for overlay networks have not yet been migrated from iptables. Therefore, nftables cannot be enabled when the Docker daemon is running in Swarm mode.
 
-To use nftables instead of iptables, use Docker Engine option `--firewall-backend=nftables` on its command line, or `"firewall-backend": "nftables"` in its configuration file. You may also need to modify IP forwarding configuration on the host, and migrate rules from the iptables `DOCKER-USER` chain, see [migrating from iptables to nftables](#migrating-from-iptables-to-nftables).
+To use nftables instead of iptables, use Docker Engine option `--firewall-backend=nftables` on its command line, or `"firewall-backend": "nftables"` in its configuration file. You may also need to modify IP forwarding configuration on the host, and migrate rules from the iptables `DOCKER-USER` chain, see [migrating from iptables to nftables](#migrating-from-iptables-to-nftables) .
 
 For bridge networks, Docker creates nftables rules in the host\'s network namespace. For bridge and other network types, nftables rules for DNS are also created in the container\'s network namespace.
 
-Creation of nftables rules can be disabled using daemon options `iptables` and `ip6tables`. *These options apply to both iptables and nftables.* See [Prevent Docker from manipulating firewall rules](https://docs.docker.com/engine/network/packet-filtering-firewalls/#prevent-docker-from-manipulating-firewall-rules). However, this is not recommended for most users as it will likely break container networking.
+Creation of nftables rules can be disabled using daemon options `iptables` and `ip6tables`. *These options apply to both iptables and nftables.* See [Prevent Docker from manipulating firewall rules](https://docs.docker.com/engine/network/packet-filtering-firewalls/#prevent-docker-from-manipulating-firewall-rules) . However, this is not recommended for most users as it will likely break container networking.
 
-## [Docker\'s nftables tables](#dockers-nftables-tables) {#dockers-nftables-tables .scroll-mt-20 .flex .items-center .gap-2}
+## [Docker\'s nftables tables](#dockers-nftables-tables) {#dockers-nftables-tables .flex .items-center .gap-2}
 
 For bridge networks, Docker creates two tables, `ip docker-bridges` and `ip6 docker-bridges`.
 
-Each table contains a number of [base chains](https://wiki.nftables.org/wiki-nftables/index.php/Configuring_chains#Adding_base_chains), and further chains are added for each bridge network. The moby project has some [internal documentation](https://github.com/moby/moby/blob/master/integration/network/bridge/nftablesdoc/index.md) describing its nftables, and how they depend on network and container configuration. However, the tables and their rules are likely to change between Docker Engine releases.
+Each table contains a number of [base chains](https://wiki.nftables.org/wiki-nftables/index.php/Configuring_chains#Adding_base_chains) , and further chains are added for each bridge network. The moby project has some [internal documentation](https://github.com/moby/moby/blob/master/integration/network/bridge/nftablesdoc/index.md) describing its nftables, and how they depend on network and container configuration. However, the tables and their rules are likely to change between Docker Engine releases.
 
 > Note
 >
@@ -34,17 +26,17 @@ Each table contains a number of [base chains](https://wiki.nftables.org/wiki-nft
 >
 > Because iptables has a fixed set of chains, equivalent to nftables base chains, all rules are included in those chains. The `DOCKER-USER` chain is supplied as a way to insert rules into the `filter` table\'s `FORWARD` chain, to run before Docker\'s rules. In Docker\'s nftables implementation, there is no `DOCKER-USER` chain. Instead, rules can be added in separate tables, with base chains that have the same types and hook points as Docker\'s base chains. If necessary, [base chain priority](https://wiki.nftables.org/wiki-nftables/index.php/Configuring_chains#Base_chain_priority) can be used to tell nftables which order to call the chains in. Docker uses well known [priority values](https://wiki.nftables.org/wiki-nftables/index.php/Netfilter_hooks#Priority_within_hook) for each of its base chains.
 
-## [Migrating from iptables to nftables](#migrating-from-iptables-to-nftables) {#migrating-from-iptables-to-nftables .scroll-mt-20 .flex .items-center .gap-2}
+## [Migrating from iptables to nftables](#migrating-from-iptables-to-nftables) {#migrating-from-iptables-to-nftables .flex .items-center .gap-2}
 
 If the Docker daemon has been running with the iptables firewall backend, restarting it with the nftables backend will delete most of Docker\'s iptables chains and rules, and create nftables rules instead.
 
-If IP forwarding is not enabled, Docker will report an error when creating a bridge network that needs it. Because of the default bridge, if IPv4 forwarding is disabled, the error will be reported during daemon startup. See [IP forwarding](#ip-forwarding).
+If IP forwarding is not enabled, Docker will report an error when creating a bridge network that needs it. Because of the default bridge, if IPv4 forwarding is disabled, the error will be reported during daemon startup. See [IP forwarding](#ip-forwarding) .
 
-If you have rules in the `DOCKER-USER` chain, see [Migrating `DOCKER-USER`](#migrating-docker-user).
+If you have rules in the `DOCKER-USER` chain, see [Migrating `DOCKER-USER`](#migrating-docker-user) .
 
-You may need to manually update the iptables `FORWARD` policy if it has been set to `DROP` by Docker with iptables, or as part of your host\'s firewall configuration. See [FORWARD policy in iptables](#forward-policy-in-iptables).
+You may need to manually update the iptables `FORWARD` policy if it has been set to `DROP` by Docker with iptables, or as part of your host\'s firewall configuration. See [FORWARD policy in iptables](#forward-policy-in-iptables) .
 
-### [IP forwarding](#ip-forwarding) {#ip-forwarding .scroll-mt-20 .flex .items-center .gap-2}
+### [IP forwarding](#ip-forwarding) {#ip-forwarding .flex .items-center .gap-2}
 
 IP forwarding on the Docker host enables Docker functionality including port publishing, communication between bridge networks, and direct routing from outside the host to containers in bridge networks.
 
@@ -83,7 +75,7 @@ table inet no-ext-forwarding {
 }
 ```
 
-### [FORWARD policy in iptables](#forward-policy-in-iptables) {#forward-policy-in-iptables .scroll-mt-20 .flex .items-center .gap-2}
+### [FORWARD policy in iptables](#forward-policy-in-iptables) {#forward-policy-in-iptables .flex .items-center .gap-2}
 
 An iptables chain with `FORWARD` policy `DROP` will drop packets that have been accepted by Docker\'s nftables rules, because the packet will be processed by the iptables chains as well as Docker\'s nftables chains.
 
@@ -111,7 +103,7 @@ $ iptables -P FORWARD ACCEPT
 $ ip6tables -P FORWARD ACCEPT
 ```
 
-### [Migrating `DOCKER-USER`](#migrating-docker-user) {#migrating-docker-user .scroll-mt-20 .flex .items-center .gap-2}
+### [Migrating `DOCKER-USER`](#migrating-docker-user) {#migrating-docker-user .flex .items-center .gap-2}
 
 With firewall backend \"iptables\", rules added to the iptables `DOCKER-USER` are processed before Docker\'s rules in the filter table\'s `FORWARD` chain.
 
@@ -119,7 +111,7 @@ When starting the daemon with nftables after running with iptables, Docker will 
 
 When starting with nftables, the daemon will not add the jump. So, unless there is an existing jump, rules in `DOCKER-USER` will be ignored.
 
-#### [Migrating ACCEPT rules](#migrating-accept-rules) {#migrating-accept-rules .scroll-mt-20 .flex .items-center .gap-2}
+#### [Migrating ACCEPT rules](#migrating-accept-rules) {#migrating-accept-rules .flex .items-center .gap-2}
 
 Some rules in the `DOCKER-USER` chain will continue to work. For example, if a packet is dropped, it will be dropped before or after the nftables rules in Docker\'s `filter-FORWARD` chain. But other rules, particularly `ACCEPT` rules to override Docker\'s `DROP` rules, will not work.
 
@@ -141,9 +133,9 @@ The firewall mark must be added before Docker\'s rules run. So if the mark is ad
 >
 > Any packet that reaches the host\'s firewall rules already addressed to a container is treated this way. For example, a Kubernetes CNI plugin may translate a Service address to a container address before the packet reaches the host\'s pre-routing rules. Docker cannot distinguish the result from a packet routed to the container by a remote host. Which host interface these packets arrive on depends on the plugin\'s data path --- for an overlay network it is normally the tunnel device.
 >
-> To allow direct routed access to a container\'s *published* ports, use network option `com.docker.network.bridge.trusted_host_interfaces`, or daemon option `allow-direct-routing`. Unpublished ports are still protected. See [Direct routing to containers in bridge networks](https://docs.docker.com/engine/network/port-publishing/#direct-routing-to-containers-in-bridge-networks). To allow direct routed access to all container ports, published or not, see [Gateway modes](https://docs.docker.com/engine/network/port-publishing/#gateway-modes).
+> To allow direct routed access to a container\'s *published* ports, use network option `com.docker.network.bridge.trusted_host_interfaces`, or daemon option `allow-direct-routing`. Unpublished ports are still protected. See [Direct routing to containers in bridge networks](https://docs.docker.com/engine/network/port-publishing/#direct-routing-to-containers-in-bridge-networks) . To allow direct routed access to all container ports, published or not, see [Gateway modes](https://docs.docker.com/engine/network/port-publishing/#gateway-modes) .
 
-#### [Replacing `DOCKER-USER` with an nftables table](#replacing-docker-user-with-an-nftables-table) {#replacing-docker-user-with-an-nftables-table .scroll-mt-20 .flex .items-center .gap-2}
+#### [Replacing `DOCKER-USER` with an nftables table](#replacing-docker-user-with-an-nftables-table) {#replacing-docker-user-with-an-nftables-table .flex .items-center .gap-2}
 
 Because nftables doesn\'t have pre-defined chains, to replace the `DOCKER-USER` chain you can create your own table and add chains and rules to it.
 
@@ -151,7 +143,7 @@ The `DOCKER-USER` chain has type `filter` and hook `forward`, so it can only hav
 
 Docker\'s base chains use the priority values defined at [priority values](https://wiki.nftables.org/wiki-nftables/index.php/Netfilter_hooks#Priority_within_hook)
 
-#### [Example: restricting external connections to containers](#example-restricting-external-connections-to-containers) {#example-restricting-external-connections-to-containers .scroll-mt-20 .flex .items-center .gap-2}
+#### [Example: restricting external connections to containers](#example-restricting-external-connections-to-containers) {#example-restricting-external-connections-to-containers .flex .items-center .gap-2}
 
 By default, any remote host can connect to ports published to the Docker host\'s external addresses.
 
@@ -190,4 +182,4 @@ table ip my-table {
 }
 ```
 
-For more information about nftables configuration and advanced usage, refer to the [nftables wiki](https://wiki.nftables.org/wiki-nftables/index.php/Main_Page).
+For more information about nftables configuration and advanced usage, refer to the [nftables wiki](https://wiki.nftables.org/wiki-nftables/index.php/Main_Page) .

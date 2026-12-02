@@ -1,24 +1,7 @@
 ---
-{"title": "Named contexts with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/named-contexts/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Named contexts with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/named-contexts/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Named contexts with GitHub Actions {#named-contexts-with-github-actions pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-You can define [additional build contexts](/reference/cli/docker/buildx/build/#build-context), and access them in your Dockerfile with `FROM name` or `--from=name`. When Dockerfile defines a stage with the same name it\'s overwritten.
-
-This can be useful with GitHub Actions to reuse results from other builds or pin an image to a specific tag in your workflow.
-
-## [Pin image to a tag](#pin-image-to-a-tag) {#pin-image-to-a-tag .scroll-mt-20 .flex .items-center .gap-2}
-
-Replace `alpine:latest` with a pinned one:
-
-``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
 FROM alpine
 RUN echo "Hello World"
@@ -45,7 +28,7 @@ jobs:
           tags: myimage:latest
 ```
 
-## [Use image in subsequent steps](#use-image-in-subsequent-steps) {#use-image-in-subsequent-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Use image in subsequent steps](#use-image-in-subsequent-steps) {#use-image-in-subsequent-steps .flex .items-center .gap-2}
 
 By default, the [Docker Setup Buildx](https://github.com/marketplace/actions/docker-setup-buildx) action uses `docker-container` as a build driver, so built Docker images aren\'t loaded automatically.
 
@@ -87,7 +70,7 @@ jobs:
           tags: myimage:latest
 ```
 
-## [Using with a container builder](#using-with-a-container-builder) {#using-with-a-container-builder .scroll-mt-20 .flex .items-center .gap-2}
+## [Using with a container builder](#using-with-a-container-builder) {#using-with-a-container-builder .flex .items-center .gap-2}
 
 As shown in the previous section we are not using the default [`docker-container` driver](https://docs.docker.com/build/builders/drivers/docker-container/) for building with named contexts. That\'s because this driver can\'t load an image from the Docker store as it\'s isolated. To solve this problem you can use a [local registry](https://docs.docker.com/build/ci/github-actions/local-registry/) to push your base image in your workflow:
 

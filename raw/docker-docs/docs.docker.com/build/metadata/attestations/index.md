@@ -1,39 +1,7 @@
 ---
-{"title": "Build attestations", "url": "https://docs.docker.com/build/metadata/attestations/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Build attestations", "url": "https://docs.docker.com/build/metadata/attestations/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Build attestations {#build-attestations pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-Build attestations describe how an image was built, and what it contains. The attestations are created at build-time by BuildKit, and become attached to the final image as metadata.
-
-The purpose of attestations is to make it possible to inspect an image and see where it comes from, who created it and how, and what it contains. This enables you to make informed decisions about how an image impacts the supply chain security of your application. It also enables the use of policy engines for validating images based on policy rules you\'ve defined.
-
-Two types of build attestations are available:
-
--   Software Bill of Material (SBOM): list of software artifacts that an image contains, or that were used to build the image.
--   Provenance: how an image was built.
-
-## [Purpose of attestations](#purpose-of-attestations) {#purpose-of-attestations .scroll-mt-20 .flex .items-center .gap-2}
-
-The use of open source and third-party packages is more widespread than ever before. Developers share and reuse code because it helps increase productivity, allowing teams to create better products, faster.
-
-Importing and using code created elsewhere without vetting it introduces a severe security risk. Even if you do review the software that you consume, new zero-day vulnerabilities are frequently discovered, requiring development teams take action to remediate them.
-
-Build attestations make it easier to see the contents of an image, and where it comes from. Use attestations to analyze and decide whether to use an image, or to see if images you are already using are exposed to vulnerabilities.
-
-## [Creating attestations](#creating-attestations) {#creating-attestations .scroll-mt-20 .flex .items-center .gap-2}
-
-BuildKit generates the attestations when building the image. Provenance attestations with the `mode=min` level are added to images by default. The attestation records are wrapped in the in-toto JSON format and attached to the image index in a manifest for the final image.
-
-You can customize attestation behavior using the `--provenance` and `--sbom` flags:
-
-``` {.chroma tabindex="0"}
 # Opt in to SBOM attestations:
 docker buildx build --sbom=true .
 # Opt in to max-level provenance attestations:
@@ -44,7 +12,7 @@ docker buildx build --provenance=false .
 
 You can also disable default provenance attestations by setting the [`BUILDX_NO_DEFAULT_ATTESTATIONS`](https://docs.docker.com/build/building/variables/#buildx_no_default_attestations) environment variable. See [Provenance attestation](https://docs.docker.com/build/metadata/attestations/slsa-provenance/) for more details about provenance modes and options.
 
-### [Driver and image store support](#driver-and-image-store-support) {#driver-and-image-store-support .scroll-mt-20 .flex .items-center .gap-2}
+### [Driver and image store support](#driver-and-image-store-support) {#driver-and-image-store-support .flex .items-center .gap-2}
 
 Attestations attach to an image index. The classic image store doesn\'t support image indices, so it can\'t hold an image with attestations.
 
@@ -55,7 +23,7 @@ ERROR: failed to build: Attestation is not supported for the docker driver.
 Switch to a different driver, or turn on the containerd image store, and try again.
 ```
 
-To build attestations with the `docker` driver, turn on the containerd image store. See [containerd image store with Docker Desktop](https://docs.docker.com/desktop/features/containerd/) or [containerd image store with Docker Engine](https://docs.docker.com/engine/storage/containerd/).
+To build attestations with the `docker` driver, turn on the containerd image store. See [containerd image store with Docker Desktop](https://docs.docker.com/desktop/features/containerd/) or [containerd image store with Docker Engine](https://docs.docker.com/engine/storage/containerd/) .
 
   Driver                      Attestation support
   --------------------------- -------------------------------------
@@ -67,9 +35,9 @@ The `docker-container`, `kubernetes`, and `remote` drivers run BuildKit outside 
 
 If you don\'t want to switch image stores or drivers, opt out of attestations with `--provenance=false --sbom=false`.
 
-## [Storage](#storage) {#storage .scroll-mt-20 .flex .items-center .gap-2}
+## [Storage](#storage) {#storage .flex .items-center .gap-2}
 
-BuildKit produces attestations in the [in-toto format](https://github.com/in-toto/attestation), as defined by the [in-toto framework](https://in-toto.io/), a standard supported by the Linux Foundation.
+BuildKit produces attestations in the [in-toto format](https://github.com/in-toto/attestation) , as defined by the [in-toto framework](https://in-toto.io/) , a standard supported by the Linux Foundation.
 
 Attestations attach to images as a manifest in the image index. The data records of the attestations are stored as JSON blobs.
 
@@ -77,7 +45,7 @@ Because attestations attach to images as a manifest, it means that you can inspe
 
 All BuildKit exporters support attestations. The `local` and `tar` can\'t save the attestations to an image manifest, since it\'s outputting a directory of files or a tarball, not an image. Instead, these exporters write the attestations to one or more JSON files in the root directory of the export.
 
-## [Example](#example) {#example .scroll-mt-20 .flex .items-center .gap-2}
+## [Example](#example) {#example .flex .items-center .gap-2}
 
 The following example shows a truncated in-toto JSON representation of an SBOM attestation.
 
@@ -141,9 +109,9 @@ The following example shows a truncated in-toto JSON representation of an SBOM a
 }
 ```
 
-To deep-dive into the specifics about how attestations are stored, see [Image Attestation Storage (BuildKit)](https://docs.docker.com/build/metadata/attestations/attestation-storage/).
+To deep-dive into the specifics about how attestations are stored, see [Image Attestation Storage (BuildKit)](https://docs.docker.com/build/metadata/attestations/attestation-storage/) .
 
-## [Attestation manifest format](#attestation-manifest-format) {#attestation-manifest-format .scroll-mt-20 .flex .items-center .gap-2}
+## [Attestation manifest format](#attestation-manifest-format) {#attestation-manifest-format .flex .items-center .gap-2}
 
 Attestations are stored as manifests, referenced by the image\'s index. Each *attestation manifest* refers to a single *image manifest* (one platform-variant of the image). Attestation manifests contain a single layer, the \"value\" of the attestation.
 
@@ -171,7 +139,7 @@ The following example shows the structure of an attestation manifest:
 }
 ```
 
-### [Attestations as OCI artifacts](#attestations-as-oci-artifacts) {#attestations-as-oci-artifacts .scroll-mt-20 .flex .items-center .gap-2}
+### [Attestations as OCI artifacts](#attestations-as-oci-artifacts) {#attestations-as-oci-artifacts .flex .items-center .gap-2}
 
 You can configure the format of the attestation manifest using the [`oci-artifact` option](https://docs.docker.com/build/exporters/image-registry/#synopsis) for the `image` and `registry` exporters. If set to `true`, the structure of the attestation manifest changes as follows:
 
@@ -214,7 +182,7 @@ The following example shows an attestation with the OCI artifact format:
 }
 ```
 
-## [What\'s next](#whats-next) {#whats-next .scroll-mt-20 .flex .items-center .gap-2}
+## [What\'s next](#whats-next) {#whats-next .flex .items-center .gap-2}
 
 Learn more about the available attestation types and how to use them:
 

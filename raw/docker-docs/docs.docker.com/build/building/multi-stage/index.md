@@ -1,24 +1,7 @@
 ---
-{"title": "Multi-stage builds", "url": "https://docs.docker.com/build/building/multi-stage/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Multi-stage builds", "url": "https://docs.docker.com/build/building/multi-stage/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Multi-stage builds {#multi-stage-builds pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-Multi-stage builds are useful to anyone who has struggled to optimize Dockerfiles while keeping them easy to read and maintain.
-
-## [Use multi-stage builds](#use-multi-stage-builds) {#use-multi-stage-builds .scroll-mt-20 .flex .items-center .gap-2}
-
-With multi-stage builds, you use multiple `FROM` statements in your Dockerfile. Each `FROM` instruction can use a different base, and each of them begins a new stage of the build. You can selectively copy artifacts from one stage to another, leaving behind everything you don\'t want in the final image.
-
-The following Dockerfile has two separate stages: one for building a binary, and another where the binary gets copied from the first stage into the next stage.
-
-``` {.chroma tabindex="0"}
 # syntax=docker/dockerfile:1
 FROM golang:1.26
 WORKDIR /src
@@ -48,7 +31,7 @@ The end result is a tiny production image with nothing but the binary inside. No
 
 How does it work? The second `FROM` instruction starts a new build stage with the `scratch` image as its base. The `COPY --from=0` line copies just the built artifact from the previous stage into this new stage. The Go SDK and any intermediate artifacts are left behind, and not saved in the final image.
 
-## [Name your build stages](#name-your-build-stages) {#name-your-build-stages .scroll-mt-20 .flex .items-center .gap-2}
+## [Name your build stages](#name-your-build-stages) {#name-your-build-stages .flex .items-center .gap-2}
 
 By default, the stages aren\'t named, and you refer to them by their integer number, starting with 0 for the first `FROM` instruction. However, you can name your stages, by adding an `AS <NAME>` to the `FROM` instruction. This example improves the previous one by naming the stages and using the name in the `COPY` instruction. This means that even if the instructions in your Dockerfile are re-ordered later, the `COPY` doesn\'t break.
 
@@ -72,7 +55,7 @@ COPY --from=build /bin/hello /bin/hello
 CMD ["/bin/hello"]
 ```
 
-## [Stop at a specific build stage](#stop-at-a-specific-build-stage) {#stop-at-a-specific-build-stage .scroll-mt-20 .flex .items-center .gap-2}
+## [Stop at a specific build stage](#stop-at-a-specific-build-stage) {#stop-at-a-specific-build-stage .flex .items-center .gap-2}
 
 When you build your image, you don\'t necessarily need to build the entire Dockerfile including every stage. You can specify a target build stage. The following command assumes you are using the previous `Dockerfile` but stops at the stage named `build`:
 
@@ -86,7 +69,24 @@ A few scenarios where this might be useful are:
 -   Using a `debug` stage with all debugging symbols or tools enabled, and a lean `production` stage
 -   Using a `testing` stage in which your app gets populated with test data, but building for production using a different stage which uses real data
 
-## [Use an external image as a stage](#use-an-external-image-as-a-stage) {#use-an-external-image-as-a-stage .scroll-mt-20 .flex .items-center .gap-2}
+### [Use the target stage in a shared base](#use-the-target-stage-in-a-shared-base) {#use-the-target-stage-in-a-shared-base .flex .items-center .gap-2}
+
+The built-in `TARGETSTAGE` argument contains the name of the requested target stage. Declare `ARG TARGETSTAGE` in a stage to use it in `RUN` instructions:
+
+``` {.chroma tabindex="0"}
+# syntax=docker/dockerfile:1
+FROM alpine AS base
+ARG TARGETSTAGE
+RUN echo "Building target: $TARGETSTAGE"
+
+FROM base AS development
+
+FROM base AS production
+```
+
+Building with `--target development` prints `Building target: development` when the base stage runs. The value identifies the final target, even inside the shared base stage. Without `--target`, it uses the last stage\'s name, or `default` if that stage is unnamed.
+
+## [Use an external image as a stage](#use-an-external-image-as-a-stage) {#use-an-external-image-as-a-stage .flex .items-center .gap-2}
 
 When using multi-stage builds, you aren\'t limited to copying from stages you created earlier in your Dockerfile. You can use the `COPY --from` instruction to copy from a separate image, either using the local image name, a tag available locally or on a Docker registry, or a tag ID. The Docker client pulls the image if necessary and copies the artifact from there. The syntax is:
 
@@ -94,7 +94,7 @@ When using multi-stage builds, you aren\'t limited to copying from stages you cr
 COPY --from=nginx:latest /etc/nginx/nginx.conf /nginx.conf
 ```
 
-## [Use a previous stage as a new stage](#use-a-previous-stage-as-a-new-stage) {#use-a-previous-stage-as-a-new-stage .scroll-mt-20 .flex .items-center .gap-2}
+## [Use a previous stage as a new stage](#use-a-previous-stage-as-a-new-stage) {#use-a-previous-stage-as-a-new-stage .flex .items-center .gap-2}
 
 You can pick up where a previous stage left off by referring to it when using the `FROM` directive. For example:
 
@@ -113,7 +113,7 @@ COPY source2.cpp source.cpp
 RUN g++ -o /binary source.cpp
 ```
 
-## [Differences between legacy builder and BuildKit](#differences-between-legacy-builder-and-buildkit) {#differences-between-legacy-builder-and-buildkit .scroll-mt-20 .flex .items-center .gap-2}
+## [Differences between legacy builder and BuildKit](#differences-between-legacy-builder-and-buildkit) {#differences-between-legacy-builder-and-buildkit .flex .items-center .gap-2}
 
 The legacy Docker Engine builder processes all stages of a Dockerfile leading up to the selected `--target`. It will build a stage even if the selected target doesn\'t depend on that stage.
 
@@ -133,7 +133,7 @@ FROM base AS stage2
 RUN echo "stage2"
 ```
 
-With [BuildKit enabled](https://docs.docker.com/build/buildkit/#getting-started), building the `stage2` target in this Dockerfile means only `base` and `stage2` are processed. There is no dependency on `stage1`, so it\'s skipped.
+With [BuildKit enabled](https://docs.docker.com/build/buildkit/#getting-started) , building the `stage2` target in this Dockerfile means only `base` and `stage2` are processed. There is no dependency on `stage1`, so it\'s skipped.
 
 ``` {.chroma tabindex="0"}
 $ DOCKER_BUILDKIT=1 docker build --no-cache -f Dockerfile --target stage2 .

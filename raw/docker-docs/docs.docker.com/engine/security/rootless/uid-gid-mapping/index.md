@@ -1,12 +1,6 @@
 ---
-{"title": "UID/GID mapping", "url": "https://docs.docker.com/engine/security/rootless/uid-gid-mapping/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "UID/GID mapping", "url": "https://docs.docker.com/engine/security/rootless/uid-gid-mapping/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# UID/GID mapping {#uidgid-mapping pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 Rootless mode and [`userns-remap` mode](https://docs.docker.com/engine/security/userns-remap/) map container UIDs and GIDs to the host differently.
 

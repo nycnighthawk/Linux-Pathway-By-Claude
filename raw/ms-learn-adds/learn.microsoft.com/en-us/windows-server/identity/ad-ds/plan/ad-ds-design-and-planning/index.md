@@ -1,5 +1,5 @@
 ---
-{"title": "AD DS Design and Planning", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/ad-ds-design-and-planning", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "AD DS Design and Planning", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/ad-ds-design-and-planning", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # AD DS Design and Planning
@@ -40,6 +40,8 @@ For more information about testing the AD DS deployment process, see the article
 
 [Appendix A: Reviewing Key AD DS Terms](appendix-a--reviewing-key-ad-ds-terms)
 
+Reading mode disabled
+
 ------------------------------------------------------------------------
 
 ## Feedback {#ms--feedback .title .is-3}
@@ -55,40 +57,6 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 ------------------------------------------------------------------------
 
 ## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
-
-Documentation
-
--   [Understanding AD DS Design](/en-us/windows-server/identity/ad-ds/plan/understanding-ad-ds-design?source=recommendations)
-
-    Learn more about: Understanding AD DS Design
-
--   [AD DS Design Requirements](/en-us/windows-server/identity/ad-ds/plan/ad-ds-design-requirements?source=recommendations)
-
-    Learn more about: AD DS Design Requirements
-
--   [Mapping Your Requirements to an AD DS Deployment Strategy](/en-us/windows-server/identity/ad-ds/plan/mapping-your-requirements-to-an-ad-ds-deployment-strategy?source=recommendations)
-
-    Learn more about: Mapping Your Requirements to an AD DS Deployment Strategy
-
--   [AD DS Deployment Requirements](/en-us/windows-server/identity/ad-ds/plan/ad-ds-deployment-requirements?source=recommendations)
-
-    Learn more about: AD DS Deployment Requirements
-
--   [Understanding the Active Directory Logical Model](/en-us/windows-server/identity/ad-ds/plan/understanding-the-active-directory-logical-model?source=recommendations)
-
-    Learn more about: Understanding the Active Directory Logical Model
-
--   [Identifying Your AD DS Design and Deployment Requirements](/en-us/windows-server/identity/ad-ds/plan/identifying-your-ad-ds-design-and-deployment-requirements?source=recommendations)
-
-    Learn more about: Identifying Your AD DS Design and Deployment Requirements
-
--   [Designing the Logical Structure](/en-us/windows-server/identity/ad-ds/plan/designing-the-logical-structure?source=recommendations)
-
-    Learn more about: Designing the Logical Structure
-
--   [Evaluating AD DS Deployment Strategy Examples](/en-us/windows-server/identity/ad-ds/plan/evaluating-ad-ds-deployment-strategy-examples?source=recommendations)
-
-    Learn more about: Evaluating AD DS Deployment Strategy Examples
 
 Training
 

@@ -1,5 +1,5 @@
 ---
-{"title": "Forest-Wide Updates", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/forest-wide-updates", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Forest-Wide Updates", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/forest-wide-updates", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Forest-Wide Updates

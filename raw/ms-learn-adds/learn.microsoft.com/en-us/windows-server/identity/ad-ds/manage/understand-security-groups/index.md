@@ -1,5 +1,5 @@
 ---
-{"title": "Active Directory security groups", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Active Directory security groups", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Active Directory security groups
@@ -1542,6 +1542,8 @@ The WinRMRemoteWMIUsers\_\_ group allows members to run Windows PowerShell comma
 -   [Security principals](understand-security-principals)
 -   [Special identity groups](understand-special-identities-groups)
 -   [Access control overview](/en-us/windows/security/identity-protection/access-control/access-control)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

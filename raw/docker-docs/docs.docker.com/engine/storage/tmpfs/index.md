@@ -1,14 +1,6 @@
 ---
-{"title": "tmpfs mounts", "url": "https://docs.docker.com/engine/storage/tmpfs/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "tmpfs mounts", "url": "https://docs.docker.com/engine/storage/tmpfs/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# tmpfs mounts {#tmpfs-mounts pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 [Volumes](https://docs.docker.com/engine/storage/volumes/) and [bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) let you share files between the host machine and container so that you can persist data even after the container is stopped.
 
@@ -16,7 +8,7 @@ If you\'re running Docker on Linux, you have a third option: tmpfs mounts. When 
 
 As opposed to volumes and bind mounts, a tmpfs mount is temporary, and only persisted in the host memory. When the container stops, the tmpfs mount is removed, and files written there won\'t be persisted.
 
-Because tmpfs stores data in memory, that usage counts against the container\'s memory cgroup limit (`--memory` / Compose `mem_limit`). Setting a large `tmpfs-size` (or host-mounted tmpfs) does not give the container extra RAM outside that limit --- filling the mount can still OOM the container. Memory metrics for the container include tmpfs usage; see [runtime metrics](https://docs.docker.com/engine/containers/runmetrics/).
+Because tmpfs stores data in memory, that usage counts against the container\'s memory cgroup limit (`--memory` / Compose `mem_limit`). Setting a large `tmpfs-size` (or host-mounted tmpfs) does not give the container extra RAM outside that limit --- filling the mount can still OOM the container. Memory metrics for the container include tmpfs usage; see [runtime metrics](https://docs.docker.com/engine/containers/runmetrics/) .
 
 tmpfs mounts are best used for cases when you do not want the data to persist either on the host machine or within the container. This may be for security reasons or to protect the performance of the container when your application needs to write a large volume of non-persistent state data.
 
@@ -24,20 +16,20 @@ tmpfs mounts are best used for cases when you do not want the data to persist ei
 >
 > tmpfs mounts in Docker map directly to [tmpfs](https://en.wikipedia.org/wiki/Tmpfs) in the Linux kernel. As such, the temporary data may be written to a swap file, and thereby persisted to the filesystem.
 
-## [Mounting over existing data](#mounting-over-existing-data) {#mounting-over-existing-data .scroll-mt-20 .flex .items-center .gap-2}
+## [Mounting over existing data](#mounting-over-existing-data) {#mounting-over-existing-data .flex .items-center .gap-2}
 
 If you create a tmpfs mount into a directory in the container in which files or directories exist, the pre-existing files are obscured by the mount. This is similar to if you were to save files into `/mnt` on a Linux host, and then mounted a USB drive into `/mnt`. The contents of `/mnt` would be obscured by the contents of the USB drive until the USB drive was unmounted.
 
 With containers, there\'s no straightforward way of removing a mount to reveal the obscured files again. Your best option is to recreate the container without the mount.
 
-## [Limitations of tmpfs mounts](#limitations-of-tmpfs-mounts) {#limitations-of-tmpfs-mounts .scroll-mt-20 .flex .items-center .gap-2}
+## [Limitations of tmpfs mounts](#limitations-of-tmpfs-mounts) {#limitations-of-tmpfs-mounts .flex .items-center .gap-2}
 
 -   Unlike volumes and bind mounts, you can\'t share tmpfs mounts between containers.
 -   This functionality is only available if you\'re running Docker on Linux.
 -   Data on a tmpfs mount counts toward the container memory limit. A large `size=` value does not raise that limit.
--   Setting permissions on tmpfs may cause them to [reset after container restart](https://github.com/docker/for-linux/issues/138). In some cases [setting the uid/gid](https://github.com/docker/compose/issues/3425#issuecomment-423091370) can serve as a workaround.
+-   Setting permissions on tmpfs may cause them to [reset after container restart](https://github.com/docker/for-linux/issues/138) . In some cases [setting the uid/gid](https://github.com/docker/compose/issues/3425#issuecomment-423091370) can serve as a workaround.
 
-## [Syntax](#syntax) {#syntax .scroll-mt-20 .flex .items-center .gap-2}
+## [Syntax](#syntax) {#syntax .flex .items-center .gap-2}
 
 To mount a tmpfs with the `docker run` command, you can use either the `--mount` or `--tmpfs` flag.
 
@@ -50,7 +42,7 @@ In general, `--mount` is preferred. The main difference is that the `--mount` fl
 
 The `--tmpfs` flag cannot be used with swarm services. You must use `--mount`.
 
-### [Options for \--tmpfs](#options-for---tmpfs) {#options-for---tmpfs .scroll-mt-20 .flex .items-center .gap-2}
+### [Options for \--tmpfs](#options-for---tmpfs) {#options-for---tmpfs .flex .items-center .gap-2}
 
 The `--tmpfs` flag consists of two fields, separated by a colon character (`:`).
 
@@ -101,7 +93,7 @@ $ docker run --privileged -it debian sh
 /# mount -t tmpfs -o <options> tmpfs /data
 ```
 
-### [Options for \--mount](#options-for---mount) {#options-for---mount .scroll-mt-20 .flex .items-center .gap-2}
+### [Options for \--mount](#options-for---mount) {#options-for---mount .flex .items-center .gap-2}
 
 The `--mount` flag consists of multiple key-value pairs, separated by commas and each consisting of a `<key>=<value>` tuple. The order of the keys isn\'t significant.
 
@@ -123,7 +115,7 @@ Example
 $ docker run --mount type=tmpfs,dst=/app,tmpfs-size=21474836480,tmpfs-mode=1770
 ```
 
-## [Use a tmpfs mount in a container](#use-a-tmpfs-mount-in-a-container) {#use-a-tmpfs-mount-in-a-container .scroll-mt-20 .flex .items-center .gap-2}
+## [Use a tmpfs mount in a container](#use-a-tmpfs-mount-in-a-container) {#use-a-tmpfs-mount-in-a-container .flex .items-center .gap-2}
 
 To use a `tmpfs` mount in a container, use the `--tmpfs` flag, or use the `--mount` flag with `type=tmpfs` and `destination` options. There is no `source` for `tmpfs` mounts. The following example creates a `tmpfs` mount at `/app` in a Nginx container. The first example uses the `--mount` flag and the second uses the `--tmpfs` flag.
 
@@ -164,7 +156,7 @@ $ docker stop tmptest
 $ docker rm tmptest
 ```
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 -   Learn about [volumes](https://docs.docker.com/engine/storage/volumes/)
 -   Learn about [bind mounts](https://docs.docker.com/engine/storage/bind-mounts/)

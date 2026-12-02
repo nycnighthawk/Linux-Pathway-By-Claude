@@ -1,5 +1,5 @@
 ---
-{"title": "Support for using Hyper-V Replica for virtualized domain controllers", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/support-for-using-hyper-v-replica-for-virtualized-domain-controllers", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Support for using Hyper-V Replica for virtualized domain controllers", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/support-for-using-hyper-v-replica-for-virtualized-domain-controllers", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Support for using Hyper-V Replica for virtualized domain controllers

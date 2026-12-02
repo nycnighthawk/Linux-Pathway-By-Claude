@@ -1,14 +1,6 @@
 ---
-{"title": "Docker Build Overview", "url": "https://docs.docker.com/build/concepts/overview/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Docker Build Overview", "url": "https://docs.docker.com/build/concepts/overview/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Docker Build Overview {#docker-build-overview pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Docker Build implements a client-server architecture, where:
 
@@ -19,7 +11,7 @@ When you invoke a build, the Buildx client sends a build request to the BuildKit
 
 Buildx and BuildKit are both installed with Docker Desktop and Docker Engine out-of-the-box. When you invoke the `docker build` command, you\'re using Buildx to run a build using the default BuildKit bundled with Docker.
 
-## [Buildx](#buildx) {#buildx .scroll-mt-20 .flex .items-center .gap-2}
+## [Buildx](#buildx) {#buildx .flex .items-center .gap-2}
 
 Buildx is the CLI tool that you use to run builds. The `docker build` command is a wrapper around Buildx. When you invoke `docker build`, Buildx interprets the build options and sends a build request to the BuildKit backend.
 
@@ -29,9 +21,9 @@ Docker Buildx is installed by default with Docker Desktop. You can also build th
 
 > Note
 >
-> While `docker build` invokes Buildx under the hood, there are subtle differences between this command and the canonical `docker buildx build`. For details, see [Difference between `docker build` and `docker buildx build`](https://docs.docker.com/build/builders/#difference-between-docker-build-and-docker-buildx-build).
+> While `docker build` invokes Buildx under the hood, there are subtle differences between this command and the canonical `docker buildx build`. For details, see [Difference between `docker build` and `docker buildx build`](https://docs.docker.com/build/builders/#difference-between-docker-build-and-docker-buildx-build) .
 
-## [BuildKit](#buildkit) {#buildkit .scroll-mt-20 .flex .items-center .gap-2}
+## [BuildKit](#buildkit) {#buildkit .flex .items-center .gap-2}
 
 BuildKit is the daemon process that executes the build workloads.
 
@@ -55,4 +47,4 @@ Examples of resources that BuildKit can request from Buildx include:
 -   SSH sockets
 -   Registry authentication tokens
 
-For more information about BuildKit, see [BuildKit](https://docs.docker.com/build/buildkit/).
+For more information about BuildKit, see [BuildKit](https://docs.docker.com/build/buildkit/) .

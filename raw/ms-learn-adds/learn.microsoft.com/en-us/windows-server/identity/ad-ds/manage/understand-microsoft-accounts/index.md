@@ -1,5 +1,5 @@
 ---
-{"title": "Microsoft accounts", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-microsoft-accounts", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Microsoft accounts", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-microsoft-accounts", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Microsoft accounts
@@ -186,6 +186,8 @@ Within your organization, you can set application control policies to regulate a
 
 -   [Access control overview](/en-us/windows/security/identity-protection/access-control/access-control)
 
+Reading mode disabled
+
 ------------------------------------------------------------------------
 
 ## Feedback {#ms--feedback .title .is-3}
@@ -200,7 +202,39 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
+
+Documentation
+
+-   [Security Principals](/en-us/windows-server/identity/ad-ds/manage/understand-security-principals?source=recommendations)
+
+    This article discusses security principals for Windows Server accounts and security groups and how they work in Active Directory.
+
+-   [Active Directory Accounts](/en-us/windows-server/identity/ad-ds/manage/understand-default-user-accounts?source=recommendations)
+
+    This article discusses how to create default local Windows Server Active Directory accounts on a domain controller.
+
+-   [Local accounts](/en-us/windows/security/identity-protection/access-control/local-accounts?source=recommendations)
+
+    Learn how to secure and manage access to the resources on a standalone or member server for services or users.
+
+-   [Special Identity Groups](/en-us/windows-server/identity/ad-ds/manage/understand-special-identities-groups?source=recommendations)
+
+    Learn about Windows Server special identity groups that are used for Windows access control.
+
+Training
+
+Module
+
+[Secure Windows Server user accounts - Training](/en-us/training/modules/secure-windows-server-user-accounts/?source=recommendations)
+
+Learn how to secure Active Directory user accounts using least privilege, Protected Users group, authentication policy silos, Windows Defender Credential Guard, NTLM blocking, and account remediation techniques.
+
+Certification
+
+[Microsoft Certified: Information Security Administrator Associate - Certifications](/en-us/credentials/certifications/information-security-administrator/?source=recommendations)
+
+As an Information Security Administrator, you plan and implement information security of sensitive data by using Microsoft Purview and related services.
 
 ------------------------------------------------------------------------
 

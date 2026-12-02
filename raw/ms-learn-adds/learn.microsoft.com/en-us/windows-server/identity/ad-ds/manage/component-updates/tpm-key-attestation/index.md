@@ -1,5 +1,5 @@
 ---
-{"title": "TPM Key Attestation", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/tpm-key-attestation", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "TPM Key Attestation", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/tpm-key-attestation", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # TPM Key Attestation
@@ -306,6 +306,8 @@ Use the Windows PowerShell cmdlet, **Confirm-CAEndorsementKeyInfo**, to verify t
 ## See Also {#see-also .heading-anchor}
 
 [Trusted Platform Module Technology Overview](/en-us/previous-versions/windows/it-pro/windows-8.1-and-8/jj131725(v=ws.11)) [External Resource: Trusted Platform Module](http://www.cs.unh.edu/%7Eit666/reading_list/Hardware/tpm_fundamentals.pdf)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

@@ -1,14 +1,6 @@
 ---
-{"title": "Overview of Compose Bridge", "url": "https://docs.docker.com/compose/bridge", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Overview of Compose Bridge", "url": "https://docs.docker.com/compose/bridge/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Overview of Compose Bridge {#overview-of-compose-bridge pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Requires: Docker Desktop 4.43.0 and later
 
@@ -17,13 +9,13 @@ Compose Bridge converts your Docker Compose configuration into platform-specific
 -   Kubernetes manifests
 -   A Kustomize overlay
 
-These outputs are ready for deployment on Docker Desktop with [Kubernetes enabled](https://docs.docker.com/desktop/settings-and-maintenance/settings/#kubernetes).
+These outputs are ready for deployment on Docker Desktop with [Kubernetes enabled](https://docs.docker.com/desktop/settings-and-maintenance/settings/#kubernetes) .
 
 Compose Bridge helps you bridge the gap between Compose and Kubernetes, making it easier to adopt Kubernetes while keeping the simplicity and efficiency of Compose.
 
 It\'s a flexible tool that lets you either take advantage of the [default transformation](https://docs.docker.com/compose/bridge/usage/) or [create a custom transformation](https://docs.docker.com/compose/bridge/customize/) to suit specific project needs and requirements.
 
-## [How it works](#how-it-works) {#how-it-works .scroll-mt-20 .flex .items-center .gap-2}
+## [How it works](#how-it-works) {#how-it-works .flex .items-center .gap-2}
 
 Compose Bridge uses transformations to convert a Compose model into another form.
 
@@ -31,13 +23,13 @@ A transformation is packaged as a Docker image that receives the fully resolved 
 
 Compose Bridge provides its own transformation for Kubernetes using Go templates, so that it is easy to extend for customization by replacing or appending your own templates.
 
-For more detailed information on how these transformations work and how you can customize them for your projects, see [Customize](https://docs.docker.com/compose/bridge/customize/).
+For more detailed information on how these transformations work and how you can customize them for your projects, see [Customize](https://docs.docker.com/compose/bridge/customize/) .
 
 Compose Bridge also supports applications that use LLMs via Docker Model Runner.
 
-For more details, see [Use Model Runner](https://docs.docker.com/compose/bridge/use-model-runner/).
+For more details, see [Use Model Runner](https://docs.docker.com/compose/bridge/use-model-runner/) .
 
-## [Apply organizational standards at scale](#apply-organizational-standards-at-scale) {#apply-organizational-standards-at-scale .scroll-mt-20 .flex .items-center .gap-2}
+## [Apply organizational standards at scale](#apply-organizational-standards-at-scale) {#apply-organizational-standards-at-scale .flex .items-center .gap-2}
 
 Compose Bridge supports custom transformation templates, which lets platform teams encode organizational standards once and apply them consistently whenever a `compose.yaml` file is converted to Kubernetes manifests or other formats.
 
@@ -47,9 +39,9 @@ When your requirements change, update the transformation template in one place. 
 
 This separation of concerns keeps developers focused on application configuration, while platform teams control governance and enforce policy through the transformation layer.
 
-To get started, see [Customize Compose Bridge](https://docs.docker.com/compose/bridge/customize/).
+To get started, see [Customize Compose Bridge](https://docs.docker.com/compose/bridge/customize/) .
 
-## [What\'s next?](#whats-next) {#whats-next .scroll-mt-20 .flex .items-center .gap-2}
+## [What\'s next?](#whats-next) {#whats-next .flex .items-center .gap-2}
 
 -   [Use Compose Bridge](https://docs.docker.com/compose/bridge/usage/)
 -   [Explore how you can customize Compose Bridge](https://docs.docker.com/compose/bridge/customize/)

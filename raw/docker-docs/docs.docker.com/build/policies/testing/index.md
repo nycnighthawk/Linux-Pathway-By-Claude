@@ -1,16 +1,8 @@
 ---
-{"title": "Test build policies", "url": "https://docs.docker.com/build/policies/testing/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Test build policies", "url": "https://docs.docker.com/build/policies/testing/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Test build policies {#test-build-policies pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-The [`docker buildx policy test`](/reference/cli/docker/buildx/policy/test/) command runs unit tests for build policies using OPA\'s [standard test framework](https://www.openpolicyagent.org/docs/policy-testing).
+The [`docker buildx policy test`](/reference/cli/docker/buildx/policy/test/) command runs unit tests for build policies using OPA\'s [standard test framework](https://www.openpolicyagent.org/docs/policy-testing) .
 
 ``` {.chroma tabindex="0"}
 $ docker buildx policy test <path>
@@ -20,7 +12,7 @@ This validates policy logic with mocked inputs.
 
 For testing against real sources (actual image metadata, Git repositories), use [`docker buildx policy eval`](/reference/cli/docker/buildx/policy/eval/) instead. You can use the `eval --print` option to resolve input for a specific source for writing a test case.
 
-## [Basic example](#basic-example) {#basic-example .scroll-mt-20 .flex .items-center .gap-2}
+## [Basic example](#basic-example) {#basic-example .flex .items-center .gap-2}
 
 Start with a simple policy that only allows `alpine` images:
 
@@ -64,7 +56,7 @@ test_ubuntu_denied: PASS (allow=false)
 
 `PASS` indicates that the tests defined in `Dockerfile_test.rego` executed successfully and all assertions were satisfied.
 
-## [Command options](#command-options) {#command-options .scroll-mt-20 .flex .items-center .gap-2}
+## [Command options](#command-options) {#command-options .flex .items-center .gap-2}
 
 Filter tests by name with `--run`:
 
@@ -81,7 +73,7 @@ $ docker buildx policy test --filename app.Dockerfile .
 
 This loads `app.Dockerfile.rego` and runs `*_test.rego` files against it.
 
-## [Test output](#test-output) {#test-output .scroll-mt-20 .flex .items-center .gap-2}
+## [Test output](#test-output) {#test-output .flex .items-center .gap-2}
 
 Passed tests show the allow status and any deny messages:
 
@@ -108,7 +100,7 @@ decision:
 missing_input: input.image.repo
 ```
 
-## [Test deny messages](#test-deny-messages) {#test-deny-messages .scroll-mt-20 .flex .items-center .gap-2}
+## [Test deny messages](#test-deny-messages) {#test-deny-messages .flex .items-center .gap-2}
 
 To test custom error messages, capture the full decision result and assert on the `deny_msg` field.
 
@@ -145,7 +137,7 @@ test_deny_message if {
 }
 ```
 
-## [Test patterns](#test-patterns) {#test-patterns .scroll-mt-20 .flex .items-center .gap-2}
+## [Test patterns](#test-patterns) {#test-patterns .flex .items-center .gap-2}
 
 **Test environment-specific rules:**
 
@@ -189,9 +181,9 @@ test_ghcr_allowed if {
 }
 ```
 
-For available input fields, see the [Input reference](https://docs.docker.com/build/policies/inputs/).
+For available input fields, see the [Input reference](https://docs.docker.com/build/policies/inputs/) .
 
-## [Organize test files](#organize-test-files) {#organize-test-files .scroll-mt-20 .flex .items-center .gap-2}
+## [Organize test files](#organize-test-files) {#organize-test-files .flex .items-center .gap-2}
 
 The test runner discovers all `*_test.rego` files recursively:
 

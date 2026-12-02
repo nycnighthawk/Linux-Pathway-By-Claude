@@ -1,14 +1,6 @@
 ---
-{"title": "Deploy services to a swarm", "url": "https://docs.docker.com/engine/swarm/services/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Deploy services to a swarm", "url": "https://docs.docker.com/engine/swarm/services/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Deploy services to a swarm {#deploy-services-to-a-swarm pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Swarm services use a declarative model, which means that you define the desired state of the service, and rely upon Docker to maintain this state. The state includes information such as (but not limited to):
 
@@ -19,9 +11,9 @@ Swarm services use a declarative model, which means that you define the desired 
 -   The specific behavior that happens when the service is restarted (such as whether a rolling restart is used)
 -   Characteristics of the nodes where the service can run (such as resource constraints and placement preferences)
 
-For an overview of Swarm mode, see [Swarm mode key concepts](https://docs.docker.com/engine/swarm/key-concepts/). For an overview of how services work, see [How services work](https://docs.docker.com/engine/swarm/how-swarm-mode-works/services/).
+For an overview of Swarm mode, see [Swarm mode key concepts](https://docs.docker.com/engine/swarm/key-concepts/) . For an overview of how services work, see [How services work](https://docs.docker.com/engine/swarm/how-swarm-mode-works/services/) .
 
-## [Create a service](#create-a-service) {#create-a-service .scroll-mt-20 .flex .items-center .gap-2}
+## [Create a service](#create-a-service) {#create-a-service .flex .items-center .gap-2}
 
 To create a single-replica service with no extra configuration, you only need to supply the image name. This command starts an Nginx service with a randomly-generated name and no published ports. This is a naive example, since you can\'t interact with the Nginx service.
 
@@ -58,9 +50,9 @@ You can also specify an image tag for the service to use. This example modifies 
 $ docker service create --name helloworld alpine:3.6 ping docker.com
 ```
 
-For more details about image tag resolution, see [Specify the image version the service should use](#specify-the-image-version-a-service-should-use).
+For more details about image tag resolution, see [Specify the image version the service should use](#specify-the-image-version-a-service-should-use) .
 
-### [gMSA for Swarm](#gmsa-for-swarm) {#gmsa-for-swarm .scroll-mt-20 .flex .items-center .gap-2}
+### [gMSA for Swarm](#gmsa-for-swarm) {#gmsa-for-swarm .flex .items-center .gap-2}
 
 > Note
 >
@@ -84,7 +76,7 @@ $ docker service create --credential-spec="config://credspec" <your image>
 
 Your service uses the gMSA credential spec when it starts, but unlike a typical Docker config (used by passing the \--config flag), the credential spec is not mounted into the container.
 
-### [Create a service using an image on a private registry](#create-a-service-using-an-image-on-a-private-registry) {#create-a-service-using-an-image-on-a-private-registry .scroll-mt-20 .flex .items-center .gap-2}
+### [Create a service using an image on a private registry](#create-a-service-using-an-image-on-a-private-registry) {#create-a-service-using-an-image-on-a-private-registry .flex .items-center .gap-2}
 
 If your image is available on a private registry which requires login, use the `--with-registry-auth` flag with `docker service create`, after logging in. If your image is stored on `registry.example.com`, which is a private registry, use a command like the following:
 
@@ -99,7 +91,7 @@ $ docker service  create \
 
 This passes the login token from your local client to the swarm nodes where the service is deployed, using the encrypted WAL logs. With this information, the nodes are able to log into the registry and pull the image.
 
-### [Provide credential specs for managed service accounts](#provide-credential-specs-for-managed-service-accounts) {#provide-credential-specs-for-managed-service-accounts .scroll-mt-20 .flex .items-center .gap-2}
+### [Provide credential specs for managed service accounts](#provide-credential-specs-for-managed-service-accounts) {#provide-credential-specs-for-managed-service-accounts .flex .items-center .gap-2}
 
 In Enterprise Edition 3.0, security is improved through the centralized distribution and management of Group Managed Service Account(gMSA) credentials using Docker config functionality. Swarm now allows using a Docker config as a gMSA credential spec, which reduces the burden of distributing credential specs to the nodes on which they are used.
 
@@ -139,7 +131,7 @@ $ docker service create --credential-spec="config://credspec" <your image>
 
 Your service uses the gMSA credential spec when it starts, but unlike a typical Docker config (used by passing the \--config flag), the credential spec is not mounted into the container.
 
-## [Update a service](#update-a-service) {#update-a-service .scroll-mt-20 .flex .items-center .gap-2}
+## [Update a service](#update-a-service) {#update-a-service .flex .items-center .gap-2}
 
 You can change almost everything about an existing service using the `docker service update` command. When you update a service, Docker stops its containers and restarts them with the new configuration.
 
@@ -160,11 +152,11 @@ ID                  NAME                MODE                REPLICAS            
 4nhxl7oxw5vz        my_web              replicated          1/1                 docker.io/library/nginx@sha256:41ad9967ea448d7c2b203c699b429abe1ed5af331cd92533900c6d77490e0268   *:0->80/tcp
 ```
 
-For more information on how publishing ports works, see [publish ports](#publish-ports).
+For more information on how publishing ports works, see [publish ports](#publish-ports) .
 
-You can update almost every configuration detail about an existing service, including the image name and tag it runs. See [Update a service\'s image after creation](#update-a-services-image-after-creation).
+You can update almost every configuration detail about an existing service, including the image name and tag it runs. See [Update a service\'s image after creation](#update-a-services-image-after-creation) .
 
-## [Remove a service](#remove-a-service) {#remove-a-service .scroll-mt-20 .flex .items-center .gap-2}
+## [Remove a service](#remove-a-service) {#remove-a-service .flex .items-center .gap-2}
 
 To remove a service, use the `docker service remove` command. You can remove a service by its ID or name, as shown in the output of the `docker service ls` command. The following command removes the `my_web` service.
 
@@ -172,13 +164,13 @@ To remove a service, use the `docker service remove` command. You can remove a s
 $ docker service remove my_web
 ```
 
-## [Service configuration details](#service-configuration-details) {#service-configuration-details .scroll-mt-20 .flex .items-center .gap-2}
+## [Service configuration details](#service-configuration-details) {#service-configuration-details .flex .items-center .gap-2}
 
 The following sections provide details about service configuration. This topic does not cover every flag or scenario. In almost every instance where you can define a configuration at service creation, you can also update an existing service\'s configuration in a similar way.
 
-See the command-line references for [`docker service create`](/reference/cli/docker/service/create/) and [`docker service update`](/reference/cli/docker/service/update/), or run one of those commands with the `--help` flag.
+See the command-line references for [`docker service create`](/reference/cli/docker/service/create/) and [`docker service update`](/reference/cli/docker/service/update/) , or run one of those commands with the `--help` flag.
 
-### [Configure the runtime environment](#configure-the-runtime-environment) {#configure-the-runtime-environment .scroll-mt-20 .flex .items-center .gap-2}
+### [Configure the runtime environment](#configure-the-runtime-environment) {#configure-the-runtime-environment .flex .items-center .gap-2}
 
 You can configure the following options for the runtime environment in the container:
 
@@ -196,7 +188,7 @@ $ docker service create --name helloworld \
   alpine ping docker.com
 ```
 
-### [Update the command an existing service runs](#update-the-command-an-existing-service-runs) {#update-the-command-an-existing-service-runs .scroll-mt-20 .flex .items-center .gap-2}
+### [Update the command an existing service runs](#update-the-command-an-existing-service-runs) {#update-the-command-an-existing-service-runs .flex .items-center .gap-2}
 
 To update the command an existing service runs, you can use the `--args` flag. The following example updates an existing service called `helloworld` so that it runs the command `ping docker.com` instead of whatever command it was running before:
 
@@ -204,13 +196,13 @@ To update the command an existing service runs, you can use the `--args` flag. T
 $ docker service update --args "ping docker.com" helloworld
 ```
 
-### [Specify the image version a service should use](#specify-the-image-version-a-service-should-use) {#specify-the-image-version-a-service-should-use .scroll-mt-20 .flex .items-center .gap-2}
+### [Specify the image version a service should use](#specify-the-image-version-a-service-should-use) {#specify-the-image-version-a-service-should-use .flex .items-center .gap-2}
 
 When you create a service without specifying any details about the version of the image to use, the service uses the version tagged with the `latest` tag. You can force the service to use a specific version of the image in a few different ways, depending on your desired outcome.
 
 An image version can be expressed in several different ways:
 
--   If you specify a tag, the manager (or the Docker client, if you use [content trust](https://docs.docker.com/engine/security/trust/)) resolves that tag to a digest. When the request to create a container task is received on a worker node, the worker node only sees the digest, not the tag.
+-   If you specify a tag, the manager (or the Docker client, if you use [content trust](https://docs.docker.com/engine/security/trust/) ) resolves that tag to a digest. When the request to create a container task is received on a worker node, the worker node only sees the digest, not the tag.
 
     ``` {.chroma tabindex="0"}
     $ docker service create --name="myservice" ubuntu:16.04
@@ -264,7 +256,7 @@ $ docker inspect ubuntu:latest
 
 After you create a service, its image is never updated unless you explicitly run `docker service update` with the `--image` flag as described below. Other update operations such as scaling the service, adding or removing networks or volumes, renaming the service, or any other type of update operation do not update the service\'s image.
 
-### [Update a service\'s image after creation](#update-a-services-image-after-creation) {#update-a-services-image-after-creation .scroll-mt-20 .flex .items-center .gap-2}
+### [Update a service\'s image after creation](#update-a-services-image-after-creation) {#update-a-services-image-after-creation .flex .items-center .gap-2}
 
 Each tag represents a digest, similar to a Git hash. Some tags, such as `latest`, are updated often to point to a new digest. Others, such as `ubuntu:16.04`, represent a released software version and are not expected to update to point to a new digest often if at all. When you create a service, it is constrained to create tasks using a specific digest of an image until you update the service using `service update` with the `--image` flag.
 
@@ -272,11 +264,11 @@ When you run `service update` with the `--image` flag, the swarm manager queries
 
 > Note
 >
-> If you use [content trust](https://docs.docker.com/engine/security/trust/), the Docker client resolves image and the swarm manager receives the image and digest, rather than a tag.
+> If you use [content trust](https://docs.docker.com/engine/security/trust/) , the Docker client resolves image and the swarm manager receives the image and digest, rather than a tag.
 
 Usually, the manager can resolve the tag to a new digest and the service updates, redeploying each task to use the new image. If the manager can\'t resolve the tag or some other problem occurs, the next two sections outline what to expect.
 
-#### [If the manager resolves the tag](#if-the-manager-resolves-the-tag) {#if-the-manager-resolves-the-tag .scroll-mt-20 .flex .items-center .gap-2}
+#### [If the manager resolves the tag](#if-the-manager-resolves-the-tag) {#if-the-manager-resolves-the-tag .flex .items-center .gap-2}
 
 If the swarm manager can resolve the image tag to a digest, it instructs the worker nodes to redeploy the tasks and use the image at that digest.
 
@@ -288,7 +280,7 @@ If the swarm manager can resolve the image tag to a digest, it instructs the wor
 
     -   If the worker fails to pull the image, the service fails to deploy on that worker node. Docker tries again to deploy the task, possibly on a different worker node.
 
-#### [If the manager cannot resolve the tag](#if-the-manager-cannot-resolve-the-tag) {#if-the-manager-cannot-resolve-the-tag .scroll-mt-20 .flex .items-center .gap-2}
+#### [If the manager cannot resolve the tag](#if-the-manager-cannot-resolve-the-tag) {#if-the-manager-cannot-resolve-the-tag .flex .items-center .gap-2}
 
 If the swarm manager cannot resolve the image to a digest, all is not lost:
 
@@ -302,21 +294,21 @@ If the swarm manager cannot resolve the image to a digest, all is not lost:
 
     -   If this fails, the task fails to deploy and the manager tries again to deploy the task, possibly on a different worker node.
 
-### [Publish ports](#publish-ports) {#publish-ports .scroll-mt-20 .flex .items-center .gap-2}
+### [Publish ports](#publish-ports) {#publish-ports .flex .items-center .gap-2}
 
 When you create a swarm service, you can publish that service\'s ports to hosts outside the swarm in two ways:
 
--   [You can rely on the routing mesh](#publish-a-services-ports-using-the-routing-mesh). When you publish a service port, the swarm makes the service accessible at the target port on every node, regardless of whether there is a task for the service running on that node or not. This is less complex and is the right choice for many types of services.
+-   [You can rely on the routing mesh](#publish-a-services-ports-using-the-routing-mesh) . When you publish a service port, the swarm makes the service accessible at the target port on every node, regardless of whether there is a task for the service running on that node or not. This is less complex and is the right choice for many types of services.
 
 -   [You can publish a service task\'s port directly on the swarm node](#publish-a-services-ports-directly-on-the-swarm-node) where that service is running. This bypasses the routing mesh and provides the maximum flexibility, including the ability for you to develop your own routing framework. However, you are responsible for keeping track of where each task is running and routing requests to the tasks, and load-balancing across the nodes.
 
 Keep reading for more information and use cases for each of these methods.
 
-#### [Publish a service\'s ports using the routing mesh](#publish-a-services-ports-using-the-routing-mesh) {#publish-a-services-ports-using-the-routing-mesh .scroll-mt-20 .flex .items-center .gap-2}
+#### [Publish a service\'s ports using the routing mesh](#publish-a-services-ports-using-the-routing-mesh) {#publish-a-services-ports-using-the-routing-mesh .flex .items-center .gap-2}
 
-To publish a service\'s ports externally to the swarm, use the `--publish <PUBLISHED-PORT>:<SERVICE-PORT>` flag. The swarm makes the service accessible at the published port on every swarm node. If an external host connects to that port on any swarm node, the routing mesh routes it to a task. The external host does not need to know the IP addresses or internally-used ports of the service tasks to interact with the service. When a user or process connects to a service, any worker node running a service task may respond. For more details about swarm service networking, see [Manage swarm service networks](https://docs.docker.com/engine/swarm/networking/).
+To publish a service\'s ports externally to the swarm, use the `--publish <PUBLISHED-PORT>:<SERVICE-PORT>` flag. The swarm makes the service accessible at the published port on every swarm node. If an external host connects to that port on any swarm node, the routing mesh routes it to a task. The external host does not need to know the IP addresses or internally-used ports of the service tasks to interact with the service. When a user or process connects to a service, any worker node running a service task may respond. For more details about swarm service networking, see [Manage swarm service networks](https://docs.docker.com/engine/swarm/networking/) .
 
-##### [Example: Run a three-task Nginx service on 10-node swarm](#example-run-a-three-task-nginx-service-on-10-node-swarm) {#example-run-a-three-task-nginx-service-on-10-node-swarm .scroll-mt-20 .flex .items-center .gap-2}
+##### [Example: Run a three-task Nginx service on 10-node swarm](#example-run-a-three-task-nginx-service-on-10-node-swarm) {#example-run-a-three-task-nginx-service-on-10-node-swarm .flex .items-center .gap-2}
 
 Imagine that you have a 10-node swarm, and you deploy an Nginx service running three tasks on a 10-node swarm:
 
@@ -344,7 +336,7 @@ $ curl localhost:8080
 
 Subsequent connections may be routed to the same swarm node or a different one.
 
-#### [Publish a service\'s ports directly on the swarm node](#publish-a-services-ports-directly-on-the-swarm-node) {#publish-a-services-ports-directly-on-the-swarm-node .scroll-mt-20 .flex .items-center .gap-2}
+#### [Publish a service\'s ports directly on the swarm node](#publish-a-services-ports-directly-on-the-swarm-node) {#publish-a-services-ports-directly-on-the-swarm-node .flex .items-center .gap-2}
 
 Using the routing mesh may not be the right choice for your application if you need to make routing decisions based on application state or you need total control of the process for routing requests to your service\'s tasks. To publish a service\'s port directly on the node where it is running, use the `mode=host` option to the `--publish` flag.
 
@@ -354,7 +346,7 @@ Using the routing mesh may not be the right choice for your application if you n
 >
 > In addition, if you use `mode=host` and you do not use the `--mode=global` flag on `docker service create`, it is difficult to know which nodes are running the service to route work to them.
 
-##### [Example: Run an `nginx` web server service on every swarm node](#example-run-an-nginx-web-server-service-on-every-swarm-node) {#example-run-an-nginx-web-server-service-on-every-swarm-node .scroll-mt-20 .flex .items-center .gap-2}
+##### [Example: Run an `nginx` web server service on every swarm node](#example-run-an-nginx-web-server-service-on-every-swarm-node) {#example-run-an-nginx-web-server-service-on-every-swarm-node .flex .items-center .gap-2}
 
 [nginx](https://hub.docker.com/_/nginx/) is an open source reverse proxy, load balancer, HTTP cache, and a web server. If you run nginx as a service using the routing mesh, connecting to the nginx port on any swarm node shows you the web page for (effectively) a random swarm node running the service.
 
@@ -374,7 +366,7 @@ You can reach the nginx server on port 8080 of every swarm node. If you add a no
 >
 > This is a purely illustrative example. Creating an application-layer routing framework for a multi-tiered service is complex and out of scope for this topic.
 
-### [Connect the service to an overlay network](#connect-the-service-to-an-overlay-network) {#connect-the-service-to-an-overlay-network .scroll-mt-20 .flex .items-center .gap-2}
+### [Connect the service to an overlay network](#connect-the-service-to-an-overlay-network) {#connect-the-service-to-an-overlay-network .flex .items-center .gap-2}
 
 You can use overlay networks to connect one or more services within the swarm.
 
@@ -410,13 +402,13 @@ To disconnect a running service from a network, use the `--network-rm` flag.
 $ docker service update --network-rm my-network my-web
 ```
 
-For more information on overlay networking and service discovery, refer to [Attach services to an overlay network](https://docs.docker.com/engine/swarm/networking/) and [Docker swarm mode overlay network security model](https://docs.docker.com/engine/network/drivers/overlay/).
+For more information on overlay networking and service discovery, refer to [Attach services to an overlay network](https://docs.docker.com/engine/swarm/networking/) and [Docker swarm mode overlay network security model](https://docs.docker.com/engine/network/drivers/overlay/) .
 
-### [Grant a service access to secrets](#grant-a-service-access-to-secrets) {#grant-a-service-access-to-secrets .scroll-mt-20 .flex .items-center .gap-2}
+### [Grant a service access to secrets](#grant-a-service-access-to-secrets) {#grant-a-service-access-to-secrets .flex .items-center .gap-2}
 
 To create a service with access to Docker-managed secrets, use the `--secret` flag. For more information, see [Manage sensitive strings (secrets) for Docker services](https://docs.docker.com/engine/swarm/secrets/)
 
-### [Customize a service\'s isolation mode](#customize-a-services-isolation-mode) {#customize-a-services-isolation-mode .scroll-mt-20 .flex .items-center .gap-2}
+### [Customize a service\'s isolation mode](#customize-a-services-isolation-mode) {#customize-a-services-isolation-mode .flex .items-center .gap-2}
 
 > Important
 >
@@ -436,13 +428,13 @@ Docker allows you to specify a swarm service\'s isolation mode. The isolation mo
 
 You can specify the isolation mode when creating or updating a new service using the `--isolation` flag.
 
-### [Control service placement](#control-service-placement) {#control-service-placement .scroll-mt-20 .flex .items-center .gap-2}
+### [Control service placement](#control-service-placement) {#control-service-placement .flex .items-center .gap-2}
 
 Swarm services provide a few different ways for you to control scale and placement of services on different nodes.
 
--   You can specify whether the service needs to run a specific number of replicas or should run globally on every worker node. See [Replicated or global services](#replicated-or-global-services).
+-   You can specify whether the service needs to run a specific number of replicas or should run globally on every worker node. See [Replicated or global services](#replicated-or-global-services) .
 
--   You can configure the service\'s [CPU or memory requirements](#reserve-memory-or-cpus-for-a-service), and the service only runs on nodes which can meet those requirements.
+-   You can configure the service\'s [CPU or memory requirements](#reserve-memory-or-cpus-for-a-service) , and the service only runs on nodes which can meet those requirements.
 
 -   [Placement constraints](#placement-constraints) let you configure the service to run only on nodes with specific (arbitrary) metadata set, and cause the deployment to fail if appropriate nodes do not exist. For instance, you can specify that your service should only run on nodes where an arbitrary label `pci_compliant` is set to `true`.
 
@@ -450,9 +442,9 @@ Swarm services provide a few different ways for you to control scale and placeme
 
     Unlike constraints, placement preferences are best-effort, and a service does not fail to deploy if no nodes can satisfy the preference. If you specify a placement preference for a service, nodes that match that preference are ranked higher when the swarm managers decide which nodes should run the service tasks. Other factors, such as high availability of the service, also factor into which nodes are scheduled to run service tasks. For example, if you have N nodes with the rack label (and then some others), and your service is configured to run N+1 replicas, the +1 is scheduled on a node that doesn\'t already have the service on it if there is one, regardless of whether that node has the `rack` label or not.
 
-#### [Replicated or global services](#replicated-or-global-services) {#replicated-or-global-services .scroll-mt-20 .flex .items-center .gap-2}
+#### [Replicated or global services](#replicated-or-global-services) {#replicated-or-global-services .flex .items-center .gap-2}
 
-Swarm mode has two types of services: replicated and global. For replicated services, you specify the number of replica tasks for the swarm manager to schedule onto available nodes. For global services, the scheduler places one task on each available node that meets the service\'s [placement constraints](#placement-constraints) and [resource requirements](#reserve-memory-or-cpus-for-a-service).
+Swarm mode has two types of services: replicated and global. For replicated services, you specify the number of replica tasks for the swarm manager to schedule onto available nodes. For global services, the scheduler places one task on each available node that meets the service\'s [placement constraints](#placement-constraints) and [resource requirements](#reserve-memory-or-cpus-for-a-service) .
 
 You control the type of service using the `--mode` flag. If you don\'t specify a mode, the service defaults to `replicated`. For replicated services, you specify the number of replica tasks you want to start using the `--replicas` flag. For example, to start a replicated nginx service with 3 replica tasks:
 
@@ -472,21 +464,21 @@ $ docker service create \
   alpine top
 ```
 
-Service constraints let you set criteria for a node to meet before the scheduler deploys a service to the node. You can apply constraints to the service based upon node attributes and metadata or engine metadata. For more information on constraints, refer to the `docker service create` [CLI reference](/reference/cli/docker/service/create/).
+Service constraints let you set criteria for a node to meet before the scheduler deploys a service to the node. You can apply constraints to the service based upon node attributes and metadata or engine metadata. For more information on constraints, refer to the `docker service create` [CLI reference](/reference/cli/docker/service/create/) .
 
-#### [Reserve memory or CPUs for a service](#reserve-memory-or-cpus-for-a-service) {#reserve-memory-or-cpus-for-a-service .scroll-mt-20 .flex .items-center .gap-2}
+#### [Reserve memory or CPUs for a service](#reserve-memory-or-cpus-for-a-service) {#reserve-memory-or-cpus-for-a-service .flex .items-center .gap-2}
 
 To reserve a given amount of memory or number of CPUs for a service, use the `--reserve-memory` or `--reserve-cpu` flags. If no available nodes can satisfy the requirement (for instance, if you request 4 CPUs and no node in the swarm has 4 CPUs), the service remains in a pending state until an appropriate node is available to run its tasks.
 
-##### [Out Of Memory Exceptions (OOME)](#out-of-memory-exceptions-oome) {#out-of-memory-exceptions-oome .scroll-mt-20 .flex .items-center .gap-2}
+##### [Out Of Memory Exceptions (OOME)](#out-of-memory-exceptions-oome) {#out-of-memory-exceptions-oome .flex .items-center .gap-2}
 
-If your service attempts to use more memory than the swarm node has available, you may experience an Out Of Memory Exception (OOME) and a container, or the Docker daemon, might be killed by the kernel OOM killer. To prevent this from happening, ensure that your application runs on hosts with adequate memory and see [Understand the risks of running out of memory](https://docs.docker.com/engine/containers/resource_constraints/#understand-the-risks-of-running-out-of-memory).
+If your service attempts to use more memory than the swarm node has available, you may experience an Out Of Memory Exception (OOME) and a container, or the Docker daemon, might be killed by the kernel OOM killer. To prevent this from happening, ensure that your application runs on hosts with adequate memory and see [Understand the risks of running out of memory](https://docs.docker.com/engine/containers/resource_constraints/#understand-the-risks-of-running-out-of-memory) .
 
 Swarm services allow you to use resource constraints, placement preferences, and labels to ensure that your service is deployed to the appropriate swarm nodes.
 
-#### [Placement constraints](#placement-constraints) {#placement-constraints .scroll-mt-20 .flex .items-center .gap-2}
+#### [Placement constraints](#placement-constraints) {#placement-constraints .flex .items-center .gap-2}
 
-Use placement constraints to control the nodes a service can be assigned to. In the following example, the service only runs on nodes with the [label](https://docs.docker.com/engine/swarm/manage-nodes/#add-or-remove-label-metadata) `region` set to `east`. If no appropriately-labelled nodes are available, tasks will wait in `Pending` until they become available. The `--constraint` flag uses an equality operator (`==` or `!=`). For replicated services, it is possible that all services run on the same node, or each node only runs one replica, or that some nodes don\'t run any replicas. For global services, the service runs on every node that meets the placement constraint and any [resource requirements](#reserve-memory-or-cpus-for-a-service).
+Use placement constraints to control the nodes a service can be assigned to. In the following example, the service only runs on nodes with the [label](https://docs.docker.com/engine/swarm/manage-nodes/#add-or-remove-label-metadata) `region` set to `east`. If no appropriately-labelled nodes are available, tasks will wait in `Pending` until they become available. The `--constraint` flag uses an equality operator (`==` or `!=`). For replicated services, it is possible that all services run on the same node, or each node only runs one replica, or that some nodes don\'t run any replicas. For global services, the service runs on every node that meets the placement constraint and any [resource requirements](#reserve-memory-or-cpus-for-a-service) .
 
 ``` {.chroma tabindex="0"}
 $ docker service create \
@@ -511,9 +503,9 @@ $ docker service create \
 
 You can also use placement constraints in conjunction with placement preferences and CPU/memory constraints. Be careful not to use settings that are not possible to fulfill.
 
-For more information on constraints, refer to the `docker service create` [CLI reference](/reference/cli/docker/service/create/).
+For more information on constraints, refer to the `docker service create` [CLI reference](/reference/cli/docker/service/create/) .
 
-#### [Placement preferences](#placement-preferences) {#placement-preferences .scroll-mt-20 .flex .items-center .gap-2}
+#### [Placement preferences](#placement-preferences) {#placement-preferences .flex .items-center .gap-2}
 
 While [placement constraints](#placement-constraints) limit the nodes a service can run on, *placement preferences* try to place tasks on appropriate nodes in an algorithmic way (currently, only spread evenly). For instance, if you assign each node a `rack` label, you can set a placement preference to spread the service evenly across nodes with the `rack` label, by value. This way, if you lose a rack, the service is still running on nodes on other racks.
 
@@ -552,13 +544,11 @@ You can also use placement preferences in conjunction with placement constraints
 
 This diagram illustrates how placement preferences work:
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![How placement preferences work](https://docs.docker.com/engine/swarm/images/placement_prefs.png)
+[](https://docs.docker.com/engine/swarm/images/placement_prefs.png)
 
 When updating a service with `docker service update`, `--placement-pref-add` appends a new placement preference after all existing placement preferences. `--placement-pref-rm` removes an existing placement preference that matches the argument.
 
-### [Configure a service\'s update behavior](#configure-a-services-update-behavior) {#configure-a-services-update-behavior .scroll-mt-20 .flex .items-center .gap-2}
+### [Configure a service\'s update behavior](#configure-a-services-update-behavior) {#configure-a-services-update-behavior .flex .items-center .gap-2}
 
 When you create a service, you can specify a rolling update behavior for how the swarm should apply changes to the service when you run `docker service update`. You can also specify these flags as part of the update, as arguments to `docker service update`.
 
@@ -584,7 +574,7 @@ The `--update-max-failure-ratio` flag controls what fraction of tasks can fail d
 
 An individual task update is considered to have failed if the task doesn\'t start up, or if it stops running within the monitoring period specified with the `--update-monitor` flag. The default value for `--update-monitor` is 30 seconds, which means that a task failing in the first 30 seconds after it\'s started counts towards the service update failure threshold, and a failure after that is not counted.
 
-### [Roll back to the previous version of a service](#roll-back-to-the-previous-version-of-a-service) {#roll-back-to-the-previous-version-of-a-service .scroll-mt-20 .flex .items-center .gap-2}
+### [Roll back to the previous version of a service](#roll-back-to-the-previous-version-of-a-service) {#roll-back-to-the-previous-version-of-a-service .flex .items-center .gap-2}
 
 In case the updated version of a service doesn\'t function as expected, it\'s possible to manually roll back to the previous version of the service using `docker service update`\'s `--rollback` flag. This reverts the service to the configuration that was in place before the most recent `docker service update` command.
 
@@ -597,11 +587,11 @@ $ docker service update \
   my_web
 ```
 
-You can configure a service to roll back automatically if a service update fails to deploy. See [Automatically roll back if an update fails](#automatically-roll-back-if-an-update-fails).
+You can configure a service to roll back automatically if a service update fails to deploy. See [Automatically roll back if an update fails](#automatically-roll-back-if-an-update-fails) .
 
 Manual rollback is handled at the server side, which allows manually-initiated rollbacks to respect the new rollback parameters. Note that `--rollback` cannot be used in conjunction with other flags to `docker service update`.
 
-### [Automatically roll back if an update fails](#automatically-roll-back-if-an-update-fails) {#automatically-roll-back-if-an-update-fails .scroll-mt-20 .flex .items-center .gap-2}
+### [Automatically roll back if an update fails](#automatically-roll-back-if-an-update-fails) {#automatically-roll-back-if-an-update-fails .flex .items-center .gap-2}
 
 You can configure a service in such a way that if an update to the service causes redeployment to fail, the service can automatically roll back to the previous configuration. This helps protect service availability. You can set one or more of the following flags at service creation or update. If you do not set a value, the default is used.
 
@@ -624,13 +614,13 @@ $ docker service create --name=my_redis \
                         redis:latest
 ```
 
-### [Give a service access to volumes or bind mounts](#give-a-service-access-to-volumes-or-bind-mounts) {#give-a-service-access-to-volumes-or-bind-mounts .scroll-mt-20 .flex .items-center .gap-2}
+### [Give a service access to volumes or bind mounts](#give-a-service-access-to-volumes-or-bind-mounts) {#give-a-service-access-to-volumes-or-bind-mounts .flex .items-center .gap-2}
 
 For best performance and portability, you should avoid writing important data directly into a container\'s writable layer. You should instead use data volumes or bind mounts. This principle also applies to services.
 
 You can create two types of mounts for services in a swarm, `volume` mounts or `bind` mounts. Regardless of which type of mount you use, configure it using the `--mount` flag when you create a service, or the `--mount-add` or `--mount-rm` flag when updating an existing service. The default is a data volume if you don\'t specify a type.
 
-#### [Data volumes](#data-volumes) {#data-volumes .scroll-mt-20 .flex .items-center .gap-2}
+#### [Data volumes](#data-volumes) {#data-volumes .flex .items-center .gap-2}
 
 Data volumes are storage that exist independently of a container. The lifecycle of data volumes under swarm services is similar to that under containers. Volumes outlive tasks and services, so their removal must be managed separately. Volumes can be created before deploying a service, or if they don\'t exist on a particular host when a task is scheduled there, they are created automatically according to the volume specification on the service.
 
@@ -652,9 +642,9 @@ $ docker service create \
   IMAGE
 ```
 
-For more information on how to create data volumes and the use of volume drivers, see [Use volumes](https://docs.docker.com/engine/storage/volumes/).
+For more information on how to create data volumes and the use of volume drivers, see [Use volumes](https://docs.docker.com/engine/storage/volumes/) .
 
-#### [Bind mounts](#bind-mounts) {#bind-mounts .scroll-mt-20 .flex .items-center .gap-2}
+#### [Bind mounts](#bind-mounts) {#bind-mounts .flex .items-center .gap-2}
 
 Bind mounts are file system paths from the host where the scheduler deploys the container for the task. Docker mounts the path into the container. The file system path must exist before the swarm initializes the container for the task.
 
@@ -688,7 +678,7 @@ The following examples show bind mount syntax:
 >
 > -   Host bind mounts are non-portable. When you use bind mounts, there is no guarantee that your application runs the same way in development as it does in production.
 
-### [Create services using templates](#create-services-using-templates) {#create-services-using-templates .scroll-mt-20 .flex .items-center .gap-2}
+### [Create services using templates](#create-services-using-templates) {#create-services-using-templates .flex .items-center .gap-2}
 
 You can use templates for some flags of `service create`, using the syntax provided by the Go\'s [text/template](https://golang.org/pkg/text/template/) package.
 
@@ -710,7 +700,7 @@ Valid placeholders for the Go template are:
   `.Task.Name`        Task name
   `.Task.Slot`        Task slot
 
-#### [Template example](#template-example) {#template-example .scroll-mt-20 .flex .items-center .gap-2}
+#### [Template example](#template-example) {#template-example .flex .items-center .gap-2}
 
 This example sets the template of the created containers based on the service\'s name and the ID of the node where the container is running:
 
@@ -733,7 +723,7 @@ wo41w8hg8qan  hosttempl.1  busybox:latest@sha256:29f5d56d12684887bdfa50dcd29fc31
 $ docker inspect --format="{{.Config.Hostname}}" hosttempl.1.wo41w8hg8qanxwjwsg4kxpprj
 ```
 
-## [Learn More](#learn-more) {#learn-more .scroll-mt-20 .flex .items-center .gap-2}
+## [Learn More](#learn-more) {#learn-more .flex .items-center .gap-2}
 
 -   [Swarm administration guide](https://docs.docker.com/engine/swarm/admin_guide/)
 -   [Docker Engine command line reference](/reference/cli/docker/)

@@ -1,5 +1,5 @@
 ---
-{"title": "Appendix B: Active Directory privileged accounts and groups reference guide", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Appendix B: Active Directory privileged accounts and groups reference guide", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Appendix B: Active Directory privileged accounts and groups reference guide
@@ -900,6 +900,8 @@ In addition to the highest privileged groups described earlier in this appendix,
 -   **Notes**: Windows Server 2012 and later.
 
 **Note:** The author created this article with assistance from AI. [Learn more](/principles-for-ai-generated-content)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

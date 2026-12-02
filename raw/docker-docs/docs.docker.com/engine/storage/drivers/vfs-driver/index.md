@@ -1,18 +1,10 @@
 ---
-{"title": "VFS storage driver", "url": "https://docs.docker.com/engine/storage/drivers/vfs-driver/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "VFS storage driver", "url": "https://docs.docker.com/engine/storage/drivers/vfs-driver/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# VFS storage driver {#vfs-storage-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 The VFS storage driver isn\'t a union filesystem. Each layer is a directory on disk, and there is no copy-on-write support. To create a new layer, a \"deep copy\" is done of the previous layer. This leads to lower performance and more space used on disk than other storage drivers. However, it is robust, stable, and works in every environment. It can also be used as a mechanism to verify other storage back-ends against, in a testing environment.
 
-## [Configure Docker with the `vfs` storage driver](#configure-docker-with-the-vfs-storage-driver) {#configure-docker-with-the-vfs-storage-driver .scroll-mt-20 .flex .items-center .gap-2}
+## [Configure Docker with the `vfs` storage driver](#configure-docker-with-the-vfs-storage-driver) {#configure-docker-with-the-vfs-storage-driver .flex .items-center .gap-2}
 
 1.  Stop Docker.
 
@@ -56,13 +48,13 @@ The VFS storage driver isn\'t a union filesystem. Each layer is a directory on d
 
 Docker is now using the `vfs` storage driver. Docker has automatically created the `/var/lib/docker/vfs/` directory, which contains all the layers used by running containers.
 
-## [How the `vfs` storage driver works](#how-the-vfs-storage-driver-works) {#how-the-vfs-storage-driver-works .scroll-mt-20 .flex .items-center .gap-2}
+## [How the `vfs` storage driver works](#how-the-vfs-storage-driver-works) {#how-the-vfs-storage-driver-works .flex .items-center .gap-2}
 
 Each image layer and the writable container layer are represented on the Docker host as subdirectories within `/var/lib/docker/`. The union mount provides the unified view of all layers. The directory names don\'t directly correspond to the IDs of the layers themselves.
 
 VFS doesn\'t support copy-on-write (COW). Each time a new layer is created, it\'s a deep copy of its parent layer. These layers are all located under `/var/lib/docker/vfs/dir/`.
 
-### [Example: Image and container on-disk constructs](#example-image-and-container-on-disk-constructs) {#example-image-and-container-on-disk-constructs .scroll-mt-20 .flex .items-center .gap-2}
+### [Example: Image and container on-disk constructs](#example-image-and-container-on-disk-constructs) {#example-image-and-container-on-disk-constructs .flex .items-center .gap-2}
 
 The following `docker pull` command shows a Docker host downloading a Docker image comprising five layers.
 
@@ -107,7 +99,7 @@ $ du -sh /var/lib/docker/vfs/dir/*
 
 The above output shows that three layers each take 104M and two take 125M. These directories have only small differences from each other, but they all consume the same amount of disk space. This is one of the disadvantages of using the `vfs` storage driver.
 
-## [Related information](#related-information) {#related-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Related information](#related-information) {#related-information .flex .items-center .gap-2}
 
 -   [Understand images, containers, and storage drivers](https://docs.docker.com/engine/storage/drivers/)
 -   [Select a storage driver](https://docs.docker.com/engine/storage/drivers/select-storage-driver/)

@@ -1,12 +1,6 @@
 ---
-{"title": "Inspect a service on the swarm", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/inspect-service/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Inspect a service on the swarm", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/inspect-service/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Inspect a service on the swarm {#inspect-a-service-on-the-swarm pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 When you have [deployed a service](https://docs.docker.com/engine/swarm/swarm-tutorial/deploy-service/) to your swarm, you can use the Docker CLI to see details about the service running in the swarm.
 
@@ -112,7 +106,7 @@ When you have [deployed a service](https://docs.docker.com/engine/swarm/swarm-tu
     e609dde94e47        alpine:latest       "ping docker.com"   3 minutes ago       Up 3 minutes                            helloworld.1.8p1vev3fq5zm0mi8g0as41w35
     ```
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 Next, you\'ll change the scale for the service running in the swarm.
 

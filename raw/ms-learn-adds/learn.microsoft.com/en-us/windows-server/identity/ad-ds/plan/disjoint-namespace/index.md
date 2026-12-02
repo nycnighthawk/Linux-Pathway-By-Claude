@@ -1,5 +1,5 @@
 ---
-{"title": "Disjoint Namespace", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/disjoint-namespace", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Disjoint Namespace", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/disjoint-namespace", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Disjoint Namespace
@@ -128,6 +128,8 @@ Take the following precautions if you deploy computers in an environment that ha
 
 5.  Evangelize the importance of disjoint namespace support with operating system and application providers.
 
+Reading mode disabled
+
 ------------------------------------------------------------------------
 
 ## Feedback {#ms--feedback .title .is-3}
@@ -142,41 +144,7 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
-
-Documentation
-
--   [Active Directory-Integrated DNS Zones](/en-us/windows-server/identity/ad-ds/plan/active-directory-integrated-dns-zones?source=recommendations)
-
-    Learn more about: Active Directory-Integrated DNS Zones
-
--   [Integrating AD DS into an Existing DNS Infrastructure](/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure?source=recommendations)
-
-    Learn more about: Integrating AD DS into an Existing DNS Infrastructure
-
--   [Domain Controller Location](/en-us/windows-server/identity/ad-ds/plan/domain-controller-location?source=recommendations)
-
-    Learn more about: Domain Controller Location
-
--   [DNS for AD DS Owner Role](/en-us/windows-server/identity/ad-ds/deploy/assigning-the-dns-for-ad-ds-owner-role?source=recommendations)
-
-    Information about the DNS for AD DS Owner role.
-
--   [DNS and AD DS](/en-us/windows-server/identity/ad-ds/plan/dns-and-ad-ds?source=recommendations)
-
-    Learn more about: DNS and AD DS
-
--   [Reviewing DNS Concepts](/en-us/windows-server/identity/ad-ds/plan/reviewing-dns-concepts?source=recommendations)
-
-    Learn more about: Reviewing DNS Concepts
-
-Training
-
-Module
-
-[Secure Windows Server DNS - Training](/en-us/training/modules/secure-windows-server-domain-name-system/?source=recommendations)
-
-Learn how to secure Windows Server DNS using split-horizon DNS, DNS policies for traffic management and geo-location routing, DNS cache locking, DNS socket pool, and DNSSEC for cryptographic zone signing.
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
 
 ------------------------------------------------------------------------
 

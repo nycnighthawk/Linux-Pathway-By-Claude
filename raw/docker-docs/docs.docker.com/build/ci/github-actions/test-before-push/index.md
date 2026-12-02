@@ -1,12 +1,6 @@
 ---
-{"title": "Test before push with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/test-before-push/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Test before push with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/test-before-push/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Test before push with GitHub Actions {#test-before-push-with-github-actions pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 In some cases, you might want to validate that the image works as expected before pushing it. The following workflow implements several steps to achieve this:
 

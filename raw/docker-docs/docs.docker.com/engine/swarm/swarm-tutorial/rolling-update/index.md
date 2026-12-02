@@ -1,12 +1,6 @@
 ---
-{"title": "Apply rolling updates to a service", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/rolling-update/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Apply rolling updates to a service", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/rolling-update/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Apply rolling updates to a service {#apply-rolling-updates-to-a-service pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 In a previous step of the tutorial, you [scaled](https://docs.docker.com/engine/swarm/swarm-tutorial/scale-service/) the number of instances of a service. In this part of the tutorial, you deploy a service based on the Redis 7.4.0 container tag. Then you upgrade the service to use the Redis 7.4.1 container image using rolling updates.
 
@@ -126,7 +120,7 @@ In a previous step of the tutorial, you [scaled](https://docs.docker.com/engine/
 
     Before Swarm updates all of the tasks, you can see that some are running `redis:7.4.0` while others are running `redis:7.4.1`. The output above shows the state once the rolling updates are done.
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 Next, you\'ll learn how to drain a node in the swarm.
 

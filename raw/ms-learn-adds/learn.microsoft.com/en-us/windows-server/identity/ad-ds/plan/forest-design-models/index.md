@@ -1,5 +1,5 @@
 ---
-{"title": "Forest Design Models", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/forest-design-models", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Forest Design Models", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/forest-design-models", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Forest Design Models
@@ -43,6 +43,8 @@ In the restricted access forest model, a separate forest is created to contain u
 Users from other forests cannot be granted access to the restricted data because no trust exists. In this model, users have an account in an organizational forest for access to general organizational resources and a separate user account in the restricted access forest for access to the classified data. These users must have two separate workstations, one connected to the organizational forest and the other connected to the restricted access forest. This protects against the possibility that a service administrator from one forest can gain access to a workstation in the restricted forest.
 
 In extreme cases, the restricted access forest might be maintained on a separate physical network. Organizations that work on classified government projects sometimes maintain restricted access forests on separate networks to meet security requirements.
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

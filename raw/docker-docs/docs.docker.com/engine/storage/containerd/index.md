@@ -1,14 +1,6 @@
 ---
-{"title": "containerd image store with Docker Engine", "url": "https://docs.docker.com/engine/storage/containerd/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "containerd image store with Docker Engine", "url": "https://docs.docker.com/engine/storage/containerd/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# containerd image store with Docker Engine {#containerd-image-store-with-docker-engine pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 The containerd image store is the default storage backend for Docker Engine 29.0 and later on fresh installations. If you upgraded from an earlier version, your daemon continues using the legacy graph drivers (overlay2) until you enable the containerd image store.
 
@@ -18,7 +10,7 @@ containerd, the industry-standard container runtime, uses snapshotters instead o
 >
 > The containerd image store is not available when using user namespace remapping (`userns-remap`). See [moby#47377](https://github.com/moby/moby/issues/47377) for details.
 
-## [Why use the containerd image store](#why-use-the-containerd-image-store) {#why-use-the-containerd-image-store .scroll-mt-20 .flex .items-center .gap-2}
+## [Why use the containerd image store](#why-use-the-containerd-image-store) {#why-use-the-containerd-image-store .flex .items-center .gap-2}
 
 The containerd image store uses snapshotters to manage how image layers are stored and accessed on the filesystem. This differs from the classic graph drivers like overlay2.
 
@@ -31,7 +23,7 @@ The containerd image store enables:
 
 For most users, switching to the containerd image store is transparent. The storage backend changes, but your workflows remain the same.
 
-## [Disk space usage](#disk-space-usage) {#disk-space-usage .scroll-mt-20 .flex .items-center .gap-2}
+## [Disk space usage](#disk-space-usage) {#disk-space-usage .flex .items-center .gap-2}
 
 The containerd image store uses more disk space than the legacy storage drivers for the same images. This is because containerd stores images in both compressed and uncompressed formats, while the legacy drivers stored only the uncompressed layers.
 
@@ -41,7 +33,7 @@ When you pull an image, containerd keeps the compressed layers (as received from
 >
 > containerd uses a separate storage path from the Docker data directory. If you previously configured a custom data directory for Docker (for example, to use a different partition), containerd\'s storage is not automatically moved to that location. You need to configure containerd\'s data directory separately to avoid filling your root partition.
 >
-> To configure containerd\'s data directory, see [Configure the data directory location](https://docs.docker.com/engine/daemon/#configure-the-data-directory-location).
+> To configure containerd\'s data directory, see [Configure the data directory location](https://docs.docker.com/engine/daemon/#configure-the-data-directory-location) .
 
 If disk space is constrained, consider the following:
 
@@ -49,7 +41,7 @@ If disk space is constrained, consider the following:
 -   Use `docker system df` to monitor disk usage
 -   [Configure the data directory](https://docs.docker.com/engine/daemon/#configure-the-data-directory-location) to use a partition with adequate space
 
-## [Enable containerd image store on Docker Engine](#enable-containerd-image-store-on-docker-engine) {#enable-containerd-image-store-on-docker-engine .scroll-mt-20 .flex .items-center .gap-2}
+## [Enable containerd image store on Docker Engine](#enable-containerd-image-store-on-docker-engine) {#enable-containerd-image-store-on-docker-engine .flex .items-center .gap-2}
 
 If you\'re upgrading from an earlier Docker Engine version, you need to manually enable the containerd image store.
 
@@ -86,7 +78,7 @@ Docker Engine uses the `overlayfs` containerd snapshotter by default.
 >
 > When you enable the containerd image store, existing images and containers from the overlay2 driver remain on disk but become hidden. They reappear if you switch back to overlay2. To use your existing images with the containerd image store, push them to a registry first, or use `docker save` to export them.
 
-## [Lazy pulling](#lazy-pulling) {#lazy-pulling .scroll-mt-20 .flex .items-center .gap-2}
+## [Lazy pulling](#lazy-pulling) {#lazy-pulling .flex .items-center .gap-2}
 
 With lazy pulling, containers can start before their images are fully downloaded. Remote snapshotters fetch layer data from the registry as containers need it.
 
@@ -94,7 +86,7 @@ Docker Engine enables lazy pulling by default when configured to use the `nydus`
 
 During a lazy pull, Docker skips downloading a layer if the snapshotter can mount it remotely or already has its snapshot. Docker downloads all other layers. For example, the stargz snapshotter can mount eStargz layers remotely, but plain gzip layers must be downloaded unless their snapshots already exist.
 
-### [Saving and pushing images](#saving-and-pushing-images) {#saving-and-pushing-images .scroll-mt-20 .flex .items-center .gap-2}
+### [Saving and pushing images](#saving-and-pushing-images) {#saving-and-pushing-images .flex .items-center .gap-2}
 
 Lazily pulled images can run even if some layer content is missing from the containerd content store. However, missing content affects saving and pushing:
 
@@ -103,7 +95,7 @@ Lazily pulled images can run even if some layer content is missing from the cont
 
 Running the image is not guaranteed to fill in the missing content in the containerd content store. For example, the stargz snapshotter keeps the data it fetches in its own cache. See [moby#53878](https://github.com/moby/moby/issues/53878) for details.
 
-### [Configuration](#configuration) {#configuration .scroll-mt-20 .flex .items-center .gap-2}
+### [Configuration](#configuration) {#configuration .flex .items-center .gap-2}
 
 To disable lazy-pulling, set the `lazy-pull` feature to `false` in `/etc/docker/daemon.json`:
 
@@ -120,7 +112,7 @@ Reload the daemon configuration to apply the setting to subsequent pulls. For im
 
 To enable lazy pulling for a snapshotter outside the default list, set `lazy-pull` to `true` instead.
 
-## [Experimental automatic migration](#experimental-automatic-migration) {#experimental-automatic-migration .scroll-mt-20 .flex .items-center .gap-2}
+## [Experimental automatic migration](#experimental-automatic-migration) {#experimental-automatic-migration .flex .items-center .gap-2}
 
 Docker Engine includes an experimental feature that can automatically switch to the containerd image store under certain conditions. **This feature is experimental**. It\'s provided for those who want to test it, but [starting fresh](#enable-containerd-image-store-on-docker-engine) is the recommended approach.
 
@@ -153,6 +145,6 @@ Environment="DOCKER_MIGRATE_SNAPSHOTTER_THRESHOLD=200M"
 
 If you have no running or stopped containers and the total size of all image layers is 200M or less, the daemon switches to the containerd image store on restart. Your overlay2 data remains on disk but becomes hidden.
 
-## [Additional resources](#additional-resources) {#additional-resources .scroll-mt-20 .flex .items-center .gap-2}
+## [Additional resources](#additional-resources) {#additional-resources .flex .items-center .gap-2}
 
-To learn more about the containerd image store and its capabilities in Docker Desktop, see [containerd image store on Docker Desktop](https://docs.docker.com/desktop/features/containerd/).
+To learn more about the containerd image store and its capabilities in Docker Desktop, see [containerd image store on Docker Desktop](https://docs.docker.com/desktop/features/containerd/) .

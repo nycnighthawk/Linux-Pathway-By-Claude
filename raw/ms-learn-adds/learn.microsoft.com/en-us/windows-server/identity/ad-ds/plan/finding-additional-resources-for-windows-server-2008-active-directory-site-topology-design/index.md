@@ -1,5 +1,5 @@
 ---
-{"title": "Finding Additional Resources for Windows Server 2008 Active Directory Site Topology Design", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/finding-additional-resources-for-windows-server-2008-active-directory-site-topology-design", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Finding Additional Resources for Windows Server 2008 Active Directory Site Topology Design", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/finding-additional-resources-for-windows-server-2008-active-directory-site-topology-design", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Finding Additional Resources for Windows Server 2008 Active Directory Site Topology Design

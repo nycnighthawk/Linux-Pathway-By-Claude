@@ -1,5 +1,5 @@
 ---
-{"title": "Planning Operations Master Role Placement", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/planning-operations-master-role-placement", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Planning Operations Master Role Placement", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/planning-operations-master-role-placement", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Planning Operations Master Role Placement
@@ -104,55 +104,7 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
-
-Documentation
-
--   [Active Directory Flexible Single Master Operation (FSMO) roles in Windows - Windows Server](/en-us/troubleshoot/windows-server/active-directory/fsmo-roles?source=recommendations)
-
-    This article talks about the Active Directory FSMO roles in Windows.
-
--   [Active Directory Replication Concepts](/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts?source=recommendations)
-
-    Learn more about: Active Directory Replication Concepts
-
--   [Flexible Single Master Operations roles in Windows Server](/en-us/windows-server/identity/ad-ds/manage/understand-fsmo-roles?source=recommendations)
-
-    Learn about the Flexible Single Master Operations (FSMO) roles in Active Directory Domain Services (AD DS) and how to place them effectively.
-
--   [Managing RID Issuance](/en-us/windows-server/identity/ad-ds/manage/managing-rid-issuance?source=recommendations)
-
-    Learn more about: Managing RID Issuance
-
--   [Transfer Flexible Single Master Operations roles in Windows Server](/en-us/windows-server/identity/ad-ds/manage/manage-fsmo-roles?source=recommendations)
-
-    Learn how to transfer FSMO roles in Active Directory Domain Services (AD DS) to optimize performance and simplify administration.
-
--   [DNS and AD DS](/en-us/windows-server/identity/ad-ds/plan/dns-and-ad-ds?source=recommendations)
-
-    Learn more about: DNS and AD DS
-
--   [Transfer and seize FSMO roles - Windows Server](/en-us/troubleshoot/windows-server/active-directory/fsmo-transfer-seizure-process?source=recommendations)
-
-    Describes how to transfer and seize Flexible Single Master Operations (FSMO) roles.
-
--   [Flexible Single-Master Operation (FSMO) placement and optimization on AD DCs - Windows Server](/en-us/troubleshoot/windows-server/active-directory/fsmo-placement-and-optimization-on-ad-dcs?source=recommendations)
-
-    Certain operations are optimally done on a single domain controller. Describes how Active Directory FSMO roles are positioned in both the forest and the domain for these operations.
-
-Training
-
-Module
-
-[Manage AD DS domain controllers and FSMO roles - Training](/en-us/training/modules/manage-active-directory-domain-services-flexible-single-master-operation-roles/?source=recommendations)
-
-Learn how to deploy and manage AD DS domain controllers, maintain availability with backup and recovery, manage the global catalog role, and transfer or seize FSMO roles including schema master, domain-naming master, RID master, infrastructure master, and PDC emulator.
-
-Certification
-
-[Microsoft Certified: Windows Server Administrator Associate - Certifications](/en-us/credentials/certifications/windows-server-hybrid-administrator/?source=recommendations)
-
-As a Windows Server administrator, you integrate Windows Server environments with Azure services and manage Windows Server in on-premises networks.
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
 
 ------------------------------------------------------------------------
 

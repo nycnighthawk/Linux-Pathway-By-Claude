@@ -1,22 +1,7 @@
 ---
-{"title": "Debugging build policies", "url": "https://docs.docker.com/build/policies/debugging/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Debugging build policies", "url": "https://docs.docker.com/build/policies/debugging/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Debugging build policies {#debugging-build-policies pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-When policies don\'t work as expected, use the tools available to inspect policy evaluation and understand what\'s happening. This guide covers the debugging techniques and common gotchas.
-
-## [Quick reference](#quick-reference) {#quick-reference .scroll-mt-20 .flex .items-center .gap-2}
-
-Essential debugging commands:
-
-``` {.chroma tabindex="0"}
 # See complete input data during builds (recommended)
 $ docker buildx build --progress=plain --policy log-level=debug .
 
@@ -32,7 +17,7 @@ $ docker buildx policy eval --print docker-image://alpine:3.19
 $ docker buildx policy eval .
 ```
 
-## [Policy output with `--progress=plain`](#policy-output-with---progressplain) {#policy-output-with---progressplain .scroll-mt-20 .flex .items-center .gap-2}
+## [Policy output with `--progress=plain`](#policy-output-with---progressplain) {#policy-output-with---progressplain .flex .items-center .gap-2}
 
 To see policy evaluation during builds, use `--progress=plain`:
 
@@ -56,7 +41,7 @@ If a policy denies a source, you\'ll see:
 ERROR: source "docker-image://nginx:latest" not allowed by policy
 ```
 
-## [Debug logging](#debug-logging) {#debug-logging .scroll-mt-20 .flex .items-center .gap-2}
+## [Debug logging](#debug-logging) {#debug-logging .flex .items-center .gap-2}
 
 For detailed debugging, add `--policy log-level=debug` to see the full input JSON, unresolved fields, and policy responses:
 
@@ -100,7 +85,7 @@ Policy response:
 
 This detailed output is invaluable for understanding exactly what data your policy receives and which fields are not yet resolved. Use debug logging when developing policies to avoid needing extensive `print()` statements.
 
-## [Conditional debugging with print()](#conditional-debugging-with-print) {#conditional-debugging-with-print .scroll-mt-20 .flex .items-center .gap-2}
+## [Conditional debugging with print()](#conditional-debugging-with-print) {#conditional-debugging-with-print .flex .items-center .gap-2}
 
 While `--policy log-level=debug` shows all input data automatically, the `print()` function is useful for debugging specific rule logic and conditional flows:
 
@@ -119,9 +104,9 @@ Use `print()` to debug conditional logic within rules or track which rules are e
 >
 > Print statements only execute when their containing rule evaluates. A rule like `allow if { input.image; print(...) }` only prints for image inputs, not for Git repos, HTTP downloads, or local files.
 
-## [Common issues](#common-issues) {#common-issues .scroll-mt-20 .flex .items-center .gap-2}
+## [Common issues](#common-issues) {#common-issues .flex .items-center .gap-2}
 
-### [Full repository path or repository name](#full-repository-path-or-repository-name) {#full-repository-path-or-repository-name .scroll-mt-20 .flex .items-center .gap-2}
+### [Full repository path or repository name](#full-repository-path-or-repository-name) {#full-repository-path-or-repository-name .flex .items-center .gap-2}
 
 Symptom: Policy checking repository names doesn\'t match as expected.
 
@@ -143,7 +128,7 @@ allow if {
 }
 ```
 
-### [Policy evaluation happens multiple times](#policy-evaluation-happens-multiple-times) {#policy-evaluation-happens-multiple-times .scroll-mt-20 .flex .items-center .gap-2}
+### [Policy evaluation happens multiple times](#policy-evaluation-happens-multiple-times) {#policy-evaluation-happens-multiple-times .flex .items-center .gap-2}
 
 Symptom: Build output shows the same source evaluated multiple times.
 
@@ -151,7 +136,7 @@ Cause: BuildKit may evaluate policies at different stages (reference resolution,
 
 This is normal behavior. Policies should be idempotent (produce same result each time for the same input).
 
-### [Fields missing with `policy eval --print`](#fields-missing-with-policy-eval---print) {#fields-missing-with-policy-eval---print .scroll-mt-20 .flex .items-center .gap-2}
+### [Fields missing with `policy eval --print`](#fields-missing-with-policy-eval---print) {#fields-missing-with-policy-eval---print .flex .items-center .gap-2}
 
 Symptom: `docker buildx policy eval --print` doesn\'t show expected fields like `hasProvenance`, `labels`, or `checksum`.
 
@@ -165,7 +150,7 @@ $ docker buildx policy eval --print --fields image.labels docker-image://alpine:
 
 See [Using build policies](https://docs.docker.com/build/policies/usage/#testing-policies-with-policy-eval) for details.
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 -   See complete field reference: [Input reference](https://docs.docker.com/build/policies/inputs/)
 -   Review example policies: [Examples](https://docs.docker.com/build/policies/examples/)

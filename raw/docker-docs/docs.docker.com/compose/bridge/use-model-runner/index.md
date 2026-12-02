@@ -1,30 +1,7 @@
 ---
-{"title": "Use Docker Model Runner with Compose Bridge", "url": "https://docs.docker.com/compose/bridge/use-model-runner/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Use Docker Model Runner with Compose Bridge", "url": "https://docs.docker.com/compose/bridge/use-model-runner/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Use Docker Model Runner with Compose Bridge {#use-docker-model-runner-with-compose-bridge pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-Compose Bridge supports model-aware deployments. It can deploy and configure Docker Model Runner, a lightweight service that hosts and serves machine LLMs.
-
-This reduces manual setup for LLM-enabled services and keeps deployments consistent across Docker Desktop and Kubernetes environments.
-
-If you have a `models` top-level element in your `compose.yaml` file, Compose Bridge:
-
--   Automatically injects environment variables for each model's endpoint and name.
--   Configures model endpoints differently for Docker Desktop vs Kubernetes.
--   Optionally deploys Docker Model Runner in Kubernetes when enabled in Helm values
-
-## [Configure model runner settings](#configure-model-runner-settings) {#configure-model-runner-settings .scroll-mt-20 .flex .items-center .gap-2}
-
-When deploying using generated Helm Charts, you can control the model runner configuration through Helm values.
-
-``` {.chroma tabindex="0"}
 # Model Runner settings
 modelRunner:
     # Set to false for Docker Desktop (uses host instance)
@@ -69,9 +46,9 @@ modelRunner:
         - ai/mxbai-embed-large
 ```
 
-## [Deploying a model runner](#deploying-a-model-runner) {#deploying-a-model-runner .scroll-mt-20 .flex .items-center .gap-2}
+## [Deploying a model runner](#deploying-a-model-runner) {#deploying-a-model-runner .flex .items-center .gap-2}
 
-### [Docker Desktop](#docker-desktop) {#docker-desktop .scroll-mt-20 .flex .items-center .gap-2}
+### [Docker Desktop](#docker-desktop) {#docker-desktop .flex .items-center .gap-2}
 
 When `modelRunner.enabled` is `false`, Compose Bridge configures your workloads to connect to Docker Model Runner running on the host:
 
@@ -81,7 +58,7 @@ http://host.docker.internal:12434/engines/v1/
 
 The endpoint is automatically injected into your service containers.
 
-### [Kubernetes](#kubernetes) {#kubernetes .scroll-mt-20 .flex .items-center .gap-2}
+### [Kubernetes](#kubernetes) {#kubernetes .flex .items-center .gap-2}
 
 When `modelRunner.enabled` is `true`, Compose Bridge uses the generated manifests to deploy Docker Model Runner in your cluster, including:
 

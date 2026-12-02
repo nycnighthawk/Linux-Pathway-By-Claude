@@ -1,23 +1,165 @@
 ---
-{"title": "Docker Engine version 29 release notes", "url": "https://docs.docker.com/engine/release-notes", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Docker Engine version 29 release notes", "url": "https://docs.docker.com/engine/release-notes", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Docker Engine version 29 release notes {#docker-engine-version-29-release-notes pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 This page describes the latest changes, additions, known issues, and fixes for Docker Engine version 29.
 
 For more information about:
 
--   Deprecated and removed features, see [Deprecated Engine Features](https://docs.docker.com/engine/deprecated/).
--   Changes to the Engine API, see [Engine API version history](/reference/api/engine/version-history/).
+-   Deprecated and removed features, see [Deprecated Engine Features](https://docs.docker.com/engine/deprecated/) .
+-   Changes to the Engine API, see [Engine API version history](/reference/api/engine/version-history/) .
 
-## [29.9.2](#2992) {#2992 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.10.1](#29101) {#29101 .flex .items-center .gap-2}
+
+*2026-11-24*
+
+For a full list of pull requests and changes in this release, refer to the relevant GitHub milestones:
+
+-   [docker/cli, 29.10.1 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.10.1)
+-   [moby/moby, 29.10.1 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.10.1)
+
+### [Security](#security) {#security .flex .items-center .gap-2}
+
+This release includes fixes for multiple security vulnerabilities affecting Docker Engine and related components.
+
+-   **CVE-2026-135844** Fix unbounded reads when parsing user, group, and ID mapping files\
+    [GHSA-ffh6-8jcg-cjmw](https://github.com/moby/sys/security/advisories/GHSA-ffh6-8jcg-cjmw)
+-   **CVE-2026-135124** A process in a running container could make a read-only bind mount writable while `docker cp` copied files into the container, letting the copied files modify the host directory behind that mount\
+    [GHSA-vfmq-r373-x89f](https://github.com/moby/moby/security/advisories/GHSA-vfmq-r373-x89f)
+
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements) {#bug-fixes-and-enhancements .flex .items-center .gap-2}
+
+-   Fix image builds failing with \"http: invalid Read on closed Body\" when uploading a buid context with `Expect: 100-continue` header. [moby/moby#54228](https://github.com/moby/moby/pull/54228)
+-   Fix the default AppArmor profile blocking processes in the same container from signalling or tracing each other on hosts with `kernel.apparmor_restrict_unprivileged_unconfined=1`, such as recent Ubuntu releases. [moby/profiles#58](https://github.com/moby/profiles/pull/58) . [moby/moby#54271](https://github.com/moby/moby/pull/54271)
+-   Update `docker login` to mention OATs as an additional authentication mechanism. [docker/cli#7539](https://github.com/docker/cli/pull/7539)
+-   Update BuildKit to [v0.35.1](https://github.com/moby/buildkit/releases/tag/v0.35.1) . [moby/moby#54231](https://github.com/moby/moby/pull/54231)
+-   Update the Windows docker.exe icon to the new Docker logo. [docker/cli#7534](https://github.com/docker/cli/pull/7534)
+-   Update the Windows dockerd.exe icon to the new Docker logo. [moby/moby#54226](https://github.com/moby/moby/pull/54226)
+
+### [Networking](#networking) {#networking .flex .items-center .gap-2}
+
+-   Fix `docker network rm` failing with \"has active endpoints\" for endpoints that no longer exist, after containers on the network were restarted or disconnected concurrently with other network operations. [moby/moby#54281](https://github.com/moby/moby/pull/54281)
+-   Fix a race between connecting a container to a Swarm network and removing its endpoint that could bring back an endpoint whose IP addresses were already released. [moby/moby#54282](https://github.com/moby/moby/pull/54282)
+
+## [29.10.0](#29100) {#29100 .flex .items-center .gap-2}
+
+*2026-11-16*
+
+For a full list of pull requests and changes in this release, refer to the relevant GitHub milestones:
+
+-   [docker/cli, 29.10.0 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.10.0)
+-   [moby/moby, 29.10.0 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.10.0)
+
+### [⚠️ Potential breaking change: local registry connections](#-potential-breaking-change-local-registry-connections) {#-potential-breaking-change-local-registry-connections .flex .items-center .gap-2}
+
+If you explicitly configure `insecure-registries` in `daemon.json` or use `--insecure-registry`, Docker Engine no longer automatically treats loopback addresses (`127.0.0.0/8` and `::1/128`) as insecure registries.
+
+> Warning
+>
+> After upgrading, pulls and pushes to local registries that use HTTP or untrusted TLS certificates may fail unless those registries are explicitly included in your insecure registry configuration. Configure TLS with a trusted certificate, or add only the required local registry addresses, such as `localhost:5000`, to your existing insecure registry configuration.
+
+When `insecure-registries` is omitted, loopback registries remain insecure by default. Setting `"insecure-registries": []` in `daemon.json` disables all default insecure registries. [moby/moby#53868](https://github.com/moby/moby/pull/53868)
+
+### [🧻 Engine API specification moves to OpenAPI 3.2](#-engine-api-specification-moves-to-openapi-32) {#-engine-api-specification-moves-to-openapi-32 .flex .items-center .gap-2}
+
+The Engine API specification now uses OpenAPI 3.2 as its source format, in [`api/openapi.yaml`](https://github.com/moby/moby/blob/api/v1.57.0/api/openapi.yaml) . A Swagger 2.0 specification generated from it is still published for existing tooling, in [`api/swagger.yaml`](https://github.com/moby/moby/blob/api/v1.57.0/api/swagger.yaml) . For the transition, this release also includes a Swagger 2.0 copy pinned to API v1.57, in [`api/docs/v1.57-swagger.yaml`](https://github.com/moby/moby/blob/api/v1.57.0/api/docs/v1.57-swagger.yaml) . Future API versions won\'t get a per-version Swagger 2.0 copy, so update tooling that depends on these files to use the OpenAPI 3.2 specifications. [moby/moby#53630](https://github.com/moby/moby/pull/53630)
+
+### [📦 Packages for AlmaLinux, Oracle Linux, and Rocky Linux](#-packages-for-almalinux-oracle-linux-and-rocky-linux) {#-packages-for-almalinux-oracle-linux-and-rocky-linux .flex .items-center .gap-2}
+
+Docker Engine packages are available for AlmaLinux, Oracle Linux, and Rocky Linux. For installation instructions, see [AlmaLinux](https://docs.docker.com/engine/install/almalinux/) , [Oracle Linux](https://docs.docker.com/engine/install/oraclelinux/) , and [Rocky Linux](https://docs.docker.com/engine/install/rockylinux/) .
+
+### [New](#new) {#new .flex .items-center .gap-2}
+
+-   Add experimental support for jobs: run one-shot and cron-scheduled workloads natively managed by the daemon, as an opt-in built-in extension enabled with `--enable-extension org.mobyproject.jobs.v0`. [moby/moby#53485](https://github.com/moby/moby/pull/53485)
+-   Add support for customizing Docker's embedded containerd using configuration files in `/etc/docker/containerd.d/`. [moby/moby#53946](https://github.com/moby/moby/pull/53946)
+-   Introduce `restarting` attribute for `die` events to let consumer know container is going to restart. [moby/moby#50908](https://github.com/moby/moby/pull/50908)
+
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-1) {#bug-fixes-and-enhancements-1 .flex .items-center .gap-2}
+
+-   Block obsolete socket families in the default AppArmor and seccomp profiles. [moby/moby#54093](https://github.com/moby/moby/pull/54093)
+-   containerd image store: Fix `docker image inspect` and `docker image ls` reporting an empty image when the host platform of a multi-platform image is not pulled but another platform is. [moby/moby#54040](https://github.com/moby/moby/pull/54040)
+-   Don\'t wait for the telemetry export timeout when the OTLP endpoint refuses connections. [docker/cli#7495](https://github.com/docker/cli/pull/7495)
+-   Fix `docker <unknown-command> --version` printing the CLI version instead of an \"unknown command\" error. [docker/cli#7408](https://github.com/docker/cli/pull/7408)
+-   Fix `docker cp` printing a \"Successfully copied\" message when the copy fails. [docker/cli#7515](https://github.com/docker/cli/pull/7515)
+-   Fix `docker manifest annotate` rejecting valid platforms not included in its predefined list of OS/architecture combinations, such as `linux/loong64`. [docker/cli#7448](https://github.com/docker/cli/pull/7448)
+-   Fix `docker ps` printing an empty `NAMES` column when all of a container\'s names contain a slash, such as when connected to a classic Swarm API. [docker/cli#7481](https://github.com/docker/cli/pull/7481)
+-   Fix the daemon deleting the docker0 interface on restart when it is configured with a user-managed bridge and default-address-pools. [moby/moby#54157](https://github.com/moby/moby/pull/54157)
+-   Fix Windows layer exports containing NTFS sparse files. [moby/moby#53745](https://github.com/moby/moby/pull/53745)
+-   Fix: Include HTTP status codes in JSON streaming errors to allow clients to correctly classify failures. [moby/moby#54133](https://github.com/moby/moby/pull/54133)
+-   Improve image selection on ARM64 Linux hosts to prefer the highest image variant supported by the host CPU. [moby/moby#53910](https://github.com/moby/moby/pull/53910)
+-   manifest annotate: add shell-completion for `--os` and `--arch`. [docker/cli#7449](https://github.com/docker/cli/pull/7449)
+-   Reject duplicate GPU counts consistently when shorthand and explicit count options are mixed. [docker/cli#7312](https://github.com/docker/cli/pull/7312)
+-   Stop automatically treating loopback registries as insecure when `insecure-registries` is explicitly configured, and allow disabling the default insecure registries by setting `"insecure-registries": []` in `daemon.json`. [moby/moby#53868](https://github.com/moby/moby/pull/53868)
+-   Update runc (in static binaries) to [v1.5.3](https://github.com/opencontainers/runc/releases/tag/v1.5.3) . [moby/moby#54183](https://github.com/moby/moby/pull/54183)
+
+### [Packaging updates](#packaging-updates) {#packaging-updates .flex .items-center .gap-2}
+
+-   Update BuildKit to [v0.35.0](https://github.com/moby/buildkit/releases/tag/v0.35.0) . [moby/moby#54180](https://github.com/moby/moby/pull/54180)
+-   Update Go runtime to [1.27.4](https://go.dev/doc/devel/release#go1.27.4) . [moby/moby#54176](https://github.com/moby/moby/pull/54176) , [docker/cli#7506](https://github.com/docker/cli/pull/7506)
+
+### [Networking](#networking-1) {#networking-1 .flex .items-center .gap-2}
+
+-   Engines using the nftables firewall backend can now join a Swarm. (Experimental). [moby/moby#53125](https://github.com/moby/moby/pull/53125)
+-   Fix `docker network ls --filter type=builtin --filter type=custom` listing a random subset of networks. [moby/moby#54127](https://github.com/moby/moby/pull/54127)
+-   Fix a \"rule exists\" error when publishing more than one host port for the same container port with the nftables firewall backend and the userland proxy disabled. [moby/moby#54031](https://github.com/moby/moby/pull/54031)
+-   Fix a container starting with no networking after an earlier start failed with a network error, such as a published port already being in use. [moby/moby#52480](https://github.com/moby/moby/pull/52480)
+-   Fix DNS resolution on user-defined networks when the host\'s /etc/resolv.conf is missing or contains no valid nameservers. [moby/moby#54140](https://github.com/moby/moby/pull/54140)
+-   Fix iptables rules and an empty `DOCKER` chain left behind when the daemon switches to the nftables firewall backend after a release older than 28.0.1 ran with iptables. [moby/moby#54129](https://github.com/moby/moby/pull/54129)
+-   Fix iptables rules not being restored after firewalld is stopped, or started after the daemon. [moby/moby#54012](https://github.com/moby/moby/pull/54012)
+-   Fix overlay network driver errors when a container gets the IP address of a container that was just removed on another node. [moby/moby#53833](https://github.com/moby/moby/pull/53833)
+-   Fix overlay networking failing to reconverge after a network partition when a Swarm manager has been replaced at a new address. [moby/moby#53715](https://github.com/moby/moby/pull/53715)
+-   Fix swarm services leaking a virtual IP address on their other networks each time allocation fails on one network, which could exhaust the subnets of those networks. [moby/moby#54148](https://github.com/moby/moby/pull/54148)
+-   Fix Swarm tasks failing to reach a service\'s published port via their own node\'s address when a host firewall, such as ufw, drops unsolicited incoming traffic. [moby/moby#54006](https://github.com/moby/moby/pull/54006)
+-   Fix the MTU of overlay network interfaces being 20 bytes too large when the Swarm data path is IPv6. [moby/moby#54067](https://github.com/moby/moby/pull/54067)
+-   Reduce nftables port-publishing overhead by batching firewall updates per endpoint and address family. [moby/moby#54011](https://github.com/moby/moby/pull/54011)
+-   Stop nodes in a Swarm cluster from exchanging full overlay network state with every manager once a minute when the cluster is healthy. [moby/moby#53715](https://github.com/moby/moby/pull/53715)
+
+### [Rootless](#rootless) {#rootless .flex .items-center .gap-2}
+
+-   Allow the overlay2 storage driver in rootless mode when SELinux is enabled. [moby/moby#54048](https://github.com/moby/moby/pull/54048)
+-   Fix `docker cp` failing with \"remount-ro \... operation not permitted\" in rootless mode on containers with a read-only bind mount from a `nosuid` or `nodev` filesystem. [moby/moby#53981](https://github.com/moby/moby/pull/53981)
+
+### [API](#api) {#api .flex .items-center .gap-2}
+
+-   Update API version to 1.57. [moby/moby#53972](https://github.com/moby/moby/pull/53972)
+
+## [29.9.3](#2993) {#2993 .flex .items-center .gap-2}
+
+*2026-11-03*
+
+For a full list of pull requests and changes in this release, refer to the relevant GitHub milestones:
+
+-   [docker/cli, 29.9.3 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.9.3)
+-   [moby/moby, 29.9.3 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.9.3)
+
+### [Security](#security-1) {#security-1 .flex .items-center .gap-2}
+
+This release includes fixes for multiple security vulnerabilities affecting Docker Engine and related components.
+
+-   **CVE-2026-116587** Fix possible excessive CPU usage when parsing crafted RSA keys\
+    [GHSA-mgcc-cww5-fp2q](https://github.com/advisories/GHSA-mgcc-cww5-fp2q)
+-   **CVE-2026-116591** Fix a possible panic when decompressing zstd data\
+    [GHSA-fpmh-frq8-7rj8](https://github.com/advisories/GHSA-fpmh-frq8-7rj8)
+-   **CVE-2026-115538** Fix missing encryption and spoofing protections for Swarm overlay networks after firewalld flushes Docker\'s iptables rules\
+    [GHSA-6jhp-7446-hf7f](https://github.com/moby/moby/security/advisories/GHSA-6jhp-7446-hf7f)
+
+The SwarmKit update fixes the following security vulnerability:
+
+-   **CVE-2026-115539** Fix a vulnerability where an attacker with a valid worker-node TLS certificate and private key could obtain a manager-node certificate shortly after a Swarm leader change\
+    [GHSA-628g-hv7f-pgjc](https://github.com/moby/swarmkit/security/advisories/GHSA-628g-hv7f-pgjc)
+
+The [BuildKit v0.34.2 update](https://github.com/moby/buildkit/releases/tag/v0.34.2) fixes the following security vulnerabilities:
+
+-   [GHSA-2fqp-xg6f-v7gj](https://github.com/moby/buildkit/security/advisories/GHSA-2fqp-xg6f-v7gj) : A build that resolved metadata for the same Git source reference twice could crash the daemon through resolver cache poisoning.
+-   [GHSA-w26x-xg27-7qjc](https://github.com/moby/buildkit/security/advisories/GHSA-w26x-xg27-7qjc) : A malicious client with access to the BuildKit control APIs could set extended attributes on files outside the BuildKit state directory, potentially granting elevated privileges to programs on the host.
+
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-2) {#bug-fixes-and-enhancements-2 .flex .items-center .gap-2}
+
+-   Fix literal `<<` keys in YAML files being emitted without quotes. [docker/cli#7461](https://github.com/docker/cli/pull/7461)
+-   Fix the daemon hanging on container, image, and system API requests under load. [moby/moby#54041](https://github.com/moby/moby/pull/54041)
+-   Update BuildKit to [v0.34.2](https://github.com/moby/buildkit/releases/tag/v0.34.2) . [moby/moby#54107](https://github.com/moby/moby/pull/54107)
+
+## [29.9.2](#2992) {#2992 .flex .items-center .gap-2}
 
 *2026-10-20*
 
@@ -26,7 +168,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.9.2 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.9.2)
 -   [moby/moby, 29.9.2 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.9.2)
 
-### [Security](#security) {#security .scroll-mt-20 .flex .items-center .gap-2}
+### [Security](#security-2) {#security-2 .flex .items-center .gap-2}
 
 The Go runtime update addresses [CVE-2026-111943](https://go.dev/issue/82345) by rejecting certificate chains that include eight revoked eMudhra intermediate certificates. Image pulls and pushes fail TLS certificate verification if a registry\'s certificate chain relies on one of the affected TLS intermediates. Affected registries need a replacement certificate chain that does not use these intermediates.
 
@@ -39,11 +181,11 @@ The blocked intermediates are:
 
 The G3B intermediates belong to eMudhra BV, and the G3C intermediates belong to eMudhra Inc. The keys for these intermediates were compromised.
 
-### [Packaging updates](#packaging-updates) {#packaging-updates .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-1) {#packaging-updates-1 .flex .items-center .gap-2}
 
--   Update Go runtime to [1.26.10](https://go.dev/doc/devel/release#go1.26.10). [moby/moby#53989](https://github.com/moby/moby/pull/53989), [docker/cli#7418](https://github.com/docker/cli/pull/7418)
+-   Update Go runtime to [1.26.10](https://go.dev/doc/devel/release#go1.26.10) . [moby/moby#53989](https://github.com/moby/moby/pull/53989) , [docker/cli#7418](https://github.com/docker/cli/pull/7418)
 
-## [29.9.1](#2991) {#2991 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.9.1](#2991) {#2991 .flex .items-center .gap-2}
 
 *2026-10-14*
 
@@ -52,15 +194,15 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.9.1 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.9.1)
 -   [moby/moby, 29.9.1 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.9.1)
 
-### [Security](#security-1) {#security-1 .scroll-mt-20 .flex .items-center .gap-2}
+### [Security](#security-3) {#security-3 .flex .items-center .gap-2}
 
 The containerd update to v2.4.2 includes fixes for the following security vulnerabilities:
 
--   [CVE-2026-95839](https://github.com/containerd/containerd/security/advisories/GHSA-vwhp-8p66-mq4f): Pulling or importing an image through containerd\'s transfer service could crash containerd if a child descriptor contained the `io.containerd.manifest.subject` annotation and a malformed digest.
--   [GHSA-8647-2jxj-p2rc](https://github.com/containerd/containerd/security/advisories/GHSA-8647-2jxj-p2rc): An untrusted registry returning a crafted `Content-Length` header could crash containerd when parallel layer fetching was enabled with `concurrent_layer_fetch_buffer`.
--   [GHSA-hc94-p972-ch66](https://github.com/containerd/containerd/security/advisories/GHSA-hc94-p972-ch66): Pulling a crafted image or pulling from a malicious registry could exhaust host disk space because containerd did not limit incoming layer data to the declared size before validation.
+-   [CVE-2026-95839](https://github.com/containerd/containerd/security/advisories/GHSA-vwhp-8p66-mq4f) : Pulling or importing an image through containerd\'s transfer service could crash containerd if a child descriptor contained the `io.containerd.manifest.subject` annotation and a malformed digest.
+-   [GHSA-8647-2jxj-p2rc](https://github.com/containerd/containerd/security/advisories/GHSA-8647-2jxj-p2rc) : An untrusted registry returning a crafted `Content-Length` header could crash containerd when parallel layer fetching was enabled with `concurrent_layer_fetch_buffer`.
+-   [GHSA-hc94-p972-ch66](https://github.com/containerd/containerd/security/advisories/GHSA-hc94-p972-ch66) : Pulling a crafted image or pulling from a malicious registry could exhaust host disk space because containerd did not limit incoming layer data to the declared size before validation.
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements) {#bug-fixes-and-enhancements .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-3) {#bug-fixes-and-enhancements-3 .flex .items-center .gap-2}
 
 -   Fix `--link-local-ip` accepting addresses that are not link-local (169.254.0.0/16 or fe80::/10) when creating a container or connecting it to a network, which made the container fail to start. [moby/moby#53923](https://github.com/moby/moby/pull/53923)
 -   Fix `COPY --from` in the classic builder failing for files not owned by root when userns-remap is enabled. [moby/moby#53859](https://github.com/moby/moby/pull/53859)
@@ -70,21 +212,21 @@ The containerd update to v2.4.2 includes fixes for the following security vulner
 -   Fix image digest resolution failing when a registry mirror succeeds but a subsequent registry lookup fails. [moby/moby#53933](https://github.com/moby/moby/pull/53933)
 -   Fix plugin privilege lookup reporting success when fetching the plugin fails. [moby/moby#53934](https://github.com/moby/moby/pull/53934)
 
-### [Packaging updates](#packaging-updates-1) {#packaging-updates-1 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-2) {#packaging-updates-2 .flex .items-center .gap-2}
 
--   Update containerd (static binaries) to [v2.4.2](https://github.com/containerd/containerd/releases/tag/v2.4.2). [moby/moby#53936](https://github.com/moby/moby/pull/53936)
+-   Update containerd (static binaries) to [v2.4.2](https://github.com/containerd/containerd/releases/tag/v2.4.2) . [moby/moby#53936](https://github.com/moby/moby/pull/53936)
 
-### [Networking](#networking) {#networking .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-2) {#networking-2 .flex .items-center .gap-2}
 
 -   Don\'t add bridge network interfaces to firewalld\'s `docker` zone when `iptables` and `ip6tables` are both disabled. [moby/moby#53907](https://github.com/moby/moby/pull/53907)
 -   Fix bridge networks failing to restore on daemon startup when their bridge is bound to a firewalld zone other than `docker`. [moby/moby#53907](https://github.com/moby/moby/pull/53907)
 
-### [Rootless](#rootless) {#rootless .scroll-mt-20 .flex .items-center .gap-2}
+### [Rootless](#rootless-1) {#rootless-1 .flex .items-center .gap-2}
 
 -   Fix `--domainname` with user namespaces and rootless mode; this requires an OCI runtime supporting the `domainname` field (such as runc \>= v1.2.0). [moby/moby#53899](https://github.com/moby/moby/pull/53899)
--   Update RootlessKit to [v3.3.0](https://github.com/rootless-containers/rootlesskit/releases/tag/v3.3.0). [moby/moby#53942](https://github.com/moby/moby/pull/53942)
+-   Update RootlessKit to [v3.3.0](https://github.com/rootless-containers/rootlesskit/releases/tag/v3.3.0) . [moby/moby#53942](https://github.com/moby/moby/pull/53942)
 
-## [29.9.0](#2990) {#2990 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.9.0](#2990) {#2990 .flex .items-center .gap-2}
 
 *2026-10-08*
 
@@ -93,7 +235,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.9.0 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.9.0)
 -   [moby/moby, 29.9.0 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.9.0)
 
-### [Security](#security-2) {#security-2 .scroll-mt-20 .flex .items-center .gap-2}
+### [Security](#security-4) {#security-4 .flex .items-center .gap-2}
 
 The Go runtime update fixes the following security vulnerabilities in Docker Engine:
 
@@ -105,7 +247,7 @@ The Go runtime update fixes the following security vulnerabilities in Docker Eng
 
 The `golang.org/x/net` update to v0.60.0 applies the same HTTP/2 fixes to the deprecated `/grpc` endpoint and to the gRPC server that BuildKit runs for frontend containers, such as images referenced by a `# syntax=` directive.
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-1) {#bug-fixes-and-enhancements-1 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-4) {#bug-fixes-and-enhancements-4 .flex .items-center .gap-2}
 
 -   containerd image store: Add the `lazy-pull` daemon feature to control whether `docker pull` skips downloading layer content that the snapshotter already provides. Lazy pulls are enabled by default for known remote snapshotters (`nydus`, `overlaybd`, `soci`, `stargz`). [moby/moby#53877](https://github.com/moby/moby/pull/53877)
 -   containerd image store: Fix pulls skipping required layer blobs when unpacked layers already exist, leaving images runnable but incomplete for export or push. [moby/moby#53615](https://github.com/moby/moby/pull/53615)
@@ -113,13 +255,13 @@ The `golang.org/x/net` update to v0.60.0 applies the same HTTP/2 fixes to the de
 -   Fix a connection leak to the RootlessKit API socket on every `GET /version` request in rootless mode. [moby/moby#53836](https://github.com/moby/moby/pull/53836)
 -   Improve Windows service registration and unregistration cleanup, including making service unregistration (`--unregister-service`) idempotent. [moby/moby#53845](https://github.com/moby/moby/pull/53845)
 
-### [Packaging updates](#packaging-updates-2) {#packaging-updates-2 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-3) {#packaging-updates-3 .flex .items-center .gap-2}
 
--   Update BuildKit to [v0.34.0](https://github.com/moby/buildkit/releases/tag/v0.34.0). [moby/moby#53882](https://github.com/moby/moby/pull/53882)
--   Update Go runtime to [1.26.9](https://go.dev/doc/devel/release#go1.26.9). [docker/cli#7363](https://github.com/docker/cli/pull/7363)
--   Update containerd (static binaries) to [v2.4.1](https://github.com/containerd/containerd/releases/tag/v2.4.1). [moby/moby#53773](https://github.com/moby/moby/pull/53773)
+-   Update BuildKit to [v0.34.0](https://github.com/moby/buildkit/releases/tag/v0.34.0) . [moby/moby#53882](https://github.com/moby/moby/pull/53882)
+-   Update Go runtime to [1.26.9](https://go.dev/doc/devel/release#go1.26.9) . [docker/cli#7363](https://github.com/docker/cli/pull/7363)
+-   Update containerd (static binaries) to [v2.4.1](https://github.com/containerd/containerd/releases/tag/v2.4.1) . [moby/moby#53773](https://github.com/moby/moby/pull/53773)
 
-### [Networking](#networking-1) {#networking-1 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-3) {#networking-3 .flex .items-center .gap-2}
 
 -   Allow IPv6 Neighbour Discovery between containers on a bridge network with inter-container communication disabled, matching the existing IPv4 behaviour. [moby/moby#53723](https://github.com/moby/moby/pull/53723)
 -   Fix `docker ps` and `GET /containers/json` omitting published ports for networks using routed gateway mode. [moby/moby#53693](https://github.com/moby/moby/pull/53693)
@@ -133,11 +275,11 @@ The `golang.org/x/net` update to v0.60.0 applies the same HTTP/2 fixes to the de
 -   Release a node\'s IPsec security associations and policies when the last container leaves an encrypted overlay network, instead of leaking them until the daemon restarts. [moby/moby#53420](https://github.com/moby/moby/pull/53420)
 -   Restore the logic to remove the empty `DOCKER-INGRESS` iptables chain, and the `FORWARD` rule that jumps to it, left behind by Docker Engine 28.0.0 and earlier. [moby/moby#53825](https://github.com/moby/moby/pull/53825)
 
-### [Rootless](#rootless-1) {#rootless-1 .scroll-mt-20 .flex .items-center .gap-2}
+### [Rootless](#rootless-2) {#rootless-2 .flex .items-center .gap-2}
 
 -   Update RootlessKit (3.2.0). [moby/moby#53607](https://github.com/moby/moby/pull/53607)
 
-## [29.8.2](#2982) {#2982 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.8.2](#2982) {#2982 .flex .items-center .gap-2}
 
 *2026-09-30*
 
@@ -146,7 +288,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.8.2 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.8.2)
 -   [moby/moby, 29.8.2 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.8.2)
 
-### [Security](#security-3) {#security-3 .scroll-mt-20 .flex .items-center .gap-2}
+### [Security](#security-5) {#security-5 .flex .items-center .gap-2}
 
 This release fixes the following security vulnerabilities in Docker Engine:
 
@@ -167,18 +309,18 @@ The BuildKit update fixes the following security vulnerabilities:
 -   **CVE-2026-93323**: An oversized Dockerfile, `.dockerignore`, gateway file, or nested LLB definition could exhaust daemon memory. [GHSA-mgqf-486f-49vp](https://github.com/moby/buildkit/security/advisories/GHSA-mgqf-486f-49vp)
 -   **CVE-2026-93326**: A crafted Git build source could bypass source policy rules that match on the repository URL, through a Git bundle locator or a full remote URL that did not match the source identifier. [GHSA-66hf-6vf5-87hc](https://github.com/moby/buildkit/security/advisories/GHSA-66hf-6vf5-87hc)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-2) {#bug-fixes-and-enhancements-2 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-5) {#bug-fixes-and-enhancements-5 .flex .items-center .gap-2}
 
 -   Fix `docker cp` failing on a container with a bind-mounted socket nested inside another bind mount. [moby/moby#53724](https://github.com/moby/moby/pull/53724)
 -   Fix `docker info` failing with an "invalid Prefix" error after reloading a daemon with custom default address pools. [moby/moby#53812](https://github.com/moby/moby/pull/53812)
 
-### [Packaging updates](#packaging-updates-3) {#packaging-updates-3 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-4) {#packaging-updates-4 .flex .items-center .gap-2}
 
--   Update BuildKit to [v0.33.1](https://github.com/moby/buildkit/releases/tag/v0.33.1). [moby/moby#53823](https://github.com/moby/moby/pull/53823)
--   Update containerd (static binaries) to [v2.3.6](https://github.com/containerd/containerd/releases/tag/v2.3.6). [moby/moby#53778](https://github.com/moby/moby/pull/53778)
--   Update runc (in static binaries) to [v1.5.2](https://github.com/opencontainers/runc/releases/tag/v1.5.2). [moby/moby#53811](https://github.com/moby/moby/pull/53811)
+-   Update BuildKit to [v0.33.1](https://github.com/moby/buildkit/releases/tag/v0.33.1) . [moby/moby#53823](https://github.com/moby/moby/pull/53823)
+-   Update containerd (static binaries) to [v2.3.6](https://github.com/containerd/containerd/releases/tag/v2.3.6) . [moby/moby#53778](https://github.com/moby/moby/pull/53778)
+-   Update runc (in static binaries) to [v1.5.2](https://github.com/opencontainers/runc/releases/tag/v1.5.2) . [moby/moby#53811](https://github.com/moby/moby/pull/53811)
 
-## [29.8.1](#2981) {#2981 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.8.1](#2981) {#2981 .flex .items-center .gap-2}
 
 *2026-09-15*
 
@@ -187,22 +329,22 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.8.1 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.8.1)
 -   [moby/moby, 29.8.1 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.8.1)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-3) {#bug-fixes-and-enhancements-3 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-6) {#bug-fixes-and-enhancements-6 .flex .items-center .gap-2}
 
 -   containerd image store: Fix `docker load` leaving dangling images after loading an image that already exists. [moby/moby#53595](https://github.com/moby/moby/pull/53595)
 -   Fix managed containerd logging a CRI pod-sandbox plugin dependency warning during startup. [moby/moby#53585](https://github.com/moby/moby/pull/53585)
 -   Fix user-namespace detection on OpenVZ, where namespace inode numbers are virtualized. [moby/moby#53605](https://github.com/moby/moby/pull/53605)
 -   Windows: Preserve hard links when committing a container, so a file with multiple names is stored once in the resulting image layer instead of once per name. [moby/moby#53624](https://github.com/moby/moby/pull/53624)
 
-### [Packaging updates](#packaging-updates-4) {#packaging-updates-4 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-5) {#packaging-updates-5 .flex .items-center .gap-2}
 
--   Update containerd (static binaries) to [v2.3.5](https://github.com/containerd/containerd/releases/tag/v2.3.5). [moby/moby#53589](https://github.com/moby/moby/pull/53589)
+-   Update containerd (static binaries) to [v2.3.5](https://github.com/containerd/containerd/releases/tag/v2.3.5) . [moby/moby#53589](https://github.com/moby/moby/pull/53589)
 
-### [Networking](#networking-2) {#networking-2 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-4) {#networking-4 .flex .items-center .gap-2}
 
 -   Fix `GET /networks` returning a 500 status if an invalid \'type\' filter was provided. [moby/moby#53678](https://github.com/moby/moby/pull/53678)
 
-## [29.8.0](#2980) {#2980 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.8.0](#2980) {#2980 .flex .items-center .gap-2}
 
 *2026-09-03*
 
@@ -211,18 +353,18 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.8.0 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.8.0)
 -   [moby/moby, 29.8.0 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.8.0)
 
-### [New](#new) {#new .scroll-mt-20 .flex .items-center .gap-2}
+### [New](#new-1) {#new-1 .flex .items-center .gap-2}
 
--   Add `HostConfig.Umask` option and a corresponding `--umask <octal>` flag to `docker create`/`docker run` to set the umask for a container\'s main process, execs, and healthchecks. [moby/moby#53463](https://github.com/moby/moby/pull/53463), [docker/cli#7108](https://github.com/docker/cli/pull/7108)
+-   Add `HostConfig.Umask` option and a corresponding `--umask <octal>` flag to `docker create`/`docker run` to set the umask for a container\'s main process, execs, and healthchecks. [moby/moby#53463](https://github.com/moby/moby/pull/53463) , [docker/cli#7108](https://github.com/docker/cli/pull/7108)
 -   Add support for attaching service names, environments, and custom CloudWatch entity attributes to logs from the `awslogs` logging driver. [moby/moby#52632](https://github.com/moby/moby/pull/52632)
 
-### [Security](#security-4) {#security-4 .scroll-mt-20 .flex .items-center .gap-2}
+### [Security](#security-6) {#security-6 .flex .items-center .gap-2}
 
 -   Add daemon support for configuring the default container AppArmor profile template. [moby/moby#52771](https://github.com/moby/moby/pull/52771)
     -   See [https://docker.docker.com/engine/security/apparmor/#customize-the-default-profile](https://docker.docker.com/engine/security/apparmor/#customize-the-default-profile)
 -   Prevent containers from using the 32-bit `socketcall(2)` path to create `AF_VSOCK` sockets and communicate with host virtual machines by adding AppArmor and SELinux policy rules. [moby/moby#53551](https://github.com/moby/moby/pull/53551)
 
-### [Networking](#networking-3) {#networking-3 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-5) {#networking-5 .flex .items-center .gap-2}
 
 -   Fix `docker network inspect` failing to find a healthy Swarm network when another Swarm network could not be allocated. [moby/moby#53325](https://github.com/moby/moby/pull/53325)
 -   Fix a node gossiping a superseded value for a Swarm service discovery entry after concurrent updates to the same key. [moby/moby#53479](https://github.com/moby/moby/pull/53479)
@@ -235,16 +377,16 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Spread the daemon\'s periodic Swarm overlay network gossip and synchronization work over time, avoiding recurring bursts of CPU and network usage. [moby/moby#53475](https://github.com/moby/moby/pull/53475)
 -   Swarm service-mesh published ports now use the same infrastructure as published ports for local containers. [moby/moby#53118](https://github.com/moby/moby/pull/53118)
 
-### [Rootless](#rootless-2) {#rootless-2 .scroll-mt-20 .flex .items-center .gap-2}
+### [Rootless](#rootless-3) {#rootless-3 .flex .items-center .gap-2}
 
 -   Fix `--disable-host-loopback` not being enforced for the `pasta` network driver in rootless mode. [moby/moby#53358](https://github.com/moby/moby/pull/53358)
 -   Update RootlessKit to v3.1.0, adding support for the `pesto` port driver in rootless mode. Set `DOCKERD_ROOTLESS_ROOTLESSKIT_PORT_DRIVER=pesto` to use it; it requires the `pasta` network driver and supports IPv4 only. [moby/moby#53358](https://github.com/moby/moby/pull/53358)
 
-### [Go SDK](#go-sdk) {#go-sdk .scroll-mt-20 .flex .items-center .gap-2}
+### [Go SDK](#go-sdk) {#go-sdk .flex .items-center .gap-2}
 
 -   Update minimum supported Go version to 1.26. [docker/cli#7258](https://github.com/docker/cli/pull/7258)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-4) {#bug-fixes-and-enhancements-4 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-7) {#bug-fixes-and-enhancements-7 .flex .items-center .gap-2}
 
 -   Add `annotation` filter to container listings (`docker ps`, `GET /containers/json`) allowing to filter containers by their annotations. [moby/moby#53538](https://github.com/moby/moby/pull/53538)
 -   containerd image store: Fix `docker image inspect` reporting a smaller image size than `docker image ls`. [moby/moby#53426](https://github.com/moby/moby/pull/53426)
@@ -265,14 +407,14 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Print plugin hook output (e.g. the \"What\'s next:\" hint) after the command\'s error message instead of before it. [docker/cli#6976](https://github.com/docker/cli/pull/6976)
 -   Reject checkpoint IDs containing path separators to prevent access outside the container checkpoint directory. [moby/moby#53377](https://github.com/moby/moby/pull/53377)
 
-### [Packaging updates](#packaging-updates-5) {#packaging-updates-5 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-6) {#packaging-updates-6 .flex .items-center .gap-2}
 
--   Update BuildKit to [v0.33.0](https://github.com/moby/buildkit/releases/tag/v0.33.0). [moby/moby#53554](https://github.com/moby/moby/pull/53554)
--   Update containerd (static binaries) to [v2.3.4](https://github.com/containerd/containerd/releases/tag/v2.3.4). [moby/moby#53409](https://github.com/moby/moby/pull/53409)
--   Update Go runtime to [1.26.8](https://go.dev/doc/devel/release#go1.26.8). [moby/moby#53550](https://github.com/moby/moby/pull/53550), [docker/cli#7274](https://github.com/docker/cli/pull/7274)
--   Update runc (in static binaries) to [v1.5.1](https://github.com/opencontainers/runc/releases/tag/v1.5.1). [moby/moby#52306](https://github.com/moby/moby/pull/52306)
+-   Update BuildKit to [v0.33.0](https://github.com/moby/buildkit/releases/tag/v0.33.0) . [moby/moby#53554](https://github.com/moby/moby/pull/53554)
+-   Update containerd (static binaries) to [v2.3.4](https://github.com/containerd/containerd/releases/tag/v2.3.4) . [moby/moby#53409](https://github.com/moby/moby/pull/53409)
+-   Update Go runtime to [1.26.8](https://go.dev/doc/devel/release#go1.26.8) . [moby/moby#53550](https://github.com/moby/moby/pull/53550) , [docker/cli#7274](https://github.com/docker/cli/pull/7274)
+-   Update runc (in static binaries) to [v1.5.1](https://github.com/opencontainers/runc/releases/tag/v1.5.1) . [moby/moby#52306](https://github.com/moby/moby/pull/52306)
 
-## [29.7.2](#2972) {#2972 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.7.2](#2972) {#2972 .flex .items-center .gap-2}
 
 *2026-08-05*
 
@@ -281,21 +423,21 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.7.2 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.7.2)
 -   [moby/moby, 29.7.2 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.7.2)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-5) {#bug-fixes-and-enhancements-5 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-8) {#bug-fixes-and-enhancements-8 .flex .items-center .gap-2}
 
 -   Fix `docker service create` and `docker service update` panicking when the same environment variable is passed more than once. [docker/cli#7145](https://github.com/docker/cli/pull/7145)
 -   Fix a regression introduced in Docker Engine 29.7.0 that caused image pulls to reject images containing absolute hardlink targets, as produced by some image builders. [moby/moby#53305](https://github.com/moby/moby/pull/53305)
 -   Fix a regression introduced in Docker Engine 29.7.0 that could cause image pulls and `docker cp` to fail on older Linux kernels when applying file permissions, including for device nodes. [moby/moby#53305](https://github.com/moby/moby/pull/53305)
 
-### [Packaging updates](#packaging-updates-6) {#packaging-updates-6 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-7) {#packaging-updates-7 .flex .items-center .gap-2}
 
--   Update BuildKit to [v0.32.2](https://github.com/moby/buildkit/releases/tag/v0.32.2). [moby/moby#53300](https://github.com/moby/moby/pull/53300)
+-   Update BuildKit to [v0.32.2](https://github.com/moby/buildkit/releases/tag/v0.32.2) . [moby/moby#53300](https://github.com/moby/moby/pull/53300)
 
-### [Networking](#networking-4) {#networking-4 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-6) {#networking-6 .flex .items-center .gap-2}
 
 -   Improve compatibility with more nftables releases by terminating base-chain policies with a semicolon. [moby/moby#53303](https://github.com/moby/moby/pull/53303)
 
-## [29.7.1](#2971) {#2971 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.7.1](#2971) {#2971 .flex .items-center .gap-2}
 
 *2026-07-31*
 
@@ -304,12 +446,12 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.7.1 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.7.1)
 -   [moby/moby, 29.7.1 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.7.1)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-6) {#bug-fixes-and-enhancements-6 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-9) {#bug-fixes-and-enhancements-9 .flex .items-center .gap-2}
 
 -   Fix a regression that prevented pulling images whose layers contain directories without explicit parent directory entries. [moby/moby#53260](https://github.com/moby/moby/pull/53260)
 -   Fix a regression where the `CopyToContainer` rejects container paths that traverse absolute symlinks, such as `/var/run` -\> `/run`. [moby/moby#53261](https://github.com/moby/moby/pull/53261)
 
-## [29.7.0](#2970) {#2970 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.7.0](#2970) {#2970 .flex .items-center .gap-2}
 
 *2026-07-30*
 
@@ -318,28 +460,28 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.7.0 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.7.0)
 -   [moby/moby, 29.7.0 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.7.0)
 
-### [New](#new-1) {#new-1 .scroll-mt-20 .flex .items-center .gap-2}
+### [New](#new-2) {#new-2 .flex .items-center .gap-2}
 
 -   Add an experimental `embedded-containerd` feature that runs containerd inside the daemon process instead of as a separate managed process. [moby/moby#52898](https://github.com/moby/moby/pull/52898)
 -   Mount type `image` is no longer experimental. [moby/moby#52998](https://github.com/moby/moby/pull/52998)
 -   Add the `default-stop-timeout` daemon option to configure the stop timeout assigned to containers without an explicit timeout. [moby/moby#53146](https://github.com/moby/moby/pull/53146)
 
-### [Security](#security-5) {#security-5 .scroll-mt-20 .flex .items-center .gap-2}
+### [Security](#security-7) {#security-7 .flex .items-center .gap-2}
 
 This release includes a fix for a security vulnerability affecting Docker Engine and related components.
 
--   Update github.com/moby/go-archive to v0.3.0 to fix [CVE-2026-17106](https://www.cve.org/CVERecord?id=CVE-2026-17106) / [GHSA-hfg8-hc9c-6c3h](https://github.com/moby/go-archive/security/advisories/GHSA-hfg8-hc9c-6c3h). [moby/moby#53247](https://github.com/moby/moby/pull/53247), [docker/cli#7139](https://github.com/docker/cli/pull/7139)
+-   Update github.com/moby/go-archive to v0.3.0 to fix [CVE-2026-17106](https://www.cve.org/CVERecord?id=CVE-2026-17106) / [GHSA-hfg8-hc9c-6c3h](https://github.com/moby/go-archive/security/advisories/GHSA-hfg8-hc9c-6c3h) . [moby/moby#53247](https://github.com/moby/moby/pull/53247) , [docker/cli#7139](https://github.com/docker/cli/pull/7139)
 
-### [Networking](#networking-5) {#networking-5 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-7) {#networking-7 .flex .items-center .gap-2}
 
 -   Fix a daemon panic when cleanup of a container\'s network interface fails while the container is being disconnected from a network. [moby/moby#53237](https://github.com/moby/moby/pull/53237)
 -   Fix a daemon panic when removing swarm ingress ports after failing to bind an ingress proxy listener. [moby/moby#53022](https://github.com/moby/moby/pull/53022)
 
-### [Rootless](#rootless-3) {#rootless-3 .scroll-mt-20 .flex .items-center .gap-2}
+### [Rootless](#rootless-4) {#rootless-4 .flex .items-center .gap-2}
 
 -   Keep the cgroup mount for containers with `--net=host`. [moby/moby#52318](https://github.com/moby/moby/pull/52318)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-7) {#bug-fixes-and-enhancements-7 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-10) {#bug-fixes-and-enhancements-10 .flex .items-center .gap-2}
 
 -   Add shell completion for `--filter` names and known values to `docker service ls`, `docker service ps`, and `docker node ps`. [docker/cli#7124](https://github.com/docker/cli/pull/7124)
 -   containerd image store: Fix daemon-wide concurrent download and upload limits for pulls and pushes not being honored. [moby/moby#53081](https://github.com/moby/moby/pull/53081)
@@ -355,14 +497,14 @@ This release includes a fix for a security vulnerability affecting Docker Engine
 -   Prevent live-restored volumes from retaining active mount references when containers exit during daemon startup. [moby/moby#53115](https://github.com/moby/moby/pull/53115)
 -   Suppress the "No such container" error when `docker rm --force` succeeds for a nonexistent container. [docker/cli#7110](https://github.com/docker/cli/pull/7110)
 
-### [Packaging updates](#packaging-updates-7) {#packaging-updates-7 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-8) {#packaging-updates-8 .flex .items-center .gap-2}
 
--   Update Go runtime to [1.26.5](https://go.dev/doc/devel/release#go1.26.5). [docker/cli#7087](https://github.com/docker/cli/pull/7087)
--   Update BuildKit to [v0.32.0](https://github.com/moby/buildkit/releases/tag/v0.32.0). [moby/moby#53234](https://github.com/moby/moby/pull/53234)
--   Update containerd (static binaries) to [v2.3.3](https://github.com/containerd/containerd/releases/tag/v2.3.3). [moby/moby#53050](https://github.com/moby/moby/pull/53050)
--   Update runc (in static binaries) to [v1.4.3](https://github.com/opencontainers/runc/releases/tag/v1.4.3). [moby/moby#50960](https://github.com/moby/moby/pull/50960)
+-   Update Go runtime to [1.26.5](https://go.dev/doc/devel/release#go1.26.5) . [docker/cli#7087](https://github.com/docker/cli/pull/7087)
+-   Update BuildKit to [v0.32.0](https://github.com/moby/buildkit/releases/tag/v0.32.0) . [moby/moby#53234](https://github.com/moby/moby/pull/53234)
+-   Update containerd (static binaries) to [v2.3.3](https://github.com/containerd/containerd/releases/tag/v2.3.3) . [moby/moby#53050](https://github.com/moby/moby/pull/53050)
+-   Update runc (in static binaries) to [v1.4.3](https://github.com/opencontainers/runc/releases/tag/v1.4.3) . [moby/moby#50960](https://github.com/moby/moby/pull/50960)
 
-## [29.6.2](#2962) {#2962 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.6.2](#2962) {#2962 .flex .items-center .gap-2}
 
 *2026-07-16*
 
@@ -371,7 +513,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.6.2 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.6.2)
 -   [moby/moby, 29.6.2 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.6.2)
 
-### [Security](#security-6) {#security-6 .scroll-mt-20 .flex .items-center .gap-2}
+### [Security](#security-8) {#security-8 .flex .items-center .gap-2}
 
 This release includes fixes for multiple security vulnerabilities affecting Docker Engine.
 
@@ -381,16 +523,16 @@ This release includes fixes for multiple security vulnerabilities affecting Dock
 -   **CVE-2026-15789**: A malicious client could bypass destination directory validation when uploading local sources. [GHSA-g2h8-426c-7976](https://github.com/moby/buildkit/security/advisories/GHSA-g2h8-426c-7976)
 -   **CVE-2026-15788**: A WCOW cache mount source selector could resolve NTFS junctions outside of the cache root. [GHSA-388v-wmr2-g2v2](https://github.com/moby/buildkit/security/advisories/GHSA-388v-wmr2-g2v2)
 
-### [Packaging updates](#packaging-updates-8) {#packaging-updates-8 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-9) {#packaging-updates-9 .flex .items-center .gap-2}
 
--   Update containerd (static binaries) to [v2.2.6](https://github.com/containerd/containerd/releases/tag/v2.2.6). [moby/moby#53051](https://github.com/moby/moby/pull/53051)
--   Update Go runtime to [1.26.5](https://go.dev/doc/devel/release#go1.26.5). [moby/moby#53027](https://github.com/moby/moby/pull/53027)
+-   Update containerd (static binaries) to [v2.2.6](https://github.com/containerd/containerd/releases/tag/v2.2.6) . [moby/moby#53051](https://github.com/moby/moby/pull/53051)
+-   Update Go runtime to [1.26.5](https://go.dev/doc/devel/release#go1.26.5) . [moby/moby#53027](https://github.com/moby/moby/pull/53027)
 
-### [Rootless](#rootless-4) {#rootless-4 .scroll-mt-20 .flex .items-center .gap-2}
+### [Rootless](#rootless-5) {#rootless-5 .flex .items-center .gap-2}
 
--   Update RootlessKit to [v3.0.2](https://github.com/rootless-containers/rootlesskit/releases/tag/v3.0.2). [moby/moby#53054](https://github.com/moby/moby/pull/53054)
+-   Update RootlessKit to [v3.0.2](https://github.com/rootless-containers/rootlesskit/releases/tag/v3.0.2) . [moby/moby#53054](https://github.com/moby/moby/pull/53054)
 
-## [29.6.1](#2961) {#2961 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.6.1](#2961) {#2961 .flex .items-center .gap-2}
 
 *2026-06-26*
 
@@ -399,22 +541,22 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.6.1 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.6.1)
 -   [moby/moby, 29.6.1 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.6.1)
 
-### [Security](#security-7) {#security-7 .scroll-mt-20 .flex .items-center .gap-2}
+### [Security](#security-9) {#security-9 .flex .items-center .gap-2}
 
 This release includes fixes for multiple security vulnerabilities affecting Docker Engine.
 
--   A malicious image could supply a malicious `/etc/passwd` or `/etc/group`-style file causing excessive memory consumption, potentially resulting in process termination due to Out Of Memory (OOM) conditions. [GHSA-mjcv-p78q-w5fw](https://github.com/moby/sys/security/advisories/GHSA-mjcv-p78q-w5fw), [GHSA-jpcc-p29g-p8mq](https://github.com/containerd/containerd/security/advisories/GHSA-jpcc-p29g-p8mq), [GHSA-72x6-4j93-7w86](https://github.com/moby/buildkit/security/advisories/GHSA-72x6-4j93-7w86)
+-   A malicious image could supply a malicious `/etc/passwd` or `/etc/group`-style file causing excessive memory consumption, potentially resulting in process termination due to Out Of Memory (OOM) conditions. [GHSA-mjcv-p78q-w5fw](https://github.com/moby/sys/security/advisories/GHSA-mjcv-p78q-w5fw) , [GHSA-jpcc-p29g-p8mq](https://github.com/containerd/containerd/security/advisories/GHSA-jpcc-p29g-p8mq) , [GHSA-72x6-4j93-7w86](https://github.com/moby/buildkit/security/advisories/GHSA-72x6-4j93-7w86)
 -   A custom frontend could send a crafted build request that disabled Seccomp and AppArmor protections for the build container, even if the user did not explicitly allow the security.insecure entitlement. Other security measures, like Linux capabilities were still applied to these containers. [GHSA-7236-3392-c5c6](https://github.com/moby/buildkit/security/advisories/GHSA-7236-3392-c5c6)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-8) {#bug-fixes-and-enhancements-8 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-11) {#bug-fixes-and-enhancements-11 .flex .items-center .gap-2}
 
--   Update containerd (static binaries) to [v2.2.5](https://github.com/containerd/containerd/releases/tag/v2.2.5). [moby/moby#52950](https://github.com/moby/moby/pull/52950)
+-   Update containerd (static binaries) to [v2.2.5](https://github.com/containerd/containerd/releases/tag/v2.2.5) . [moby/moby#52950](https://github.com/moby/moby/pull/52950)
 
-### [Packaging updates](#packaging-updates-9) {#packaging-updates-9 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-10) {#packaging-updates-10 .flex .items-center .gap-2}
 
--   Update BuildKit to [v0.31.1](https://github.com/moby/buildkit/releases/tag/v0.31.1). [moby/moby#52954](https://github.com/moby/moby/pull/52954)
+-   Update BuildKit to [v0.31.1](https://github.com/moby/buildkit/releases/tag/v0.31.1) . [moby/moby#52954](https://github.com/moby/moby/pull/52954)
 
-## [29.6.0](#2960) {#2960 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.6.0](#2960) {#2960 .flex .items-center .gap-2}
 
 *2026-06-18*
 
@@ -423,12 +565,12 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.6.0 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.6.0)
 -   [moby/moby, 29.6.0 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.6.0)
 
-### [New](#new-2) {#new-2 .scroll-mt-20 .flex .items-center .gap-2}
+### [New](#new-3) {#new-3 .flex .items-center .gap-2}
 
 -   `POST /containers/{id}/update` now supports per-device blkio resource settingss. [moby/moby#52651](https://github.com/moby/moby/pull/52651)
 -   Add `GET /images/{name}/attestations` endpoint to retrieve in-toto attestation statements (such as SLSA provenance and SPDX SBOM) attached to an image. Supports optional platform selection, predicate type filtering, and a statement query parameter for verbatim statement bodies.
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-9) {#bug-fixes-and-enhancements-9 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-12) {#bug-fixes-and-enhancements-12 .flex .items-center .gap-2}
 
 -   `docker image push` now respects `NO_COLOR`. [docker/cli#6957](https://github.com/docker/cli/pull/6957)
 -   containerd image store: Fix `docker system prune` to include unpacked image data when reporting reclaimed space. [moby/moby#52905](https://github.com/moby/moby/pull/52905)
@@ -439,27 +581,27 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Fix image selection with the containerd image store on amd64 hosts when images provide amd64 variant-specific manifests. [moby/moby#52773](https://github.com/moby/moby/pull/52773)
 -   The `--password` flag on `docker login` now accepts `-` to pass the password through STDIN as alternative to `--password-stdin`. [docker/cli#7029](https://github.com/docker/cli/pull/7029)
 
-### [Packaging updates](#packaging-updates-10) {#packaging-updates-10 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-11) {#packaging-updates-11 .flex .items-center .gap-2}
 
--   Update runc (in static binaries) to [v1.3.6](https://github.com/opencontainers/runc/releases/tag/v1.3.6). [moby/moby#52883](https://github.com/moby/moby/pull/52883)
--   Update BuildKit to [v0.31.0](https://github.com/moby/buildkit/releases/tag/v0.31.0). [moby/moby#52904](https://github.com/moby/moby/pull/52904)
+-   Update runc (in static binaries) to [v1.3.6](https://github.com/opencontainers/runc/releases/tag/v1.3.6) . [moby/moby#52883](https://github.com/moby/moby/pull/52883)
+-   Update BuildKit to [v0.31.0](https://github.com/moby/buildkit/releases/tag/v0.31.0) . [moby/moby#52904](https://github.com/moby/moby/pull/52904)
 
-### [Networking](#networking-6) {#networking-6 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-8) {#networking-8 .flex .items-center .gap-2}
 
 -   Allow the nftables firewall mode to be used with a daemon that is linked against libnftables when the `nft` command is not installed on the system. [moby/moby#52820](https://github.com/moby/moby/pull/52820)
 -   Don\'t publish container ports on host ports listed in `net.ipv4.ip_local_reserved_ports` when dynamically allocating ports. [moby/moby#52818](https://github.com/moby/moby/pull/52818)
 -   Fix a race condition in overlay network bulk sync that caused \~30s DNS resolution delays on newly joined swarm nodes. [moby/moby#52862](https://github.com/moby/moby/pull/52862)
 -   Mitigate a crash in libnftables when using nftables as the firewall backend by changing the default build option to execute the `nft` command instead. Users building dockerd from source can opt into linking against libnftables by building with the `libnftables` build tag. [moby/moby#52886](https://github.com/moby/moby/pull/52886)
 
-### [Rootless](#rootless-5) {#rootless-5 .scroll-mt-20 .flex .items-center .gap-2}
+### [Rootless](#rootless-6) {#rootless-6 .flex .items-center .gap-2}
 
 -   Silence the spurious warning \"IPv4 forwarding is disabled\". [moby/moby#52742](https://github.com/moby/moby/pull/52742)
 
-### [Deprecations](#deprecations) {#deprecations .scroll-mt-20 .flex .items-center .gap-2}
+### [Deprecations](#deprecations) {#deprecations .flex .items-center .gap-2}
 
 -   The Engine now returns a deprecation warning when a container connected to the default bridge is created with links specified. [moby/moby#47427](https://github.com/moby/moby/pull/47427)
 
-## [29.5.3](#2953) {#2953 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.5.3](#2953) {#2953 .flex .items-center .gap-2}
 
 *2026-06-03*
 
@@ -468,22 +610,22 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.5.3 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.5.3)
 -   [moby/moby, 29.5.3 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.5.3)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-10) {#bug-fixes-and-enhancements-10 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-13) {#bug-fixes-and-enhancements-13 .flex .items-center .gap-2}
 
 -   Reduce `docker system df` errors when images are pruned at the same time with the containerd image store. [moby/moby#52672](https://github.com/moby/moby/pull/52672)
 
-### [Packaging updates](#packaging-updates-11) {#packaging-updates-11 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-12) {#packaging-updates-12 .flex .items-center .gap-2}
 
--   Update containerd (static binaries only) to [v2.2.4](https://github.com/containerd/containerd/releases/tag/v2.2.4). [moby/moby#52683](https://github.com/moby/moby/pull/52683)
--   Update Go runtime to [1.26.4](https://go.dev/doc/devel/release#go1.26.4). [moby/moby#52753](https://github.com/moby/moby/pull/52753), [docker/cli#7025](https://github.com/docker/cli/pull/7025)
+-   Update containerd (static binaries only) to [v2.2.4](https://github.com/containerd/containerd/releases/tag/v2.2.4) . [moby/moby#52683](https://github.com/moby/moby/pull/52683)
+-   Update Go runtime to [1.26.4](https://go.dev/doc/devel/release#go1.26.4) . [moby/moby#52753](https://github.com/moby/moby/pull/52753) , [docker/cli#7025](https://github.com/docker/cli/pull/7025)
 
-### [Rootless](#rootless-6) {#rootless-6 .scroll-mt-20 .flex .items-center .gap-2}
+### [Rootless](#rootless-7) {#rootless-7 .flex .items-center .gap-2}
 
 -   Fix AWS IMDS access with `gvisor-tap-vsock` and UDP port forwarding for non-loopback clients. [moby/moby#52710](https://github.com/moby/moby/pull/52710)
 -   Fix installation of plugins that require host networking. [moby/moby#52735](https://github.com/moby/moby/pull/52735)
--   Update RootlessKit to [v3.0.1](https://github.com/rootless-containers/rootlesskit/releases/tag/v3.0.1). [moby/moby#52710](https://github.com/moby/moby/pull/52710)
+-   Update RootlessKit to [v3.0.1](https://github.com/rootless-containers/rootlesskit/releases/tag/v3.0.1) . [moby/moby#52710](https://github.com/moby/moby/pull/52710)
 
-## [29.5.2](#2952) {#2952 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.5.2](#2952) {#2952 .flex .items-center .gap-2}
 
 *2026-05-20*
 
@@ -492,11 +634,11 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.5.2 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.5.2)
 -   [moby/moby, 29.5.2 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.5.2)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-11) {#bug-fixes-and-enhancements-11 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-14) {#bug-fixes-and-enhancements-14 .flex .items-center .gap-2}
 
 -   Fix a regression introduced in 29.5.1 where `docker cp` failed with \"mkdirat: file exists\" when a container had a bind mount whose target traversed an in-container symlink (e.g. `/var/run -> /run`). [moby/moby#52655](https://github.com/moby/moby/pull/52655)
 
-## [29.5.1](#2951) {#2951 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.5.1](#2951) {#2951 .flex .items-center .gap-2}
 
 *2026-05-18*
 
@@ -505,7 +647,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.5.1 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.5.1)
 -   [moby/moby, 29.5.1 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.5.1)
 
-### [Security](#security-8) {#security-8 .scroll-mt-20 .flex .items-center .gap-2}
+### [Security](#security-10) {#security-10 .flex .items-center .gap-2}
 
 This release includes fixes for multiple security vulnerabilities affecting Docker Engine.
 
@@ -518,11 +660,11 @@ This release includes fixes for multiple security vulnerabilities affecting Dock
 -   **CVE-2026-42306** Fix a TOCTOU vulnerability in `docker cp` that allowed a container process to redirect a bind mount to an arbitrary location on the host filesystem.\
     [GHSA-rg2x-37c3-w2rh](https://github.com/moby/moby/security/advisories/GHSA-rg2x-37c3-w2rh)
 
-### [Networking](#networking-7) {#networking-7 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-9) {#networking-9 .flex .items-center .gap-2}
 
 -   Fix UDP conntrack entries not being deleted when not bound to a specific IP address. [moby/moby#52640](https://github.com/moby/moby/pull/52640)
 
-## [29.5.0](#2950) {#2950 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.5.0](#2950) {#2950 .flex .items-center .gap-2}
 
 *2026-05-14*
 
@@ -535,18 +677,18 @@ For a full list of pull requests and changes in this release, refer to the relev
 >
 > Rootless: `gvisor-tap-vsock` is now the new default rootless network driver and should be preferred over `slirp4netns` which is no longer installed via Docker packaging.
 
-### [New](#new-3) {#new-3 .scroll-mt-20 .flex .items-center .gap-2}
+### [New](#new-4) {#new-4 .flex .items-center .gap-2}
 
 -   Rootless: Add new default `gvisor-tap-vsock` network driver. [moby/moby#52319](https://github.com/moby/moby/pull/52319)
 -   Enable private time namespace for containers by default on supported kernels. [moby/moby#52326](https://github.com/moby/moby/pull/52326)
 -   The `local` logging driver now has support for custom attributes, adding support for the `label`, `label-regex`, `env`, `env-regex`, and `tag` log options. [moby/moby#52348](https://github.com/moby/moby/pull/52348)
 -   Windows: The daemon now supports listening on a Unix socket (`-H unix://...`), with optional group-based access control via `--group`. [moby/moby#52365](https://github.com/moby/moby/pull/52365)
 
-### [Security](#security-9) {#security-9 .scroll-mt-20 .flex .items-center .gap-2}
+### [Security](#security-11) {#security-11 .flex .items-center .gap-2}
 
--   CVE-2026-32288: Fix a denial of service where pulling a maliciously crafted image could cause the daemon to allocate unbounded memory when processing sparse tar archives. [GHSA-x4jj-h2v8-hqqv](https://github.com/advisories/GHSA-x4jj-h2v8-hqqv). [moby/moby#52478](https://github.com/moby/moby/pull/52478)
+-   CVE-2026-32288: Fix a denial of service where pulling a maliciously crafted image could cause the daemon to allocate unbounded memory when processing sparse tar archives. [GHSA-x4jj-h2v8-hqqv](https://github.com/advisories/GHSA-x4jj-h2v8-hqqv) . [moby/moby#52478](https://github.com/moby/moby/pull/52478)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-12) {#bug-fixes-and-enhancements-12 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-15) {#bug-fixes-and-enhancements-15 .flex .items-center .gap-2}
 
 -   `docker ps --format` now supports a `.HealthStatus` placeholder to print container health state (`starting`, `healthy`, `unhealthy`) as a dedicated field. [docker/cli#6913](https://github.com/docker/cli/pull/6913)
 -   Add \"time-namespaces\" feature flag to disable time-namespaces. [moby/moby#52577](https://github.com/moby/moby/pull/52577)
@@ -562,27 +704,27 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Sort labels in `volume`, `network`, `config`, and `secret` formatters for deterministic output. [docker/cli#6954](https://github.com/docker/cli/pull/6954)
 -   Swarm: Prevent corruption of Raft snapshots when swarm state is large. [moby/moby#52441](https://github.com/moby/moby/pull/52441)
 
-### [Packaging updates](#packaging-updates-12) {#packaging-updates-12 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-13) {#packaging-updates-13 .flex .items-center .gap-2}
 
--   Update BuildKit to [v0.30.0](https://github.com/moby/buildkit/releases/tag/v0.30.0). [moby/moby#52618](https://github.com/moby/moby/pull/52618)
--   Update Go runtime to [1.26.3](https://go.dev/doc/devel/release#go1.26.3). [moby/moby#52572](https://github.com/moby/moby/pull/52572), [docker/cli#6967](https://github.com/docker/cli/pull/6967)
+-   Update BuildKit to [v0.30.0](https://github.com/moby/buildkit/releases/tag/v0.30.0) . [moby/moby#52618](https://github.com/moby/moby/pull/52618)
+-   Update Go runtime to [1.26.3](https://go.dev/doc/devel/release#go1.26.3) . [moby/moby#52572](https://github.com/moby/moby/pull/52572) , [docker/cli#6967](https://github.com/docker/cli/pull/6967)
 
-### [Networking](#networking-8) {#networking-8 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-10) {#networking-10 .flex .items-center .gap-2}
 
 -   Fix conntrack entries being incorrectly deleted for UDP containers sharing the same port on different IPs when one container is restarted. [moby/moby#52423](https://github.com/moby/moby/pull/52423)
 -   Fix stale VIP DNS records for swarm service network aliases not being removed during rolling updates. [moby/moby#52236](https://github.com/moby/moby/pull/52236)
 -   Fix the userland proxy silently dropping UDP datagrams when a previous write to an unavailable backend left a stale ECONNREFUSED error on the socket. [moby/moby#52483](https://github.com/moby/moby/pull/52483)
 -   Rootless: Properly support `--net=host` and localhost registries. [moby/moby#47103](https://github.com/moby/moby/pull/47103)
 
-### [Rootless](#rootless-7) {#rootless-7 .scroll-mt-20 .flex .items-center .gap-2}
+### [Rootless](#rootless-8) {#rootless-8 .flex .items-center .gap-2}
 
--   Update RootlessKit to [v3.0.0](https://github.com/rootless-containers/rootlesskit/releases/tag/v3.0.0). [moby/moby#52319](https://github.com/moby/moby/pull/52319)
+-   Update RootlessKit to [v3.0.0](https://github.com/rootless-containers/rootlesskit/releases/tag/v3.0.0) . [moby/moby#52319](https://github.com/moby/moby/pull/52319)
 
-### [Go SDK](#go-sdk-1) {#go-sdk-1 .scroll-mt-20 .flex .items-center .gap-2}
+### [Go SDK](#go-sdk-1) {#go-sdk-1 .flex .items-center .gap-2}
 
 -   cli/config/configfile: `GetAuthConfig`, `GetCredentialsStore`: normalize hostname when resolving auth. [docker/cli#6846](https://github.com/docker/cli/pull/6846)
 
-### [Deprecations](#deprecations-1) {#deprecations-1 .scroll-mt-20 .flex .items-center .gap-2}
+### [Deprecations](#deprecations-1) {#deprecations-1 .flex .items-center .gap-2}
 
 -   cli/command/image/build: remove deprecated `DefaultDockerfileName` const. [docker/cli#6737](https://github.com/docker/cli/pull/6737)
 -   cli/command/image/build: remove deprecated `DetectArchiveReader` util. [docker/cli#6737](https://github.com/docker/cli/pull/6737)
@@ -590,7 +732,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   cli/command/image/build: remove deprecated `ResolveAndValidateContextPath` util. [docker/cli#6737](https://github.com/docker/cli/pull/6737)
 -   cli/command/image/build: remove deprecated `WriteTempDockerfile` util. [docker/cli#6737](https://github.com/docker/cli/pull/6737)
 
-## [29.4.3](#2943) {#2943 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.4.3](#2943) {#2943 .flex .items-center .gap-2}
 
 *2026-05-06*
 
@@ -599,7 +741,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.4.3 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.4.3)
 -   [moby/moby, 29.4.3 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.4.3)
 
-### [Security](#security-10) {#security-10 .scroll-mt-20 .flex .items-center .gap-2}
+### [Security](#security-12) {#security-12 .flex .items-center .gap-2}
 
 -   **CVE-2026-31431**: Replace the socketcall(2) seccomp deny that broke 32-bit programs with targeted AppArmor (deny network alg) and SELinux (alg_socket) rules that block AF_ALG at the LSM layer, covering both socket(2) and socketcall(2) paths without disrupting legitimate 32-bit workloads. [moby/moby#52537](https://github.com/moby/moby/pull/52537)
 
@@ -607,7 +749,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 
 -   Fix the default AppArmor profile not being updated on daemon restart, requiring a system reboot to pick up profile changes from daemon upgrades. [moby/moby#52537](https://github.com/moby/moby/pull/52537)
 
-## [29.4.2](#2942) {#2942 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.4.2](#2942) {#2942 .flex .items-center .gap-2}
 
 *2026-05-01*
 
@@ -616,17 +758,17 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.4.2 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.4.2)
 -   [moby/moby, 29.4.2 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.4.2)
 
-### [Security](#security-11) {#security-11 .scroll-mt-20 .flex .items-center .gap-2}
+### [Security](#security-13) {#security-13 .flex .items-center .gap-2}
 
 This release includes hardening for **CVE-2026-31431**.
 
 -   Block `AF_ALG` sockets and the `socketcall(2)` multiplexer in the default seccomp profile to prevent in-container privilege escalation via the kernel crypto API (\"Copy Fail\"). [moby/moby#52501](https://github.com/moby/moby/pull/52501)
 
-### [Known issues](#known-issues) {#known-issues .scroll-mt-20 .flex .items-center .gap-2}
+### [Known issues](#known-issues) {#known-issues .flex .items-center .gap-2}
 
 The hardening can break 32-bit programs and i386 images, including SteamCMD and some Wine-based workloads. [moby/moby#52506](https://github.com/moby/moby/issues/52506)
 
-#### [Workaround](#workaround) {#workaround .scroll-mt-20 .flex .items-center .gap-2}
+#### [Workaround](#workaround) {#workaround .flex .items-center .gap-2}
 
 > Warning
 >
@@ -665,7 +807,7 @@ $ docker run --security-opt seccomp=<path> ...
 }
 ```
 
-## [29.4.1](#2941) {#2941 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.4.1](#2941) {#2941 .flex .items-center .gap-2}
 
 *2026-04-20*
 
@@ -674,22 +816,22 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.4.1 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.4.1)
 -   [moby/moby, 29.4.1 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.4.1)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-13) {#bug-fixes-and-enhancements-13 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-16) {#bug-fixes-and-enhancements-16 .flex .items-center .gap-2}
 
 -   containerd image store: Fix `docker image prune --filter label!=key=value` incorrectly skipping images that don\'t have the specified label. [moby/moby#52338](https://github.com/moby/moby/pull/52338)
 -   Fix `--log-opt "tag={{.ImageID}}"` not stripping the digest\'s algorithm. [moby/moby#52343](https://github.com/moby/moby/pull/52343)
 -   Fix intermittent container start failures (`EBUSY` on secrets/configs remount) on busy Swarm nodes by retrying the read-only remount. [moby/moby#52235](https://github.com/moby/moby/pull/52235)
 
-### [Packaging updates](#packaging-updates-13) {#packaging-updates-13 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-14) {#packaging-updates-14 .flex .items-center .gap-2}
 
--   Update containerd (static binaries only) to [v2.2.3](https://github.com/containerd/containerd/releases/tag/v2.2.3). [moby/moby#52360](https://github.com/moby/moby/pull/52360)
--   Update Go runtime to [1.26.2](https://go.dev/doc/devel/release#go1.26.2). [docker/cli#6920](https://github.com/docker/cli/pull/6920), [moby/moby#52329](https://github.com/moby/moby/pull/52329)
+-   Update containerd (static binaries only) to [v2.2.3](https://github.com/containerd/containerd/releases/tag/v2.2.3) . [moby/moby#52360](https://github.com/moby/moby/pull/52360)
+-   Update Go runtime to [1.26.2](https://go.dev/doc/devel/release#go1.26.2) . [docker/cli#6920](https://github.com/docker/cli/pull/6920) , [moby/moby#52329](https://github.com/moby/moby/pull/52329)
 
-### [Networking](#networking-9) {#networking-9 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-11) {#networking-11 .flex .items-center .gap-2}
 
 -   if a container has an IPv4-only or an IPv6-only endpoint with higher \"gateway priority\" than a dual stack endpoint, the single stack endpoint will now be used as the default gateway for its address family. [moby/moby#52328](https://github.com/moby/moby/pull/52328)
 
-## [29.4.0](#2940) {#2940 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.4.0](#2940) {#2940 .flex .items-center .gap-2}
 
 *2026-04-07*
 
@@ -698,7 +840,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.4.0 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.4.0)
 -   [moby/moby, 29.4.0 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.4.0)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-14) {#bug-fixes-and-enhancements-14 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-17) {#bug-fixes-and-enhancements-17 .flex .items-center .gap-2}
 
 -   docker cp: report both content size and transferred size. [docker/cli#6800](https://github.com/docker/cli/pull/6800)
 -   Fix `docker stats --all` still showing containers that were removed. [docker/cli#6863](https://github.com/docker/cli/pull/6863)
@@ -708,29 +850,29 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Improved image pull and push performance by enabling HTTP keep-alive for registry connections, avoiding redundant TCP and TLS handshakes. [moby/moby#52198](https://github.com/moby/moby/pull/52198)
 -   shell completions: add shell completion for `docker rm --link` and exclude legacy links for container names. [docker/cli#6872](https://github.com/docker/cli/pull/6872)
 -   shell completions: don\'t provide completions that were already used. [docker/cli#6871](https://github.com/docker/cli/pull/6871)
--   Update runc (in static binaries) to [v1.3.5](https://github.com/opencontainers/runc/releases/tag/v1.3.5). [moby/moby#52244](https://github.com/moby/moby/pull/52244)
+-   Update runc (in static binaries) to [v1.3.5](https://github.com/opencontainers/runc/releases/tag/v1.3.5) . [moby/moby#52244](https://github.com/moby/moby/pull/52244)
 -   Windows: Fix `DOCKER_TMPDIR` not being respected. [moby/moby#52181](https://github.com/moby/moby/pull/52181)
 
-### [Packaging updates](#packaging-updates-14) {#packaging-updates-14 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-15) {#packaging-updates-15 .flex .items-center .gap-2}
 
--   Update BuildKit to [v0.29.0](https://github.com/moby/buildkit/releases/tag/v0.29.0). [moby/moby#52272](https://github.com/moby/moby/pull/52272)
+-   Update BuildKit to [v0.29.0](https://github.com/moby/buildkit/releases/tag/v0.29.0) . [moby/moby#52272](https://github.com/moby/moby/pull/52272)
 
-### [Networking](#networking-10) {#networking-10 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-12) {#networking-12 .flex .items-center .gap-2}
 
 -   Prevent a daemon crash during startup after upgrading if a container config containers a malformed IP-address. [moby/moby#52275](https://github.com/moby/moby/pull/52275)
 
-### [Go SDK](#go-sdk-2) {#go-sdk-2 .scroll-mt-20 .flex .items-center .gap-2}
+### [Go SDK](#go-sdk-2) {#go-sdk-2 .flex .items-center .gap-2}
 
 -   cli/streams: Out, In: preserve original os.File when available. [docker/cli#6906](https://github.com/docker/cli/pull/6906)
 -   Update minimum go version to go1.25. [docker/cli#6897](https://github.com/docker/cli/pull/6897)
 
-### [Deprecations](#deprecations-2) {#deprecations-2 .scroll-mt-20 .flex .items-center .gap-2}
+### [Deprecations](#deprecations-2) {#deprecations-2 .flex .items-center .gap-2}
 
 -   Go SDK: cli-plugins/hooks: deprecate `HookMessage `and rename to `cli-plugins/hooks.Response`. [docker/cli#6859](https://github.com/docker/cli/pull/6859)
 -   Go SDK: cli-plugins/hooks: deprecate `HookType` and rename to `cli-plugins/hooks.ResponseType`. [docker/cli#6859](https://github.com/docker/cli/pull/6859)
 -   Go SDK: cli-plugins/manager: deprecate `HookPluginData` and move to `cli-plugins/hooks.Request`. [docker/cli#6859](https://github.com/docker/cli/pull/6859)
 
-## [29.3.1](#2931) {#2931 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.3.1](#2931) {#2931 .flex .items-center .gap-2}
 
 *2026-03-25*
 
@@ -739,7 +881,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.3.1 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.3.1)
 -   [moby/moby, 29.3.1 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.3.1)
 
-### [Security](#security-12) {#security-12 .scroll-mt-20 .flex .items-center .gap-2}
+### [Security](#security-14) {#security-14 .flex .items-center .gap-2}
 
 This release includes fixes for multiple security vulnerabilities affecting Docker Engine and related components.
 
@@ -751,21 +893,21 @@ This release includes fixes for multiple security vulnerabilities affecting Dock
 
 -   **CVE-2026-33747** Fix a vulnerability in BuildKit where an untrusted frontend could cause files to be written outside the BuildKit state directory. [GHSA-3c29-8rgm-jvjj](https://github.com/moby/buildkit/security/advisories/GHSA-4c29-8rgm-jvjj)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-15) {#bug-fixes-and-enhancements-15 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-18) {#bug-fixes-and-enhancements-18 .flex .items-center .gap-2}
 
 -   Fix a daemon crash during docker build if `.dockerignore` contained an invalid pattern. [moby/moby#52214](https://github.com/moby/moby/pull/52214)
 -   Fix a panic when the containerd client uses a closed stream. [moby/moby#52211](https://github.com/moby/moby/pull/52211)
 
-### [Packaging updates](#packaging-updates-15) {#packaging-updates-15 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-16) {#packaging-updates-16 .flex .items-center .gap-2}
 
--   Update containerd (static binaries) to [v2.2.2](https://github.com/containerd/containerd/releases/tag/v2.2.2). [moby/moby#52213](https://github.com/moby/moby/pull/52213)
--   Update Go runtime to [1.25.8](https://go.dev/doc/devel/release#go1.25.8). [moby/moby#52210](https://github.com/moby/moby/pull/52210), [docker/cli#6883](https://github.com/docker/cli/pull/6883)
+-   Update containerd (static binaries) to [v2.2.2](https://github.com/containerd/containerd/releases/tag/v2.2.2) . [moby/moby#52213](https://github.com/moby/moby/pull/52213)
+-   Update Go runtime to [1.25.8](https://go.dev/doc/devel/release#go1.25.8) . [moby/moby#52210](https://github.com/moby/moby/pull/52210) , [docker/cli#6883](https://github.com/docker/cli/pull/6883)
 
-### [Go SDK](#go-sdk-3) {#go-sdk-3 .scroll-mt-20 .flex .items-center .gap-2}
+### [Go SDK](#go-sdk-3) {#go-sdk-3 .flex .items-center .gap-2}
 
 -   Add missing build-tag, which could cause `cannot range over 10 (untyped int constant)` when importing the `cli/command` package. [docker/cli#6884](https://github.com/docker/cli/pull/6884)
 
-## [29.3.0](#2930) {#2930 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.3.0](#2930) {#2930 .flex .items-center .gap-2}
 
 *2026-03-05*
 
@@ -774,26 +916,26 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.3.0 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.3.0)
 -   [moby/moby, 29.3.0 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.3.0)
 
-### [New](#new-4) {#new-4 .scroll-mt-20 .flex .items-center .gap-2}
+### [New](#new-5) {#new-5 .flex .items-center .gap-2}
 
 -   Add `bind-create-src` option to `--mount` flag for bind mounts. [docker/cli#6792](https://github.com/docker/cli/pull/6792)
 -   CLI plugin hooks now fire on command failure (not just success), and plugins can use \"error-hooks\" to show hints only when commands fail. [docker/cli#6794](https://github.com/docker/cli/pull/6794)
 -   Lower minimum API version from v1.44 to v1.40 (Docker 19.03). [moby/moby#52067](https://github.com/moby/moby/pull/52067)
 
-### [Packaging updates](#packaging-updates-16) {#packaging-updates-16 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-17) {#packaging-updates-17 .flex .items-center .gap-2}
 
--   Update BuildKit to [v0.28.0](https://github.com/moby/buildkit/releases/tag/v0.28.0). [moby/moby#52135](https://github.com/moby/moby/pull/52135)
+-   Update BuildKit to [v0.28.0](https://github.com/moby/buildkit/releases/tag/v0.28.0) . [moby/moby#52135](https://github.com/moby/moby/pull/52135)
 
-### [Networking](#networking-11) {#networking-11 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-13) {#networking-13 .flex .items-center .gap-2}
 
 -   Fix DNS config corruption on daemon reload. [moby/moby#52060](https://github.com/moby/moby/pull/52060)
 
-### [API](#api) {#api .scroll-mt-20 .flex .items-center .gap-2}
+### [API](#api-1) {#api-1 .flex .items-center .gap-2}
 
 -   `POST /networks/{id}/connect` now correctly applies the `MacAddress` field in `EndpointSettings`. This field was added in API v1.44, but was previously ignored. [moby/moby#52040](https://github.com/moby/moby/pull/52040)
 -   `GET /images/json` now supports an `identity` query parameter. When set, the response includes manifest summaries and may include an `Identity` field for each manifest with trusted identity and origin information. [moby/moby#52030](https://github.com/moby/moby/pull/52030)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-16) {#bug-fixes-and-enhancements-16 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-19) {#bug-fixes-and-enhancements-19 .flex .items-center .gap-2}
 
 -   The `--gpus` option now uses CDI-based injection for AMD GPUs. [moby/moby#52048](https://github.com/moby/moby/pull/52048)
 -   Add `sd_notify` [\"RELOADING\"](https://www.freedesktop.org/software/systemd/man/latest/sd_notify.html#RELOADING=1) notifications when signalling the daemon to reload its configuration. [moby/moby#52041](https://github.com/moby/moby/pull/52041)
@@ -807,9 +949,9 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Fix spurious \"ShouldRestart failed\" warning on shutdown. [moby/moby#52079](https://github.com/moby/moby/pull/52079)
 -   Preserve leading and trailing whitespace when storing registry passwords. [docker/cli#6784](https://github.com/docker/cli/pull/6784)
 -   Prevent logging \"not found\" warnings when calculating volume sizes. [moby/moby#52018](https://github.com/moby/moby/pull/52018)
--   Update Go runtime to [1.25.7](https://go.dev/doc/devel/release#go1.25.7). [moby/moby#52003](https://github.com/moby/moby/pull/52003), [docker/cli#6780](https://github.com/docker/cli/pull/6780)
+-   Update Go runtime to [1.25.7](https://go.dev/doc/devel/release#go1.25.7) . [moby/moby#52003](https://github.com/moby/moby/pull/52003) , [docker/cli#6780](https://github.com/docker/cli/pull/6780)
 
-## [29.2.1](#2921) {#2921 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.2.1](#2921) {#2921 .flex .items-center .gap-2}
 
 *2026-02-02*
 
@@ -818,16 +960,16 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.2.1 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.2.1)
 -   [moby/moby, 29.2.1 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.2.1)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-17) {#bug-fixes-and-enhancements-17 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-20) {#bug-fixes-and-enhancements-20 .flex .items-center .gap-2}
 
--   Update BuildKit to [v0.27.1](https://github.com/moby/buildkit/releases/tag/v0.27.1). [moby/moby#51962](https://github.com/moby/moby/pull/51962)
+-   Update BuildKit to [v0.27.1](https://github.com/moby/buildkit/releases/tag/v0.27.1) . [moby/moby#51962](https://github.com/moby/moby/pull/51962)
 -   Fix `docker system df` failing when run concurrently with `docker system prune`. [moby/moby#51979](https://github.com/moby/moby/pull/51979)
 -   Fix daemon handling of duplicate container exit events to avoid repeated cleanup and state transitions. [moby/moby#51925](https://github.com/moby/moby/pull/51925)
 -   Fix panic after failed daemon initialization. [moby/moby#51943](https://github.com/moby/moby/pull/51943)
 -   Fix encrypted overlay networks not passing traffic to containers on v28 and older Engines. Encrypted overlay networks will no longer pass traffic to containers on v29.2.0 thru v29.0.0, v28.2.2, v25.0.14 or v25.0.13. [moby/moby#51951](https://github.com/moby/moby/pull/51951)
 -   Fix potential panic on `docker network prune`. [moby/moby#51966](https://github.com/moby/moby/pull/51966)
 
-## [29.2.0](#2920) {#2920 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.2.0](#2920) {#2920 .flex .items-center .gap-2}
 
 *2026-01-26*
 
@@ -836,13 +978,13 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.2.0 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.2.0)
 -   [moby/moby, 29.2.0 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.2.0)
 
-### [New](#new-5) {#new-5 .scroll-mt-20 .flex .items-center .gap-2}
+### [New](#new-6) {#new-6 .flex .items-center .gap-2}
 
 -   `docker info` now includes `NRI` section. [docker/cli#6710](https://github.com/docker/cli/pull/6710)
--   Add experimental NRI support. [moby/moby#51711](https://github.com/moby/moby/pull/51711), [moby/moby#51712](https://github.com/moby/moby/pull/51712), [moby/moby#51675](https://github.com/moby/moby/pull/51675), [moby/moby#51674](https://github.com/moby/moby/pull/51674), [moby/moby#51636](https://github.com/moby/moby/pull/51636), [moby/moby#51634](https://github.com/moby/moby/pull/51634)
+-   Add experimental NRI support. [moby/moby#51711](https://github.com/moby/moby/pull/51711) , [moby/moby#51712](https://github.com/moby/moby/pull/51712) , [moby/moby#51675](https://github.com/moby/moby/pull/51675) , [moby/moby#51674](https://github.com/moby/moby/pull/51674) , [moby/moby#51636](https://github.com/moby/moby/pull/51636) , [moby/moby#51634](https://github.com/moby/moby/pull/51634)
 -   New `Identity` field has been added to the inspect endpoint to show trusted origin information about the image. This includes build ref for locally built images, remote registry repository for pulled images, and verified signature information for images that contain a valid signed provenance attestation. [moby/moby#51737](https://github.com/moby/moby/pull/51737)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-18) {#bug-fixes-and-enhancements-18 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-21) {#bug-fixes-and-enhancements-21 .flex .items-center .gap-2}
 
 -   Improve validation of `--detach-keys` command-line options. [docker/cli#6742](https://github.com/docker/cli/pull/6742)
 -   Prevent a potential panic on daemon shutdown after an incomplete initialization. [moby/moby#51797](https://github.com/moby/moby/pull/51797)
@@ -850,29 +992,29 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   The `--validate` flag on dockerd now also verifies system requirements, allowing for system requirements to be checked before starting the daemon. [moby/moby#51868](https://github.com/moby/moby/pull/51868)
 -   Handle `--gpus` requests for NVIDIA devices using CDI if possible. [moby/moby#50228](https://github.com/moby/moby/pull/50228)
 
-### [Packaging updates](#packaging-updates-17) {#packaging-updates-17 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-18) {#packaging-updates-18 .flex .items-center .gap-2}
 
--   Update BuildKit to [v0.27.0](https://github.com/moby/buildkit/releases/tag/v0.27.0). [moby/moby#51886](https://github.com/moby/moby/pull/51886)
--   Update containerd (static binaries only) to [v2.2.1](https://github.com/containerd/containerd/releases/tag/v2.2.1). [moby/moby#51765](https://github.com/moby/moby/pull/51765)
+-   Update BuildKit to [v0.27.0](https://github.com/moby/buildkit/releases/tag/v0.27.0) . [moby/moby#51886](https://github.com/moby/moby/pull/51886)
+-   Update containerd (static binaries only) to [v2.2.1](https://github.com/containerd/containerd/releases/tag/v2.2.1) . [moby/moby#51765](https://github.com/moby/moby/pull/51765)
 
-### [Rootless](#rootless-8) {#rootless-8 .scroll-mt-20 .flex .items-center .gap-2}
+### [Rootless](#rootless-9) {#rootless-9 .flex .items-center .gap-2}
 
 -   Rootless: Consider `$XDG_CONFIG_HOME/cdi` and `$XDG_RUNTIME_DIR/cdi` when looking for CDI devices. [moby/moby#51624](https://github.com/moby/moby/pull/51624)
--   Update RootlessKit to [v2.3.6](https://github.com/rootless-containers/rootlesskit/releases/tag/v2.3.6). [moby/moby#51757](https://github.com/moby/moby/pull/51757)
+-   Update RootlessKit to [v2.3.6](https://github.com/rootless-containers/rootlesskit/releases/tag/v2.3.6) . [moby/moby#51757](https://github.com/moby/moby/pull/51757)
 
-### [API](#api-1) {#api-1 .scroll-mt-20 .flex .items-center .gap-2}
+### [API](#api-2) {#api-2 .flex .items-center .gap-2}
 
 -   Natively support gRPC on the listening socket. [moby/moby#50744](https://github.com/moby/moby/pull/50744)
 
-### [Go SDK](#go-sdk-4) {#go-sdk-4 .scroll-mt-20 .flex .items-center .gap-2}
+### [Go SDK](#go-sdk-4) {#go-sdk-4 .flex .items-center .gap-2}
 
 -   cli/command: add WithAPIClientOptions option. [docker/cli#6740](https://github.com/docker/cli/pull/6740)
 
-### [Deprecations](#deprecations-3) {#deprecations-3 .scroll-mt-20 .flex .items-center .gap-2}
+### [Deprecations](#deprecations-3) {#deprecations-3 .flex .items-center .gap-2}
 
 -   Remove `%PROGRAMDATA%\Docker\cli-plugins` from the list of paths used for CLI plugins on Windows. This path was present for backward compatibility with old installation, but replaced by `%ProgramFiles%\Docker\cli-plugins`. [docker/cli#6713](https://github.com/docker/cli/pull/6713)
 
-## [29.1.5](#2915) {#2915 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.1.5](#2915) {#2915 .flex .items-center .gap-2}
 
 *2026-01-16*
 
@@ -881,15 +1023,15 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.1.5 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.1.5)
 -   [moby/moby, 29.1.5 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.1.5)
 
-### [Packaging updates](#packaging-updates-18) {#packaging-updates-18 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-19) {#packaging-updates-19 .flex .items-center .gap-2}
 
--   Update Go runtime to [1.25.6](https://go.dev/doc/devel/release#go1.25.6). [moby/moby#51860](https://github.com/moby/moby/pull/51860), [docker/cli#6750](https://github.com/docker/cli/pull/6750)
+-   Update Go runtime to [1.25.6](https://go.dev/doc/devel/release#go1.25.6) . [moby/moby#51860](https://github.com/moby/moby/pull/51860) , [docker/cli#6750](https://github.com/docker/cli/pull/6750)
 
-### [Networking](#networking-12) {#networking-12 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-14) {#networking-14 .flex .items-center .gap-2}
 
 -   Fixed a regression where established network connections could be disrupted during a container\'s shutdown grace period. [moby/moby#51843](https://github.com/moby/moby/pull/51843)
 
-## [29.1.4](#2914) {#2914 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.1.4](#2914) {#2914 .flex .items-center .gap-2}
 
 *2026-01-08*
 
@@ -898,17 +1040,17 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.1.4 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.1.4)
 -   [moby/moby, 29.1.4 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.1.4)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-19) {#bug-fixes-and-enhancements-19 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-22) {#bug-fixes-and-enhancements-22 .flex .items-center .gap-2}
 
 -   Fix `docker run --network none` panic on Windows. [moby/moby#51830](https://github.com/moby/moby/pull/51830)
 -   Fix image mounts failing with \"file name too long\" for long mount paths. [moby/moby#51829](https://github.com/moby/moby/pull/51829)
--   Fix potential creation of orphaned overlay2 layers. [moby/moby#51826](https://github.com/moby/moby/pull/51826), [moby/moby#51824](https://github.com/moby/moby/pull/51824)
+-   Fix potential creation of orphaned overlay2 layers. [moby/moby#51826](https://github.com/moby/moby/pull/51826) , [moby/moby#51824](https://github.com/moby/moby/pull/51824)
 
-### [Packaging updates](#packaging-updates-19) {#packaging-updates-19 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-20) {#packaging-updates-20 .flex .items-center .gap-2}
 
--   Update BuildKit to [v0.26.3](https://github.com/moby/buildkit/releases/tag/v0.26.3). [moby/moby#51821](https://github.com/moby/moby/pull/51821)
+-   Update BuildKit to [v0.26.3](https://github.com/moby/buildkit/releases/tag/v0.26.3) . [moby/moby#51821](https://github.com/moby/moby/pull/51821)
 
-## [29.1.3](#2913) {#2913 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.1.3](#2913) {#2913 .flex .items-center .gap-2}
 
 *2025-12-12*
 
@@ -917,7 +1059,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.1.3 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.1.3)
 -   [moby/moby, 29.1.3 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.1.3)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-20) {#bug-fixes-and-enhancements-20 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-23) {#bug-fixes-and-enhancements-23 .flex .items-center .gap-2}
 
 -   Add shell completion for `docker stack deploy --compose-file`. [docker/cli#6690](https://github.com/docker/cli/pull/6690)
 -   containerd image store: Fix a bug causing `docker build` to ignore the explicitly set `unpack` image exporter option. [moby/moby#51514](https://github.com/moby/moby/pull/51514)
@@ -927,7 +1069,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Fix explicit graphdriver configuration (`"storage-driver"`) being treated as containerd snapshotter when prior graphdriver state exists. [moby/moby#51516](https://github.com/moby/moby/pull/51516)
 -   Fix potential creation of orphaned overlay2 layers. [moby/moby#51703](https://github.com/moby/moby/pull/51703)
 
-### [Networking](#networking-13) {#networking-13 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-15) {#networking-15 .flex .items-center .gap-2}
 
 -   Allow creation of a container with a specific IP address when its networks were not configured with a specific subnet. [moby/moby#51583](https://github.com/moby/moby/pull/51583)
 -   Don\'t crash when starting a container created via the API before upgrade to v29.1.2, with `PublishAll` and a nil `PortBindings` map. [moby/moby#51691](https://github.com/moby/moby/pull/51691)
@@ -937,7 +1079,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Fix an issue that prevented rootless Docker from starting on a host with IPv6 disabled. [moby/moby#51543](https://github.com/moby/moby/pull/51543)
 -   Return an error when a container is created with a port-mapping pointing to container port 0. [moby/moby#51695](https://github.com/moby/moby/pull/51695)
 
-## [29.1.2](#2912) {#2912 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.1.2](#2912) {#2912 .flex .items-center .gap-2}
 
 *2025-12-02*
 
@@ -946,28 +1088,28 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.1.2 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.1.2)
 -   [moby/moby, 29.1.2 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.1.2)
 
-### [Security](#security-13) {#security-13 .scroll-mt-20 .flex .items-center .gap-2}
+### [Security](#security-15) {#security-15 .flex .items-center .gap-2}
 
--   Update Go runtime to [1.25.5](https://go.dev/doc/devel/release#go1.25.5). [moby/moby#51648](https://github.com/moby/moby/pull/51648), [docker/cli#6688](https://github.com/docker/cli/pull/6688)
+-   Update Go runtime to [1.25.5](https://go.dev/doc/devel/release#go1.25.5) . [moby/moby#51648](https://github.com/moby/moby/pull/51648) , [docker/cli#6688](https://github.com/docker/cli/pull/6688)
     -   Fixes a potential DoS via excessive resource usage when formatting hostname validation errors [**CVE-2025-61729**](https://nvd.nist.gov/vuln/detail/CVE-2025-61729)
     -   Fixes incorrect enforcement of excluded subdomain constraints for wildcard SANs, which could allow improperly trusted certificates [**CVE-2025-61727**](https://nvd.nist.gov/vuln/detail/CVE-2025-22874)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-21) {#bug-fixes-and-enhancements-21 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-24) {#bug-fixes-and-enhancements-24 .flex .items-center .gap-2}
 
 -   containerd image store: Fix `docker image inspect` failing to return available image data in case where not all distributable blobs are available locally. [moby/moby#51629](https://github.com/moby/moby/pull/51629)
 -   dockerd-rootless-setuptool.sh: fix `nsenter: no namespace specified`. [moby/moby#51622](https://github.com/moby/moby/pull/51622)
 -   Fix `docker system df` showing `N/A` for shared size and unique size when using graph-drivers as storage. [moby/moby#51631](https://github.com/moby/moby/pull/51631)
 
-### [Packaging updates](#packaging-updates-20) {#packaging-updates-20 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-21) {#packaging-updates-21 .flex .items-center .gap-2}
 
--   Update runc (in static binaries) to [v1.3.4](https://github.com/opencontainers/runc/releases/tag/v1.3.4). [moby/moby#51633](https://github.com/moby/moby/pull/51633)
+-   Update runc (in static binaries) to [v1.3.4](https://github.com/opencontainers/runc/releases/tag/v1.3.4) . [moby/moby#51633](https://github.com/moby/moby/pull/51633)
 
-### [Networking](#networking-14) {#networking-14 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-16) {#networking-16 .flex .items-center .gap-2}
 
 -   Fix a bug preventing port mappings in rootless mode when slirp4netns is used. [moby/moby#51616](https://github.com/moby/moby/pull/51616)
 -   Prevent a crash when making an API request with `HostConfig.PublishAllPorts` set (`-P`), and no port bindings. [moby/moby#51621](https://github.com/moby/moby/pull/51621)
 
-## [29.1.1](#2911) {#2911 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.1.1](#2911) {#2911 .flex .items-center .gap-2}
 
 *2025-11-28*
 
@@ -976,11 +1118,11 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.1.1 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.1.1)
 -   [moby/moby, 29.1.1 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.1.1)
 
-### [Networking](#networking-15) {#networking-15 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-17) {#networking-17 .flex .items-center .gap-2}
 
 -   Revert a PR breaking external DNS resolution on all custom bridge networks. [moby/moby#51615](https://github.com/moby/moby/pull/51615)
 
-## [29.1.0](#2910) {#2910 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.1.0](#2910) {#2910 .flex .items-center .gap-2}
 
 *2025-11-27*
 
@@ -989,19 +1131,19 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.1.0 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.1.0)
 -   [moby/moby, 29.1.0 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.1.0)
 
-### [Packaging updates](#packaging-updates-21) {#packaging-updates-21 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-22) {#packaging-updates-22 .flex .items-center .gap-2}
 
--   Update BuildKit to [v0.26.1](https://github.com/moby/buildkit/releases/tag/v0.26.1). [moby/moby#51551](https://github.com/moby/moby/pull/51551)
+-   Update BuildKit to [v0.26.1](https://github.com/moby/buildkit/releases/tag/v0.26.1) . [moby/moby#51551](https://github.com/moby/moby/pull/51551)
 -   Update containerd binary to v2.2.0 (static binaries). [moby/moby#51271](https://github.com/moby/moby/pull/51271)
 
-### [Networking](#networking-16) {#networking-16 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-18) {#networking-18 .flex .items-center .gap-2}
 
 -   Do not overwrite user-modified `/etc/resolv.conf` across container restarts. [moby/moby#51507](https://github.com/moby/moby/pull/51507)
 -   fix `--publish-all` / `-P` for Windows containers. [moby/moby#51586](https://github.com/moby/moby/pull/51586)
 -   Fix an issue that prevented container restart or network reconnection when gateway configuration failed during container stop or network disconnect. [moby/moby#51592](https://github.com/moby/moby/pull/51592)
 -   Windows containers: don\'t display an IPv6-mapped IPv4 address in port mappings. For example, `[::ffff:0.0.0.0]:8080->80/tcp` instead of `0.0.0.0:8080->80/tcp`. [moby/moby#51587](https://github.com/moby/moby/pull/51587)
 
-## [29.0.4](#2904) {#2904 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.0.4](#2904) {#2904 .flex .items-center .gap-2}
 
 *2025-11-24*
 
@@ -1010,15 +1152,15 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.0.4 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.0.4)
 -   [moby/moby, 29.0.4 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.0.4)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-22) {#bug-fixes-and-enhancements-22 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-25) {#bug-fixes-and-enhancements-25 .flex .items-center .gap-2}
 
 -   `docker image ls` no longer truncates the image names. [docker/cli#6675](https://github.com/docker/cli/pull/6675)
 
-### [Networking](#networking-17) {#networking-17 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-19) {#networking-19 .flex .items-center .gap-2}
 
 -   Allow creation of a container with a specific IP address when its networks were not configured with a specific subnet. [moby/moby#51583](https://github.com/moby/moby/pull/51583)
 
-## [29.0.3](#2903) {#2903 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.0.3](#2903) {#2903 .flex .items-center .gap-2}
 
 *2025-11-24*
 
@@ -1027,16 +1169,16 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.0.3 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.0.3)
 -   [moby/moby, 29.0.3 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.0.3)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-23) {#bug-fixes-and-enhancements-23 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-26) {#bug-fixes-and-enhancements-26 .flex .items-center .gap-2}
 
 -   `docker version --format json`: restore top-level `BuildTime` field to use RFC3339Nano format. [docker/cli#6668](https://github.com/docker/cli/pull/6668)
 -   Fix `docker image ls` ignoring a custom `imageFormat` from `docker.json`. [docker/cli#6667](https://github.com/docker/cli/pull/6667)
 
-### [Networking](#networking-18) {#networking-18 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-20) {#networking-20 .flex .items-center .gap-2}
 
 -   Fix an issue that caused daemon crash when using a remote network driver plugin. [moby/moby#51558](https://github.com/moby/moby/pull/51558)
 
-## [29.0.2](#2902) {#2902 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.0.2](#2902) {#2902 .flex .items-center .gap-2}
 
 *2025-11-17*
 
@@ -1045,12 +1187,12 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.0.2 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.0.2)
 -   [moby/moby, 29.0.2 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.0.2)
 
-### [Networking](#networking-19) {#networking-19 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-21) {#networking-21 .flex .items-center .gap-2}
 
 -   Fix an issue that could lead to an \"endpoint not found\" error when creating a container with multiple network connections, when one of the networks is non-internal but does not have its own external IP connectivity. [moby/moby#51538](https://github.com/moby/moby/pull/51538)
 -   Fix an issue that prevented rootless Docker from starting on a host with IPv6 disabled. [moby/moby#51543](https://github.com/moby/moby/pull/51543)
 
-## [29.0.1](#2901) {#2901 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.0.1](#2901) {#2901 .flex .items-center .gap-2}
 
 *2025-11-14*
 
@@ -1059,7 +1201,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   [docker/cli, 29.0.1 milestone](https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A29.0.1)
 -   [moby/moby, 29.0.1 milestone](https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A29.0.1)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-24) {#bug-fixes-and-enhancements-24 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-27) {#bug-fixes-and-enhancements-27 .flex .items-center .gap-2}
 
 -   `docker image ls` no longer truncates the name width when output is redirect (e.g. for `grep`). [docker/cli#6656](https://github.com/docker/cli/pull/6656)
 -   `docker image ls` now considers the `NO_COLOR` environment variable for choosing the colored output. [docker/cli#6654](https://github.com/docker/cli/pull/6654)
@@ -1069,11 +1211,11 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Fix explicit graphdriver configuration (`"storage-driver"`) being treated as containerd snapshotter when prior graphdriver state exists. [moby/moby#51516](https://github.com/moby/moby/pull/51516)
 -   Fix output format of the `ApiVersion` and `MinApiVersion` fields in `docker version --format=json` to align with previous versions. [docker/cli#6648](https://github.com/docker/cli/pull/6648)
 
-### [Networking](#networking-20) {#networking-20 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-22) {#networking-22 .flex .items-center .gap-2}
 
 -   Fix a bug preventing DNS resolution of containers attached to non swarm-scoped networks once the node has joined a Swarm cluster. [moby/moby#51515](https://github.com/moby/moby/pull/51515)
 
-## [29.0.0](#2900) {#2900 .scroll-mt-20 .flex .items-center .gap-2}
+## [29.0.0](#2900) {#2900 .flex .items-center .gap-2}
 
 *2025-11-10*
 
@@ -1086,21 +1228,21 @@ For a full list of pull requests and changes in this release, refer to the relev
 >
 > This release includes several breaking changes and deprecations. Review the release notes carefully before upgrading.
 
--   Experimental support for nftables can now be enabled by setting Docker daemon\'s `firewall-backend` option to `nftables`. For more information, see [Docker Engine docs](https://docs.docker.com/engine/network/firewall-nftables/).
--   containerd image store is now the default for **fresh installs**. This doesn\'t apply to daemons configured with `userns-remap` (see [moby#47377](https://github.com/moby/moby/issues/47377)).
+-   Experimental support for nftables can now be enabled by setting Docker daemon\'s `firewall-backend` option to `nftables`. For more information, see [Docker Engine docs](https://docs.docker.com/engine/network/firewall-nftables/) .
+-   containerd image store is now the default for **fresh installs**. This doesn\'t apply to daemons configured with `userns-remap` (see [moby#47377](https://github.com/moby/moby/issues/47377) ).
 
-### [Breaking Changes](#breaking-changes) {#breaking-changes .scroll-mt-20 .flex .items-center .gap-2}
+### [Breaking Changes](#breaking-changes) {#breaking-changes .flex .items-center .gap-2}
 
 -   The Go module `github.com/docker/docker` is deprecated in favor of `github.com/moby/moby/client` and `github.com/moby/moby/api`. The `github.com/moby/moby` module is considered an **internal implementation detail** - the only supported public modules are `client` and `api`. Starting with v29, releases are tagged with the `docker-` prefix (e.g., `docker-v29.0.0`). **This only affects Go module users and package maintainers.**
 -   The daemon now requires API version `v1.44` or later (Docker v25.0+).
 -   Debian armhf (32-bit) packages now target ARMv7 CPUs and will not work on ARMv6 devices.
 -   Official Raspbian (32-bit) packages are no longer provided. Use Debian arm64 packages for 64-bit devices, or Debian armhf packages for 32-bit ARMv7 devices.
--   **cgroup v1 is deprecated.** Support continues until at least May 2029, but migrate to cgroup v2 as soon as possible. See [moby#51111](https://github.com/moby/moby/issues/51111).
+-   **cgroup v1 is deprecated.** Support continues until at least May 2029, but migrate to cgroup v2 as soon as possible. See [moby#51111](https://github.com/moby/moby/issues/51111) .
 -   Docker Content Trust was removed from the Docker CLI. Can be built as a separate plugin: [https://github.com/docker/cli/blob/v29.0.0/cmd/docker-trust/main.go](https://github.com/docker/cli/blob/v29.0.0/cmd/docker-trust/main.go)
 
 ------------------------------------------------------------------------
 
-### [New](#new-6) {#new-6 .scroll-mt-20 .flex .items-center .gap-2}
+### [New](#new-7) {#new-7 .flex .items-center .gap-2}
 
 -   `docker image load` and `docker image save` now supports multiple platform selection via `--platform` flag (e.g., `docker image load --platform linux/amd64,linux/arm64 -i image.tar`). [docker/cli#6126](https://github.com/docker/cli/pull/6126)
 -   `docker image ls` now uses the new view (like `--tree` but collapsed) by default. [docker/cli#6566](https://github.com/docker/cli/pull/6566)
@@ -1110,7 +1252,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Add support for `memory-swap` and `memory-swappiness` flags to `docker service create` and `docker service update` commands. [docker/cli#6619](https://github.com/docker/cli/pull/6619)
 -   Allow Docker CLI to set the `GODEBUG` environment variable when the key-value pair (`"GODEBUG":"..."`) exists inside the Docker context metadata. [docker/cli#6371](https://github.com/docker/cli/pull/6371)
 
-### [Bug fixes and enhancements](#bug-fixes-and-enhancements-25) {#bug-fixes-and-enhancements-25 .scroll-mt-20 .flex .items-center .gap-2}
+### [Bug fixes and enhancements](#bug-fixes-and-enhancements-28) {#bug-fixes-and-enhancements-28 .flex .items-center .gap-2}
 
 -   `docker image ls --tree` now sorts images alphabetically by name instead of by creation date. [docker/cli#6595](https://github.com/docker/cli/pull/6595)
 -   `docker image ls` no longer shows untagged images by default if no `--all` flag is provided. [docker/cli#6574](https://github.com/docker/cli/pull/6574)
@@ -1120,7 +1262,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Add shell completion for `docker inspect` if a `--type` is set. [docker/cli#6444](https://github.com/docker/cli/pull/6444)
 -   Add shell completion for `docker plugin` subcommands. [docker/cli#6445](https://github.com/docker/cli/pull/6445)
 -   api/types/container: make ContainerState, HealthStatus concrete types. [moby/moby#51439](https://github.com/moby/moby/pull/51439)
--   containerd image store is temporarily not available when userns remapping is enabled as a workaround for [moby#47377](https://github.com/moby/moby/issues/47377). [moby/moby#51042](https://github.com/moby/moby/pull/51042)
+-   containerd image store is temporarily not available when userns remapping is enabled as a workaround for [moby#47377](https://github.com/moby/moby/issues/47377) . [moby/moby#51042](https://github.com/moby/moby/pull/51042)
 -   contrib: remove contrib/httpserver, which was only used for integration tests. [moby/moby#50654](https://github.com/moby/moby/pull/50654)
 -   daemon: improve validation of the `--dns` option and corresponding `"dns"` field in `daemon.json`. [moby/moby#50600](https://github.com/moby/moby/pull/50600)
 -   dockerd-rootless.sh: if slirp4netns is not installed, try using pasta (passt). [moby/moby#51149](https://github.com/moby/moby/pull/51149)
@@ -1135,11 +1277,11 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Improve errors when failing to connect to the API to provide more context to the user. [moby/moby#50285](https://github.com/moby/moby/pull/50285)
 -   Improve shell completion for `docker secret` and `docker config` subcommands. [docker/cli#6446](https://github.com/docker/cli/pull/6446)
 -   Prefer explicit device driver name over GPU capabilities when selecting the device driver with `docker run --gpus`. [moby/moby#50717](https://github.com/moby/moby/pull/50717)
--   Update runc to [v1.3.3](https://github.com/opencontainers/runc/releases/tag/v1.3.3). [moby/moby#51393](https://github.com/moby/moby/pull/51393)
+-   Update runc to [v1.3.3](https://github.com/opencontainers/runc/releases/tag/v1.3.3) . [moby/moby#51393](https://github.com/moby/moby/pull/51393)
 -   Update SwarmKit internal TLS configuration to exclude known insecure cipher suites. [moby/moby#51139](https://github.com/moby/moby/pull/51139)
 -   Windows: Fix BuildKit creating containers which isolation mode is inconsistent with the daemon\'s config. [moby/moby#50942](https://github.com/moby/moby/pull/50942)
 
-### [Packaging updates](#packaging-updates-22) {#packaging-updates-22 .scroll-mt-20 .flex .items-center .gap-2}
+### [Packaging updates](#packaging-updates-23) {#packaging-updates-23 .flex .items-center .gap-2}
 
 -   client: remove legacy CBC cipher suites from client config. [moby/moby#50126](https://github.com/moby/moby/pull/50126)
 
@@ -1153,9 +1295,9 @@ For a full list of pull requests and changes in this release, refer to the relev
 
 -   The Windows overlay network driver now supports option `--dns`. [moby/moby#51229](https://github.com/moby/moby/pull/51229)
 
--   Update BuildKit to [v0.25.2](https://github.com/moby/buildkit/releases/tag/v0.25.2). [moby/moby#51397](https://github.com/moby/moby/pull/51397)
+-   Update BuildKit to [v0.25.2](https://github.com/moby/buildkit/releases/tag/v0.25.2) . [moby/moby#51397](https://github.com/moby/moby/pull/51397)
 
--   Update containerd to [v2.1.5](https://github.com/containerd/containerd/releases/tag/v2.1.5). [moby/moby#51409](https://github.com/moby/moby/pull/51409)
+-   Update containerd to [v2.1.5](https://github.com/containerd/containerd/releases/tag/v2.1.5) . [moby/moby#51409](https://github.com/moby/moby/pull/51409)
 
     containerd v2.1.5 now uses systemd\'s default `LimitNOFILE` for containers, changing the open file descriptor limit (`ulimit -n`) from `1048576` to `1024`. This extends a change introduced in Docker Engine v25.0 for build containers to all containers.
 
@@ -1175,13 +1317,13 @@ For a full list of pull requests and changes in this release, refer to the relev
     }
     ```
 
-    For more information, see [moby#51485](https://github.com/moby/moby/issues/51485).
+    For more information, see [moby#51485](https://github.com/moby/moby/issues/51485) .
 
--   Update Go runtime to [1.25.4](https://go.dev/doc/devel/release#go1.25.4). [moby/moby#51418](https://github.com/moby/moby/pull/51418), [docker/cli#6632](https://github.com/docker/cli/pull/6632)
+-   Update Go runtime to [1.25.4](https://go.dev/doc/devel/release#go1.25.4) . [moby/moby#51418](https://github.com/moby/moby/pull/51418) , [docker/cli#6632](https://github.com/docker/cli/pull/6632)
 
 -   Users can request a specific prefix size for networks allocated from the default pools by using the unspecified address, for example `--subnet 0.0.0.0/24 --subnet ::/96`. [moby/moby#50114](https://github.com/moby/moby/pull/50114)
 
-### [Networking](#networking-21) {#networking-21 .scroll-mt-20 .flex .items-center .gap-2}
+### [Networking](#networking-23) {#networking-23 .flex .items-center .gap-2}
 
 -   Add daemon option `--bridge-accept-fwmark`. Packets with this firewall mark will accepted by bridge networks, overriding Docker\'s iptables or nftables \"drop\" rules. [moby/moby#50476](https://github.com/moby/moby/pull/50476)
 -   api/types/system: deprecated top level `DiskUsage` fields for type specific fields. [moby/moby#51235](https://github.com/moby/moby/pull/51235)
@@ -1211,7 +1353,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Windows: `network inspect`: the HNS network name is now reported in option `com.docker.network.windowsshim.networkname` rather than the Docker network name, which was only reported after a daemon restart. [moby/moby#50961](https://github.com/moby/moby/pull/50961)
 -   Windows: when restoring networks on daemon restart, preserve their association with non-default IPAM drivers. [moby/moby#50649](https://github.com/moby/moby/pull/50649)
 
-### [API](#api-2) {#api-2 .scroll-mt-20 .flex .items-center .gap-2}
+### [API](#api-3) {#api-3 .flex .items-center .gap-2}
 
 -   `events` API now reports content-type as `application/x-ndjson` for newline-delimited JSON event stream. [moby/moby#50953](https://github.com/moby/moby/pull/50953)
 -   `GET /images/{name}/get` and `POST /images/load` now accept multiple `platform` query parameters, allowing export and load of images for multiple platforms. [moby/moby#50166](https://github.com/moby/moby/pull/50166)
@@ -1257,7 +1399,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Swagger definitions for `NetworkSummary` and `NetworkInspect` have been added to the Swagger spec describing the Engine API. [moby/moby#50855](https://github.com/moby/moby/pull/50855)
 -   Update API version to 1.52. [moby/moby#50418](https://github.com/moby/moby/pull/50418)
 
-### [Go SDK](#go-sdk-5) {#go-sdk-5 .scroll-mt-20 .flex .items-center .gap-2}
+### [Go SDK](#go-sdk-5) {#go-sdk-5 .flex .items-center .gap-2}
 
 -   `api/pkg/progress` and `api/pkg/streamformatter` have been removed. [moby/moby#51153](https://github.com/moby/moby/pull/51153)
 -   `api/types/registry`: `EncodeAuthConfig`: use empty string for zero value. [moby/moby#50426](https://github.com/moby/moby/pull/50426)
@@ -1292,7 +1434,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Types `"github.com/moby/moby/api/types/network".Summary` and `"github.com/moby/moby/api/types/network".Inspect` are no longer aliases, and most of their fields have been moved into an embedded struct. Engine API clients may require some source-level changes when migrating to the new github.com/moby/moby/api module. [moby/moby#50878](https://github.com/moby/moby/pull/50878)
 -   Update minimum Go version to 1.24. [docker/cli#6624](https://github.com/docker/cli/pull/6624)
 
-### [Deprecations](#deprecations-4) {#deprecations-4 .scroll-mt-20 .flex .items-center .gap-2}
+### [Deprecations](#deprecations-4) {#deprecations-4 .flex .items-center .gap-2}
 
 -   `client/pkg/jsonmessage`: remove deprecated `ProgressMessage`, `ErrorMessage`, `DisplayJSONMessagesToStream` and `Stream` interface. [moby/moby#49264](https://github.com/moby/moby/pull/49264)
 -   `GET /events` no longer includes the deprecated `status`, `id`, and `from` fields. These fields were removed in API v1.22, but still included in the response. These fields are now omitted when using API v1.52 or later. [moby/moby#50832](https://github.com/moby/moby/pull/50832)
@@ -1313,7 +1455,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   daemon/graphdriver: remove deprecated `GetDriver()`. [moby/moby#50377](https://github.com/moby/moby/pull/50377)
 -   daemon: raise minimum API version to v1.44. [moby/moby#51186](https://github.com/moby/moby/pull/51186)
 -   Deprecate the `--pause` flag on `docker commit` in favor of `--no-pause`. [docker/cli#6460](https://github.com/docker/cli/pull/6460)
--   Deprecate cgroup v1. [moby/moby#51360](https://github.com/moby/moby/pull/51360), [docker/cli#6598](https://github.com/docker/cli/pull/6598)
+-   Deprecate cgroup v1. [moby/moby#51360](https://github.com/moby/moby/pull/51360) , [docker/cli#6598](https://github.com/docker/cli/pull/6598)
 -   Go SDK: `cli-plugins/manager`: deprecate metadata aliases in favor of their equivalent in `cli-plugins/manager/metadata`. [docker/cli#6237](https://github.com/docker/cli/pull/6237)
 -   Go SDK: `cli-plugins/manager`: remove `Candidate` interface, which was only for internal use. [docker/cli#6237](https://github.com/docker/cli/pull/6237)
 -   Go SDK: `cli-plugins/manager`: remove `NewPluginError` function, which was only for internal use. [docker/cli#6237](https://github.com/docker/cli/pull/6237)
@@ -1357,7 +1499,7 @@ For a full list of pull requests and changes in this release, refer to the relev
 -   Go SDK: cli/command/image/build: deprecate `DefaultDockerfileName`, `DetectArchiveReader`, `WriteTempDockerfile`, `ResolveAndValidateContextPath`. These utilities were only used internally and will be removed in the next release. [docker/cli#6561](https://github.com/docker/cli/pull/6561)
 -   Go SDK: cli/command/image: remove `RunPrune()`, which was no longer used. [docker/cli#6236](https://github.com/docker/cli/pull/6236)
 -   Go SDK: cli/command/image: remove deprecated `AuthResolver` utility. [docker/cli#6373](https://github.com/docker/cli/pull/6373)
--   Go SDK: cli/command/image: remove deprecated `NewHistoryFormat`, `HistoryWrite`. [docker/cli#6339](https://github.com/docker/cli/pull/6339), [docker/cli#6339](https://github.com/docker/cli/pull/6339)
+-   Go SDK: cli/command/image: remove deprecated `NewHistoryFormat`, `HistoryWrite`. [docker/cli#6339](https://github.com/docker/cli/pull/6339) , [docker/cli#6339](https://github.com/docker/cli/pull/6339)
 -   Go SDK: cli/command/manifest: remove `NewManifestCommand`. [docker/cli#6335](https://github.com/docker/cli/pull/6335)
 -   Go SDK: cli/command/network: remove `NewNetworkCommand`. [docker/cli#6335](https://github.com/docker/cli/pull/6335)
 -   Go SDK: cli/command/network: remove `RunPrune()`, which was no longer used. [docker/cli#6236](https://github.com/docker/cli/pull/6236)

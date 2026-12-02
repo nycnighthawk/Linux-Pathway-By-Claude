@@ -1,66 +1,7 @@
 ---
-{"title": "Built-in functions", "url": "https://docs.docker.com/build/policies/built-ins/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Built-in functions", "url": "https://docs.docker.com/build/policies/built-ins/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Built-in functions {#built-in-functions pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-Buildx provides built-in functions, in addition to the [Rego built-ins](#rego-built-in-functions), to extend Rego policies with Docker-specific operations like loading local files, verifying Git signatures, and pinning image digests.
-
-## [Rego built-in functions](#rego-built-in-functions) {#rego-built-in-functions .scroll-mt-20 .flex .items-center .gap-2}
-
-The functions [documented on this page](#buildx-built-in-functions) are Buildx-specific functions, distinct from [Rego\'s standard built-in functions](https://www.openpolicyagent.org/docs/policy-language#built-in-functions)
-
-Buildx also supports standard Rego built-in functions, but only a subset. To see the exact list of supported functions, refer to the Buildx [source code](https://github.com/docker/buildx/blob/master/policy/builtins.go).
-
-## [Buildx built-in functions](#buildx-built-in-functions) {#buildx-built-in-functions .scroll-mt-20 .flex .items-center .gap-2}
-
-Buildx provides the following custom built-in functions for policy development:
-
--   [`print`](#print)
--   [`load_json`](#load_json)
--   [`verify_git_signature`](#verify_git_signature)
--   [`pin_image`](#pin_image)
-
-### [`print`](#print) {#print .scroll-mt-20 .flex .items-center .gap-2}
-
-Outputs debug information during policy evaluation.
-
-Parameters:
-
--   Any number of values to print
-
-Returns: The values (pass-through)
-
-Example:
-
-``` {.chroma tabindex="0"}
-allow if {
-    input.image.repo == "alpine"
-    print("Allowing alpine image:", input.image.tag)
-}
-```
-
-Debug output appears when building with `--progress=plain`.
-
-### [`load_json`](#load_json) {#load_json .scroll-mt-20 .flex .items-center .gap-2}
-
-Loads and parses JSON data from local files in the build context.
-
-Parameters:
-
--   `filename` (string) - Path to JSON file relative to policy directory
-
-Returns: Parsed JSON data as Rego value
-
-Example:
-
-``` {.chroma tabindex="0"}
 # Load approved versions from external file
 approved_versions = load_json("versions.json")
 
@@ -91,7 +32,7 @@ versions.json:
 
 The JSON file must be in the same directory as the policy or in a subdirectory accessible from the policy location.
 
-### [`verify_git_signature`](#verify_git_signature) {#verify_git_signature .scroll-mt-20 .flex .items-center .gap-2}
+### [`verify_git_signature`](#verify_git_signature) {#verify_git_signature .flex .items-center .gap-2}
 
 Verifies PGP signatures on Git commits or tags.
 
@@ -142,7 +83,7 @@ Obtaining public keys:
 $ gpg --export --armor user@example.com > maintainer.asc
 ```
 
-### [`pin_image`](#pin_image) {#pin_image .scroll-mt-20 .flex .items-center .gap-2}
+### [`pin_image`](#pin_image) {#pin_image .flex .items-center .gap-2}
 
 Pins an image to a specific digest, overriding the tag-based reference. Use this to force builds to use specific image versions.
 
@@ -191,7 +132,7 @@ allow if {
 
 This pattern automatically upgrades old image versions to patched releases.
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 -   Browse complete examples: [Example policies](https://docs.docker.com/build/policies/examples/)
 -   Learn policy development workflow: [Using build policies](https://docs.docker.com/build/policies/usage/)

@@ -1,5 +1,5 @@
 ---
-{"title": "Active Directory Replication Concepts", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Active Directory Replication Concepts", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Active Directory Replication Concepts
@@ -152,7 +152,55 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
+
+Documentation
+
+-   [Troubleshooting Active Directory Replication Problems](/en-us/windows-server/identity/ad-ds/manage/troubleshoot/troubleshooting-active-directory-replication-problems?source=recommendations)
+
+    Learn more about: Troubleshooting Active Directory Replication Problems
+
+-   [Active Directory Domain Services Replication Priority Boost](/en-us/windows-server/identity/ad-ds/manage/replication-priority-boost?source=recommendations)
+
+    Learn about what the Active Directory Domain Services Replication Priority Boost feature is and how to manage it.
+
+-   [Step 2 Configure the Multisite Infrastructure](/en-us/windows-server/remote/remote-access/ras/multisite/configure/step-2-configure-the-multisite-infrastructure?source=recommendations)
+
+    Learn about how, to configure a multisite deployment, there are a number of steps required to modify network infrastructure settings.
+
+-   [Recommendations for Domain Name System (DNS) client settings - Windows Server](/en-us/troubleshoot/windows-server/networking/best-practices-for-dns-client-settings?source=recommendations)
+
+    Describes recommendations for configuring DNS client settings.
+
+-   [Designing the Site Topology](/en-us/windows-server/identity/ad-ds/plan/designing-the-site-topology?source=recommendations)
+
+    Learn more about: Designing the Site Topology
+
+-   [Locating Active Directory Domain Controllers in Windows and Windows Server](/en-us/windows-server/identity/ad-ds/manage/dc-locator?source=recommendations)
+
+    Learn how domain controllers are located in Windows and Windows Server using the DC locator algorithm.
+
+-   [Advanced Active Directory Replication and Topology Management Using Windows PowerShell (Level 200)](/en-us/windows-server/identity/ad-ds/manage/powershell/advanced-active-directory-replication-and-topology-management-using-windows-powershell--level-200-?source=recommendations)
+
+    Learn more about: Advanced Active Directory Replication and Topology Management Using Windows PowerShell (Level 200)
+
+-   [Guidance for troubleshooting Active Directory replication - Windows Server](/en-us/troubleshoot/windows-server/active-directory/troubleshoot-adreplication-guidance?source=recommendations)
+
+    Introduces general guidance for troubleshooting scenarios related to Active Directory replication.
+
+Training
+
+Module
+
+[Troubleshoot Active Directory - Training](/en-us/training/modules/troubleshoot-active-directory/?source=recommendations)
+
+Learn how to troubleshoot Active Directory including recovering deleted objects with AD Recycle Bin, managing the AD DS database with NtdsUtil, restoring SYSVOL, troubleshooting replication, and diagnosing hybrid authentication with Microsoft Entra Connect.
+
+Certification
+
+[Microsoft Certified: Identity and Access Administrator Associate - Certifications](/en-us/credentials/certifications/identity-and-access-administrator/?source=recommendations)
+
+Demonstrate the features of Microsoft Entra ID to modernize identity solutions, implement hybrid solutions, and implement identity governance.
 
 ------------------------------------------------------------------------
 

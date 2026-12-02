@@ -1,12 +1,6 @@
 ---
-{"title": "Export to Docker with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/export-docker/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Export to Docker with GitHub Actions", "url": "https://docs.docker.com/build/ci/github-actions/export-docker/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Export to Docker with GitHub Actions {#export-to-docker-with-github-actions pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 You may want your build result to be available in the Docker client through `docker images` to be able to use it in another step of your workflow:
 

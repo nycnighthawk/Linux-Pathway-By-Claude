@@ -1,5 +1,5 @@
 ---
-{"title": "Enable Database 32k pages optional feature in Active Directory Domain Services", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/enable-32k-pages-optional-feature", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Enable Database 32k pages optional feature in Active Directory Domain Services", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/enable-32k-pages-optional-feature", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Enable Database 32k pages optional feature in Active Directory Domain Services

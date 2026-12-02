@@ -1,14 +1,8 @@
 ---
-{"title": "Deploy a service to the swarm", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/deploy-service/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Deploy a service to the swarm", "url": "https://docs.docker.com/engine/swarm/swarm-tutorial/deploy-service/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Deploy a service to the swarm {#deploy-a-service-to-the-swarm pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-After you [create a swarm](https://docs.docker.com/engine/swarm/swarm-tutorial/create-swarm/), you can deploy a service to the swarm. For this tutorial, you also [added worker nodes](https://docs.docker.com/engine/swarm/swarm-tutorial/add-nodes/), but that is not a requirement to deploy a service.
+After you [create a swarm](https://docs.docker.com/engine/swarm/swarm-tutorial/create-swarm/) , you can deploy a service to the swarm. For this tutorial, you also [added worker nodes](https://docs.docker.com/engine/swarm/swarm-tutorial/add-nodes/) , but that is not a requirement to deploy a service.
 
 1.  Open a terminal and ssh into the machine where you run your manager node. For example, the tutorial uses a machine named `manager1`.
 
@@ -34,7 +28,7 @@ After you [create a swarm](https://docs.docker.com/engine/swarm/swarm-tutorial/c
     9uk4639qpg7n  helloworld  1/1    alpine  ping docker.com
     ```
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 Now you\'re ready to inspect the service.
 

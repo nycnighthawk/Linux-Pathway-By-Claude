@@ -1,12 +1,6 @@
 ---
-{"title": "Use multiple Compose files", "url": "https://docs.docker.com/compose/how-tos/multiple-compose-files/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Use multiple Compose files", "url": "https://docs.docker.com/compose/how-tos/multiple-compose-files/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Use multiple Compose files {#use-multiple-compose-files pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 This section contains information on the ways you can work with multiple Compose files.
 

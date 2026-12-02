@@ -1,5 +1,5 @@
 ---
-{"title": "Creating a Site Link Bridge Design", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/creating-a-site-link-bridge-design", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Creating a Site Link Bridge Design", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/creating-a-site-link-bridge-design", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Creating a Site Link Bridge Design
@@ -33,6 +33,8 @@ If your organization has a hub-and-spoke network topology, you generally do not 
 
 If two domain controllers representing the same domain in two different sites are specifically allowed to communicate with each other only through a firewall, you can disable **Bridge all site links** and create site link bridges for sites on the same side of the firewall. Therefore, if your network is separated by firewalls, we recommend that you disable transitivity of site links and create site link bridges for the network on one side of the firewall.
 
+Reading mode disabled
+
 ------------------------------------------------------------------------
 
 ## Feedback {#ms--feedback .title .is-3}
@@ -47,49 +49,7 @@ Want to try using Ask Learn to clarify or guide you through this topic?
 
 ------------------------------------------------------------------------
 
-## Additional resources {#ms--additional-resources-mobile-heading .title .is-3}
-
-Documentation
-
--   [Creating a Site Link Design](/en-us/windows-server/identity/ad-ds/plan/creating-a-site-link-design?source=recommendations)
-
-    Learn more about: Creating a Site Link Design
-
--   [Creating a Site Design](/en-us/windows-server/identity/ad-ds/plan/creating-a-site-design?source=recommendations)
-
-    Learn more about: Creating a Site Design
-
--   [Designing the Site Topology](/en-us/windows-server/identity/ad-ds/plan/designing-the-site-topology?source=recommendations)
-
-    Learn more about: Designing the Site Topology
-
--   [Determining the Cost](/en-us/windows-server/identity/ad-ds/plan/determining-the-cost?source=recommendations)
-
-    Learn more about assigning cost values to links
-
--   [Collecting Network Information](/en-us/windows-server/identity/ad-ds/plan/collecting-network-information?source=recommendations)
-
-    Learn more about: Collecting Network Information
-
--   [Setting Site Link Properties](/en-us/windows-server/identity/ad-ds/plan/setting-site-link-properties?source=recommendations)
-
-    Learn more about: Setting Site Link Properties
-
--   [Appendix A - Locations and Subnet Prefixes](/en-us/windows-server/identity/ad-ds/plan/appendix-a--locations-and-subnet-prefixes?source=recommendations)
-
-    Learn more about: Appendix A: Locations and Subnet Prefixes
-
--   [Site functions](/en-us/windows-server/identity/ad-ds/plan/site-functions?source=recommendations)
-
-    Learn more about various site functions in AD DS
-
-Training
-
-Certification
-
-[Microsoft Certified: Azure Network Engineer Associate - Certifications](/en-us/credentials/certifications/azure-network-engineer-associate/?source=recommendations)
-
-Demonstrate the design, implementation, and maintenance of Azure networking infrastructure, load balancing traffic, network routing, and more.
+## Additional resources {#ms--additional-resources-mobile-heading .title .is-3 hidden=""}
 
 ------------------------------------------------------------------------
 

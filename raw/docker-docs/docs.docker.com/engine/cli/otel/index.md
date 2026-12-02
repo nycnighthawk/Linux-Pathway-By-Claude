@@ -1,14 +1,6 @@
 ---
-{"title": "OpenTelemetry for the Docker CLI", "url": "https://docs.docker.com/engine/cli/otel/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "OpenTelemetry for the Docker CLI", "url": "https://docs.docker.com/engine/cli/otel/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# OpenTelemetry for the Docker CLI {#opentelemetry-for-the-docker-cli pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Requires: Docker Engine [26.1.0](https://docs.docker.com/engine/release-notes/26.1/#2610) and later
 
@@ -16,13 +8,13 @@ The Docker CLI supports [OpenTelemetry](https://opentelemetry.io/docs/) instrume
 
 Exporting metrics is opt-in, and you control where data is being sent by specifying the destination address of the metrics collector.
 
-## [What is OpenTelemetry?](#what-is-opentelemetry) {#what-is-opentelemetry .scroll-mt-20 .flex .items-center .gap-2}
+## [What is OpenTelemetry?](#what-is-opentelemetry) {#what-is-opentelemetry .flex .items-center .gap-2}
 
 OpenTelemetry, or OTel for short, is an open observability framework for creating and managing telemetry data, such as traces, metrics, and logs. OpenTelemetry is vendor- and tool-agnostic, meaning that it can be used with a broad variety of Observability backends.
 
 Support for OpenTelemetry instrumentation in the Docker CLI means that the CLI can emit information about events that take place, using the protocols and conventions defined in the Open Telemetry specification.
 
-## [How it works](#how-it-works) {#how-it-works .scroll-mt-20 .flex .items-center .gap-2}
+## [How it works](#how-it-works) {#how-it-works .flex .items-center .gap-2}
 
 The Docker CLI doesn\'t emit telemetry data by default. Only if you\'ve set an environment variable on your system will Docker CLI attempt to emit OpenTelemetry metrics, to the endpoint that you specify.
 
@@ -36,7 +28,7 @@ The purpose of a collector is to receive the telemetry data, process it, and exp
 
 Some backends provide tools for visualizing the metrics directly. Alternatively, you can also run a dedicated frontend with support for generating more useful graphs, such as Grafana.
 
-## [Setup](#setup) {#setup .scroll-mt-20 .flex .items-center .gap-2}
+## [Setup](#setup) {#setup .flex .items-center .gap-2}
 
 To get started capturing telemetry data for the Docker CLI, you\'ll need to:
 
@@ -134,11 +126,11 @@ With these files in place:
     $ docker version
     ```
 
-4.  To view telemetry metrics created by the CLI, open the Prometheus expression browser by going to [http://localhost:9091/graph](http://localhost:9091/graph).
+4.  To view telemetry metrics created by the CLI, open the Prometheus expression browser by going to [http://localhost:9091/graph](http://localhost:9091/graph) .
 
 5.  In the **Query** field, enter `command_time_milliseconds_total`, and execute the query to see the telemetry data.
 
-## [Available metrics](#available-metrics) {#available-metrics .scroll-mt-20 .flex .items-center .gap-2}
+## [Available metrics](#available-metrics) {#available-metrics .flex .items-center .gap-2}
 
 Docker CLI exports a single metric, `command.time`, which measures the execution duration of a command in milliseconds. This metric has the following attributes:
 

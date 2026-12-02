@@ -1,20 +1,12 @@
 ---
-{"title": "Control startup and shutdown order in Compose", "url": "https://docs.docker.com/compose/how-tos/startup-order/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Control startup and shutdown order in Compose", "url": "https://docs.docker.com/compose/how-tos/startup-order/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Control startup and shutdown order in Compose {#control-startup-and-shutdown-order-in-compose pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-You can control the order of service startup and shutdown with the [depends_on](https://docs.docker.com/reference/compose-file/services/#depends_on) attribute. Compose always starts and stops containers in dependency order, where dependencies are determined by `depends_on`, `links`, `volumes_from`, and `network_mode: "service:..."`.
+You can control the order of service startup and shutdown with the [depends_on](https://docs.docker.com/reference/compose-file/workload-spec/#depends_on) attribute. Compose always starts and stops containers in dependency order, where dependencies are determined by `depends_on`, `links`, `volumes_from`, and `network_mode: "service:..."`.
 
 For example, if your application needs to access a database and both services are started with `docker compose up`, there is a chance this will fail since the application service might start before the database service and won\'t find a database able to handle its SQL statements.
 
-## [Control startup](#control-startup) {#control-startup .scroll-mt-20 .flex .items-center .gap-2}
+## [Control startup](#control-startup) {#control-startup .flex .items-center .gap-2}
 
 On startup, Compose does not wait until a container is \"ready\", only until it\'s running. This can cause issues if, for example, you have a relational database system that needs to start its own services before being able to handle incoming connections.
 
@@ -24,7 +16,7 @@ The solution for detecting the ready state of a service is to use the `condition
 -   `service_healthy`. This specifies that a dependency is expected to be "healthy", which is defined with `healthcheck`, before starting a dependent service.
 -   `service_completed_successfully`. This specifies that a dependency is expected to run to successful completion before starting a dependent service.
 
-## [Example](#example) {#example .scroll-mt-20 .flex .items-center .gap-2}
+## [Example](#example) {#example .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 services:
@@ -58,7 +50,7 @@ The healthcheck for the `db` service uses the `pg_isready -U ${POSTGRES_USER} -d
 
 Compose also removes services in dependency order. `web` is removed before `db` and `redis`.
 
-## [Reference information](#reference-information) {#reference-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Reference information](#reference-information) {#reference-information .flex .items-center .gap-2}
 
--   [`depends_on`](https://docs.docker.com/reference/compose-file/services/#depends_on)
--   [`healthcheck`](https://docs.docker.com/reference/compose-file/services/#healthcheck)
+-   [`depends_on`](https://docs.docker.com/reference/compose-file/workload-spec/#depends_on)
+-   [`healthcheck`](https://docs.docker.com/reference/compose-file/workload-spec/#healthcheck)

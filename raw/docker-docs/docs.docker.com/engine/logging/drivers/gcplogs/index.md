@@ -1,24 +1,16 @@
 ---
-{"title": "Google Cloud Logging driver", "url": "https://docs.docker.com/engine/logging/drivers/gcplogs/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Google Cloud Logging driver", "url": "https://docs.docker.com/engine/logging/drivers/gcplogs/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Google Cloud Logging driver {#google-cloud-logging-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 The Google Cloud Logging driver sends container logs to [Google Cloud Logging](https://cloud.google.com/logging/docs/) Logging.
 
-## [Usage](#usage) {#usage .scroll-mt-20 .flex .items-center .gap-2}
+## [Usage](#usage) {#usage .flex .items-center .gap-2}
 
-To use the `gcplogs` driver as the default logging driver, set the `log-driver` and `log-opt` keys to appropriate values in the `daemon.json` file. For more about configuring Docker using `daemon.json`, see [daemon.json](https://docs.docker.com/reference/cli/dockerd/#daemon-configuration-file).
+To use the `gcplogs` driver as the default logging driver, set the `log-driver` and `log-opt` keys to appropriate values in the `daemon.json` file. For more about configuring Docker using `daemon.json`, see [daemon.json](https://docs.docker.com/reference/cli/dockerd/#daemon-configuration-file) .
 
 > Note
 >
-> If you\'re using Docker Desktop, edit the daemon configuration through the Docker Desktop Dashboard. Open **Settings** and select **Docker Engine**. For details, see [Docker Engine settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/#docker-engine).
+> If you\'re using Docker Desktop, edit the daemon configuration through the Docker Desktop Dashboard. Open **Settings** and select **Docker Engine**. For details, see [Docker Engine settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/#docker-engine) .
 
 The following example sets the log driver to `gcplogs` and sets the `gcp-meta-name` option.
 
@@ -39,22 +31,22 @@ You can set the logging driver for a specific container by using the `--log-driv
 $ docker run --log-driver=gcplogs ...
 ```
 
-If Docker detects that it\'s running in a Google Cloud Project, it discovers configuration from the [instance metadata service](https://cloud.google.com/compute/docs/metadata). Otherwise, the user must specify which project to log to using the `--gcp-project` log option and Docker attempts to obtain credentials from the [Google Application Default Credential](https://developers.google.com/identity/protocols/application-default-credentials). The `--gcp-project` flag takes precedence over information discovered from the metadata server, so a Docker daemon running in a Google Cloud project can be overridden to log to a different project using `--gcp-project`.
+If Docker detects that it\'s running in a Google Cloud Project, it discovers configuration from the [instance metadata service](https://cloud.google.com/compute/docs/metadata) . Otherwise, the user must specify which project to log to using the `--gcp-project` log option and Docker attempts to obtain credentials from the [Google Application Default Credential](https://developers.google.com/identity/protocols/application-default-credentials) . The `--gcp-project` flag takes precedence over information discovered from the metadata server, so a Docker daemon running in a Google Cloud project can be overridden to log to a different project using `--gcp-project`.
 
 Docker fetches the values for zone, instance name and instance ID from Google Cloud metadata server. Those values can be provided via options if metadata server isn\'t available. They don\'t override the values from metadata server.
 
-## [gcplogs options](#gcplogs-options) {#gcplogs-options .scroll-mt-20 .flex .items-center .gap-2}
+## [gcplogs options](#gcplogs-options) {#gcplogs-options .flex .items-center .gap-2}
 
 You can use the `--log-opt NAME=VALUE` flag to specify these additional Google Cloud Logging driver options:
 
   Option            Required   Description
-  ----------------- ---------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ----------------- ---------- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   `gcp-project`     optional   Which Google Cloud project to log to. Defaults to discovering this value from the Google Cloud metadata server.
   `gcp-log-cmd`     optional   Whether to log the command that the container was started with. Defaults to false.
   `labels`          optional   Comma-separated list of keys of labels, which should be included in message, if these labels are specified for the container.
-  `labels-regex`    optional   Similar to and compatible with `labels`. A regular expression to match logging-related labels. Used for advanced [log tag options](https://docs.docker.com/engine/logging/log_tags/).
+  `labels-regex`    optional   Similar to and compatible with `labels`. A regular expression to match logging-related labels. Used for advanced [log tag options](https://docs.docker.com/engine/logging/log_tags/) .
   `env`             optional   Comma-separated list of keys of environment variables, which should be included in message, if these variables are specified for the container.
-  `env-regex`       optional   Similar to and compatible with `env`. A regular expression to match logging-related environment variables. Used for advanced [log tag options](https://docs.docker.com/engine/logging/log_tags/).
+  `env-regex`       optional   Similar to and compatible with `env`. A regular expression to match logging-related environment variables. Used for advanced [log tag options](https://docs.docker.com/engine/logging/log_tags/) .
   `gcp-meta-zone`   optional   Zone name for the instance.
   `gcp-meta-name`   optional   Instance name.
   `gcp-meta-id`     optional   Instance ID.

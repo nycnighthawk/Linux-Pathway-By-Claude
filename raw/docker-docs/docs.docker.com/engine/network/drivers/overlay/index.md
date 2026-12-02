@@ -1,14 +1,6 @@
 ---
-{"title": "Overlay network driver", "url": "https://docs.docker.com/engine/network/drivers/overlay/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Overlay network driver", "url": "https://docs.docker.com/engine/network/drivers/overlay/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Overlay network driver {#overlay-network-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 The `overlay` network driver creates a distributed network among multiple Docker daemon hosts. This network sits on top of (overlays) the host-specific networks, allowing containers connected to it to communicate securely when encryption is enabled. Docker transparently handles routing of each packet to and from the correct Docker daemon host and the correct destination container.
 
@@ -16,9 +8,9 @@ You can create user-defined `overlay` networks using `docker network create`, in
 
 Overlay networks are often used to create a connection between Swarm services, but you can also use it to connect standalone containers running on different hosts. When using standalone containers, it\'s still required that you use Swarm mode to establish a connection between the hosts.
 
-This page describes overlay networks in general, and when used with standalone containers. For information about overlay for Swarm services, see [Manage Swarm service networks](https://docs.docker.com/engine/swarm/networking/).
+This page describes overlay networks in general, and when used with standalone containers. For information about overlay for Swarm services, see [Manage Swarm service networks](https://docs.docker.com/engine/swarm/networking/) .
 
-## [Requirements](#requirements) {#requirements .scroll-mt-20 .flex .items-center .gap-2}
+## [Requirements](#requirements) {#requirements .flex .items-center .gap-2}
 
 Docker hosts must be part of a swarm to use overlay networks, even when connecting standalone containers. The following ports must be open between participating hosts:
 
@@ -28,7 +20,7 @@ Docker hosts must be part of a swarm to use overlay networks, even when connecti
   `4789/udp`               The default overlay traffic port, configurable with [`docker swarm init --data-path-port`](/reference/cli/docker/swarm/init/#data-path-port)
   `7946/tcp`, `7946/udp`   Used for communication among nodes, not configurable
 
-## [Create an overlay network](#create-an-overlay-network) {#create-an-overlay-network .scroll-mt-20 .flex .items-center .gap-2}
+## [Create an overlay network](#create-an-overlay-network) {#create-an-overlay-network .flex .items-center .gap-2}
 
 To create an overlay network that containers on other Docker hosts can connect to, run the following command:
 
@@ -40,7 +32,7 @@ The `--attachable` option enables both standalone containers and Swarm services 
 
 You can specify the IP address range, subnet, gateway, and other options. See `docker network create --help` for details.
 
-## [Encrypt traffic on an overlay network](#encrypt-traffic-on-an-overlay-network) {#encrypt-traffic-on-an-overlay-network .scroll-mt-20 .flex .items-center .gap-2}
+## [Encrypt traffic on an overlay network](#encrypt-traffic-on-an-overlay-network) {#encrypt-traffic-on-an-overlay-network .flex .items-center .gap-2}
 
 Use the `--opt encrypted` flag to encrypt the application data transmitted over the overlay network:
 
@@ -63,7 +55,7 @@ This enables IPsec encryption at the level of the Virtual Extensible LAN (VXLAN)
 > -   Windows containers can\'t communicate with Linux containers on the network
 > -   Data traffic between Windows containers on the network isn\'t encrypted
 
-## [Attach a container to an overlay network](#attach-a-container-to-an-overlay-network) {#attach-a-container-to-an-overlay-network .scroll-mt-20 .flex .items-center .gap-2}
+## [Attach a container to an overlay network](#attach-a-container-to-an-overlay-network) {#attach-a-container-to-an-overlay-network .flex .items-center .gap-2}
 
 Adding containers to an overlay network gives them the ability to communicate with other containers without having to set up routing on the individual Docker daemon hosts. A prerequisite for doing this is that the hosts have joined the same Swarm.
 
@@ -77,7 +69,7 @@ $ docker run --network multi-host-network busybox sh
 >
 > This only works if the overlay network is attachable (created with the `--attachable` flag).
 
-## [Container discovery](#container-discovery) {#container-discovery .scroll-mt-20 .flex .items-center .gap-2}
+## [Container discovery](#container-discovery) {#container-discovery .flex .items-center .gap-2}
 
 Publishing ports of a container on an overlay network opens the ports to other containers on the same network. Containers are discoverable by doing a DNS lookup using the container name.
 
@@ -88,25 +80,25 @@ Publishing ports of a container on an overlay network opens the ports to other c
   `-p 8080:80/sctp`                 Map SCTP port 80 in the container to port `8080` on the overlay network.
   `-p 8080:80/tcp -p 8080:80/udp`   Map TCP port 80 in the container to TCP port `8080` on the overlay network, and map UDP port 80 in the container to UDP port `8080` on the overlay network.
 
-## [Connection limit for overlay networks](#connection-limit-for-overlay-networks) {#connection-limit-for-overlay-networks .scroll-mt-20 .flex .items-center .gap-2}
+## [Connection limit for overlay networks](#connection-limit-for-overlay-networks) {#connection-limit-for-overlay-networks .flex .items-center .gap-2}
 
 Due to limitations set by the Linux kernel, overlay networks become unstable and inter-container communications may break when 1000 containers are co-located on the same host.
 
-For more information about this limitation, see [moby/moby#44973](https://github.com/moby/moby/issues/44973#issuecomment-1543747718).
+For more information about this limitation, see [moby/moby#44973](https://github.com/moby/moby/issues/44973#issuecomment-1543747718) .
 
-## [Usage examples](#usage-examples) {#usage-examples .scroll-mt-20 .flex .items-center .gap-2}
+## [Usage examples](#usage-examples) {#usage-examples .flex .items-center .gap-2}
 
 This section provides hands-on examples for working with overlay networks. These examples cover swarm services and standalone containers on multiple Docker hosts.
 
-### [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
+### [Prerequisites](#prerequisites) {#prerequisites .flex .items-center .gap-2}
 
 All examples require at least a single-node swarm. Initialize one by running `docker swarm init` on the host. You can run these examples on multi-node swarms as well.
 
-### [Use the default overlay network](#use-the-default-overlay-network) {#use-the-default-overlay-network .scroll-mt-20 .flex .items-center .gap-2}
+### [Use the default overlay network](#use-the-default-overlay-network) {#use-the-default-overlay-network .flex .items-center .gap-2}
 
 This example shows how the default overlay network works with swarm services. You\'ll create an `nginx` service and examine the network from the service containers\' perspective.
 
-#### [Prerequisites for multi-node setup](#prerequisites-for-multi-node-setup) {#prerequisites-for-multi-node-setup .scroll-mt-20 .flex .items-center .gap-2}
+#### [Prerequisites for multi-node setup](#prerequisites-for-multi-node-setup) {#prerequisites-for-multi-node-setup .flex .items-center .gap-2}
 
 This walkthrough requires three Docker hosts that can communicate with each other on the same network with no firewall blocking traffic between them:
 
@@ -116,7 +108,7 @@ This walkthrough requires three Docker hosts that can communicate with each othe
 
 If you don\'t have three hosts available, you can set up three virtual machines on a cloud provider with Docker installed.
 
-#### [Create the swarm](#create-the-swarm) {#create-the-swarm .scroll-mt-20 .flex .items-center .gap-2}
+#### [Create the swarm](#create-the-swarm) {#create-the-swarm .flex .items-center .gap-2}
 
 1.  On `manager`, initialize the swarm. If the host has one network interface, the `--advertise-addr` flag is optional:
 
@@ -175,7 +167,7 @@ If you don\'t have three hosts available, you can set up three virtual machines 
 
 The `docker_gwbridge` connects the `ingress` network to the Docker host\'s network interface. If you create services without specifying a network, they connect to `ingress`. It\'s recommended to use separate overlay networks for each application or group of related applications.
 
-#### [Create the services](#create-the-services) {#create-the-services .scroll-mt-20 .flex .items-center .gap-2}
+#### [Create the services](#create-the-services) {#create-the-services .flex .items-center .gap-2}
 
 1.  On `manager`, create a new overlay network:
 
@@ -247,15 +239,15 @@ The `docker_gwbridge` connects the `ingress` network to the Docker host\'s netwo
     $ docker network rm nginx-net nginx-net-2
     ```
 
-### [Use a user-defined overlay network](#use-a-user-defined-overlay-network) {#use-a-user-defined-overlay-network .scroll-mt-20 .flex .items-center .gap-2}
+### [Use a user-defined overlay network](#use-a-user-defined-overlay-network) {#use-a-user-defined-overlay-network .flex .items-center .gap-2}
 
 This example shows the recommended approach for production services using custom overlay networks.
 
-#### [Prerequisites](#prerequisites-1) {#prerequisites-1 .scroll-mt-20 .flex .items-center .gap-2}
+#### [Prerequisites](#prerequisites-1) {#prerequisites-1 .flex .items-center .gap-2}
 
 This assumes the swarm is already set up and you\'re on a manager node.
 
-#### [Steps](#steps) {#steps .scroll-mt-20 .flex .items-center .gap-2}
+#### [Steps](#steps) {#steps .flex .items-center .gap-2}
 
 1.  Create a user-defined overlay network:
 
@@ -289,11 +281,11 @@ This assumes the swarm is already set up and you\'re on a manager node.
     $ docker network rm my-overlay
     ```
 
-### [Use an overlay network for standalone containers](#use-an-overlay-network-for-standalone-containers) {#use-an-overlay-network-for-standalone-containers .scroll-mt-20 .flex .items-center .gap-2}
+### [Use an overlay network for standalone containers](#use-an-overlay-network-for-standalone-containers) {#use-an-overlay-network-for-standalone-containers .flex .items-center .gap-2}
 
 This example demonstrates DNS container discovery between standalone containers on different Docker hosts using an overlay network.
 
-#### [Prerequisites](#prerequisites-2) {#prerequisites-2 .scroll-mt-20 .flex .items-center .gap-2}
+#### [Prerequisites](#prerequisites-2) {#prerequisites-2 .flex .items-center .gap-2}
 
 You need two Docker hosts that can communicate with each other with the following ports open between them:
 
@@ -303,7 +295,7 @@ You need two Docker hosts that can communicate with each other with the followin
 
 This example refers to the hosts as `host1` and `host2`.
 
-#### [Steps](#steps-1) {#steps-1 .scroll-mt-20 .flex .items-center .gap-2}
+#### [Steps](#steps-1) {#steps-1 .flex .items-center .gap-2}
 
 1.  Set up the swarm:
 
@@ -421,7 +413,7 @@ This example refers to the hosts as `host1` and `host2`.
     $ docker network rm test-net
     ```
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 -   Learn about [networking from the container\'s point of view](https://docs.docker.com/engine/network/)
 -   Learn about [standalone bridge networks](https://docs.docker.com/engine/network/drivers/bridge/)

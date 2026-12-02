@@ -1,12 +1,6 @@
 ---
-{"title": "Raft consensus in swarm mode", "url": "https://docs.docker.com/engine/swarm/raft/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Raft consensus in swarm mode", "url": "https://docs.docker.com/engine/swarm/raft/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Raft consensus in swarm mode {#raft-consensus-in-swarm-mode pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 When Docker Engine runs in Swarm mode, manager nodes implement the [Raft Consensus Algorithm](http://thesecretlivesofdata.com/raft/) to manage the global cluster state.
 
@@ -20,7 +14,7 @@ Raft tolerates up to `(N-1)/2` failures and requires a majority or quorum of `(N
 
 The implementation of the consensus algorithm in Swarm mode means it features the properties inherent to distributed systems:
 
--   Agreement on values in a fault tolerant system. (Refer to [FLP impossibility theorem](https://www.the-paper-trail.org/post/2008-08-13-a-brief-tour-of-flp-impossibility/) and the [Raft Consensus Algorithm paper](https://www.usenix.org/system/files/conference/atc14/atc14-paper-ongaro.pdf))
+-   Agreement on values in a fault tolerant system. (Refer to [FLP impossibility theorem](https://www.the-paper-trail.org/post/2008-08-13-a-brief-tour-of-flp-impossibility/) and the [Raft Consensus Algorithm paper](https://www.usenix.org/system/files/conference/atc14/atc14-paper-ongaro.pdf) )
 -   Mutual exclusion through the leader election process
 -   Cluster membership management
 -   Globally consistent object sequencing and CAS (compare-and-swap) primitives

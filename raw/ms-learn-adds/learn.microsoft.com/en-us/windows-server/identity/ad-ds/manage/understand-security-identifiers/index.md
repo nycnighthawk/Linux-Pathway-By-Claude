@@ -1,5 +1,5 @@
 ---
-{"title": "Security identifiers", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-identifiers", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Security identifiers", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-identifiers", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Security identifiers
@@ -464,6 +464,8 @@ The prefix of all capability SIDs is S-1-15-3.
 ## Related content {#related-content .heading-anchor}
 
 -   [Access control overview](/en-us/windows/security/identity-protection/access-control/access-control)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

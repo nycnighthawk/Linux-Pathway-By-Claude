@@ -1,5 +1,5 @@
 ---
-{"title": "Troubleshooting Active Directory Replication Problems", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/troubleshoot/troubleshooting-active-directory-replication-problems", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Troubleshooting Active Directory Replication Problems", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/troubleshoot/troubleshooting-active-directory-replication-problems", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Troubleshooting Active Directory Replication Problems

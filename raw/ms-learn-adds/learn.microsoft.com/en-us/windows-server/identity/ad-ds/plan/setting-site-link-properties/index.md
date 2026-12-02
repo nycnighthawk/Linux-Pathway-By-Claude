@@ -1,5 +1,5 @@
 ---
-{"title": "Setting Site Link Properties", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/setting-site-link-properties", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Setting Site Link Properties", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/setting-site-link-properties", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Setting Site Link Properties
@@ -25,6 +25,8 @@ Setting site link object properties includes the following steps:
 -   [Determining the Schedule](determining-the-schedule)
 
 -   [Determining the Interval](determining-the-interval)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

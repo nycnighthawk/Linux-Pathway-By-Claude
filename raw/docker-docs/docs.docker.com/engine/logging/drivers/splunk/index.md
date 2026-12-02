@@ -1,18 +1,10 @@
 ---
-{"title": "Splunk logging driver", "url": "https://docs.docker.com/engine/logging/drivers/splunk/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Splunk logging driver", "url": "https://docs.docker.com/engine/logging/drivers/splunk/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Splunk logging driver {#splunk-logging-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 The `splunk` logging driver sends container logs to [HTTP Event Collector](https://dev.splunk.com/enterprise/docs/devtools/httpeventcollector/) in Splunk Enterprise and Splunk Cloud.
 
-## [Usage](#usage) {#usage .scroll-mt-20 .flex .items-center .gap-2}
+## [Usage](#usage) {#usage .flex .items-center .gap-2}
 
 You can configure Docker logging to use the `splunk` driver by default or on a per-container basis.
 
@@ -29,11 +21,11 @@ To use the `splunk` driver as the default logging driver, set the keys `log-driv
 }
 ```
 
-For more about configuring Docker using `daemon.json`, see [daemon.json](https://docs.docker.com/reference/cli/dockerd/#daemon-configuration-file).
+For more about configuring Docker using `daemon.json`, see [daemon.json](https://docs.docker.com/reference/cli/dockerd/#daemon-configuration-file) .
 
 > Note
 >
-> If you\'re using Docker Desktop, edit the daemon configuration through the Docker Desktop Dashboard. Open **Settings** and select **Docker Engine**. For details, see [Docker Engine settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/#docker-engine).
+> If you\'re using Docker Desktop, edit the daemon configuration through the Docker Desktop Dashboard. Open **Settings** and select **Docker Engine**. For details, see [Docker Engine settings](https://docs.docker.com/desktop/settings-and-maintenance/settings/#docker-engine) .
 
 > Note
 >
@@ -45,7 +37,7 @@ To use the `splunk` driver for a specific container, use the commandline flags `
 $ docker run --log-driver=splunk --log-opt splunk-token=VALUE --log-opt splunk-url=VALUE ...
 ```
 
-## [Splunk options](#splunk-options) {#splunk-options .scroll-mt-20 .flex .items-center .gap-2}
+## [Splunk options](#splunk-options) {#splunk-options .flex .items-center .gap-2}
 
 The following properties let you configure the Splunk logging driver.
 
@@ -65,12 +57,12 @@ The following properties let you configure the Splunk logging driver.
   `splunk-format`               optional   Message format. Can be `inline`, `json` or `raw`. Defaults to `inline`.
   `splunk-verify-connection`    optional   Verify on start, that Docker can connect to Splunk server. Defaults to true.
   `splunk-gzip`                 optional   Enable/disable gzip compression to send events to Splunk Enterprise or Splunk Cloud instance. Defaults to false.
-  `splunk-gzip-level`           optional   Set compression level for gzip. Valid values are -1 (default), 0 (no compression), 1 (best speed) \... 9 (best compression). Defaults to [DefaultCompression](https://golang.org/pkg/compress/gzip/#DefaultCompression).
+  `splunk-gzip-level`           optional   Set compression level for gzip. Valid values are -1 (default), 0 (no compression), 1 (best speed) \... 9 (best compression). Defaults to [DefaultCompression](https://golang.org/pkg/compress/gzip/#DefaultCompression) .
   `tag`                         optional   Specify tag for message, which interpret some markup. Default value is `{{.ID}}` (12 characters of the container ID). Refer to the [log tag option documentation](https://docs.docker.com/engine/logging/log_tags/) for customizing the log tag format.
   `labels`                      optional   Comma-separated list of keys of labels, which should be included in message, if these labels are specified for container.
-  `labels-regex`                optional   Similar to and compatible with `labels`. A regular expression to match logging-related labels. Used for advanced [log tag options](https://docs.docker.com/engine/logging/log_tags/).
+  `labels-regex`                optional   Similar to and compatible with `labels`. A regular expression to match logging-related labels. Used for advanced [log tag options](https://docs.docker.com/engine/logging/log_tags/) .
   `env`                         optional   Comma-separated list of keys of environment variables, which should be included in message, if these variables are specified for container.
-  `env-regex`                   optional   Similar to and compatible with `env`. A regular expression to match logging-related environment variables. Used for advanced [log tag options](https://docs.docker.com/engine/logging/log_tags/).
+  `env-regex`                   optional   Similar to and compatible with `env`. A regular expression to match logging-related environment variables. Used for advanced [log tag options](https://docs.docker.com/engine/logging/log_tags/) .
 
 If there is collision between the `label` and `env` keys, the value of the `env` takes precedence. Both options add additional fields to the attributes of a logging message.
 
@@ -95,7 +87,7 @@ $ docker run \
 
 The `splunk-url` for Splunk instances hosted on Splunk Cloud is in a format like `https://http-inputs-XXXXXXXX.splunkcloud.com` and does not include a port specifier.
 
-### [Message formats](#message-formats) {#message-formats .scroll-mt-20 .flex .items-center .gap-2}
+### [Message formats](#message-formats) {#message-formats .flex .items-center .gap-2}
 
 There are three logging driver messaging formats: `inline` (default), `json`, and `raw`.
 
@@ -160,7 +152,7 @@ MyImage/MyContainer env1=val1 label1=label1 my message
 MyImage/MyContainer env1=val1 label1=label1 {"foo": "bar"}
 ```
 
-## [Advanced options](#advanced-options) {#advanced-options .scroll-mt-20 .flex .items-center .gap-2}
+## [Advanced options](#advanced-options) {#advanced-options .flex .items-center .gap-2}
 
 The Splunk logging driver lets you configure a few advanced options by setting environment variables for the Docker daemon.
 

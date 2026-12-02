@@ -1,14 +1,6 @@
 ---
-{"title": "Bridge network driver", "url": "https://docs.docker.com/engine/network/drivers/bridge/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Bridge network driver", "url": "https://docs.docker.com/engine/network/drivers/bridge/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Bridge network driver {#bridge-network-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 A Docker bridge network has an IPv4 subnet and, optionally, an IPv6 subnet. Each container connected to the bridge network has a network interface with addresses in the network\'s subnets. By default, it:
 
@@ -19,15 +11,15 @@ A Docker bridge network has an IPv4 subnet and, optionally, an IPv6 subnet. Each
 
 In terms of Docker, a bridge network uses a software bridge which lets containers connected to the same bridge network communicate, while providing isolation from containers that aren\'t connected to that bridge network. By default, the Docker bridge driver automatically installs rules in the host machine so that containers connected to different bridge networks can only communicate with each other using published ports.
 
-Bridge networks apply to containers running on the same Docker daemon host. For communication among containers running on different Docker daemon hosts, you can either manage routing at the OS level, or you can use an [overlay network](https://docs.docker.com/engine/network/drivers/overlay/).
+Bridge networks apply to containers running on the same Docker daemon host. For communication among containers running on different Docker daemon hosts, you can either manage routing at the OS level, or you can use an [overlay network](https://docs.docker.com/engine/network/drivers/overlay/) .
 
 When you start Docker, a [default bridge network](#use-the-default-bridge-network) (also called `bridge`) is created automatically, and newly-started containers connect to it unless otherwise specified. You can also create user-defined custom bridge networks. **User-defined bridge networks are superior to the default `bridge` network.**
 
-## [Differences between user-defined bridges and the default bridge](#differences-between-user-defined-bridges-and-the-default-bridge) {#differences-between-user-defined-bridges-and-the-default-bridge .scroll-mt-20 .flex .items-center .gap-2}
+## [Differences between user-defined bridges and the default bridge](#differences-between-user-defined-bridges-and-the-default-bridge) {#differences-between-user-defined-bridges-and-the-default-bridge .flex .items-center .gap-2}
 
 -   **User-defined bridges provide automatic DNS resolution between containers**.
 
-    Containers on the default bridge network can only access each other by IP addresses, unless you use the [`--link` option](https://docs.docker.com/engine/network/links/), which is considered legacy. On a user-defined bridge network, containers can resolve each other by name or alias.
+    Containers on the default bridge network can only access each other by IP addresses, unless you use the [`--link` option](https://docs.docker.com/engine/network/links/) , which is considered legacy. On a user-defined bridge network, containers can resolve each other by name or alias.
 
     Imagine an application with a web front-end and a database back-end. If you call your containers `web` and `db`, the web container can connect to the db container at `db`, no matter which Docker host the application stack is running on.
 
@@ -51,31 +43,31 @@ When you start Docker, a [default bridge network](#use-the-default-bridge-networ
 
 -   **Linked containers on the default bridge network share environment variables**.
 
-    Originally, the only way to share environment variables between two containers was to link them using the [`--link` flag](https://docs.docker.com/engine/network/links/). This type of variable sharing isn\'t possible with user-defined networks. However, there are superior ways to share environment variables. A few ideas:
+    Originally, the only way to share environment variables between two containers was to link them using the [`--link` flag](https://docs.docker.com/engine/network/links/) . This type of variable sharing isn\'t possible with user-defined networks. However, there are superior ways to share environment variables. A few ideas:
 
     -   Multiple containers can mount a file or directory containing the shared information, using a Docker volume.
 
     -   Multiple containers can be started together using `docker-compose` and the compose file can define the shared variables.
 
-    -   You can use swarm services instead of standalone containers, and take advantage of shared [secrets](https://docs.docker.com/engine/swarm/secrets/) and [configs](https://docs.docker.com/engine/swarm/configs/).
+    -   You can use swarm services instead of standalone containers, and take advantage of shared [secrets](https://docs.docker.com/engine/swarm/secrets/) and [configs](https://docs.docker.com/engine/swarm/configs/) .
 
 Containers connected to the same user-defined bridge network effectively expose all ports to each other. For a port to be accessible to containers or non-Docker hosts on different networks, that port must be *published* using the `-p` or `--publish` flag.
 
-## [Options](#options) {#options .scroll-mt-20 .flex .items-center .gap-2}
+## [Options](#options) {#options .flex .items-center .gap-2}
 
 The following table describes the driver-specific options that you can pass to `--opt` when creating a custom network using the `bridge` driver.
 
-  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   Option                                             Default                       Description
-  -------------------------------------------------- ----------------------------- --------------------------------------------------------------------------------------------------------------------------------------------------------
+  -------------------------------------------------- ----------------------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------
   `com.docker.network.bridge.name`                                                 Interface name to use when creating the Linux bridge.
 
   `com.docker.network.bridge.enable_ip_masquerade`   `true`                        Enable IP masquerading.
 
-  `com.docker.network.host_ipv4`\                                                  Address to use for source NAT. See [Port publishing](https://docs.docker.com/engine/network/port-publishing/#masquerade-or-snat-for-outgoing-packets).
+  `com.docker.network.host_ipv4`\                                                  Address to use for source NAT. See [Port publishing](https://docs.docker.com/engine/network/port-publishing/#masquerade-or-snat-for-outgoing-packets) .
   `com.docker.network.host_ipv6`                                                   
 
-  `com.docker.network.bridge.gateway_mode_ipv4`\     `nat`                         Control external connectivity. See [Port publishing](https://docs.docker.com/engine/network/port-publishing/#gateway-modes).
+  `com.docker.network.bridge.gateway_mode_ipv4`\     `nat`                         Control external connectivity. See [Port publishing](https://docs.docker.com/engine/network/port-publishing/#gateway-modes) .
   `com.docker.network.bridge.gateway_mode_ipv6`                                    
 
   `com.docker.network.bridge.enable_icc`             `true`                        Enable or Disable inter-container connectivity.
@@ -87,7 +79,7 @@ The following table describes the driver-specific options that you can pass to `
   `com.docker.network.container_iface_prefix`        `eth`                         Set a custom prefix for container interfaces.
 
   `com.docker.network.bridge.inhibit_ipv4`           `false`                       Prevent Docker from [assigning an IP address](#skip-bridge-ip-address-configuration) to the bridge.
-  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Some of these options are also available as flags to the `dockerd` CLI, and you can use them to configure the default `docker0` bridge when starting the Docker daemon. The following table shows which options have equivalent flags in the `dockerd` CLI.
 
@@ -100,9 +92,9 @@ Some of these options are also available as flags to the `dockerd` CLI, and you 
   `com.docker.network.driver.mtu`                    `--mtu`
   `com.docker.network.container_iface_prefix`        \-
 
-The Docker daemon supports a `--bridge` flag, which you can use to define your own `docker0` bridge. Use this option if you want to run multiple daemon instances on the same host. For details, see [Run multiple daemons](https://docs.docker.com/reference/cli/dockerd/#run-multiple-daemons).
+The Docker daemon supports a `--bridge` flag, which you can use to define your own `docker0` bridge. Use this option if you want to run multiple daemon instances on the same host. For details, see [Run multiple daemons](https://docs.docker.com/reference/cli/dockerd/#run-multiple-daemons) .
 
-### [Default host binding address](#default-host-binding-address) {#default-host-binding-address .scroll-mt-20 .flex .items-center .gap-2}
+### [Default host binding address](#default-host-binding-address) {#default-host-binding-address .flex .items-center .gap-2}
 
 When no host address is given in port publishing options like `-p 80` or `-p 8080:80`, the default is to make the container\'s port 80 available on all host addresses, IPv4 and IPv6.
 
@@ -116,7 +108,7 @@ Setting the default binding address to `::` means published ports will only be a
 
 To restrict a published port to IPv4 only, the address must be included in the container\'s publishing options. For example, `-p 0.0.0.0:8080:80`.
 
-## [Manage a user-defined bridge](#manage-a-user-defined-bridge) {#manage-a-user-defined-bridge .scroll-mt-20 .flex .items-center .gap-2}
+## [Manage a user-defined bridge](#manage-a-user-defined-bridge) {#manage-a-user-defined-bridge .flex .items-center .gap-2}
 
 Use the `docker network create` command to create a user-defined bridge network.
 
@@ -136,7 +128,7 @@ $ docker network rm my-net
 >
 > When you create or remove a user-defined bridge or connect or disconnect a container from a user-defined bridge, Docker uses tools specific to the operating system to manage the underlying network infrastructure (such as adding or removing bridge devices or configuring `iptables` rules on Linux). These details should be considered implementation details. Let Docker manage your user-defined networks for you.
 
-## [Connect a container to a user-defined bridge](#connect-a-container-to-a-user-defined-bridge) {#connect-a-container-to-a-user-defined-bridge .scroll-mt-20 .flex .items-center .gap-2}
+## [Connect a container to a user-defined bridge](#connect-a-container-to-a-user-defined-bridge) {#connect-a-container-to-a-user-defined-bridge .flex .items-center .gap-2}
 
 When you create a new container, you can specify one or more `--network` flags. This example connects an Nginx container to the `my-net` network. It also publishes port 80 in the container to port 8080 on the Docker host, so external clients can access that port. Any other container connected to the `my-net` network has access to all ports on the `my-nginx` container, and vice versa.
 
@@ -153,7 +145,7 @@ To connect a **running** container to an existing user-defined bridge, use the `
 $ docker network connect my-net my-nginx
 ```
 
-## [Disconnect a container from a user-defined bridge](#disconnect-a-container-from-a-user-defined-bridge) {#disconnect-a-container-from-a-user-defined-bridge .scroll-mt-20 .flex .items-center .gap-2}
+## [Disconnect a container from a user-defined bridge](#disconnect-a-container-from-a-user-defined-bridge) {#disconnect-a-container-from-a-user-defined-bridge .flex .items-center .gap-2}
 
 To disconnect a running container from a user-defined bridge, use the `docker network disconnect` command. The following command disconnects the `my-nginx` container from the `my-net` network.
 
@@ -161,7 +153,7 @@ To disconnect a running container from a user-defined bridge, use the `docker ne
 $ docker network disconnect my-net my-nginx
 ```
 
-## [Use IPv6 in a user-defined bridge network](#use-ipv6-in-a-user-defined-bridge-network) {#use-ipv6-in-a-user-defined-bridge-network .scroll-mt-20 .flex .items-center .gap-2}
+## [Use IPv6 in a user-defined bridge network](#use-ipv6-in-a-user-defined-bridge-network) {#use-ipv6-in-a-user-defined-bridge-network .flex .items-center .gap-2}
 
 When you create your network, you can specify the `--ipv6` flag to enable IPv6.
 
@@ -171,7 +163,7 @@ $ docker network create --ipv6 --subnet 2001:db8:1234::/64 my-net
 
 If you do not provide a `--subnet` option, a Unique Local Address (ULA) prefix will be chosen automatically.
 
-## [IPv6-only bridge networks](#ipv6-only-bridge-networks) {#ipv6-only-bridge-networks .scroll-mt-20 .flex .items-center .gap-2}
+## [IPv6-only bridge networks](#ipv6-only-bridge-networks) {#ipv6-only-bridge-networks .flex .items-center .gap-2}
 
 To skip IPv4 address configuration on the bridge and in its containers, create the network with option `--ipv4=false`, and enable IPv6 using `--ipv6`.
 
@@ -181,15 +173,15 @@ $ docker network create --ipv6 --ipv4=false v6net
 
 IPv4 address configuration cannot be disabled in the default bridge network.
 
-## [Use the default bridge network](#use-the-default-bridge-network) {#use-the-default-bridge-network .scroll-mt-20 .flex .items-center .gap-2}
+## [Use the default bridge network](#use-the-default-bridge-network) {#use-the-default-bridge-network .flex .items-center .gap-2}
 
-The default `bridge` network is considered a legacy detail of Docker and is not recommended for production use. Configuring it is a manual operation, and it has [technical shortcomings](#differences-between-user-defined-bridges-and-the-default-bridge).
+The default `bridge` network is considered a legacy detail of Docker and is not recommended for production use. Configuring it is a manual operation, and it has [technical shortcomings](#differences-between-user-defined-bridges-and-the-default-bridge) .
 
-### [Connect a container to the default bridge network](#connect-a-container-to-the-default-bridge-network) {#connect-a-container-to-the-default-bridge-network .scroll-mt-20 .flex .items-center .gap-2}
+### [Connect a container to the default bridge network](#connect-a-container-to-the-default-bridge-network) {#connect-a-container-to-the-default-bridge-network .flex .items-center .gap-2}
 
-If you do not specify a network using the `--network` flag, and you do specify a network driver, your container is connected to the default `bridge` network by default. Containers connected to the default `bridge` network can communicate, but only by IP address, unless they\'re linked using the [legacy `--link` flag](https://docs.docker.com/engine/network/links/).
+If you do not specify a network using the `--network` flag, and you do specify a network driver, your container is connected to the default `bridge` network by default. Containers connected to the default `bridge` network can communicate, but only by IP address, unless they\'re linked using the [legacy `--link` flag](https://docs.docker.com/engine/network/links/) .
 
-### [Configure the default bridge network](#configure-the-default-bridge-network) {#configure-the-default-bridge-network .scroll-mt-20 .flex .items-center .gap-2}
+### [Configure the default bridge network](#configure-the-default-bridge-network) {#configure-the-default-bridge-network .flex .items-center .gap-2}
 
 To configure the default `bridge` network, you specify options in `daemon.json`. Here is an example `daemon.json` with several options specified. Only specify the settings you need to customize.
 
@@ -209,7 +201,7 @@ In this example:
 -   The bridge network\'s subnet is \"192.168.1.0/24\" (from `bip`).
 -   Container addresses will be allocated from \"192.168.1.0/25\" (from `fixed-cidr`).
 
-### [Use IPv6 with the default bridge network](#use-ipv6-with-the-default-bridge-network) {#use-ipv6-with-the-default-bridge-network .scroll-mt-20 .flex .items-center .gap-2}
+### [Use IPv6 with the default bridge network](#use-ipv6-with-the-default-bridge-network) {#use-ipv6-with-the-default-bridge-network .flex .items-center .gap-2}
 
 IPv6 can be enabled for the default bridge using the following options in `daemon.json`, or their command line equivalents.
 
@@ -235,13 +227,13 @@ If no `bip6` is specified, `fixed-cidr-v6` defines the subnet for the bridge net
 
 Restart Docker for changes to take effect.
 
-## [Connection limit for bridge networks](#connection-limit-for-bridge-networks) {#connection-limit-for-bridge-networks .scroll-mt-20 .flex .items-center .gap-2}
+## [Connection limit for bridge networks](#connection-limit-for-bridge-networks) {#connection-limit-for-bridge-networks .flex .items-center .gap-2}
 
 Due to limitations set by the Linux kernel, bridge networks become unstable and inter-container communications may break when 1000 containers or more connect to a single network.
 
-For more information about this limitation, see [moby/moby#44973](https://github.com/moby/moby/issues/44973#issuecomment-1543747718).
+For more information about this limitation, see [moby/moby#44973](https://github.com/moby/moby/issues/44973#issuecomment-1543747718) .
 
-## [Skip Bridge IP address configuration](#skip-bridge-ip-address-configuration) {#skip-bridge-ip-address-configuration .scroll-mt-20 .flex .items-center .gap-2}
+## [Skip Bridge IP address configuration](#skip-bridge-ip-address-configuration) {#skip-bridge-ip-address-configuration .flex .items-center .gap-2}
 
 The bridge is normally assigned the network\'s `--gateway` address, which is used as the default route from the bridge network to other networks.
 
@@ -251,11 +243,11 @@ With this configuration, north-south traffic (to and from the bridge network) wo
 
 This option can only be used with user-defined bridge networks.
 
-## [Usage examples](#usage-examples) {#usage-examples .scroll-mt-20 .flex .items-center .gap-2}
+## [Usage examples](#usage-examples) {#usage-examples .flex .items-center .gap-2}
 
 This section provides hands-on examples for working with bridge networks.
 
-### [Use the default bridge network](#use-the-default-bridge-network-1) {#use-the-default-bridge-network-1 .scroll-mt-20 .flex .items-center .gap-2}
+### [Use the default bridge network](#use-the-default-bridge-network-1) {#use-the-default-bridge-network-1 .flex .items-center .gap-2}
 
 This example shows how the default `bridge` network works. You start two `alpine` containers on the default bridge and test how they communicate.
 
@@ -377,7 +369,7 @@ This example shows how the default `bridge` network works. You start two `alpine
 
     Stopped containers lose their IP addresses.
 
-### [Use user-defined bridge networks](#use-user-defined-bridge-networks) {#use-user-defined-bridge-networks .scroll-mt-20 .flex .items-center .gap-2}
+### [Use user-defined bridge networks](#use-user-defined-bridge-networks) {#use-user-defined-bridge-networks .flex .items-center .gap-2}
 
 This example shows how user-defined bridge networks provide better isolation and automatic DNS resolution between containers.
 
@@ -557,7 +549,7 @@ This example shows how user-defined bridge networks provide better isolation and
     $ docker network rm alpine-net
     ```
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 -   Learn about [networking from the container\'s point of view](https://docs.docker.com/engine/network/)
 -   Learn about [overlay networks](https://docs.docker.com/engine/network/drivers/overlay/)

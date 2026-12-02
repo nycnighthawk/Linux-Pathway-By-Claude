@@ -1,5 +1,5 @@
 ---
-{"title": "Join a computer to a domain", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/join-computer-to-domain", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Join a computer to a domain", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/join-computer-to-domain", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Join a computer to a domain

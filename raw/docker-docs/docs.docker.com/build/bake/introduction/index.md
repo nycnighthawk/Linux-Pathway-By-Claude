@@ -1,20 +1,12 @@
 ---
-{"title": "Introduction to Bake", "url": "https://docs.docker.com/build/bake/introduction/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Introduction to Bake", "url": "https://docs.docker.com/build/bake/introduction/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Introduction to Bake {#introduction-to-bake pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Bake is an abstraction for the `docker build` command that lets you manage your build configuration (CLI flags, environment variables, etc.) in a consistent way for everyone on your team.
 
 Bake is a command built into the Buildx CLI, so as long as you have Buildx installed, you also have access to bake, via the `docker buildx bake` command.
 
-## [Building a project with Bake](#building-a-project-with-bake) {#building-a-project-with-bake .scroll-mt-20 .flex .items-center .gap-2}
+## [Building a project with Bake](#building-a-project-with-bake) {#building-a-project-with-bake .flex .items-center .gap-2}
 
 Here\'s a simple example of a `docker build` command:
 
@@ -44,7 +36,7 @@ $ docker buildx bake myapp
 
 For simple builds, the difference between `docker build` and `docker buildx bake` is minimal. However, as your build configuration grows more complex, Bake provides a more structured way to manage that complexity, which would be difficult to manage with CLI flags for the `docker build`. It also provides a way to share build configurations across your team, so that everyone is building images in a consistent way, with the same configuration.
 
-## [The Bake file format](#the-bake-file-format) {#the-bake-file-format .scroll-mt-20 .flex .items-center .gap-2}
+## [The Bake file format](#the-bake-file-format) {#the-bake-file-format .flex .items-center .gap-2}
 
 You can write Bake files in HCL or JSON. Bake can also read [Docker Compose files](https://docs.docker.com/build/bake/compose-file/) and translate each service to a build target. HCL is the most expressive and flexible format, which is why you\'ll see it used in most of the examples in this documentation, and in projects that use Bake.
 
@@ -81,9 +73,9 @@ target "myapp" {
 >
 > Want a better editing experience for Bake files in VS Code? Check out the [Docker DX](https://marketplace.visualstudio.com/items?itemName=docker.docker) extension for linting, code navigation, and vulnerability scanning.
 
-## [Next steps](#next-steps) {#next-steps .scroll-mt-20 .flex .items-center .gap-2}
+## [Next steps](#next-steps) {#next-steps .flex .items-center .gap-2}
 
 To learn more about using Bake, see the following topics:
 
 -   Learn how to define and use [targets](https://docs.docker.com/build/bake/targets/) in Bake
--   To see all the properties that can be set for a target, refer to the [Bake file reference](/build/bake/reference/).
+-   To see all the properties that can be set for a target, refer to the [Bake file reference](/build/bake/reference/) .

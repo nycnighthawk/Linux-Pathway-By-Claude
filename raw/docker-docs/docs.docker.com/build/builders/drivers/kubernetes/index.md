@@ -1,18 +1,10 @@
 ---
-{"title": "Kubernetes driver", "url": "https://docs.docker.com/build/builders/drivers/kubernetes/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Kubernetes driver", "url": "https://docs.docker.com/build/builders/drivers/kubernetes/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Kubernetes driver {#kubernetes-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 The Kubernetes driver lets you connect your local development or CI environments to builders in a Kubernetes cluster to allow access to more powerful compute resources, optionally on multiple native architectures.
 
-## [Synopsis](#synopsis) {#synopsis .scroll-mt-20 .flex .items-center .gap-2}
+## [Synopsis](#synopsis) {#synopsis .flex .items-center .gap-2}
 
 Run the following command to create a new builder, named `kube`, that uses the Kubernetes driver:
 
@@ -40,19 +32,19 @@ The following table describes the available driver-specific options that you can
   `limits.memory`                              Memory size                                              Sets the limit memory value specified in bytes or with a valid suffix. For example `requests.memory=500Mi` or `requests.memory=4G`
   `limits.ephemeral-storage`                   Storage size                                             Sets the limit ephemeral-storage value specified in bytes or with a valid suffix. For example `requests.ephemeral-storage=100M`
   `buildkit-root-volume-memory`                Memory size    Using regular file system                 Mounts `/var/lib/buildkit` on an `emptyDir` memory-backed volume, with `SizeLimit` as the value. For example, `buildkit-root-folder-memory=6G`
-  `nodeselector`                               CSV string                                               Sets the pod\'s `nodeSelector` label(s). See [node assignment](#node-assignment).
+  `nodeselector`                               CSV string                                               Sets the pod\'s `nodeSelector` label(s). See [node assignment](#node-assignment) .
   `annotations`                                CSV string                                               Sets additional annotations on the `Deployment` or `StatefulSet` and pods.
   `labels`                                     CSV string                                               Sets additional labels on the `Deployment` or `StatefulSet` and pods.
-  `tolerations`                                CSV string                                               Configures the pod\'s taint toleration. See [node assignment](#node-assignment).
+  `tolerations`                                CSV string                                               Configures the pod\'s taint toleration. See [node assignment](#node-assignment) .
   `serviceaccount`                             String                                                   Sets the pod\'s `serviceAccountName`.
   `schedulername`                              String                                                   Sets the scheduler responsible for scheduling the pod.
   `timeout`                                    Time           `120s`                                    Set the timeout limit that determines how long Buildx will wait for pods to be provisioned before a build.
-  `rootless`                                   Boolean        `false`                                   Run the container as a non-root user. See [rootless mode](#rootless-mode).
+  `rootless`                                   Boolean        `false`                                   Run the container as a non-root user. See [rootless mode](#rootless-mode) .
   `loadbalance`                                String         `sticky`                                  Load-balancing strategy (`sticky` or `random`). If set to `sticky`, the pod is chosen using the hash of the context path.
-  `qemu.install`                               Boolean        `false`                                   Install QEMU emulation for multi platforms support. See [QEMU](#qemu).
-  `qemu.image`                                 String         `tonistiigi/binfmt:latest`                Sets the QEMU emulation image. See [QEMU](#qemu).
+  `qemu.install`                               Boolean        `false`                                   Install QEMU emulation for multi platforms support. See [QEMU](#qemu) .
+  `qemu.image`                                 String         `tonistiigi/binfmt:latest`                Sets the QEMU emulation image. See [QEMU](#qemu) .
 
-## [Scaling BuildKit](#scaling-buildkit) {#scaling-buildkit .scroll-mt-20 .flex .items-center .gap-2}
+## [Scaling BuildKit](#scaling-buildkit) {#scaling-buildkit .flex .items-center .gap-2}
 
 One of the main advantages of the Kubernetes driver is that you can scale the number of builder replicas up and down to handle increased build load. Scaling is configurable using the following driver options:
 
@@ -62,7 +54,7 @@ One of the main advantages of the Kubernetes driver is that you can scale the nu
 
 -   `requests.cpu`, `requests.memory`, `requests.ephemeral-storage`, `limits.cpu`, `limits.memory`, `limits.ephemeral-storage`
 
-    These options allow requesting and limiting the resources available to each BuildKit pod [according to the official Kubernetes documentation](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/).
+    These options allow requesting and limiting the resources available to each BuildKit pod [according to the official Kubernetes documentation](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) .
 
 For example, to create 4 replica BuildKit pods:
 
@@ -91,9 +83,9 @@ kube0-6977cdcb75-z4fzs   1/1     Running   0          8s
 
 Additionally, you can use the `loadbalance=(sticky|random)` option to control the load-balancing behavior when there are multiple replicas. `random` selects random nodes from the node pool, providing an even workload distribution across replicas. `sticky` (the default) attempts to connect the same build performed multiple times to the same node each time, ensuring better use of local cache.
 
-For more information on scalability, see the options for [`docker buildx create`](/reference/cli/docker/buildx/create/#driver-opt).
+For more information on scalability, see the options for [`docker buildx create`](/reference/cli/docker/buildx/create/#driver-opt) .
 
-## [Persistent storage](#persistent-storage) {#persistent-storage .scroll-mt-20 .flex .items-center .gap-2}
+## [Persistent storage](#persistent-storage) {#persistent-storage .flex .items-center .gap-2}
 
 Set the `persistent-volume-claim.requests.storage` driver option to store the BuildKit build cache in a persistent volume claim instead of the pod filesystem. When you set this option, Buildx creates a `StatefulSet` instead of a `Deployment`.
 
@@ -109,7 +101,7 @@ $ docker buildx create \
   --driver-opt=namespace=buildkit,replicas=4,persistent-volume-claim.requests.storage=20Gi
 ```
 
-## [Node assignment](#node-assignment) {#node-assignment .scroll-mt-20 .flex .items-center .gap-2}
+## [Node assignment](#node-assignment) {#node-assignment .flex .items-center .gap-2}
 
 The Kubernetes driver allows you to control the scheduling of BuildKit pods using the `nodeSelector` and `tolerations` driver options. You can also set the `schedulername` option if you want to use a custom scheduler altogether.
 
@@ -129,11 +121,11 @@ $ docker buildx create \
   '--driver-opt="nodeselector=label1=value1,label2=value2","tolerations=key=key1,value=value1"'
 ```
 
-## [Multi-platform builds](#multi-platform-builds) {#multi-platform-builds .scroll-mt-20 .flex .items-center .gap-2}
+## [Multi-platform builds](#multi-platform-builds) {#multi-platform-builds .flex .items-center .gap-2}
 
-The Kubernetes driver has support for creating [multi-platform images](https://docs.docker.com/build/building/multi-platform/), either using QEMU or by leveraging the native architecture of nodes.
+The Kubernetes driver has support for creating [multi-platform images](https://docs.docker.com/build/building/multi-platform/) , either using QEMU or by leveraging the native architecture of nodes.
 
-### [QEMU](#qemu) {#qemu .scroll-mt-20 .flex .items-center .gap-2}
+### [QEMU](#qemu) {#qemu .flex .items-center .gap-2}
 
 Like the `docker-container` driver, the Kubernetes driver also supports using [QEMU](https://www.qemu.org/) (user mode) to build images for non-native platforms. Include the `--platform` flag and specify which platforms you want to output to.
 
@@ -161,7 +153,7 @@ $ docker buildx create \
   --driver-opt=namespace=buildkit,qemu.install=true
 ```
 
-### [Native](#native) {#native .scroll-mt-20 .flex .items-center .gap-2}
+### [Native](#native) {#native .flex .items-center .gap-2}
 
 If you have access to cluster nodes of different architectures, the Kubernetes driver can take advantage of these for native builds. To do this, use the `--append` flag of `docker buildx create`.
 
@@ -212,9 +204,9 @@ $ docker buildx build --builder=kube --platform=linux/amd64,linux/arm64 -t <user
 
 You can repeat the `buildx create --append` command for as many architectures that you want to support.
 
-## [Rootless mode](#rootless-mode) {#rootless-mode .scroll-mt-20 .flex .items-center .gap-2}
+## [Rootless mode](#rootless-mode) {#rootless-mode .flex .items-center .gap-2}
 
-The Kubernetes driver supports rootless mode. For more information on how rootless mode works, and its requirements, refer to the [Rootless Buildkit documentation](https://github.com/moby/buildkit/blob/master/docs/rootless.md).
+The Kubernetes driver supports rootless mode. For more information on how rootless mode works, and its requirements, refer to the [Rootless Buildkit documentation](https://github.com/moby/buildkit/blob/master/docs/rootless.md) .
 
 To turn it on in your cluster, you can use the `rootless=true` driver option:
 
@@ -229,7 +221,7 @@ This will create your pods without `securityContext.privileged`.
 
 Requires Kubernetes version 1.19 or later. Using Ubuntu as the host kernel is recommended.
 
-## [Example: Creating a Buildx builder in Kubernetes](#example-creating-a-buildx-builder-in-kubernetes) {#example-creating-a-buildx-builder-in-kubernetes .scroll-mt-20 .flex .items-center .gap-2}
+## [Example: Creating a Buildx builder in Kubernetes](#example-creating-a-buildx-builder-in-kubernetes) {#example-creating-a-buildx-builder-in-kubernetes .flex .items-center .gap-2}
 
 This guide shows you how to:
 
@@ -240,7 +232,7 @@ This guide shows you how to:
 
 Prerequisites:
 
--   You have an existing Kubernetes cluster. If you don\'t already have one, you can follow along by installing [minikube](https://minikube.sigs.k8s.io/docs/).
+-   You have an existing Kubernetes cluster. If you don\'t already have one, you can follow along by installing [minikube](https://minikube.sigs.k8s.io/docs/) .
 -   The cluster you want to connect to is accessible via the `kubectl` command, with the `KUBECONFIG` environment variable [set appropriately](https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/#set-the-kubeconfig-environment-variable) if necessary.
 
 1.  Create a `buildkit` namespace.
@@ -304,6 +296,6 @@ Prerequisites:
 
 That\'s it: you\'ve now built an image from a Kubernetes pod, using Buildx.
 
-## [Further reading](#further-reading) {#further-reading .scroll-mt-20 .flex .items-center .gap-2}
+## [Further reading](#further-reading) {#further-reading .flex .items-center .gap-2}
 
-For more information on the Kubernetes driver, see the [buildx reference](/reference/cli/docker/buildx/create/#driver).
+For more information on the Kubernetes driver, see the [buildx reference](/reference/cli/docker/buildx/create/#driver) .

@@ -1,18 +1,10 @@
 ---
-{"title": "Remote driver", "url": "https://docs.docker.com/build/builders/drivers/remote/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Remote driver", "url": "https://docs.docker.com/build/builders/drivers/remote/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Remote driver {#remote-driver pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 The Buildx remote driver allows for more complex custom build workloads, allowing you to connect to externally managed BuildKit instances. This is useful for scenarios that require manual management of the BuildKit daemon, or where a BuildKit daemon is exposed from another source.
 
-## [Synopsis](#synopsis) {#synopsis .scroll-mt-20 .flex .items-center .gap-2}
+## [Synopsis](#synopsis) {#synopsis .flex .items-center .gap-2}
 
 ``` {.chroma tabindex="0"}
 $ docker buildx create \
@@ -31,7 +23,7 @@ The following table describes the available driver-specific options that you can
   `servername`     String    Endpoint hostname.   TLS server name used in requests.
   `default-load`   Boolean   `false`              Automatically load images to the Docker Engine image store.
 
-## [Example: Remote BuildKit over Unix sockets](#example-remote-buildkit-over-unix-sockets) {#example-remote-buildkit-over-unix-sockets .scroll-mt-20 .flex .items-center .gap-2}
+## [Example: Remote BuildKit over Unix sockets](#example-remote-buildkit-over-unix-sockets) {#example-remote-buildkit-over-unix-sockets .flex .items-center .gap-2}
 
 This guide shows you how to create a setup with a BuildKit daemon listening on a Unix socket, and have Buildx connect through it.
 
@@ -80,7 +72,7 @@ $ docker buildx build --builder=remote-unix -t test --load .
 
 Remember that you need to use the `--load` flag if you want to load the build result into the Docker daemon.
 
-## [Example: Remote BuildKit in Docker container](#example-remote-buildkit-in-docker-container) {#example-remote-buildkit-in-docker-container .scroll-mt-20 .flex .items-center .gap-2}
+## [Example: Remote BuildKit in Docker container](#example-remote-buildkit-in-docker-container) {#example-remote-buildkit-in-docker-container .flex .items-center .gap-2}
 
 This guide will show you how to create setup similar to the `docker-container` driver, by manually booting a BuildKit Docker container and connecting to it using the Buildx remote driver. This procedure will manually create a container and access it via it\'s exposed port. (You\'d probably be better of just using the `docker-container` driver that connects to BuildKit through the Docker daemon, but this is for illustration purposes.)
 
@@ -130,13 +122,13 @@ This guide will show you how to create setup similar to the `docker-container` d
       docker-container://remote-container
     ```
 
-## [Example: Remote BuildKit in Kubernetes](#example-remote-buildkit-in-kubernetes) {#example-remote-buildkit-in-kubernetes .scroll-mt-20 .flex .items-center .gap-2}
+## [Example: Remote BuildKit in Kubernetes](#example-remote-buildkit-in-kubernetes) {#example-remote-buildkit-in-kubernetes .flex .items-center .gap-2}
 
 This guide will show you how to create a setup similar to the `kubernetes` driver by manually creating a BuildKit `Deployment`. While the `kubernetes` driver will do this under-the-hood, it might sometimes be desirable to scale BuildKit manually. Additionally, when executing builds from inside Kubernetes pods, the Buildx builder will need to be recreated from within each pod or copied between them.
 
-1.  Create a Kubernetes deployment of `buildkitd` by following the instructions [in the BuildKit documentation](https://github.com/moby/buildkit/tree/master/examples/kubernetes).
+1.  Create a Kubernetes deployment of `buildkitd` by following the instructions [in the BuildKit documentation](https://github.com/moby/buildkit/tree/master/examples/kubernetes) .
 
-    Create certificates for the BuildKit daemon and client using the [create-certs.sh](https://github.com/moby/buildkit/blob/master/examples/kubernetes/create-certs.sh), script and create a deployment of BuildKit pods with a service that connects to them.
+    Create certificates for the BuildKit daemon and client using the [create-certs.sh](https://github.com/moby/buildkit/blob/master/examples/kubernetes/create-certs.sh) , script and create a deployment of BuildKit pods with a service that connects to them.
 
 2.  Assuming that the service is called `buildkitd`, create a remote builder in Buildx, ensuring that the listed certificate files are present:
 
@@ -150,7 +142,7 @@ This guide will show you how to create a setup similar to the `kubernetes` drive
 
 Note that this only works internally, within the cluster, since the BuildKit setup guide only creates a `ClusterIP` service. To access a builder remotely, you can set up and use an ingress, which is outside the scope of this guide.
 
-### [Debug a remote builder in Kubernetes](#debug-a-remote-builder-in-kubernetes) {#debug-a-remote-builder-in-kubernetes .scroll-mt-20 .flex .items-center .gap-2}
+### [Debug a remote builder in Kubernetes](#debug-a-remote-builder-in-kubernetes) {#debug-a-remote-builder-in-kubernetes .flex .items-center .gap-2}
 
 If you\'re having trouble accessing a remote builder deployed in Kubernetes, you can use the `kube-pod://` URL scheme to connect directly to a BuildKit pod through the Kubernetes API. Note that this method only connects to a single pod in the deployment.
 

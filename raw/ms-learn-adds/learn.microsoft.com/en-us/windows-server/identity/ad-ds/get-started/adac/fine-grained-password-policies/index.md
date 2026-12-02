@@ -1,5 +1,5 @@
 ---
-{"title": "Configure fine grained password policies for Active Directory Domain Services", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/fine-grained-password-policies", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Configure fine grained password policies for Active Directory Domain Services", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/fine-grained-password-policies", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Configure fine grained password policies for Active Directory Domain Services

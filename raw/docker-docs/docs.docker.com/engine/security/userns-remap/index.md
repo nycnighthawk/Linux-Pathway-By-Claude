@@ -1,16 +1,8 @@
 ---
-{"title": "Isolate containers with a user namespace", "url": "https://docs.docker.com/engine/security/userns-remap/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Isolate containers with a user namespace", "url": "https://docs.docker.com/engine/security/userns-remap/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Isolate containers with a user namespace {#isolate-containers-with-a-user-namespace pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-Linux namespaces provide isolation for running processes, limiting their access to system resources without the running process being aware of the limitations. For more information on Linux namespaces, see [Linux namespaces](https://www.linux.com/news/understanding-and-securing-linux-namespaces).
+Linux namespaces provide isolation for running processes, limiting their access to system resources without the running process being aware of the limitations. For more information on Linux namespaces, see [Linux namespaces](https://www.linux.com/news/understanding-and-securing-linux-namespaces) .
 
 The best way to prevent privilege-escalation attacks from within a container is to configure your container\'s applications to run as unprivileged users. For containers whose processes must run as the `root` user within the container, you can re-map this user to a less-privileged user on the Docker host. The mapped user is assigned a range of UIDs which function within the namespace as normal UIDs from 0 to 65536, but have no privileges on the host machine itself.
 
@@ -18,7 +10,7 @@ The best way to prevent privilege-escalation attacks from within a container is 
 >
 > With `userns-remap`, the Docker daemon still runs as root. To run both the daemon and containers without root privileges, see [Rootless mode](https://docs.docker.com/engine/security/rootless/) instead.
 
-## [About remapping and subordinate user and group IDs](#about-remapping-and-subordinate-user-and-group-ids) {#about-remapping-and-subordinate-user-and-group-ids .scroll-mt-20 .flex .items-center .gap-2}
+## [About remapping and subordinate user and group IDs](#about-remapping-and-subordinate-user-and-group-ids) {#about-remapping-and-subordinate-user-and-group-ids .flex .items-center .gap-2}
 
 The remapping itself is handled by two files: `/etc/subuid` and `/etc/subgid`. Each file works the same, but one is concerned with the user ID range, and the other with the group ID range. Consider the following entry in `/etc/subuid`:
 
@@ -36,13 +28,13 @@ When you configure Docker to use the `userns-remap` feature, you can optionally 
 
 > Warning
 >
-> Some distributions do not automatically add the new group to the `/etc/subuid` and `/etc/subgid` files. If that\'s the case, you may have to manually edit these files and assign non-overlapping ranges. This step is covered in [Prerequisites](#prerequisites).
+> Some distributions do not automatically add the new group to the `/etc/subuid` and `/etc/subgid` files. If that\'s the case, you may have to manually edit these files and assign non-overlapping ranges. This step is covered in [Prerequisites](#prerequisites) .
 
 It is very important that the ranges do not overlap, so that a process cannot gain access in a different namespace. On most Linux distributions, system utilities manage the ranges for you when you add or remove users.
 
 This re-mapping is transparent to the container, but introduces some configuration complexity in situations where the container needs access to resources on the Docker host, such as bind mounts into areas of the filesystem that the system user cannot write to. From a security standpoint, it is best to avoid these situations.
 
-## [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
+## [Prerequisites](#prerequisites) {#prerequisites .flex .items-center .gap-2}
 
 1.  The subordinate UID and GID ranges must be associated with an existing user, even though the association is an implementation detail. The user owns the namespaced storage directories under `/var/lib/docker/`. If you don\'t want to use an existing user, Docker can create one for you and use that. If you want to use an existing username or user ID, it must already exist. Typically, this means that the relevant entries need to be in `/etc/passwd` and `/etc/group`, but if you are using a different authentication back-end, this requirement may translate differently.
 
@@ -76,7 +68,7 @@ This re-mapping is transparent to the container, but introduces some configurati
 
 5.  Check the [limitations](#user-namespace-known-limitations) on user namespaces to be sure your use case is possible.
 
-## [Enable userns-remap on the daemon](#enable-userns-remap-on-the-daemon) {#enable-userns-remap-on-the-daemon .scroll-mt-20 .flex .items-center .gap-2}
+## [Enable userns-remap on the daemon](#enable-userns-remap-on-the-daemon) {#enable-userns-remap-on-the-daemon .flex .items-center .gap-2}
 
 You can start `dockerd` with the `--userns-remap` flag or follow this procedure to configure the daemon using the `daemon.json` configuration file. The `daemon.json` method is recommended. If you use the flag, use the following command as a model:
 
@@ -160,7 +152,7 @@ $ dockerd --userns-remap="testuser:testuser"
 
     The directories which are owned by the remapped user are used instead of the same directories directly beneath `/var/lib/docker/` and the unused versions (such as `/var/lib/docker/tmp/` in the example here) can be removed. Docker does not use them while `userns-remap` is enabled.
 
-## [Disable namespace remapping for a container](#disable-namespace-remapping-for-a-container) {#disable-namespace-remapping-for-a-container .scroll-mt-20 .flex .items-center .gap-2}
+## [Disable namespace remapping for a container](#disable-namespace-remapping-for-a-container) {#disable-namespace-remapping-for-a-container .flex .items-center .gap-2}
 
 If you enable user namespaces on the daemon, all containers are started with user namespaces enabled by default. In some situations, such as privileged containers, you may need to disable user namespaces for a specific container. See [user namespace known limitations](#user-namespace-known-limitations) for some of these limitations.
 
@@ -170,7 +162,7 @@ There is a side effect when using this flag: user remapping will not be enabled 
 
 What this means is that the whole container filesystem will belong to the user specified in the `--userns-remap` daemon config (`231072` in the example above). This can lead to unexpected behavior of programs inside the container. For instance `sudo` (which checks that its binaries belong to user `0`) or binaries with a `setuid` flag.
 
-## [User namespace known limitations](#user-namespace-known-limitations) {#user-namespace-known-limitations .scroll-mt-20 .flex .items-center .gap-2}
+## [User namespace known limitations](#user-namespace-known-limitations) {#user-namespace-known-limitations .flex .items-center .gap-2}
 
 The following standard Docker features are incompatible with running a Docker daemon with user namespaces enabled:
 

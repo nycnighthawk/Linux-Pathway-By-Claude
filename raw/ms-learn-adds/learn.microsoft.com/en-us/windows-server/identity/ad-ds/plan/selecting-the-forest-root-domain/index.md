@@ -1,5 +1,5 @@
 ---
-{"title": "Selecting the Forest Root Domain", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/selecting-the-forest-root-domain", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "Selecting the Forest Root Domain", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/selecting-the-forest-root-domain", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # Selecting the Forest Root Domain

@@ -1,20 +1,12 @@
 ---
-{"title": "OCI and Docker exporters", "url": "https://docs.docker.com/build/exporters/oci-docker/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "OCI and Docker exporters", "url": "https://docs.docker.com/build/exporters/oci-docker/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# OCI and Docker exporters {#oci-and-docker-exporters pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 The `oci` exporter outputs the build result into an [OCI image layout](https://github.com/opencontainers/image-spec/blob/main/image-layout.md) tarball. The `docker` exporter behaves the same way, except it exports a Docker image layout instead.
 
 The [`docker` driver](https://docs.docker.com/build/builders/drivers/docker/) doesn\'t support these exporters. You must use `docker-container` or some other driver if you want to generate these outputs.
 
-## [Synopsis](#synopsis) {#synopsis .scroll-mt-20 .flex .items-center .gap-2}
+## [Synopsis](#synopsis) {#synopsis .flex .items-center .gap-2}
 
 Build a container image using the `oci` and `docker` exporters:
 
@@ -40,7 +32,7 @@ The following table describes the available parameters:
   `annotation.<key>`    String                                             Attach an annotation with the respective `key` and `value` to the built image, see [annotations](#annotations)
   `rewrite-timestamp`   `true`,`false`                           `false`   Rewrite the file timestamps to the `SOURCE_DATE_EPOCH` value. See [build reproducibility](https://github.com/moby/buildkit/blob/master/docs/build-repro.md) for how to specify the `SOURCE_DATE_EPOCH` value.
 
-## [Annotations](#annotations) {#annotations .scroll-mt-20 .flex .items-center .gap-2}
+## [Annotations](#annotations) {#annotations .flex .items-center .gap-2}
 
 These exporters support adding OCI annotation using `annotation` parameter, followed by the annotation name using dot notation. The following example sets the `org.opencontainers.image.title` annotation:
 
@@ -49,8 +41,8 @@ $ docker buildx build \
     --output "type=<type>,name=<registry>/<image>,annotation.org.opencontainers.image.title=<title>" .
 ```
 
-For more information about annotations, see [BuildKit documentation](https://github.com/moby/buildkit/blob/master/docs/annotations.md).
+For more information about annotations, see [BuildKit documentation](https://github.com/moby/buildkit/blob/master/docs/annotations.md) .
 
-## [Further reading](#further-reading) {#further-reading .scroll-mt-20 .flex .items-center .gap-2}
+## [Further reading](#further-reading) {#further-reading .flex .items-center .gap-2}
 
-For more information on the `oci` or `docker` exporters, see the [BuildKit README](https://github.com/moby/buildkit/blob/master/README.md#docker-tarball).
+For more information on the `oci` or `docker` exporters, see the [BuildKit README](https://github.com/moby/buildkit/blob/master/README.md#docker-tarball) .

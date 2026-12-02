@@ -1,28 +1,20 @@
 ---
-{"title": "GPU access", "url": "https://docs.docker.com/engine/containers/gpu/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "GPU access", "url": "https://docs.docker.com/engine/containers/gpu/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# GPU access {#gpu-access pagefind-weight="10"}
+## [Access an NVIDIA GPU](#access-an-nvidia-gpu) {#access-an-nvidia-gpu .flex .items-center .gap-2}
 
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-## [Access an NVIDIA GPU](#access-an-nvidia-gpu) {#access-an-nvidia-gpu .scroll-mt-20 .flex .items-center .gap-2}
-
-### [Prerequisites](#prerequisites) {#prerequisites .scroll-mt-20 .flex .items-center .gap-2}
+### [Prerequisites](#prerequisites) {#prerequisites .flex .items-center .gap-2}
 
 Visit the official [NVIDIA drivers page](https://www.nvidia.com/Download/index.aspx) to download and install the proper drivers. Reboot your system once you have done so.
 
 Verify that your GPU is running and accessible.
 
-### [Install NVIDIA Container Toolkit](#install-nvidia-container-toolkit) {#install-nvidia-container-toolkit .scroll-mt-20 .flex .items-center .gap-2}
+### [Install NVIDIA Container Toolkit](#install-nvidia-container-toolkit) {#install-nvidia-container-toolkit .flex .items-center .gap-2}
 
-Follow the official NVIDIA Container Toolkit [installation instructions](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
+Follow the official NVIDIA Container Toolkit [installation instructions](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) .
 
-### [Expose GPUs for use](#expose-gpus-for-use) {#expose-gpus-for-use .scroll-mt-20 .flex .items-center .gap-2}
+### [Expose GPUs for use](#expose-gpus-for-use) {#expose-gpus-for-use .flex .items-center .gap-2}
 
 Include the `--gpus` flag when you start a container to access GPU resources.
 
@@ -89,7 +81,7 @@ This exposes the GPUs at index `0` and `2` --- the first and third GPUs listed i
 >
 > NVIDIA GPUs can only be accessed by systems running a single engine.
 
-### [Set NVIDIA capabilities](#set-nvidia-capabilities) {#set-nvidia-capabilities .scroll-mt-20 .flex .items-center .gap-2}
+### [Set NVIDIA capabilities](#set-nvidia-capabilities) {#set-nvidia-capabilities .flex .items-center .gap-2}
 
 You can set capabilities manually. For example, on Ubuntu you can run the following:
 

@@ -1,5 +1,5 @@
 ---
-{"title": "AD Forest Recovery - FAQ", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-faq", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "AD Forest Recovery - FAQ", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-faq", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # AD Forest Recovery - FAQ

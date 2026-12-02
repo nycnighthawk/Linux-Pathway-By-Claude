@@ -1,18 +1,10 @@
 ---
-{"title": "Content trust in Docker", "url": "https://docs.docker.com/engine/security/trust/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Content trust in Docker", "url": "https://docs.docker.com/engine/security/trust/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Content trust in Docker {#content-trust-in-docker pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 When transferring data among networked systems, trust is a central concern. In particular, when communicating over an untrusted medium such as the internet, it is critical to ensure the integrity and the publisher of all the data a system operates on. You use Docker Engine to push and pull images (data) to a public or private registry. Content trust gives you the ability to verify both the integrity and the publisher of all the data received from a registry over any channel.
 
-## [About Docker Content Trust (DCT)](#about-docker-content-trust-dct) {#about-docker-content-trust-dct .scroll-mt-20 .flex .items-center .gap-2}
+## [About Docker Content Trust (DCT)](#about-docker-content-trust-dct) {#about-docker-content-trust-dct .flex .items-center .gap-2}
 
 Docker Content Trust (DCT) provides the ability to use digital signatures for data sent to and received from remote Docker registries. These signatures allow client-side or runtime verification of the integrity and publisher of specific image tags.
 
@@ -20,9 +12,9 @@ Through DCT, image publishers can sign their images and image consumers can ensu
 
 > Warning
 >
-> Docker Content Trust (DCT) is being retired. The Notary v1 service at `notary.docker.io` will shut down on December 8, 2026. For more information, see [Docker Content Trust (DCT)](https://docs.docker.com/retired/#docker-content-trust-dct).
+> Docker Content Trust (DCT) is being retired. The Notary v1 service at `notary.docker.io` will shut down on December 8, 2026. For more information, see [Docker Content Trust (DCT)](https://docs.docker.com/retired/#docker-content-trust-dct) .
 
-### [Image tags and DCT](#image-tags-and-dct) {#image-tags-and-dct .scroll-mt-20 .flex .items-center .gap-2}
+### [Image tags and DCT](#image-tags-and-dct) {#image-tags-and-dct .flex .items-center .gap-2}
 
 An individual image record has the following identifier:
 
@@ -34,23 +26,19 @@ A particular image `REPOSITORY` can have multiple tags. For example, `latest` an
 
 DCT is associated with the `TAG` portion of an image. Each image repository has a set of keys that image publishers use to sign an image tag. Image publishers have discretion on which tags they sign.
 
-An image repository can contain an image with one tag that is signed and another tag that is not. For example, consider [the Mongo image repository](https://hub.docker.com/_/mongo/tags/). The `latest` tag could be unsigned while the `3.1.6` tag could be signed. It is the responsibility of the image publisher to decide if an image tag is signed or not. In this representation, some image tags are signed, others are not:
+An image repository can contain an image with one tag that is signed and another tag that is not. For example, consider [the Mongo image repository](https://hub.docker.com/_/mongo/tags/) . The `latest` tag could be unsigned while the `3.1.6` tag could be signed. It is the responsibility of the image publisher to decide if an image tag is signed or not. In this representation, some image tags are signed, others are not:
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Signed tags](https://docs.docker.com/engine/security/trust/images/tag_signing.png)
+[](https://docs.docker.com/engine/security/trust/images/tag_signing.png)
 
 Publishers can choose to sign a specific tag or not. As a result, the content of an unsigned tag and that of a signed tag with the same name may not match. For example, a publisher can push a tagged image `someimage:latest` and sign it. Later, the same publisher can push an unsigned `someimage:latest` image. This second push replaces the last unsigned tag `latest` but does not affect the signed `latest` version. The ability to choose which tags they can sign, allows publishers to iterate over the unsigned version of an image before officially signing it.
 
 Image consumers can enable DCT to ensure that images they use were signed. If a consumer enables DCT, they can only pull, run, or build with trusted images. Enabling DCT is a bit like applying a \"filter\" to your registry. Consumers \"see\" only signed image tags and the less desirable, unsigned image tags are \"invisible\" to them.
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Trust view](https://docs.docker.com/engine/security/trust/images/trust_view.png)
+[](https://docs.docker.com/engine/security/trust/images/trust_view.png)
 
 To the consumer who has not enabled DCT, nothing about how they work with Docker images changes. Every image is visible regardless of whether it is signed or not.
 
-### [Docker Content Trust Keys](#docker-content-trust-keys) {#docker-content-trust-keys .scroll-mt-20 .flex .items-center .gap-2}
+### [Docker Content Trust Keys](#docker-content-trust-keys) {#docker-content-trust-keys .flex .items-center .gap-2}
 
 Trust for an image tag is managed through the use of signing keys. A key set is created when an operation using DCT is first invoked. A key set consists of the following classes of keys:
 
@@ -60,19 +48,17 @@ Trust for an image tag is managed through the use of signing keys. A key set is 
 
 The following image depicts the various signing keys and their relationships:
 
-![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMjQgMjQiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtc2xvdD0iaWNvbiI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNS40NyA1LjQ3YS43NS43NS4wIDAxMS4wNi4wTDEyIDEwLjk0bDUuNDctNS40N2EuNzUuNzUuMCAxMTEuMDYgMS4wNkwxMy4wNiAxMmw1LjQ3IDUuNDdhLjc1Ljc1LjAgMTEtMS4wNiAxLjA2TDEyIDEzLjA2bC01LjQ3IDUuNDdhLjc1Ljc1LjAgMDEtMS4wNi0xLjA2TDEwLjk0IDEyIDUuNDcgNi41M2EuNzUuNzUuMCAwMTAtMS4wNnoiIGNsaXAtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjwvc3ZnPg==)
-
-![Content Trust components](https://docs.docker.com/engine/security/trust/images/trust_components.png)
+[](https://docs.docker.com/engine/security/trust/images/trust_components.png)
 
 > Warning
 >
-> The root key once lost is not recoverable. If you lose any other key, send an email to [Docker Hub Support](mailto:hub-support@docker.com). This loss also requires manual intervention from every consumer that used a signed tag from this repository prior to the loss.
+> The root key once lost is not recoverable. If you lose any other key, send an email to [Docker Hub Support](mailto:hub-support@docker.com) . This loss also requires manual intervention from every consumer that used a signed tag from this repository prior to the loss.
 
-You should back up the root key somewhere safe. Given that it is only required to create new repositories, it is a good idea to store it offline in hardware. For details on securing, and backing up your keys, make sure you read how to [manage keys for DCT](https://docs.docker.com/engine/security/trust/trust_key_mng/).
+You should back up the root key somewhere safe. Given that it is only required to create new repositories, it is a good idea to store it offline in hardware. For details on securing, and backing up your keys, make sure you read how to [manage keys for DCT](https://docs.docker.com/engine/security/trust/trust_key_mng/) .
 
-## [Signing images with Docker Content Trust](#signing-images-with-docker-content-trust) {#signing-images-with-docker-content-trust .scroll-mt-20 .flex .items-center .gap-2}
+## [Signing images with Docker Content Trust](#signing-images-with-docker-content-trust) {#signing-images-with-docker-content-trust .flex .items-center .gap-2}
 
-Within the Docker CLI we can sign and push a container image with the `$ docker trust` command syntax. This is built on top of the Notary feature set. For more information, see the [Notary GitHub repository](https://github.com/theupdateframework/notary).
+Within the Docker CLI we can sign and push a container image with the `$ docker trust` command syntax. This is built on top of the Notary feature set. For more information, see the [Notary GitHub repository](https://github.com/theupdateframework/notary) .
 
 A prerequisite for signing an image is a Docker Registry with a Notary server (such as Docker Hub) attached. Refer to [Deploying Notary](/engine/security/trust/deploying_notary/) for instructions.
 
@@ -98,7 +84,7 @@ Repeat passphrase for new jeff key with ID 8ae710e:
 Successfully imported key from key.pem
 ```
 
-Next we will need to add the delegation public key to the Notary server; this is specific to a particular image repository in Notary known as a Global Unique Name (GUN). If this is the first time you are adding a delegation to that repository, this command will also initiate the repository, using a local Notary canonical root key. To understand more about initiating a repository, and the role of delegations, head to [delegations for content trust](https://docs.docker.com/engine/security/trust/trust_delegation/).
+Next we will need to add the delegation public key to the Notary server; this is specific to a particular image repository in Notary known as a Global Unique Name (GUN). If this is the first time you are adding a delegation to that repository, this command will also initiate the repository, using a local Notary canonical root key. To understand more about initiating a repository, and the role of delegations, head to [delegations for content trust](https://docs.docker.com/engine/security/trust/trust_delegation/) .
 
 ``` {.chroma tabindex="0"}
 $ docker trust signer add --key cert.pem jeff registry.example.com/admin/demo
@@ -162,7 +148,7 @@ Enter passphrase for signer key with ID 8ae710e:
 Successfully deleted signature for registry.example.com/admin/demo:1
 ```
 
-## [Client enforcement with Docker Content Trust](#client-enforcement-with-docker-content-trust) {#client-enforcement-with-docker-content-trust .scroll-mt-20 .flex .items-center .gap-2}
+## [Client enforcement with Docker Content Trust](#client-enforcement-with-docker-content-trust) {#client-enforcement-with-docker-content-trust .flex .items-center .gap-2}
 
 Content trust is disabled by default in the Docker Client. To enable it, set the `DOCKER_CONTENT_TRUST` environment variable to `1`. This prevents users from working with tagged images unless they contain a signature.
 
@@ -188,7 +174,7 @@ Digest: sha256:ee7491c9c31db1ffb7673d91e9fac5d6354a89d0e97408567e09df069a1687c1
 Status: Downloaded newer image for registry.example.com/user/image@sha256:ee7491c9c31db1ffb7673d91e9fac5d6354a89d0e97408567e09df069a1687c1
 ```
 
-## [Related information](#related-information) {#related-information .scroll-mt-20 .flex .items-center .gap-2}
+## [Related information](#related-information) {#related-information .flex .items-center .gap-2}
 
 -   [Delegations for content trust](https://docs.docker.com/engine/security/trust/trust_delegation/)
 -   [Automation with content trust](https://docs.docker.com/engine/security/trust/trust_automation/)

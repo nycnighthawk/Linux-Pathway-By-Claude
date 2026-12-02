@@ -1,5 +1,5 @@
 ---
-{"title": "DCPROMO answer file syntax", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/dcpromo", "retrieved": "2026-11-14", "license": "CC-BY-4.0"}
+{"title": "DCPROMO answer file syntax", "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/dcpromo", "retrieved": "2026-12-02", "license": "CC-BY-4.0"}
 ---
 
 # DCPROMO answer file syntax
@@ -389,6 +389,8 @@ The Active Directory Domain Services Installation Wizard returns either a succes
 -   [AD DS Deployment](ad-ds-deployment)
 
 -   [Demoting Domain Controllers](demoting-domain-controllers-and-domains--level-200-)
+
+Reading mode disabled
 
 ------------------------------------------------------------------------
 

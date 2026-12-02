@@ -1,117 +1,7 @@
 ---
-{"title": "Variables in Bake", "url": "https://docs.docker.com/build/bake/variables/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Variables in Bake", "url": "https://docs.docker.com/build/bake/variables/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Variables in Bake {#variables-in-bake pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-You can define and use variables in a Bake file to set attribute values, interpolate them into other values, and perform arithmetic operations. Variables can be defined with default values, and can be overridden with the `--var` flag or environment variables.
-
-## [Using variables as attribute values](#using-variables-as-attribute-values) {#using-variables-as-attribute-values .scroll-mt-20 .flex .items-center .gap-2}
-
-Use the `variable` block to define a variable.
-
-docker-bake.hcl
-
-``` {.chroma tabindex="0"}
-variable "TAG" {
-  default = "docker.io/username/webapp:latest"
-}
-```
-
-The following example shows how to use the `TAG` variable in a target.
-
-docker-bake.hcl
-
-``` {.chroma tabindex="0"}
-target "webapp" {
-  context = "."
-  dockerfile = "Dockerfile"
-  tags = [ TAG ]
-}
-```
-
-## [Override variable values](#override-variable-values) {#override-variable-values .scroll-mt-20 .flex .items-center .gap-2}
-
-Use `--var NAME=value` to override a declared variable for one Bake invocation without changing your shell\'s environment:
-
-``` {.chroma tabindex="0"}
-$ docker buildx bake --var TAG=docker.io/username/webapp:dev webapp
-```
-
-Repeat the flag to set multiple variables. If you repeat a name, the last value wins. Explicit `--var` values take precedence over environment variables with the same name and over defaults in the Bake file. Values are converted to the declared variable type.
-
-This flag also works when environment-based variable lookups are disabled with `BUILDX_BAKE_DISABLE_VARS_ENV_LOOKUP=1`. Use `--var` to set a variable used in expressions throughout the definition; use `--set` to override a specific target attribute. See [Overriding configurations](https://docs.docker.com/build/bake/overrides/).
-
-## [Interpolate variables into values](#interpolate-variables-into-values) {#interpolate-variables-into-values .scroll-mt-20 .flex .items-center .gap-2}
-
-Bake supports string interpolation of variables into values. You can use the `${}` syntax to interpolate a variable into a value. The following example defines a `TAG` variable with a value of `latest`.
-
-docker-bake.hcl
-
-``` {.chroma tabindex="0"}
-variable "TAG" {
-  default = "latest"
-}
-```
-
-To interpolate the `TAG` variable into the value of an attribute, use the `${TAG}` syntax.
-
-docker-bake.hcl
-
-``` {.chroma tabindex="0"}
-group "default" {
-  targets = [ "webapp" ]
-}
-
-variable "TAG" {
-  default = "latest"
-}
-
-target "webapp" {
-  context = "."
-  dockerfile = "Dockerfile"
-  tags = ["docker.io/username/webapp:${TAG}"]
-}
-```
-
-Printing the Bake file with the `--print` flag shows the interpolated value in the resolved build configuration.
-
-``` {.chroma tabindex="0"}
-$ docker buildx bake --print
-```
-
-``` {.chroma tabindex="0"}
-{
-  "group": {
-    "default": {
-      "targets": ["webapp"]
-    }
-  },
-  "target": {
-    "webapp": {
-      "context": ".",
-      "dockerfile": "Dockerfile",
-      "tags": ["docker.io/username/webapp:latest"]
-    }
-  }
-}
-```
-
-## [Validating variables](#validating-variables) {#validating-variables .scroll-mt-20 .flex .items-center .gap-2}
-
-To verify that the value of a variable conforms to an expected type, value range, or other condition, you can define custom validation rules using the `validation` block.
-
-In the following example, validation is used to enforce a numeric constraint on a variable value; the `PORT` variable must be 1024 or greater.
-
-docker-bake.hcl
-
-``` {.chroma tabindex="0"}
 # Define a variable `PORT` with a default value and a validation rule
 variable "PORT" {
   default = 3000  # Default value assigned to `PORT`
@@ -128,7 +18,7 @@ If the `condition` expression evaluates to `false`, the variable value is consid
 
 Values are coerced into the expected type before the validation is set. This ensures that any overrides set with environment variables work as expected.
 
-### [Validate multiple conditions](#validate-multiple-conditions) {#validate-multiple-conditions .scroll-mt-20 .flex .items-center .gap-2}
+### [Validate multiple conditions](#validate-multiple-conditions) {#validate-multiple-conditions .flex .items-center .gap-2}
 
 To evaluate more than one condition, define multiple `validation` blocks for the variable. All conditions must be `true`.
 
@@ -161,7 +51,7 @@ This example enforces:
 
 For invalid inputs like `VAR="hello@world"`, the validation would fail.
 
-### [Validating variable dependencies](#validating-variable-dependencies) {#validating-variable-dependencies .scroll-mt-20 .flex .items-center .gap-2}
+### [Validating variable dependencies](#validating-variable-dependencies) {#validating-variable-dependencies .flex .items-center .gap-2}
 
 You can reference other Bake variables in your condition expression, enabling validations that enforce dependencies between variables. This ensures that dependent variables are set correctly before proceeding.
 
@@ -185,7 +75,7 @@ variable "BAR" {
 
 This configuration ensures that the `BAR` variable can only be used if `FOO` has been assigned a non-empty value. Attempting to build without setting `FOO` will trigger the validation error.
 
-## [Escape variable interpolation](#escape-variable-interpolation) {#escape-variable-interpolation .scroll-mt-20 .flex .items-center .gap-2}
+## [Escape variable interpolation](#escape-variable-interpolation) {#escape-variable-interpolation .flex .items-center .gap-2}
 
 If you want to bypass variable interpolation when parsing the Bake definition, use double dollar signs (`$${VARIABLE}`).
 
@@ -215,7 +105,7 @@ $ docker buildx bake --progress=plain
 ...
 ```
 
-## [Using variables in variables across files](#using-variables-in-variables-across-files) {#using-variables-in-variables-across-files .scroll-mt-20 .flex .items-center .gap-2}
+## [Using variables in variables across files](#using-variables-in-variables-across-files) {#using-variables-in-variables-across-files .flex .items-center .gap-2}
 
 When multiple files are specified, one file can use variables defined in another file. In the following example, the `vars.hcl` file defines a `BASE_IMAGE` variable with a default value of `docker.io/library/alpine`.
 
@@ -263,7 +153,7 @@ $ docker buildx bake -f vars.hcl -f docker-bake.hcl --print app
 }
 ```
 
-## [Additional resources](#additional-resources) {#additional-resources .scroll-mt-20 .flex .items-center .gap-2}
+## [Additional resources](#additional-resources) {#additional-resources .flex .items-center .gap-2}
 
 Here are some additional resources that show how you can use variables in Bake:
 

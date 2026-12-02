@@ -1,14 +1,6 @@
 ---
-{"title": "Plugin Config Version 1 of Plugin V2", "url": "https://docs.docker.com/engine/extend/config/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Plugin Config Version 1 of Plugin V2", "url": "https://docs.docker.com/engine/extend/config/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Plugin Config Version 1 of Plugin V2 {#plugin-config-version-1-of-plugin-v2 pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 This document outlines the format of the V0 plugin configuration.
 
@@ -18,7 +10,7 @@ Plugin configs describe the various constituents of a Docker engine plugin. Plug
   ------------- -----------------------------------------
   config        `application/vnd.docker.plugin.v1+json`
 
-## [Config Field Descriptions](#config-field-descriptions) {#config-field-descriptions .scroll-mt-20 .flex .items-center .gap-2}
+## [Config Field Descriptions](#config-field-descriptions) {#config-field-descriptions .flex .items-center .gap-2}
 
 Config provides the base accessible fields for working with V0 plugin format in the registry.
 
@@ -80,7 +72,7 @@ Config provides the base accessible fields for working with V0 plugin format in 
 
 -   `mounts` PluginMount array
 
-    Mount of the plugin, struct consisting of the following fields. See [`MOUNTS`](https://github.com/opencontainers/runtime-spec/blob/master/config.md#mounts).
+    Mount of the plugin, struct consisting of the following fields. See [`MOUNTS`](https://github.com/opencontainers/runtime-spec/blob/master/config.md#mounts) .
 
     -   `name` string
 
@@ -162,7 +154,7 @@ Config provides the base accessible fields for working with V0 plugin format in 
 
     -   `devices` PluginDevice array
 
-        Device of the plugin, (Linux only), struct consisting of the following fields. See [`DEVICES`](https://github.com/opencontainers/runtime-spec/blob/master/config-linux.md#devices).
+        Device of the plugin, (Linux only), struct consisting of the following fields. See [`DEVICES`](https://github.com/opencontainers/runtime-spec/blob/master/config-linux.md#devices) .
 
         -   `name` string
 
@@ -176,7 +168,7 @@ Config provides the base accessible fields for working with V0 plugin format in 
 
             Path of the device.
 
-## [Example Config](#example-config) {#example-config .scroll-mt-20 .flex .items-center .gap-2}
+## [Example Config](#example-config) {#example-config .flex .items-center .gap-2}
 
 The following example shows the \'tiborvass/sample-volume-plugin\' plugin config.
 

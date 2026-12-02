@@ -1,18 +1,10 @@
 ---
-{"title": "Tips", "url": "https://docs.docker.com/engine/security/rootless/tips/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Tips", "url": "https://docs.docker.com/engine/security/rootless/tips/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
 
-# Tips {#tips pagefind-weight="10"}
+## [Advanced usage](#advanced-usage) {#advanced-usage .flex .items-center .gap-2}
 
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
-
-## [Advanced usage](#advanced-usage) {#advanced-usage .scroll-mt-20 .flex .items-center .gap-2}
-
-### [Daemon](#daemon) {#daemon .scroll-mt-20 .flex .items-center .gap-2}
+### [Daemon](#daemon) {#daemon .flex .items-center .gap-2}
 
 The systemd unit file is installed as `~/.config/systemd/user/docker.service`.
 
@@ -44,7 +36,7 @@ It\'s important to note that with directory paths:
 -   The data dir is set to `~/.local/share/docker` by default. The data dir should not be on NFS.
 -   The daemon config dir is set to `~/.config/docker` by default. This directory is different from `~/.docker` that is used by the client.
 
-### [Client](#client) {#client .scroll-mt-20 .flex .items-center .gap-2}
+### [Client](#client) {#client .flex .items-center .gap-2}
 
 Since Docker Engine v23.0, `dockerd-rootless-setuptool.sh install` automatically configures the `docker` CLI to use the `rootless` context.
 
@@ -66,9 +58,9 @@ Current context is now "rootless"
 $ docker run -d -p 8080:80 nginx
 ```
 
-## [Best practices](#best-practices) {#best-practices .scroll-mt-20 .flex .items-center .gap-2}
+## [Best practices](#best-practices) {#best-practices .flex .items-center .gap-2}
 
-### [Rootless Docker in Docker](#rootless-docker-in-docker) {#rootless-docker-in-docker .scroll-mt-20 .flex .items-center .gap-2}
+### [Rootless Docker in Docker](#rootless-docker-in-docker) {#rootless-docker-in-docker .flex .items-center .gap-2}
 
 To run Rootless Docker inside \"rootful\" Docker, use the `docker:<version>-dind-rootless` image instead of `docker:<version>-dind`.
 
@@ -78,7 +70,7 @@ $ docker run -d --name dind-rootless --privileged docker:25.0-dind-rootless
 
 The `docker:<version>-dind-rootless` image runs as a non-root user (UID 1000). However, `--privileged` is required for disabling seccomp, AppArmor, and mount masks.
 
-### [Expose Docker API socket through TCP](#expose-docker-api-socket-through-tcp) {#expose-docker-api-socket-through-tcp .scroll-mt-20 .flex .items-center .gap-2}
+### [Expose Docker API socket through TCP](#expose-docker-api-socket-through-tcp) {#expose-docker-api-socket-through-tcp .flex .items-center .gap-2}
 
 To expose the Docker API socket through TCP, you need to launch `dockerd-rootless.sh` with `DOCKERD_ROOTLESS_ROOTLESSKIT_FLAGS="-p 0.0.0.0:2376:2376/tcp"`.
 
@@ -89,7 +81,7 @@ $ DOCKERD_ROOTLESS_ROOTLESSKIT_FLAGS="-p 0.0.0.0:2376:2376/tcp" \
   --tlsverify --tlscacert=ca.pem --tlscert=cert.pem --tlskey=key.pem
 ```
 
-### [Expose Docker API socket through SSH](#expose-docker-api-socket-through-ssh) {#expose-docker-api-socket-through-ssh .scroll-mt-20 .flex .items-center .gap-2}
+### [Expose Docker API socket through SSH](#expose-docker-api-socket-through-ssh) {#expose-docker-api-socket-through-ssh .flex .items-center .gap-2}
 
 To expose the Docker API socket through SSH, you need to make sure `$DOCKER_HOST` is set on the remote host.
 
@@ -99,13 +91,13 @@ unix:///run/user/1001/docker.sock
 $ docker -H ssh://REMOTEUSER@REMOTEHOST run ...
 ```
 
-### [Routing ping packets](#routing-ping-packets) {#routing-ping-packets .scroll-mt-20 .flex .items-center .gap-2}
+### [Routing ping packets](#routing-ping-packets) {#routing-ping-packets .flex .items-center .gap-2}
 
 On some distributions, `ping` does not work by default.
 
 Add `net.ipv4.ping_group_range = 0 2147483647` to `/etc/sysctl.conf` (or `/etc/sysctl.d`) and run `sudo sysctl --system` to allow using `ping`.
 
-### [Exposing privileged ports](#exposing-privileged-ports) {#exposing-privileged-ports .scroll-mt-20 .flex .items-center .gap-2}
+### [Exposing privileged ports](#exposing-privileged-ports) {#exposing-privileged-ports .flex .items-center .gap-2}
 
 To expose privileged ports (\< 1024), set `CAP_NET_BIND_SERVICE` on `rootlesskit` binary and restart the daemon.
 
@@ -116,7 +108,7 @@ $ systemctl --user restart docker
 
 Or add `net.ipv4.ip_unprivileged_port_start=0` to `/etc/sysctl.conf` (or `/etc/sysctl.d`) and run `sudo sysctl --system`.
 
-### [Limiting resources](#limiting-resources) {#limiting-resources .scroll-mt-20 .flex .items-center .gap-2}
+### [Limiting resources](#limiting-resources) {#limiting-resources .flex .items-center .gap-2}
 
 Limiting resources with cgroup-related `docker run` flags such as `--cpus`, `--memory`, `--pids-limit` is supported only when running with cgroup v2 and systemd. See [Changing cgroup version](https://docs.docker.com/engine/containers/runmetrics/) to enable cgroup v2.
 
@@ -152,9 +144,9 @@ $ sudo systemctl daemon-reload
 >
 > Delegating `cpuset` requires systemd 244 or later.
 
-#### [Limiting resources without cgroup](#limiting-resources-without-cgroup) {#limiting-resources-without-cgroup .scroll-mt-20 .flex .items-center .gap-2}
+#### [Limiting resources without cgroup](#limiting-resources-without-cgroup) {#limiting-resources-without-cgroup .flex .items-center .gap-2}
 
-Even when cgroup is not available, you can still use the traditional `ulimit` and [`cpulimit`](https://github.com/opsengine/cpulimit), though they work in process-granularity rather than in container-granularity, and can be arbitrarily disabled by the container process.
+Even when cgroup is not available, you can still use the traditional `ulimit` and [`cpulimit`](https://github.com/opsengine/cpulimit) , though they work in process-granularity rather than in container-granularity, and can be arbitrarily disabled by the container process.
 
 For example:
 

@@ -1,20 +1,12 @@
 ---
-{"title": "Start containers automatically", "url": "https://docs.docker.com/engine/containers/start-containers-automatically/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Start containers automatically", "url": "https://docs.docker.com/engine/containers/start-containers-automatically/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Start containers automatically {#start-containers-automatically pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Docker provides [restart policies](/reference/cli/docker/container/run/#restart) to control whether your containers start automatically when they exit, or when Docker restarts. Docker recommends that you use restart policies, and avoid using process managers to start containers.
 
 Restart policies are different from the `--live-restore` flag of the `dockerd` command. Using `--live-restore` lets you keep your containers running during a Docker upgrade, though networking and user input are interrupted.
 
-## [Use a restart policy](#use-a-restart-policy) {#use-a-restart-policy .scroll-mt-20 .flex .items-center .gap-2}
+## [Use a restart policy](#use-a-restart-policy) {#use-a-restart-policy .flex .items-center .gap-2}
 
 To configure the restart policy for a container, use the [`--restart`](/reference/cli/docker/container/run/#restart) flag when using the `docker run` command. The value of the `--restart` flag can be any of the following:
 
@@ -22,7 +14,7 @@ To configure the restart policy for a container, use the [`--restart`](/referenc
   ---------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   `no`                         Don\'t automatically restart the container. (Default)
   `on-failure[:max-retries]`   Restart the container if it exits due to an error, which manifests as a non-zero exit code. Optionally, limit the number of times the Docker daemon attempts to restart the container using the `:max-retries` option. The `on-failure` policy only prompts a restart if the container exits with a failure. It doesn\'t restart the container if the daemon restarts.
-  `always`                     Always restart the container if it stops. If it\'s manually stopped, it\'s restarted only when Docker daemon restarts or the container itself is manually restarted. (See the second bullet listed in [restart policy details](#restart-policy-details))
+  `always`                     Always restart the container if it stops. If it\'s manually stopped, it\'s restarted only when Docker daemon restarts or the container itself is manually restarted. (See the second bullet listed in [restart policy details](#restart-policy-details) )
   `unless-stopped`             Similar to `always`, except that when the container is stopped (manually or otherwise), it isn\'t restarted even after Docker daemon restarts.
 
 The following command starts a Redis container with the `unless-stopped` restart policy. Docker restarts the container if it exits or if the daemon restarts, but not if you stopped the container yourself.
@@ -43,7 +35,7 @@ The following command ensures all running containers restart.
 $ docker update --restart unless-stopped $(docker ps -q)
 ```
 
-### [Restart policy details](#restart-policy-details) {#restart-policy-details .scroll-mt-20 .flex .items-center .gap-2}
+### [Restart policy details](#restart-policy-details) {#restart-policy-details .flex .items-center .gap-2}
 
 Keep the following in mind when using restart policies:
 
@@ -51,9 +43,9 @@ Keep the following in mind when using restart policies:
 
 -   If you manually stop a container, the restart policy is ignored until the Docker daemon restarts or the container is manually restarted. This prevents a restart loop.
 
--   Restart policies only apply to containers. To configure restart policies for Swarm services, see [flags related to service restart](/reference/cli/docker/service/create/).
+-   Restart policies only apply to containers. To configure restart policies for Swarm services, see [flags related to service restart](/reference/cli/docker/service/create/) .
 
-### [Restarting foreground containers](#restarting-foreground-containers) {#restarting-foreground-containers .scroll-mt-20 .flex .items-center .gap-2}
+### [Restarting foreground containers](#restarting-foreground-containers) {#restarting-foreground-containers .flex .items-center .gap-2}
 
 When you run a container in the foreground, stopping a container causes the attached CLI to exit as well, regardless of the restart policy of the container. This behavior is illustrated in the following example.
 
@@ -113,7 +105,7 @@ When you run a container in the foreground, stopping a container causes the atta
     $
     ```
 
-## [Use a process manager](#use-a-process-manager) {#use-a-process-manager .scroll-mt-20 .flex .items-center .gap-2}
+## [Use a process manager](#use-a-process-manager) {#use-a-process-manager .flex .items-center .gap-2}
 
 If restart policies don\'t suit your needs, such as when processes outside Docker depend on Docker containers, you can use a process manager such as [systemd](https://systemd.io/) or [supervisor](http://supervisord.org/) instead.
 
@@ -123,7 +115,7 @@ If restart policies don\'t suit your needs, such as when processes outside Docke
 
 To use a process manager, configure it to start your container or service using the same `docker start` or `docker service` command you would normally use to start the container manually. Consult the documentation for the specific process manager for more details.
 
-### [Using a process manager inside containers](#using-a-process-manager-inside-containers) {#using-a-process-manager-inside-containers .scroll-mt-20 .flex .items-center .gap-2}
+### [Using a process manager inside containers](#using-a-process-manager-inside-containers) {#using-a-process-manager-inside-containers .flex .items-center .gap-2}
 
 Process managers can also run within the container to check whether a process is running and starts/restart it if not.
 

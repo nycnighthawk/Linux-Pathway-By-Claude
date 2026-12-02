@@ -1,14 +1,6 @@
 ---
-{"title": "Legacy container links", "url": "https://docs.docker.com/engine/network/links/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Legacy container links", "url": "https://docs.docker.com/engine/network/links/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Legacy container links {#legacy-container-links pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 > Warning
 >
@@ -18,13 +10,13 @@ Table of contents
 
 The information in this section explains legacy container links within the Docker default `bridge` network which is created automatically when you install Docker.
 
-Before the [Docker networks feature](https://docs.docker.com/engine/network/), you could use the Docker link feature to allow containers to discover each other and securely transfer information about one container to another container. With the introduction of the Docker networks feature, you can still create links but they behave differently between default `bridge` network and [user defined networks](https://docs.docker.com/engine/network/drivers/bridge/#differences-between-user-defined-bridges-and-the-default-bridge).
+Before the [Docker networks feature](https://docs.docker.com/engine/network/) , you could use the Docker link feature to allow containers to discover each other and securely transfer information about one container to another container. With the introduction of the Docker networks feature, you can still create links but they behave differently between default `bridge` network and [user defined networks](https://docs.docker.com/engine/network/drivers/bridge/#differences-between-user-defined-bridges-and-the-default-bridge) .
 
 This section briefly discusses connecting via a network port and then goes into detail on container linking in default `bridge` network.
 
-## [Connect using network port mapping](#connect-using-network-port-mapping) {#connect-using-network-port-mapping .scroll-mt-20 .flex .items-center .gap-2}
+## [Connect using network port mapping](#connect-using-network-port-mapping) {#connect-using-network-port-mapping .flex .items-center .gap-2}
 
-Publishing a port with `-p` or `-P` is not container linking. It exposes a container port on the host. For the current reference, see [Published ports](https://docs.docker.com/engine/network/port-publishing/).
+Publishing a port with `-p` or `-P` is not container linking. It exposes a container port on the host. For the current reference, see [Published ports](https://docs.docker.com/engine/network/port-publishing/) .
 
 Let\'s say you used this command to run a simple Python Flask application:
 
@@ -89,7 +81,7 @@ $ docker port nostalgic_morse 5000
 >
 > The `-p` flag can be used multiple times to configure multiple ports.
 
-## [Connect with the linking system](#connect-with-the-linking-system) {#connect-with-the-linking-system .scroll-mt-20 .flex .items-center .gap-2}
+## [Connect with the linking system](#connect-with-the-linking-system) {#connect-with-the-linking-system .flex .items-center .gap-2}
 
 > Note
 >
@@ -97,7 +89,7 @@ $ docker port nostalgic_morse 5000
 
 Network port mappings are not the only way Docker containers can connect to one another. Docker also has a linking system that allows you to link multiple containers together and send connection information from one to another. When containers are linked, information about a source container can be sent to a recipient container. This allows the recipient to see selected data describing aspects of the source container.
 
-### [The importance of naming](#the-importance-of-naming) {#the-importance-of-naming .scroll-mt-20 .flex .items-center .gap-2}
+### [The importance of naming](#the-importance-of-naming) {#the-importance-of-naming .flex .items-center .gap-2}
 
 To establish links, Docker relies on the names of your containers. You\'ve already seen that each container you create has an automatically created name; indeed you\'ve become familiar with our old friend `nostalgic_morse` during this guide. You can also name containers yourself. This naming provides two useful functions:
 
@@ -126,7 +118,7 @@ You can also use `docker inspect` to return the container\'s name.
 >
 > Container names must be unique. That means you can only call one container `web`. If you want to reuse a container name you must delete the old container (with `docker container rm`) before you can create a new container with the same name. As an alternative you can use the `--rm` flag with the `docker run` command. This deletes the container immediately after it is stopped.
 
-## [Communication across links](#communication-across-links) {#communication-across-links .scroll-mt-20 .flex .items-center .gap-2}
+## [Communication across links](#communication-across-links) {#communication-across-links .flex .items-center .gap-2}
 
 Links allow containers to discover each other and securely transfer information about one container to another container. When you set up a link, you create a conduit between a source container and a recipient container. The recipient can then access select data about the source. To create a link, you use the `--link` flag. First, create a new container, this time one containing a database.
 
@@ -179,7 +171,7 @@ Docker exposes connectivity information for the source container to the recipien
 -   Environment variables,
 -   Updating the `/etc/hosts` file.
 
-### [Environment variables](#environment-variables) {#environment-variables .scroll-mt-20 .flex .items-center .gap-2}
+### [Environment variables](#environment-variables) {#environment-variables .flex .items-center .gap-2}
 
 > Warning
 >
@@ -235,13 +227,13 @@ DB_PORT_5432_TCP_ADDR=172.17.0.5
 
 You can see that Docker has created a series of environment variables with useful information about the source `db` container. Each variable is prefixed with `DB_`, which is populated from the `alias` you specified above. If the `alias` were `db1`, the variables would be prefixed with `DB1_`. You can use these environment variables to configure your applications to connect to the database on the `db` container. The connection is secure and private; only the linked `web` container can communicate with the `db` container.
 
-### [Important notes on Docker environment variables](#important-notes-on-docker-environment-variables) {#important-notes-on-docker-environment-variables .scroll-mt-20 .flex .items-center .gap-2}
+### [Important notes on Docker environment variables](#important-notes-on-docker-environment-variables) {#important-notes-on-docker-environment-variables .flex .items-center .gap-2}
 
-Unlike host entries in the [`/etc/hosts` file](#updating-the-etchosts-file), IP addresses stored in the environment variables are not automatically updated if the source container is restarted. We recommend using the host entries in `/etc/hosts` to resolve the IP address of linked containers.
+Unlike host entries in the [`/etc/hosts` file](#updating-the-etchosts-file) , IP addresses stored in the environment variables are not automatically updated if the source container is restarted. We recommend using the host entries in `/etc/hosts` to resolve the IP address of linked containers.
 
 These environment variables are only set for the first process in the container. Some daemons, such as `sshd`, scrub them when spawning shells for connection.
 
-### [Updating the `/etc/hosts` file](#updating-the-etchosts-file) {#updating-the-etchosts-file .scroll-mt-20 .flex .items-center .gap-2}
+### [Updating the `/etc/hosts` file](#updating-the-etchosts-file) {#updating-the-etchosts-file .flex .items-center .gap-2}
 
 In addition to the environment variables, Docker adds a host entry for the source container to the `/etc/hosts` file. Here\'s an entry for the `web` container:
 

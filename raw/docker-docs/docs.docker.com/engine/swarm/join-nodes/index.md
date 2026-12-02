@@ -1,23 +1,15 @@
 ---
-{"title": "Join nodes to a swarm", "url": "https://docs.docker.com/engine/swarm/join-nodes/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Join nodes to a swarm", "url": "https://docs.docker.com/engine/swarm/join-nodes/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Join nodes to a swarm {#join-nodes-to-a-swarm pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 When you first create a swarm, you place a single Docker Engine into Swarm mode. To take full advantage of Swarm mode you can add nodes to the swarm:
 
 -   Adding worker nodes increases capacity. When you deploy a service to a swarm, the engine schedules tasks on available nodes whether they are worker nodes or manager nodes. When you add workers to your swarm, you increase the scale of the swarm to handle tasks without affecting the manager raft consensus.
 -   Manager nodes increase fault-tolerance. Manager nodes perform the orchestration and cluster management functions for the swarm. Among manager nodes, a single leader node conducts orchestration tasks. If a leader node goes down, the remaining manager nodes elect a new leader and resume orchestration and maintenance of the swarm state. By default, manager nodes also run tasks.
 
-Docker Engine joins the swarm depending on the **join-token** you provide to the `docker swarm join` command. The node only uses the token at join time. If you subsequently rotate the token, it doesn\'t affect existing swarm nodes. Refer to [Run Docker Engine in swarm mode](https://docs.docker.com/engine/swarm/swarm-mode/#view-the-join-command-or-update-a-swarm-join-token).
+Docker Engine joins the swarm depending on the **join-token** you provide to the `docker swarm join` command. The node only uses the token at join time. If you subsequently rotate the token, it doesn\'t affect existing swarm nodes. Refer to [Run Docker Engine in swarm mode](https://docs.docker.com/engine/swarm/swarm-mode/#view-the-join-command-or-update-a-swarm-join-token) .
 
-## [Join as a worker node](#join-as-a-worker-node) {#join-as-a-worker-node .scroll-mt-20 .flex .items-center .gap-2}
+## [Join as a worker node](#join-as-a-worker-node) {#join-as-a-worker-node .flex .items-center .gap-2}
 
 To retrieve the join command including the join token for worker nodes, run the following command on a manager node:
 
@@ -50,13 +42,13 @@ The `docker swarm join` command does the following:
 -   Sets the current node to `Active` availability, meaning it can receive tasks from the scheduler.
 -   Extends the `ingress` overlay network to the current node.
 
-## [Join as a manager node](#join-as-a-manager-node) {#join-as-a-manager-node .scroll-mt-20 .flex .items-center .gap-2}
+## [Join as a manager node](#join-as-a-manager-node) {#join-as-a-manager-node .flex .items-center .gap-2}
 
 When you run `docker swarm join` and pass the manager token, Docker Engine switches into Swarm mode the same as for workers. Manager nodes also participate in the raft consensus. The new nodes should be `Reachable`, but the existing manager remains the swarm `Leader`.
 
 Docker recommends three or five manager nodes per cluster to implement high availability. Because Swarm-mode manager nodes share data using Raft, there must be an odd number of managers. The swarm can continue to function after as long as a quorum of more than half of the manager nodes are available.
 
-For more detail about swarm managers and administering a swarm, see [Administer and maintain a swarm of Docker Engines](https://docs.docker.com/engine/swarm/admin_guide/).
+For more detail about swarm managers and administering a swarm, see [Administer and maintain a swarm of Docker Engines](https://docs.docker.com/engine/swarm/admin_guide/) .
 
 To retrieve the join command including the join token for manager nodes, run the following command on a manager node:
 
@@ -80,7 +72,7 @@ $ docker swarm join \
 This node joined a swarm as a manager.
 ```
 
-## [Learn More](#learn-more) {#learn-more .scroll-mt-20 .flex .items-center .gap-2}
+## [Learn More](#learn-more) {#learn-more .flex .items-center .gap-2}
 
 -   `swarm join` [command line reference](/reference/cli/docker/swarm/join/)
 -   [Swarm mode tutorial](https://docs.docker.com/engine/swarm/swarm-tutorial/)

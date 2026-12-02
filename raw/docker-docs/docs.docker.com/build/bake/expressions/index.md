@@ -1,18 +1,10 @@
 ---
-{"title": "Expression evaluation in Bake", "url": "https://docs.docker.com/build/bake/expressions/", "retrieved": "2026-11-01", "license": "Apache-2.0"}
+{"title": "Expression evaluation in Bake", "url": "https://docs.docker.com/build/bake/expressions/", "retrieved": "2026-12-02", "license": "Apache-2.0"}
 ---
-
-# Expression evaluation in Bake {#expression-evaluation-in-bake pagefind-weight="10"}
-
-------------------------------------------------------------------------
-
-Table of contents
-
-------------------------------------------------------------------------
 
 Bake files in the HCL format support expression evaluation, which lets you perform arithmetic operations, conditionally set values, and more.
 
-## [Arithmetic operations](#arithmetic-operations) {#arithmetic-operations .scroll-mt-20 .flex .items-center .gap-2}
+## [Arithmetic operations](#arithmetic-operations) {#arithmetic-operations .flex .items-center .gap-2}
 
 You can perform arithmetic operations in expressions. The following example shows how to multiply two numbers.
 
@@ -48,11 +40,11 @@ $ docker buildx bake --print
 }
 ```
 
-## [Ternary operators](#ternary-operators) {#ternary-operators .scroll-mt-20 .flex .items-center .gap-2}
+## [Ternary operators](#ternary-operators) {#ternary-operators .flex .items-center .gap-2}
 
 You can use ternary operators to conditionally register a value.
 
-The following example adds a tag only when a variable is not empty, using the built-in `notequal` [function](https://docs.docker.com/build/bake/funcs/).
+The following example adds a tag only when a variable is not empty, using the built-in `notequal` [function](https://docs.docker.com/build/bake/funcs/) .
 
 docker-bake.hcl
 
@@ -87,7 +79,7 @@ $ docker buildx bake --print
 }
 ```
 
-## [Expressions with variables](#expressions-with-variables) {#expressions-with-variables .scroll-mt-20 .flex .items-center .gap-2}
+## [Expressions with variables](#expressions-with-variables) {#expressions-with-variables .flex .items-center .gap-2}
 
 You can use expressions with [variables](https://docs.docker.com/build/bake/variables/) to conditionally set values, or to perform arithmetic operations.
 

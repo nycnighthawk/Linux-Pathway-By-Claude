@@ -5,7 +5,7 @@ license_note: null
 mode: outline
 reuse: link-only
 stream: Ref
-retrieved: '2026-11-14'
+retrieved: '2026-12-02'
 upstream:
 - https://freeipa.readthedocs.io/en/latest/
 text_files: 642
@@ -19,4 +19,4 @@ failed:
 blocked: []
 queue_left: 0
 cap_reached: false
-pin: 2026-11-14:pages=642
+pin: 2026-12-02:pages=642
