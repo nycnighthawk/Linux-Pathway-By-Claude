@@ -31,3 +31,14 @@ LAB_DIR=$PWD /path/to/repo/labs/LNX-309/power-fencing-plan/check
 ## Notes
 
 - Reading material: [the lesson](lesson:LNX-309-T06). Afterwards, try [the quiz](quiz:LNX-309-T06).
+
+## Tested result (two-node live test)
+
+The `node_to_keep` answer was confirmed on a live two-node cluster (Debian 12 guests under KVM, Pacemaker 2.1.5, corosync 3, pcs 0.11.5, 1 GB RAM each). Each node had its own stonith device; the cluster link was cut at both ends while the nodes could still reach the fencing path.
+
+| Round | `pcmk_delay_base=10s` on | Result after the link was cut |
+|---|---|---|
+| A | the device that fences `node1` | `node1` fenced `node2` about 8 s after the cut; `node1` survived. The request for `node1` was held back by the delay. |
+| B | the device that fences `node2` | `node2` fenced `node1` about 7 s after the cut; `node2` survived. |
+
+In both rounds the node that survived was the one whose own fencing device carried the delay. The delay belongs on the device that fences the node you want to keep. Limits of the test: the fence agent was a small test agent that hard-powers off a guest, not a real BMC or PDU agent; the delay itself is applied by Pacemaker's fencer and does not depend on the agent.
